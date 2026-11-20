@@ -27,7 +27,7 @@ const groups = {
   ],
 };
 const brand =
-  '<a class="brand" href="/" aria-label="RangOutlet home"><img src="/assets/mark.svg" alt="">Rang<span>Outlet</span></a>';
+  '<a class="brand" href="/" aria-label="RangOutlet home"><img src="/assets/mark.svg" alt=""><span class="brand-rang">Rang</span><span>Outlet</span></a>';
 const discoverLinks = '<a href="/brands">Brands</a><a href="/quiz">Style quiz</a><a href="/guides">Shopping guides</a>';
 function links(group, current) {
   return groups[group]

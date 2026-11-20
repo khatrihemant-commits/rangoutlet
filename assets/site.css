@@ -116,6 +116,21 @@ header {
 .brand span {
   font-weight: 400;
 }
+.brand .brand-rang {
+  font-weight: 600;
+  color: #8d324e;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .brand .brand-rang {
+    background: linear-gradient(100deg, #a6254c 6%, #b95614 32%, #147763 60%, #4457a1 82%, #824387);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active), print {
+  .brand .brand-rang { background: none; color: inherit; }
+}
 .head nav {
   height: 100%;
   gap: 31px;
