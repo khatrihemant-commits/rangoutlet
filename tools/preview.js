@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const root = path.join(__dirname, "..");
 const commerce = require("../server/api").api(process.env);
 const { information, footer, groups } = require("../server/information");
+const { discovery } = require("../server/discovery");
 const pages = new Map(
   Object.values(groups)
     .flat()
@@ -12,7 +13,15 @@ const pages = new Map(
 );
 for (const file of ["index.html", "shop.html"]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
-  pages.set("/" + file, html.replace("<!--STORE_FOOTER-->", footer()));
+  pages.set(
+    "/" + file,
+    html
+      .replace("<!--STORE_FOOTER-->", footer())
+      .replace(
+        "<!--DISCOVER_LINKS-->",
+        require("../server/information").discoverLinks,
+      ),
+  );
 }
 const types = {
   ".html": "text/html",
@@ -28,11 +37,10 @@ const types = {
 };
 http
   .createServer((req, res) => {
-    let pathname;
+    let pathname, url;
     try {
-      pathname = decodeURIComponent(
-        new URL(req.url, "http://preview").pathname,
-      );
+      url = new URL(req.url, "http://preview");
+      pathname = decodeURIComponent(url.pathname);
     } catch {
       res.writeHead(400).end();
       return;
@@ -42,9 +50,10 @@ http
     if (["/cart", "/checkout", "/receipt"].includes(pathname))
       pathname = "/shop.html";
     if (pathname === "/") pathname = "/index.html";
-    if (pages.has(pathname)) {
+    const page = pages.get(pathname) ?? discovery(pathname, url.searchParams);
+    if (page) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      res.end(pages.get(pathname));
+      res.end(page);
       return;
     }
     if (

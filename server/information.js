@@ -28,6 +28,7 @@ const groups = {
 };
 const brand =
   '<a class="brand" href="/" aria-label="RangOutlet home"><img src="/assets/mark.svg" alt="">Rang<span>Outlet</span></a>';
+const discoverLinks = '<a href="/brands">Brands</a><a href="/quiz">Style quiz</a><a href="/guides">Shopping guides</a>';
 function links(group, current) {
   return groups[group]
     .map(
@@ -37,7 +38,7 @@ function links(group, current) {
     .join("");
 }
 function footer() {
-  return `<footer class="site-foot"><div class="foot-grid wrap"><div>${brand}<p>Indian clothing, textiles & adornments.</p></div>${Object.keys(
+  return `<footer class="site-foot"><div class="foot-grid wrap"><div>${brand}<p>Indian clothing, textiles & adornments.</p><nav aria-label="Discover">${discoverLinks}</nav></div>${Object.keys(
     groups,
   )
     .map(
@@ -277,4 +278,4 @@ function information(path, env = process.env) {
     );
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · RangOutlet</title><meta name="description" content="${escape(intro)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/info.css"><script defer src="/assets/bag.js"></script></head><body id="page-start"><header><div class="head wrap">${brand}<nav aria-label="Store navigation"><a href="/">Shop the collection</a></nav><a href="/cart">Shopping bag (<b id="bag-count">0</b>)</a></div></header><main class="wrap info-main"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / ${escape(group)}</nav><div class="info-hero ${path === "/about" ? "story" : ""}"><div class="eyebrow">${escape(group.toUpperCase())}</div><h1>${escape(title)}</h1><p>${escape(intro)}</p></div><div class="info-layout"><nav class="info-nav" aria-label="${escape(group)} pages"><h2>${escape(group)}</h2>${links(group, path)}</nav><article>${content}</article></div></main>${footer()}</body></html>`;
 }
-module.exports = { information, footer, groups };
+module.exports = { information, footer, groups, escape, brand, discoverLinks };

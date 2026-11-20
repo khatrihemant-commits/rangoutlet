@@ -1,0 +1,187 @@
+.discovery-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 32px);
+  margin: 18px 0 28px;
+  padding: 14px 20px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+}
+.discovery-bar span,
+.discover small {
+  font-size: 10px;
+  letter-spacing: 1.35px;
+  color: var(--wine);
+  font-weight: 650;
+}
+.discovery-bar a {
+  font-weight: 600;
+}
+.discover {
+  padding-bottom: 48px;
+}
+.discover > .info-hero {
+  background:
+    linear-gradient(95deg, #3c1f20ec 15%, #30141c88),
+    url("/assets/silk-editorial.jpg") center/cover;
+  color: #fffbf5;
+  margin-bottom: 24px;
+}
+.discover .eyebrow {
+  color: #ebc59d;
+}
+.brand-list,
+.guide-grid,
+.piece-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.brand-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 5px;
+}
+.brand-list strong,
+.piece-card strong {
+  font: 400 21px/1.25 var(--serif);
+}
+.brand-list small {
+  white-space: nowrap;
+}
+.piece-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.piece-card {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.piece-card img,
+.guide-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #f5f1ec;
+}
+.piece-card small {
+  margin-top: 6px;
+}
+.piece-card span,
+.discover p {
+  color: var(--muted);
+}
+.discover .info-hero p {
+  color: inherit;
+}
+.guide-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.guide-card img {
+  aspect-ratio: 1.6;
+  border-radius: 0;
+}
+.guide-card div {
+  padding: 18px;
+}
+.discover h2 {
+  font: 400 30px/1.2 var(--serif);
+  margin: 20px 0 8px;
+}
+.guide-card h2 {
+  margin-top: 8px;
+}
+.guide-card b,
+.discover p a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+.guide-copy,
+.quiz {
+  max-width: 800px;
+  margin: 30px auto;
+}
+.guide-copy p {
+  line-height: 1.75;
+  font-size: 16px;
+}
+.quiz fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0 22px;
+}
+.quiz legend {
+  padding: 0 8px;
+  font: 22px var(--serif);
+}
+.quiz legend small {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.quiz fieldset div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quiz label {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #faf6f2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.quiz input {
+  accent-color: var(--wine);
+}
+.quiz label:has(:checked) {
+  background: #f1e4e6;
+}
+.discovery-cta {
+  display: block;
+  padding: 12px 20px;
+  background: var(--wine);
+  color: white;
+  border-radius: 25px;
+}
+.discovery-cta:hover {
+  color: white;
+  background: #46232d;
+}
+#matches {
+  padding-block: 20px;
+  scroll-margin-top: 15px;
+}
+@media (max-width: 760px) {
+  .brand-list,
+  .piece-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+  .discovery-bar {
+    flex-wrap: wrap;
+    padding-inline: 0;
+  }
+  .discovery-bar span {
+    flex-basis: 100%;
+  }
+  .piece-card strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 480px) {
+  .brand-list {
+    grid-template-columns: 1fr;
+  }
+}

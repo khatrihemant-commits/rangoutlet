@@ -203,7 +203,9 @@ function route() {
   }
   activeProduct = p;
   currentPhoto = 0;
-  currentVariant = 0;
+  const pick = new URLSearchParams(location.search).get("pick");
+  currentVariant = Math.max(0, p.variants.findIndex((_, i) => pick === `${p.id}:${i}`));
+  if (pick) currentPhoto = Math.max(0, p.photos.findIndex(photo => photo.src === p.variants[currentVariant].image));
   drawDetail();
   if (!$("#detail").open) $("#detail").showModal();
   $("#detail").scrollTop = 0;

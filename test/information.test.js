@@ -9,7 +9,7 @@ test("all customer-care and legal links resolve to separate labelled documents",
     assert.match(page, /<h1>[^<]+<\/h1>/);
     assert.ok(page.includes(`href="${route}" aria-current="page"`));
     for (const [, link] of page.matchAll(/href="(\/[a-z]+)"/g))
-      assert.ok(link === "/cart" || information(link, {}));
+      assert.ok(link === "/cart" || information(link, {}) || require("../server/discovery").discovery(link));
   }
   assert.equal(information("/order-data", {}), null);
 });
