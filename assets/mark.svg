@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><g fill="none" stroke="#762c3a" stroke-width="1.65"><path transform="rotate(0 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(45 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(90 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(135 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(180 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(225 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(270 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/><path transform="rotate(315 30 30)" d="M30 28 C21 25 21 16 30 4 C39 16 39 25 30 28Z M30 24 Q27 18 30 12 Q33 18 30 24Z"/></g><circle cx="30" cy="30" r="4" fill="#762c3a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-labelledby="title">
+  <title id="title">RangOutlet rainbow lotus</title>
+  <defs>
+    <path id="petal" fill-rule="evenodd" d="M30 29C22 25 22 16 30 3C38 16 38 25 30 29ZM30 23Q27.8 19 30 12Q32.2 19 30 23Z"/>
+  </defs>
+  <use href="#petal" transform="rotate(0 30 30)" fill="#c33252"/>
+  <use href="#petal" transform="rotate(45 30 30)" fill="#dd631f"/>
+  <use href="#petal" transform="rotate(90 30 30)" fill="#dc9a16"/>
+  <use href="#petal" transform="rotate(135 30 30)" fill="#5e963b"/>
+  <use href="#petal" transform="rotate(180 30 30)" fill="#168376"/>
+  <use href="#petal" transform="rotate(225 30 30)" fill="#267bb1"/>
+  <use href="#petal" transform="rotate(270 30 30)" fill="#584baa"/>
+  <use href="#petal" transform="rotate(315 30 30)" fill="#a83c88"/>
+  <circle cx="30" cy="30" r="4.5" fill="#752c3d" stroke="#fff8eb" stroke-width="1.4"/>
+</svg>
