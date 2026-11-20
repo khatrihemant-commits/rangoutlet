@@ -3,9 +3,14 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "start": "node tools/preview.js"
+    "start": "node tools/preview.js",
+    "demo": "node tools/demo.js"
   },
   "dependencies": {
-    "csv-parse": "7.0.3"
+    "csv-parse": "7.0.3",
+    "stripe": "23.2.0"
+  },
+  "engines": {
+    "node": ">=22.16.0"
   }
 }

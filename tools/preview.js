@@ -3,6 +3,7 @@ const http = require("node:http");
 const path = require("node:path");
 const fs = require("node:fs");
 const root = path.join(__dirname, "..");
+const commerce = require("../server/api").api(process.env);
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -26,12 +27,16 @@ http
       res.writeHead(400).end();
       return;
     }
+    res.setHeader("Referrer-Policy", "no-referrer");
+    if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
+    if (["/cart", "/checkout", "/receipt"].includes(pathname))
+      pathname = "/shop.html";
     if (pathname === "/") pathname = "/index.html";
     if (
       pathname.includes("..") ||
       pathname.includes("\\") ||
       pathname.includes("\0") ||
-      !/^\/(index\.html$|assets\/|images\/)/.test(pathname)
+      !/^\/((?:index|shop)\.html$|assets\/|images\/)/.test(pathname)
     ) {
       res.writeHead(404).end();
       return;

@@ -14,10 +14,37 @@ The workflow needs permission to write repository contents. If branch protection
 
 ## Product catalogue
 
-Run `npm start` and open port 3000. The catalogue is a static site: deploy `index.html`, `assets/`, and the downloaded `images/` together. No Shopify checkout or change to the live domain is made by this preview.
+Run `npm start` and open port 3000. For purchase flows, run the Node storefront described below. No change to the live domain is made by this preview.
 
 To refresh the public data, run `python3 tools/import_catalog.py /path/to/products_export.csv`. A nonblank Title starts a new product; continuation rows belong to that product, never to a different product with the same title or filename. Galleries use Image Position and the exact Image Src from the export, with local paths resolved using the downloader's URL manifest. Missing local images fall back to that same Shopify URL. Only public-facing catalogue fields are exported; description HTML is converted to plain text. All items are browseable, including labelled archived products. The header photograph is editorial, not a product listing.
 
 ### Save a product image to your device
 
 Open a product, select a gallery thumbnail, then click **Download image**. The link saves the full-resolution original from `images/`, not the card preview. The suggested device filename contains the product title, primary SKU, catalogue product ID, Shopify image position (e.g. `image-02`), and original extension. The ID distinguishes products even when both title and SKU repeat. GitHub keeps each original Shopify filename, including the downloader's subfolders for name collisions.
+
+## Shopping cart, checkout, and payments
+
+**The storefront now requires a Node.js backend.** The self-contained `RangOutlet-Catalogue.html` is a browse-only export: do not put payment credentials into it. GitHub Pages or a file opened directly in a browser cannot process payments. These changes do not publish anything to rangoutlet.com.
+
+### Try a complete order without a sandbox link or payment account
+
+1. On your computer, download/extract or clone this repository and install Node.js **22.16+**.
+2. In the repository folder run `npm ci`, then `npm run demo`. Open `http://localhost:3000`.
+3. Open an active product, select its variant, and choose **Add to cart** or **Buy now**. Buy now checks out just that variant, leaving the rest of the cart alone. In the cart, update quantities or remove items.
+4. At checkout use **fictional** US contact and address details. Select **Test order · No charge**. The confirmation is labelled as a test; it is not a payment or a fulfillment request. Test checkout is disabled in production. `npm start` doesn't enable it by default.
+
+### Connect real payment providers (start with test accounts)
+
+Deploy the Node service behind HTTPS with a **persistent private disk**, not a static host. Only the web pages, `assets/`, and `images/` are publicly served. Set credentials in your hosting service’s secret settings. For local development you can copy `.env.example` to `.env`, adjust storage/URL, and use `node --env-file=.env tools/preview.js`. Do not paste secrets into chat or Git. Configure:
+
+- **PUBLIC_ORIGIN:** exact storefront origin used for provider return/cancel URLs. Use an HTTPS testing host/tunnel for webhooks.
+- **Stripe Checkout:** set `STRIPE_SECRET_KEY` (test key first) and `STRIPE_WEBHOOK_SECRET` from the endpoint registered at `/api/webhooks/stripe`. Subscribe to `checkout.session.completed`. The hosted checkout collects card details, not this app.
+- **PayPal:** set `PAYPAL_MODE=sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` for your REST app. Register `/api/webhooks/paypal` for `CHECKOUT.ORDER.APPROVED` and `PAYMENT.CAPTURE.COMPLETED`; set `PAYPAL_WEBHOOK_ID`. The server creates a USD order, redirects to PayPal for approval, and captures it upon approved return or verified webhook. Live uses a separate REST app, `PAYPAL_MODE=live`, and live webhook ID.
+- **Order storage:** `ORDER_DATA_DIR` should be on a private, backed-up, persistent volume (default: gitignored `order-data/`). Run a single service instance with this SQLite database. The server snapshots line items, prices, shipping address, email, phone, totals and provider reference. No card numbers are stored. Limit host/database access, encrypt the disk and backups, and define a retention policy.
+- **Shipping/tax:** USD, US states and DC only. Set `SHIPPING_CENTS` (flat amount per order) and `STATE_TAX_BPS` (JSON object, illustrative only: `{"NJ":500}`; 500 = 5%). Rates apply to merchandise; omitted states have zero tax. Both settings are mandatory for `NODE_ENV=production`. These are simple merchant rules, not a tax service. Configure appropriate tax, product exemptions and shipping coverage for your business **before accepting money**.
+
+An order is marked paid only after the server verifies the expected provider order, amount, currency and successful payment/capture. Closing or cancelling checkout does not clear the cart or mark an order paid. Webhooks and confirmation retries are idempotent. If a session expires, start a new checkout. A random order reference in the return URL is private: don't share it.
+
+**Fulfillment:** on the host run `node tools/orders.js` to list paid orders, then `node tools/orders.js <full-order-id>` for the shipping details and items. Use the same `ORDER_DATA_DIR`. Only fulfill `paid` orders. Demo orders, Stripe test payments, and PayPal sandbox captures are labelled `test` and excluded from the paid order list. This catalogue uses the export’s active/archived flag; it does not synchronize live Shopify inventory, reserve stock, email receipts, or process refunds. Use provider dashboards for refunds and reconcile before fulfillment.
+
+**Before going live:** verify Stripe test-card and PayPal sandbox buyer payments, cancellations, repeat callbacks and webhook delivery in your accounts. Configure live credentials, `PUBLIC_ORIGIN`, `NODE_ENV=production`, HTTPS, backups, rate limits at the proxy, privacy/shipping policies, and merchant tax settings. No live transactions or DNS changes are performed by repository setup.
