@@ -839,3 +839,12 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+
+.photo-download a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -181,12 +181,17 @@ function render() {
     `<div class="empty"><h3>${mode === "saved" && !saved.size ? "No saved pieces yet" : "No matching pieces"}</h3><p>${mode === "saved" && !saved.size ? "Tap the heart on a piece to keep it here." : "Try another category or search term."}</p><button data-browse>Browse all pieces</button></div>`;
   $("#more").hidden = list.length <= limit;
 }
+function photoDownload(photo, total) {
+  if (!photo?.local) return '';
+  const url = photo.local.split('/').map(encodeURIComponent).join('/');
+  return `<a href="${esc(url)}" download="${esc(photo.downloadName)}">Download image ${photo.position} of ${total} ↓</a>`;
+}
 function drawDetail() {
   const p = activeProduct,
     v = p.variants[currentVariant],
     pic = p.photos[currentPhoto];
   $("#detail-body").innerHTML =
-    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div><h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}<div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
+    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div><h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}<div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
 }
 function route() {
   const id = location.hash.slice(1);
@@ -233,6 +238,7 @@ $("#detail-body").onclick = (e) => {
       "large",
       false,
     );
+    $(".photo-download").innerHTML = photoDownload(activeProduct.photos[currentPhoto], activeProduct.photos.length);
     document.querySelectorAll("[data-photo]").forEach((b) => {
       const active = b === thumb;
       b.classList.toggle("active", active);

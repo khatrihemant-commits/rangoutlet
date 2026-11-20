@@ -3,6 +3,7 @@ import csv
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -26,6 +27,11 @@ class PlainText(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ('p', 'li', 'div'):
             self.parts.append('\n')
+
+
+def filename_part(text, limit):
+    ascii_text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-zA-Z0-9]+', '-', ascii_text).strip('-').lower()[:limit].rstrip('-')
 
 
 def catalog(source):
@@ -60,6 +66,13 @@ def catalog(source):
                     src=url, local=paths.get(url), alt=row['Image Alt Text'] or product['title']))
     for p in products:
         p['photos'].sort(key=lambda x:x['position'])
+        # Product IDs distinguish duplicate titles/SKUs in the same export.
+        title = filename_part(p['title'], 80) or 'product'
+        sku = filename_part(p['variants'][0]['sku'], 40) if p['variants'] else ''
+        prefix = '-'.join(filter(None, (title, sku, p['id'])))
+        for photo in p['photos']:
+            extension = Path(unquote(urlsplit(photo['src']).path)).suffix
+            photo['downloadName'] = f"{prefix}-image-{photo['position']:02d}{extension}"
     return products
 
 
