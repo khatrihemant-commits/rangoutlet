@@ -1,0 +1,33 @@
+name: Download product images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download images
+        # The script writes beside itself. Use a fresh folder so the artifact
+        # contains only this run's downloads, not existing repository images.
+        run: |
+          mkdir "$RUNNER_TEMP/product-download"
+          cp download-images.js "$RUNNER_TEMP/product-download/"
+          node "$RUNNER_TEMP/product-download/download-images.js"
+
+      - name: Save images as a downloadable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-images
+          path: ${{ runner.temp }}/product-download/images/
+          if-no-files-found: error
