@@ -15,10 +15,14 @@ function imageList(csv) {
     if (!value || seen.has(value)) continue;
     const url = new URL(value);
     if (!['http:', 'https:'].includes(url.protocol)) throw new Error(`Expected HTTP(S) in record ${index + 2}`);
-    const basename = url.pathname.split('/').pop().replace(/[^a-zA-Z0-9._-]/g, '_');
-    const { name, ext } = path.parse(basename.replace(/^\.+/, '') || 'image');
-    let filename = `${name}${ext}`;
-    for (let i = 2; names.has(filename.toLowerCase()); i++) filename = `${name}-${i}${ext}`;
+    // Query strings and fragments are not part of the original filename.
+    const filename = decodeURIComponent(url.pathname.split('/').pop());
+    if (!filename || filename.startsWith('.') || /[/\\\x00-\x1f\x7f]/u.test(filename)) {
+      throw new Error(`Missing or unsafe image filename in record ${index + 2}`);
+    }
+    if (names.has(filename.toLowerCase())) {
+      throw new Error(`Filename conflict in record ${index + 2}: ${filename}. Use distinct image filenames.`);
+    }
     names.add(filename.toLowerCase());
     seen.add(value);
     images.push({ url, filename });

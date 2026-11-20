@@ -5,11 +5,18 @@ const { mkdtemp, writeFile, readFile, rm } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 
-test('reads Shopify CSV and preserves distinct images with matching basenames', () => {
-  const csv = '\uFEFFTitle,Image Src\r\n"Red, blue",https://example.com/a.jpg?v=1\r\nOther,https://example.com/a.jpg?v=2\r\nBlank,\r\nDuplicate,https://example.com/a.jpg?v=1';
-  assert.deepEqual(imageList(csv).map(x => x.filename), ['a.jpg', 'a-2.jpg']);
+test('reads Shopify CSV and preserves original filenames and extensions', () => {
+  const csv = '\uFEFFTitle,Image Src\r\n"Red, blue",https://example.com/a.jpg?v=1\r\nOther,https://example.com/Red%20Bag.V2.JPG?v=2\r\nBlank,\r\nDuplicate,https://example.com/a.jpg?v=1';
+  assert.deepEqual(imageList(csv).map(x => x.filename), ['a.jpg', 'Red Bag.V2.JPG']);
   assert.throws(() => imageList('title\nitem'), /column/);
   assert.throws(() => imageList('url\n'), /no image URLs/);
+});
+
+test('rejects collisions and unsafe names instead of renaming files', () => {
+  assert.throws(() => imageList('url\nhttps://example.com/a.jpg?v=1\nhttps://example.com/a.jpg?v=2'), /conflict/);
+  for (const tail of ['', '..%2Foutside.jpg', '%5Coutside.jpg', '.git']) {
+    assert.throws(() => imageList(`url\nhttps://example.com/${tail}`), /filename/);
+  }
 });
 
 test('saves bytes from the CSV URL and reports failed downloads', async t => {

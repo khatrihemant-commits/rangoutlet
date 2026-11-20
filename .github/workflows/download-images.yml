@@ -27,13 +27,6 @@ jobs:
           CSV_FILE: ${{ inputs.csv_file }}
         run: node download-images.js "$CSV_FILE" "$RUNNER_TEMP/product-images"
 
-      - name: Save images as a downloadable ZIP
-        uses: actions/upload-artifact@v4
-        with:
-          name: product-images
-          path: ${{ runner.temp }}/product-images/
-          if-no-files-found: error
-
       - name: Save images to the selected branch
         run: |
           mkdir -p images
