@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#571e28" />
+    <title>The Collection · RangOutlet</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span>✦</span> An edit of Indian clothing, textiles & adornments
+      <span>✦</span>
+    </div>
+    <header>
+      <div class="head wrap">
+        <a class="brand" href="#" aria-label="RangOutlet home"
+          ><img src="assets/mark.svg" alt="" />Rang<span>Outlet</span></a
+        >
+        <nav aria-label="Main navigation">
+          <button class="nav-shop selected">Shop all</button>
+          <div class="nav-categories">
+            <button id="collections" aria-expanded="false">
+              Collections <i data-icon="down"></i>
+            </button>
+            <div id="menu" hidden></div>
+          </div>
+          <button id="edit-nav">The Heritage Edit</button>
+        </nav>
+        <div class="head-actions">
+          <button
+            id="search-open"
+            title="Search products"
+            aria-label="Search products"
+          >
+            <i data-icon="search"></i></button
+          ><span class="rule"></span
+          ><button id="saved-open" aria-label="Show saved products">
+            <i data-icon="heart"></i><span class="save-text">Saved</span
+            ><b id="saved-count">0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span></span> THE HERITAGE EDIT</div>
+          <h1 id="hero-title">Woven with <em>heritage.</em></h1>
+          <p>
+            Discover Indian textiles, timeless silhouettes,<br class="wide" />
+            and the art of adornment.
+          </p>
+          <button id="explore">
+            Explore the collection <i data-icon="arrow"></i>
+          </button>
+        </div>
+        <div class="figure">
+          <span></span> FIG. 01 &nbsp; / &nbsp; ZARI BROCADE
+        </div>
+      </section>
+      <section id="catalog" aria-labelledby="heading">
+        <div class="catalog-heading">
+          <div>
+            <div class="eyebrow">
+              <span class="tiny-star">✧</span> THE CATALOGUE
+            </div>
+            <h2 id="heading">Shop the collection</h2>
+          </div>
+          <div class="catalog-tools">
+            <span id="summary" aria-live="polite"></span>
+            <div class="sort">
+              <i data-icon="sort"></i
+              ><select id="sort" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="name">Name: A–Z</option></select
+              ><i data-icon="down"></i>
+            </div>
+          </div>
+        </div>
+        <div id="searchbox" hidden>
+          <i data-icon="search"></i
+          ><input
+            id="query"
+            type="search"
+            placeholder="Search by product, fabric, color or SKU…"
+            aria-label="Search the catalogue"
+          /><button id="search-close" aria-label="Close search">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="filter-row">
+          <div id="tabs" aria-label="Product collections"></div>
+          <button id="filters" aria-expanded="false">
+            <i data-icon="sliders"></i> Filters
+          </button>
+        </div>
+        <div id="filter-panel" hidden>
+          <label
+            >Product type<select id="type">
+              <option value="">All product types</option>
+            </select></label
+          ><label
+            >Status<select id="status">
+              <option value="">All products</option>
+              <option value="active">Active</option>
+              <option value="archived">Archived</option>
+            </select></label
+          ><button id="reset">Reset filters</button>
+        </div>
+        <div id="grid" aria-live="polite"><p>Loading the collection…</p></div>
+        <div class="more">
+          <button id="more" hidden>
+            Show more pieces <i data-icon="down"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#"
+          ><img src="assets/mark.svg" alt="" />Rang<span>Outlet</span></a
+        ><span>Indian clothing, textiles & adornments</span
+        ><button id="top">Back to top ↑</button>
+      </div>
+    </footer>
+    <dialog id="detail" aria-labelledby="product-title">
+      <button class="close" aria-label="Close product details">
+        <i data-icon="x"></i>
+      </button>
+      <div id="detail-body"></div>
+    </dialog>
+  </body>
+</html>
