@@ -49,15 +49,17 @@ function footer() {
     )}</div><div class="foot-end wrap">© ${new Date().getUTCFullYear()} RangOutlet <a href="#page-start">Back to top ↑</a></div></footer>`;
 }
 function policyPages(env) {
+  const supportEmail = env.STORE_SUPPORT_EMAIL?.trim() || "care@rangoutlet.com";
   const email = /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(
-    env.STORE_SUPPORT_EMAIL || "",
+    supportEmail,
   )
-    ? env.STORE_SUPPORT_EMAIL
+    ? supportEmail
     : "";
   const contact = '<a href="/contact">contact RangOutlet</a>';
   const section = (title, text) =>
     `<section><h2>${title}</h2><p>${text}</p></section>`;
-  const business = escape(env.STORE_LEGAL_NAME || "RangOutlet");
+  const business = escape(env.STORE_LEGAL_NAME?.trim() || "Rang Outlet");
+  const address = escape(env.STORE_BUSINESS_ADDRESS?.trim() || "25 Hillcrest Ave, Iselin, NJ 08830");
   const faq = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`;
   return {
     "/about": [
@@ -86,10 +88,8 @@ function policyPages(env) {
         ) +
         section(
           "Dispatch and delivery",
-          escape(env.STORE_DELIVERY_POLICY) ||
-            "No guaranteed dispatch or delivery time is published here. If you need a piece for a specific date, " +
-              contact +
-              " before placing an order.",
+          escape(env.STORE_DELIVERY_POLICY?.trim()) ||
+            "Allow 2 business days for handling, followed by an estimated 3 to 5 business days for shipping.",
         ) +
         section(
           "Address changes and delivery problems",
@@ -103,8 +103,8 @@ function policyPages(env) {
       "What to do if an item is not right for you.",
       section(
         "Before sending anything back",
-        escape(env.STORE_RETURN_POLICY) ||
-          "A standard change-of-mind return window, exclusions and return-shipping charges have not yet been published. Please confirm eligibility and any costs before buying if these affect your decision.",
+        escape(env.STORE_RETURN_POLICY?.trim()) ||
+          "Returns are accepted within 30 days. The buyer pays return shipping.",
       ) +
         section(
           "Request a return or exchange",
@@ -130,6 +130,7 @@ function policyPages(env) {
           ? `Email <a href="mailto:${escape(email)}">${escape(email)}</a> for product, order, accessibility or privacy enquiries.`
           : "A public support email has not yet been added to this storefront. Please check back before placing an order that requires assistance.",
       ) +
+        section("Business mailing address", `${business}<br>${address}<br>Please contact us before sending a return.`) +
         section(
           "Help us identify the piece",
           "For product questions, include the product title, SKU and selected size or colour. For an existing order, include your order reference and the email used at checkout. Do not send card numbers, passwords or payment account credentials.",
@@ -254,7 +255,7 @@ function policyPages(env) {
       "Store identity, site content and related policies.",
       section(
         "Store information",
-        `${business} operates this storefront.${env.STORE_BUSINESS_ADDRESS ? " Business mailing address: " + escape(env.STORE_BUSINESS_ADDRESS) + "." : ""} For enquiries, ${contact}. A business mailing address is not a return authorisation.`,
+        `${business} operates this storefront. Business mailing address: ${address}. For enquiries, ${contact}. A business mailing address is not a return authorisation.`,
       ) +
         section(
           "Content and trademarks",

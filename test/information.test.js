@@ -14,7 +14,10 @@ test("all customer-care and legal links resolve to separate labelled documents",
   assert.equal(information("/order-data", {}), null);
 });
 test("public merchant details are optional, escaped, and scoped to relevant pages", () => {
-  assert.ok(!information("/contact", {}).includes("mailto:"));
+  assert.ok(information("/contact", {}).includes("mailto:care@rangoutlet.com"));
+  assert.match(information("/legal", {}), /Rang Outlet operates this storefront. Business mailing address: 25 Hillcrest Ave, Iselin, NJ 08830/);
+  assert.match(information("/shipping", {}), /2 business days for handling.*3 to 5 business days for shipping/);
+  assert.match(information("/returns", {}), /within 30 days. The buyer pays return shipping/);
   assert.ok(
     information("/contact", {
       STORE_SUPPORT_EMAIL: "care@example.org",
