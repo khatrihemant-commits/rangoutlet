@@ -2,7 +2,8 @@
   "name": "rangoutlet",
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node tools/preview.js"
   },
   "dependencies": {
     "csv-parse": "7.0.3"
