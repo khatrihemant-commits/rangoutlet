@@ -336,7 +336,6 @@ $(".nav-shop").onclick = () => choose();
 $("#saved-open").onclick = () => choose("saved");
 $("#edit-nav").onclick = () => choose("edit");
 $("#explore").onclick = () => choose();
-$("#top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 document.querySelectorAll("a.brand").forEach(
   (a) =>
     (a.onclick = () => {
