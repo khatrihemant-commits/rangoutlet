@@ -1,3 +1,8 @@
 node_modules/
 
 .cache/
+
+.env
+.env.*
+!.env.example
+/order-data/

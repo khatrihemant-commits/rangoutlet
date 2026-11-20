@@ -182,8 +182,8 @@ function render() {
   $("#more").hidden = list.length <= limit;
 }
 function photoDownload(photo, total) {
-  if (!photo?.local) return '';
-  const url = photo.local.split('/').map(encodeURIComponent).join('/');
+  if (!photo?.local) return "";
+  const url = photo.local.split("/").map(encodeURIComponent).join("/");
   return `<a href="${esc(url)}" download="${esc(photo.downloadName)}">Download image ${photo.position} of ${total} ↓</a>`;
 }
 function drawDetail() {
@@ -191,7 +191,7 @@ function drawDetail() {
     v = p.variants[currentVariant],
     pic = p.photos[currentPhoto];
   $("#detail-body").innerHTML =
-    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div><h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}<div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
+    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}${p.status === "active" ? `<div class="purchase"><button data-add class="primary">Add to cart</button><button data-buy class="secondary">Buy now</button></div><div class="bag-notice" role="status"></div>` : '<p class="archived">Archived · Not available to purchase</p>'}<h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p><div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
 }
 function route() {
   const id = location.hash.slice(1);
@@ -230,6 +230,28 @@ $("#detail").onclick = (e) => {
   }
 };
 $("#detail-body").onclick = (e) => {
+  const purchase = e.target.closest("[data-add],[data-buy]");
+  if (purchase && activeProduct.status === "active") {
+    const item = {
+      id: activeProduct.id,
+      variant: currentVariant,
+      sku: activeProduct.variants[currentVariant].sku,
+      qty: 1,
+    };
+    try {
+      if (purchase.hasAttribute("data-buy")) {
+        sessionStorage.setItem("rang-buy", JSON.stringify([item]));
+        location.assign("/checkout?buy=1");
+      } else {
+        Bag.add(item);
+        $(".bag-notice").innerHTML =
+          'Added to your cart. <a href="/cart">View cart →</a>';
+      }
+    } catch (err) {
+      $(".bag-notice").textContent = err.message;
+    }
+    return;
+  }
   const thumb = e.target.closest("[data-photo]");
   if (thumb) {
     currentPhoto = Number(thumb.dataset.photo);
@@ -238,7 +260,10 @@ $("#detail-body").onclick = (e) => {
       "large",
       false,
     );
-    $(".photo-download").innerHTML = photoDownload(activeProduct.photos[currentPhoto], activeProduct.photos.length);
+    $(".photo-download").innerHTML = photoDownload(
+      activeProduct.photos[currentPhoto],
+      activeProduct.photos.length,
+    );
     document.querySelectorAll("[data-photo]").forEach((b) => {
       const active = b === thumb;
       b.classList.toggle("active", active);
