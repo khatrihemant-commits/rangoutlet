@@ -65,9 +65,7 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
    }
    if(p!=='/api/checkout')return json(404,{error:'Not found.'});
    if(!['stripe','paypal'].includes(data.provider))fail('Unknown payment provider.');
-   const result=await env.ASSETS.fetch(new Request(new URL('/_documents/pricing.json',url.origin)));
-   if(!result.ok)fail('Prices unavailable.',503);
-   const order=priceOrder(data,cfg,new Map((await result.json()).map(p=>[p.id,p])));
+   const order=priceOrder(data,cfg,env.catalog);
    if(order.total!==data.total)fail('Prices changed. Review the cart.',409);
    // Verify the specific product/variant/SKU, not just a possibly shared SKU or active export flag.
    const available=await env.ORDERS.prepare('SELECT product_id,variant_index,sku FROM sellable_variants').all();

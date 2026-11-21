@@ -8,7 +8,8 @@
     "demo": "node tools/demo.js",
     "test:mobile": "node tools/mobile-shopping.mjs",
     "preview:isolated": "node tools/preview.js --isolated-preview",
-    "test:preview": "node --test test/review-config.test.js test/isolated-preview.test.js"
+    "test:preview": "node --test test/review-config.test.js test/isolated-preview.test.js",
+    "build:orders-api": "node worker/orders-api/build.mjs"
   },
   "dependencies": {
     "csv-parse": "7.0.3",
@@ -18,6 +19,7 @@
     "node": ">=22.16.0"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "playwright-core": "^1.65.1"
   }
 }

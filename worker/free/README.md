@@ -37,4 +37,4 @@ The generated config defaults to a **local-only namespace ID**, review mode, and
 
 Local tests exercised 14,964 Worker first hops (3,741 sources × two simulated public hosts × bare/tracking), all clothing routes and nested pairs, exclusions, unknowns, query holds, private gate and KV failure. Wrangler dry-run produced a ~6 KiB compressed module, 64 KV seed entries (<1 MiB total) and 4,731 static assets. Local `workerd` + local KV + real static-assets binding smoke-tested protected assets, home, clothing product/nested redirect, perfume 301, variant hold, 404 and checkout refusal. These results do not certify a hosted version, current account limits, or production traffic.
 
-**Optional checkout candidate (not the deployed routing-only version):** see [Stripe + PayPal setup](PAYMENTS.md). With no explicit environment, order database and provider bindings, the original checkout-disabled behavior remains unchanged.
+**Optional checkout candidate (not the deployed routing-only version):** see [Stripe + PayPal setup](PAYMENTS.md). With no explicit checkout mode and named orders service binding, the original checkout-disabled behavior remains unchanged.

@@ -1,4 +1,4 @@
-import {settings as paymentSettings, api as paymentAPI} from './commerce.mjs';
+import {modeFor, forward} from './orders-link.mjs';
 import {bucket, quizPath} from './shared.mjs';
 import trackingOnly from '../../release/batch1/tracking.cjs';
 const service='rangoutlet.khatrihemant.workers.dev';
@@ -12,7 +12,7 @@ export function makeWorker(keys) {
     if(host!==service&&!versionHost.test(host)&&!(!preview && ['rangoutlet.com','www.rangoutlet.com'].includes(host)))return reply(421);
     // Version preview and workers.dev must not be an unauthenticated staging bypass.
     const p=url.pathname,i=req.url.indexOf('?'),q=i<0?null:req.url.slice(i+1);
-    const cfg=paymentSettings(env,url,preview);
+    const cfg=env.ORDERS_API && env.CHECKOUT_MODE===(preview?'test':'live') && modeFor(url)===env.CHECKOUT_MODE;
     // Only the two signature-verified callbacks bypass interactive preview login.
     const callback=cfg && req.method==='POST' && ['/api/webhooks/stripe','/api/webhooks/paypal'].includes(p);
     if(preview&&!callback){
@@ -20,7 +20,7 @@ export function makeWorker(keys) {
       const provided=req.headers.get('Authorization')||'';
       if(!provided.startsWith('Basic ') || await sha(provided)!==await sha('Basic '+btoa('review:'+env.REVIEW_PASSWORD)))return reply(401,'Private review',{'WWW-Authenticate':'Basic realm="Private routing review"'});
     }
-    if(cfg && p.startsWith('/api/'))return paymentAPI(req,env,url,cfg,reply);
+    if(cfg && p.startsWith('/api/'))return forward(req,env,url,reply);
     if(p==='/api/checkout'||p==='/api/order'||p.startsWith('/api/webhooks/'))return reply(503,'{"error":"Checkout and order processing are disabled."}',{'Content-Type':'application/json'});
     if(!['HEAD','GET'].includes(req.method))return reply(405,'',{'Allow':'GET, HEAD'});
     if(p==='/api/shop')return reply(200,JSON.stringify({providers:{demo:false,stripe:false,paypal:false},shipping:0,taxes:{},states:[]}),{'Content-Type':'application/json'});

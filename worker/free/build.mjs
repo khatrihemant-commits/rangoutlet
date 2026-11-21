@@ -20,7 +20,6 @@ export function compile(){
   for(const [p] of Object.values(groups).flat())add(p,['doc',document(information(p,{}))]);
   for(const {path:p,inSitemap} of load('rangoutlet-clothing-route-inventory.json').exactServerPaths){if(inSitemap&&!Object.hasOwn(shards[bucket(p)],p))add(p,['doc',document(discovery(p))]);}
   for(const piece of pieces)for(const palette of palettes)for(const budget of budgets){const q=new URLSearchParams({piece,palette,budget});add('/quiz?'+q,['doc',document(discovery('/quiz',q))]);}
-  docs.set('/_documents/pricing.json',JSON.stringify(load('assets/catalog.json').map(({id,title,status,variants})=>({id,title,status,variants:variants.map(({sku,price,options})=>({sku,price,options}))}))));
   docs.set('/_documents/sitemap.xml',load('server/sitemap.js').sitemap('https://rangoutlet.com'));
   const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs};
 }
@@ -42,9 +41,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const id=process.env.ROUTES_NAMESPACE_ID;
   if(id&&!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid namespace ID');
   const config={name:'rangoutlet',main:'entry.mjs',compatibility_date:'2026-02-01',preview_urls:true,vars:{ROUTING_MODE:'review'},assets:{directory:'public',binding:'ASSETS',run_worker_first:true,html_handling:'none',not_found_handling:'none'},kv_namespaces:[{binding:'ROUTES',id:id||'local-only'}]};
-  if(process.env.ORDERS_DATABASE_ID){
-    if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(process.env.ORDERS_DATABASE_ID))throw Error('Invalid D1 database ID');
-    config.d1_databases=[{binding:'ORDERS',database_name:process.env.ORDERS_DATABASE_NAME||'rangoutlet-orders-test',database_id:process.env.ORDERS_DATABASE_ID}];
+  const mode=process.env.RANGOUTLET_ORDERS_MODE;
+  if(mode){
+    if(!['test','live'].includes(mode))throw Error('Invalid shared orders mode');
+    config.vars.CHECKOUT_MODE=mode;
+    config.services=[{binding:'ORDERS_API',service:mode==='live'?'orders-api':'orders-api-rangoutlet-test',entrypoint:'RangOutletOrders'}];
   }
   fs.writeFileSync(path.join(out,'wrangler.json'),JSON.stringify(config,null,2)+'\n');console.log(`${seed.length} immutable KV entries (${seed.reduce((n,r)=>n+Buffer.byteLength(r.value),0)} bytes); ${fileCount} public assets; ${id?'operator-supplied namespace':'local-only config'}`);
 }
