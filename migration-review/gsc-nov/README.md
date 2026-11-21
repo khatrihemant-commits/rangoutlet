@@ -13,6 +13,22 @@ Source: the owner’s pasted Search Console rows. `crawled.csv` preserves URL, s
 | 69 | No exact archive match; includes brand/shop paths, French paths, and the old Jodhpur article. No guessed translation or homepage fallback. |
 | 2 | Preserve Michael Kors exceptions (no new Worker override). |
 
+## Supplemental report: Nov 7–17, 2026
+
+`supplement.csv` and `supplement-review.csv` keep the second submission separate. There are 388 crawl rows, 387 distinct path/query combinations across the two hosts, including five also in the first report. The review flags that overlap without dropping either crawl observation.
+
+| Distinct path/query combinations | Decision |
+|---:|---|
+| 92 | Add exact perfume 301s to the same SKU and canonical destination reported in the checked batch. Size and numeric slug suffixes are part of the lookup. |
+| 1 | Redirect the orange Phulkari dupatta root slug to its local clothing page, preserving its query. |
+| 1 | B.A.D Homme: retain the existing edge exception; do not add a Worker override or an alias for the line-wrapped prefix. |
+| 153 | Archive has a product candidate but no matching prior destination check (includes the five overlaps). |
+| 82 | No unique catalogue destination. |
+| 57 | No exact archive record, including brand aliases, shop and German product paths. |
+| 1 | German necklaces `?page=9`: no verified equivalent. This observation does not approve a rule for the path or any other page. |
+
+`aliases.json` and `pending-products.jsonl` are deduplicated across **both** reports: 344 active additions (341 perfume, three clothing) and 606 pending product candidates. The latter are checker inputs, not deployed routes. Neither the existing B.A.D Homme nor Michael Kors edge rule is changed.
+
 ## Reproduce and release
 
 From repo root: `python3 migration-review/gsc-nov/reconcile.py`, `npm ci`, `npm test`, `node worker/free/build.mjs --hosted`. Reconciliation uses unmodified original review archives, held records and the authenticated batch-1 input in this repository. Local tests do not prove a destination still renders correctly. The build rejects route collisions, and the release workflow must stage the newly pinned immutable KV shards before switching Worker versions. Do not upload the old seed or change DNS or broad redirect rules. Rollback uses the prior Worker version and retained immutable shards.

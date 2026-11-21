@@ -12,9 +12,13 @@ HERE = Path(__file__).resolve().parent
 def jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines()]
 
-with (HERE / 'crawled.csv').open() as f:
-    rows = list(csv.DictReader(f))
-paths = {urlsplit(r['url']).path for r in rows}
+def read_rows(filename):
+    with (HERE / filename).open() as f:
+        return list(csv.DictReader(f))
+
+reports = [('review.csv', read_rows('crawled.csv')),
+           ('supplement-review.csv', read_rows('supplement.csv'))]
+paths = {urlsplit(r['url']).path for _, rows in reports for r in rows}
 history = defaultdict(list)
 with zipfile.ZipFile('perfume-migration-review.zip') as archive:
     for filename in ['candidates.jsonl', 'unresolved.jsonl', 'conflicts.jsonl']:
@@ -33,40 +37,50 @@ with zipfile.ZipFile('rangoutlet-batch1-kv-seed.zip') as archive:
     baseline = {k:v for shard in json.load(archive.open('seed.json')) for k,v in json.loads(shard['value']).items()}
 
 aliases, pending = {}, {}
-with (HERE / 'review.csv').open('w') as f:
-    out = csv.writer(f, lineterminator='\n')
-    out.writerow(['url','last_crawled','decision','destination_or_candidate','expected_sku','expected_name'])
-    for row in rows:
-        u = urlsplit(row['url']); p = u.path
-        assert u.netloc in ('rangoutlet.com','www.rangoutlet.com') and not u.query and not u.fragment
-        matches = history[p]
-        identities = {(r['identity'], r['destination']) for r in matches}
-        sku = dest = name = ''
-        decision = 'hold: no exact archive record'
-        if len(identities) == 1:
-            sku, dest = next(iter(identities))
-            name = (matches[0].get('variant') or {}).get('name', '')
-            decision = 'hold: destination not verified' if dest else 'hold: no unique catalogue destination'
-            if matches[0]['kind'] != 'product': sku = ''
-        elif len(identities) > 1:
-            decision = 'hold: conflicting identities'
-        if p in baseline:
-            kind, dest, *_ = baseline[p]; decision = 'keep existing ' + kind
-            if kind != 'perfume': dest = ''
-        elif p.endswith('/') and '/products' + p[:-1] in clothing:
-            dest = '/products' + p[:-1]; decision = 'clothing alias'; aliases[p] = ['nested', dest]
-        elif p.startswith('/products/michael-kors-'):
-            decision = 'hold: preserve Michael Kors edge exception'
-        elif p in blocked_paths or dest in blocked_targets or p in clothing:
-            decision = 'hold: reserved or known missing'
-        elif (len(identities) == 1 and dest and name and sku and re.fullmatch(r'/products/[a-z0-9-]+',p)
-              and re.fullmatch(r'https://www\.perfumeregistry\.com/products/[a-z0-9-]+',dest)
-              and {m['sourceHost'] for m in matches} == {'www.rangoutlet.com','rangoutlet.com'}
-              and all(m['locale']=='en' and m.get('ownerIds')==[sku] and not m['clothingConflict'] for m in matches)):
-            if (sku, dest) in checked:
-                decision = 'perfume alias: previously checked SKU + canonical'; aliases[p] = ['perfume',dest]
-            else:
-                pending[p] = dict(sourcePath=p, candidateDestination=dest, expectedSku=sku, expectedName=name, approval='not_approved')
-        out.writerow([row['url'], row['last_crawled'], decision, dest, sku, name])
+first_report = set()
+for filename, rows in reports:
+    supplemental = filename == 'supplement-review.csv'
+    with (HERE / filename).open('w') as f:
+        out = csv.writer(f, lineterminator='\n')
+        out.writerow(['url','last_crawled','decision','destination_or_candidate','expected_sku','expected_name'] + (['also_in_first_report'] if supplemental else []))
+        for row in rows:
+            u = urlsplit(row['url']); p = u.path
+            assert u.netloc in ('rangoutlet.com','www.rangoutlet.com') and not u.fragment
+            identity = (p, u.query)
+            matches = history[p]
+            identities = {(r['identity'], r['destination']) for r in matches}
+            sku = dest = name = ''
+            decision = 'hold: no exact archive record'
+            if len(identities) == 1:
+                sku, dest = next(iter(identities))
+                name = (matches[0].get('variant') or {}).get('name', '')
+                decision = 'hold: destination not verified' if dest else 'hold: no unique catalogue destination'
+                if matches[0]['kind'] != 'product': sku = ''
+            elif len(identities) > 1:
+                decision = 'hold: conflicting identities'
+            if u.query:
+                decision, sku, dest, name = 'hold: query-specific URL', '', '', ''
+            elif p == '/products/maison-alhambra-b-a-d-homme-by-maison-alhambra-3-4-oz':
+                decision = 'keep existing B.A.D Homme edge exception'
+            elif p in baseline:
+                kind, dest, *_ = baseline[p]; decision = 'keep existing ' + kind
+                if kind != 'perfume': dest = ''
+            elif p.endswith('/') and '/products' + p[:-1] in clothing:
+                dest = '/products' + p[:-1]; decision = 'clothing alias'; aliases[p] = ['nested', dest]
+            elif p.startswith('/products/michael-kors-'):
+                decision = 'hold: preserve Michael Kors edge exception'
+            elif p in blocked_paths or dest in blocked_targets or p in clothing:
+                decision = 'hold: reserved or known missing'
+            elif (len(identities) == 1 and dest and name and sku and re.fullmatch(r'/products/[a-z0-9-]+',p)
+                  and re.fullmatch(r'https://www\.perfumeregistry\.com/products/[a-z0-9-]+',dest)
+                  and {m['sourceHost'] for m in matches} == {'www.rangoutlet.com','rangoutlet.com'}
+                  and all(m['locale']=='en' and m.get('ownerIds')==[sku] and not m['clothingConflict'] for m in matches)):
+                if (sku, dest) in checked:
+                    decision = 'perfume alias: previously checked SKU + canonical'; aliases[p] = ['perfume',dest]
+                else:
+                    pending[p] = dict(sourcePath=p, candidateDestination=dest, expectedSku=sku, expectedName=name, approval='not_approved')
+            out.writerow([row['url'], row['last_crawled'], decision, dest, sku, name] + ([identity in first_report] if supplemental else []))
+            if not supplemental:
+                first_report.add(identity)
 (HERE/'aliases.json').write_text(json.dumps(aliases,sort_keys=True,indent=1)+'\n')
 (HERE/'pending-products.jsonl').write_text(''.join(json.dumps(pending[k])+'\n' for k in sorted(pending)))

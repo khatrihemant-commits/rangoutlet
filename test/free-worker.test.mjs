@@ -79,3 +79,25 @@ test('GSC aliases are exact, keep local clothing queries and use reviewed destin
  for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/burberry-burberry-touch-by-burberry-3-3-oz-3'])assert.equal((await get(p)).status,404);
  for(const p of ['/','/faq','/products/black-embroidered-voile-kurti'])assert.equal((await get(p)).status,200);
 });
+
+test('second GSC report: every row reconciled, exact identities only, holds never receive a new redirect',async()=>{
+ const {parse}=require('csv-parse/sync');
+ const report=file=>parse(fs.readFileSync(new URL('../migration-review/gsc-nov/'+file,import.meta.url)),{columns:true});
+ const input=report('supplement.csv'),review=report('supplement-review.csv');
+ assert.deepEqual(review.map(({url,last_crawled})=>({url,last_crawled})),input);
+ const aliases=require('../migration-review/gsc-nov/aliases.json');
+ const checked=new Set(rows('candidate-routes.jsonl').map(r=>JSON.stringify([r.expectedSku,r.candidateDestination])));
+ for(const r of review){
+  const {pathname,search}=new URL(r.url);
+  if(r.decision.startsWith('perfume alias')){
+   assert.ok(checked.has(JSON.stringify([r.expected_sku,r.destination_or_candidate])));
+   assert.deepEqual(aliases[pathname],['perfume',r.destination_or_candidate]);
+  }else if(r.decision==='clothing alias')assert.deepEqual(aliases[pathname],['nested',r.destination_or_candidate]);
+  else{
+   assert.ok(!Object.hasOwn(aliases,pathname));
+   if(r.decision.startsWith('hold:'))for(const host of ['rangoutlet.com','www.rangoutlet.com']){
+    const res=await get(pathname+search,host);assert.equal(res.status,404,r.url);assert.equal(res.headers.get('Location'),null);
+   }
+  }
+ }
+});
