@@ -6,8 +6,13 @@ const root = path.join(__dirname, "..");
 const review = process.argv.includes("--isolated-preview")
   ? require("./review-config")(process.env)
   : null;
-const reviewCollection = review ? require("./review-collections") : null;
-const reviewProduct = review ? require('./review-products') : null;
+const release = process.argv.includes('--release-batch1');
+if (release && (review || process.argv.includes('--combined-batch1') || process.env.NODE_ENV !== 'production' ||
+    process.env.PUBLIC_ORIGIN !== 'https://rangoutlet.com' || !path.isAbsolute(process.env.ORDER_DATA_DIR || '') ||
+    process.env.DEMO_CHECKOUT !== '0')) throw Error('Batch 1 requires separate production-mode origin, private storage and demo off');
+const policy = release ? require('../release/batch1/policy') : null;
+const reviewCollection = review || release ? require("./review-collections") : null;
+const reviewProduct = review || release ? require('./review-products') : null;
 const env = review?.env || process.env;
 const combined = process.argv.includes('--combined-batch1');
 if (combined && !review) throw Error('Combined batch requires authenticated isolated preview');
@@ -50,6 +55,7 @@ const types = {
 };
 const server = http.createServer((req, res) => {
   if (review && !review.allow(req, res)) return;
+  if (policy && !policy.acceptHost(req.headers.host)) return res.writeHead(421).end();
   let pathname, url;
   try {
     url = new URL(req.url, "http://preview");
@@ -58,6 +64,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
+  if (release && (!req.url.startsWith('/') || req.url.startsWith('//') || url.pathname !== req.url.split('?',1)[0] || /%2f|%5c/i.test(url.pathname))) return res.writeHead(404).end();
   res.setHeader("Referrer-Policy", "no-referrer");
   if (pathname === "/sitemap.xml" || pathname === "/robots.txt") {
     const xml = pathname === "/sitemap.xml";
@@ -81,9 +88,9 @@ const server = http.createServer((req, res) => {
   if (pathname === "/") pathname = "/index.html";
   // Match literal historical paths only; a query is not part of product identity.
   const exact = req.url.split('?', 1)[0];
-  const perfume = perfumeTarget?.(req.method, req.headers.host, req.url);
+  const perfume = policy?.destination(req.method, req.url) ?? perfumeTarget?.(req.method, req.headers.host, req.url);
   if (perfume) {
-    res.writeHead(301, { Location: perfume }).end();
+    res.writeHead(301, { Location: perfume, 'Cache-Control': 'no-store' }).end();
     return;
   }
   const target = reviewCollection?.redirect(exact);
@@ -91,8 +98,12 @@ const server = http.createServer((req, res) => {
     res.writeHead(301, { Location: target + req.url.slice(exact.length) }).end();
     return;
   }
+  let product = reviewProduct?.(exact);
+  if (release && product && url.searchParams.has('variant')) {
+    product = product.replace('</h1>', '</h1><p role="note">The requested historical variant cannot be verified. No variant has been selected.</p>');
+  }
   const page = pages.get(pathname) ?? discovery(pathname, url.searchParams) ??
-    reviewProduct?.(exact) ?? (!url.search && reviewCollection ? reviewCollection(exact) : null);
+    product ?? (!url.search && reviewCollection ? reviewCollection(exact) : null);
   if (page) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     res.end(page);
@@ -126,7 +137,7 @@ const server = http.createServer((req, res) => {
   });
 });
 const host =
-  review && new URL(publicOrigin).protocol === "http:"
+  (release && process.env.BATCH1_LOOPBACK === "1") || (review && new URL(publicOrigin).protocol === "http:")
     ? "127.0.0.1"
     : "0.0.0.0";
 server.listen(process.env.PORT || 3000, host, () => {

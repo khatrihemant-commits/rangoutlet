@@ -1,0 +1,14 @@
+{
+  "zone": "rangoutlet.com",
+  "provenance": "Owner-confirmed settings from the prior review; NOT a fresh Cloudflare export or a restorable backup.",
+  "liveBackupStatus": "pending_authorized_operator_capture",
+  "pageRules": [
+    {"match": "*rangoutlet.com/*", "action": "Forwarding URL", "status": 301, "destination": "https://perfumeregistry.com/$2", "enabled": true, "id": null, "priority": null, "queryBehavior": "capture live trace; do not infer"}
+  ],
+  "singleRedirects": [
+    {"name": "B.A.D Homme", "enabled": true, "actionAtCutover": "retain if proven compatible; otherwise stop"},
+    {"name": "Michael Kors", "enabled": true, "actionAtCutover": "retain if proven compatible; otherwise stop"},
+    {"name": "Domain Migration", "enabled": true, "match": "all incoming requests", "relativeOrder": "after Michael Kors", "status": 301, "destinationExpression": "concat(\"https://www.perfumeregistry.com\", http.request.uri.path)", "preserveQueryString": true}
+  ],
+  "mustCapture": ["exact ruleset and rule IDs, versions, expressions, priorities and enabled states", "DNS origins, proxy state, TLS and host handling", "worker routes/custom domains, other redirect or rewrite layers", "raw baseline responses, cold clients and rule trace on both hosts"]
+}
