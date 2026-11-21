@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
 import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../worker/free/handler.mjs';
-const require=createRequire(import.meta.url),{seed,docs}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key));
+const require=createRequire(import.meta.url),{seed,docs,home}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home);
 const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>new Response(docs.get(new URL(req.url).pathname)||null,{status:docs.has(new URL(req.url).pathname)?200:404})}};
 const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
 const rows=f=>fs.readFileSync(new URL('../migration-review/batch1/'+f,import.meta.url),'utf8').trimEnd().split('\n').map(JSON.parse);
@@ -53,7 +53,11 @@ test('upgrading the original routing KV restores both home URLs without replacin
  const store=new Map(original.map(r=>[r.key,r.value]));
  const bindings={...env,ROUTES:{get:k=>store.get(k)??null}};
  const missing=()=>missingEntries(seed,Array.from(store.keys(),name=>({name})));
- for(const path of ['/','/index.html'])assert.equal((await get(path,'rangoutlet.com',{},bindings)).status,503);
+ for(const host of ['rangoutlet.com','www.rangoutlet.com'])for(const path of ['/','/index.html']){
+  const r=await get(path,host,{}, {...bindings,ROUTES:{get(){throw Error('offline')}}});
+  assert.equal(r.status,200);assert.equal(await r.text(),docs.get(home));
+ }
+ assert.equal((await get('/','rangoutlet.khatrihemant.workers.dev',{}, {...env,ROUTING_MODE:'review',REVIEW_PASSWORD:'test-private-review-1234'})).status,401);
  for(const {key,value} of missing())store.set(key,value);
  for(const host of ['rangoutlet.com','www.rangoutlet.com'])for(const path of ['/','/index.html']){
   const r=await get(path,host,{},bindings);assert.equal(r.status,200);assert.match(await r.text(),/RangOutlet/);

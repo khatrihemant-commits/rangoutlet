@@ -23,14 +23,15 @@ export function compile(){
   // Exact, collision-checked GSC aliases; never expand a brand, locale or product wildcard.
   for(const [p,row] of Object.entries(load('migration-review/gsc-nov/aliases.json')))add(p,row);
   docs.set('/_documents/sitemap.xml',load('server/sitemap.js').sitemap('https://rangoutlet.com'));
-  const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs};
+  const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs,home};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const out=path.join(root,'.cache/free-worker'),pub=path.join(out,'public');
   // Rebuild the staged asset directory so removed files never survive a rebuild.
   fs.rmSync(pub,{recursive:true,force:true});fs.mkdirSync(pub,{recursive:true});
-  const {seed,docs}=compile();
+  const {seed,docs,home}=compile();
   if(process.argv.includes('--hosted')){
+    if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: use the deployment workflow to validate destinations and stage this exact route seed first');
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
     if(hex(JSON.stringify(seed))!=='fd0af36ed6fffa9d1b5d6f9e658b23a9d175400bdc587ded808185c19748c630')throw Error('Hosted route seed changed; stage and verify new shards before release');
@@ -49,7 +50,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const catalog=load('assets/catalog.json').map(p=>{const v=p.variants[0]||{};return {id:p.id,slug:p.id,name:p.title,brand:p.vendor,type:p.type,category:p.type,size:(v.options||[]).filter(Boolean).join(' / '),price:v.price||0,image:p.photos[0]?.local||p.photos[0]?.src||'',status:p.status};});
   fs.writeFileSync(path.join(pub,'products.json'),JSON.stringify(catalog));fileCount++;
   fs.writeFileSync(path.join(out,'seed.json'),JSON.stringify(seed));
-  fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))});\n`);
+  fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))},${JSON.stringify(home)});\n`);
   const id=process.env.ROUTES_NAMESPACE_ID;
   if(id&&!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid namespace ID');
   const config={name:'rangoutlet',main:'entry.mjs',compatibility_date:'2026-02-01',preview_urls:true,vars:{ROUTING_MODE:'review'},assets:{directory:'public',binding:'ASSETS',run_worker_first:true,html_handling:'none',not_found_handling:'none'},kv_namespaces:[{binding:'ROUTES',id:id||'local-only'}]};

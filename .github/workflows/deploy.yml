@@ -67,6 +67,9 @@ jobs:
           if [ "$(jq length "$D/missing.json")" -gt 0 ]; then
             npx wrangler kv bulk put "$D/missing.json" --binding ROUTES --remote
           fi
+          # Only the validated workflow may invoke the tracked production Wrangler build.
+          # A separate dashboard Workers Build runs in a different environment.
+          echo "RANG_STAGED_SEED=$(sha256sum "$D/seed.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
       - name: Bind RangOutlet orders D1 (discovered from orders-api settings)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -86,6 +89,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
+      - name: Smoke-test public home and a KV-backed clothing page
+        run: |
+          for host in rangoutlet.com www.rangoutlet.com; do
+            for path in / /index.html /products/black-embroidered-voile-kurti; do
+              status=$(curl -sS --max-time 20 -o "$RUNNER_TEMP/route-smoke.html" -w '%{http_code}' "https://$host$path")
+              test "$status" = 200 || { echo "::error::$host$path returned $status"; exit 1; }
+              if [[ "$path" == /products/* ]]; then grep -q 'data-catalog-id=' "$RUNNER_TEMP/route-smoke.html"; else grep -qi 'RangOutlet' "$RUNNER_TEMP/route-smoke.html"; fi
+            done
+          done
       - name: Set Worker secrets from GitHub secrets (never committed)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
