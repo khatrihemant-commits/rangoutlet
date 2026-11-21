@@ -3,13 +3,17 @@ const http = require("node:http");
 const path = require("node:path");
 const fs = require("node:fs");
 const root = path.join(__dirname, "..");
-const commerce = require("../server/api").api(process.env);
+const review = process.argv.includes("--isolated-preview")
+  ? require("./review-config")(process.env)
+  : null;
+const env = review?.env || process.env;
+const commerce = require("../server/api").api(env);
 const { information, footer, groups } = require("../server/information");
 const { discovery } = require("../server/discovery");
 const pages = new Map(
   Object.values(groups)
     .flat()
-    .map(([route]) => [route, information(route)]),
+    .map(([route]) => [route, information(route, env)]),
 );
 for (const file of ["index.html", "shop.html"]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
@@ -23,9 +27,8 @@ for (const file of ["index.html", "shop.html"]) {
       ),
   );
 }
-const publicOrigin = new URL(
-  process.env.PUBLIC_ORIGIN || "https://rangoutlet.com",
-).origin;
+const publicOrigin = new URL(env.PUBLIC_ORIGIN || "https://rangoutlet.com")
+  .origin;
 const sitemapXml = require("../server/sitemap").sitemap(publicOrigin);
 const types = {
   ".html": "text/html",
@@ -40,66 +43,74 @@ const types = {
   ".webp": "image/webp",
   ".gif": "image/gif",
 };
-http
-  .createServer((req, res) => {
-    let pathname, url;
-    try {
-      url = new URL(req.url, "http://preview");
-      pathname = decodeURIComponent(url.pathname);
-    } catch {
-      res.writeHead(400).end();
-      return;
-    }
-    res.setHeader("Referrer-Policy", "no-referrer");
-    if (pathname === "/sitemap.xml" || pathname === "/robots.txt") {
-      const xml = pathname === "/sitemap.xml";
-      res.writeHead(200, {
-        "Content-Type":
-          (xml ? "application/xml" : "text/plain") + "; charset=utf-8",
-      });
-      res.end(
-        xml
-          ? sitemapXml
+const server = http.createServer((req, res) => {
+  if (review && !review.allow(req, res)) return;
+  let pathname, url;
+  try {
+    url = new URL(req.url, "http://preview");
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
+  res.setHeader("Referrer-Policy", "no-referrer");
+  if (pathname === "/sitemap.xml" || pathname === "/robots.txt") {
+    const xml = pathname === "/sitemap.xml";
+    res.writeHead(200, {
+      "Content-Type":
+        (xml ? "application/xml" : "text/plain") + "; charset=utf-8",
+    });
+    res.end(
+      xml
+        ? sitemapXml
+        : review
+          ? "User-agent: *\nDisallow: /\n"
           : `User-agent: *\nAllow: /\nSitemap: ${publicOrigin}/sitemap.xml\n`,
-      );
-      return;
-    }
-    if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
-    if (["/cart", "/checkout", "/receipt"].includes(pathname))
-      pathname = "/shop.html";
-    if (pathname === "/favicon.ico") pathname = "/assets/favicon.ico";
-    if (pathname === "/") pathname = "/index.html";
-    const page = pages.get(pathname) ?? discovery(pathname, url.searchParams);
-    if (page) {
-      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      res.end(page);
-      return;
-    }
-    if (
-      pathname.includes("..") ||
-      pathname.includes("\\") ||
-      pathname.includes("\0") ||
-      !/^\/((?:index|shop)\.html$|assets\/|images\/)/.test(pathname)
-    ) {
+    );
+    return;
+  }
+  if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
+  if (["/cart", "/checkout", "/receipt"].includes(pathname))
+    pathname = "/shop.html";
+  if (pathname === "/favicon.ico") pathname = "/assets/favicon.ico";
+  if (pathname === "/") pathname = "/index.html";
+  const page = pages.get(pathname) ?? discovery(pathname, url.searchParams);
+  if (page) {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(page);
+    return;
+  }
+  if (
+    pathname.includes("..") ||
+    pathname.includes("\\") ||
+    pathname.includes("\0") ||
+    !/^\/((?:index|shop)\.html$|assets\/|images\/)/.test(pathname)
+  ) {
+    res.writeHead(404).end();
+    return;
+  }
+  let file = path.join(root, pathname);
+  if (!fs.existsSync(file) && pathname.startsWith("/images/"))
+    file = path.join(root, ".cache/catalog-images", pathname);
+  fs.stat(file, (err, stats) => {
+    if (err || !stats.isFile()) {
       res.writeHead(404).end();
       return;
     }
-    let file = path.join(root, pathname);
-    if (!fs.existsSync(file) && pathname.startsWith("/images/"))
-      file = path.join(root, ".cache/catalog-images", pathname);
-    fs.stat(file, (err, stats) => {
-      if (err || !stats.isFile()) {
-        res.writeHead(404).end();
-        return;
-      }
-      res.writeHead(200, {
-        "Content-Type":
-          types[path.extname(file).toLowerCase()] || "application/octet-stream",
-        "Content-Length": stats.size,
-      });
-      fs.createReadStream(file)
-        .on("error", () => res.destroy())
-        .pipe(res);
+    res.writeHead(200, {
+      "Content-Type":
+        types[path.extname(file).toLowerCase()] || "application/octet-stream",
+      "Content-Length": stats.size,
     });
-  })
-  .listen(process.env.PORT || 3000, "0.0.0.0");
+    fs.createReadStream(file)
+      .on("error", () => res.destroy())
+      .pipe(res);
+  });
+});
+const host =
+  review && new URL(publicOrigin).protocol === "http:"
+    ? "127.0.0.1"
+    : "0.0.0.0";
+server.listen(process.env.PORT || 3000, host, () => {
+  console.log(`Storefront listening on ${host}:${server.address().port}`);
+});

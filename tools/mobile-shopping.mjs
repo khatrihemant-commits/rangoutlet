@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import { chromium, devices } from 'playwright-core';
 
 const origin = 'http://localhost:3000';
-const cfg = await (await fetch(`${origin}/api/shop`)).json();
+// Optional local review gate; never send the preview password to another host.
+const password = process.env.PREVIEW_PASSWORD;
+const headers = password ? { Authorization: `Basic ${Buffer.from(`review:${password}`).toString("base64")}` } : {};
+const read = url => fetch(origin + url, { headers, redirect: "error" }).then(r => r.json());
+const cfg = await read("/api/shop");
 assert.deepEqual(cfg.providers, { stripe: false, paypal: false, demo: true }, 'Start the demo with live providers disabled');
-const products = await (await fetch(`${origin}/assets/catalog.json`)).json();
+const products = await read("/assets/catalog.json");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
 const scenarios = [
   { device: 'iPhone SE', guide: 'choosing-a-saree', id: 'p14', detail: /unstitched blouse piece/i },
@@ -19,7 +23,9 @@ async function fits(locator) {
 }
 
 async function journey({ device, guide, id, detail, buy, variant = 0 }) {
-  const context = await browser.newContext({ ...devices[device], baseURL: origin });
+  const context = await browser.newContext({ ...devices[device], baseURL: origin,
+    ...(password ? { httpCredentials: { origin, username: "review", password } } : {}),
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

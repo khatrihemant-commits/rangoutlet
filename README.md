@@ -68,3 +68,11 @@ The reading room includes 43 long reads: the three expanded originals and forty 
 ### Mobile shopping smoke test
 
 Run `npm ci` and `npx playwright-core install chromium` (or point `CHROMIUM_EXECUTABLE` at an installed Chromium binary). Start `npm run demo` on port 3000 with real payment providers disabled and a disposable `ORDER_DATA_DIR`. In a second terminal run `npm run test:mobile`. This opt-in test uses touch emulation at 320 and 412 CSS pixels and creates three fictional demo orders. It checks the two guide links, galleries, stitching descriptions, cart variant round trip, checkout and receipts. This is Chromium emulation, not a physical iPhone or Safari test.
+
+### Isolated clothing preview (no cloud provisioning)
+
+Run `npm ci` and `npm run test:preview` to check the preview guard, routes, demo checkout and SQLite restart/restore against a temporary local directory. The test opens only a loopback port, uses fictional order details, and removes its data afterward. `npm test` also includes these checks.
+
+For a manual preview, copy `config/isolated-preview.env.example` to `.env.preview` (gitignored). Set a new private data directory outside the repository and a random, preview-only password. Run `node --env-file=.env.preview tools/preview.js --isolated-preview` and open `http://localhost:3000` with username `review`. When the preview variables are already exported, `npm run preview:isolated` is equivalent. Local HTTP review mode listens only on loopback. For mobile browser tests use the same `PREVIEW_PASSWORD` in the test process and run `npm run test:mobile` against this local preview.
+
+The preview does not read live commerce credentials or use the production order directory. Use fictional details only. See [the deployment plan](docs/clothing-deployment-plan.md) for the separate HTTPS preview configuration and release gates. Nothing here provisions hosting, registers webhooks, or updates the perfume Worker, domains or redirects.

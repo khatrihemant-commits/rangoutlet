@@ -5,7 +5,9 @@
     "test": "node --test",
     "start": "node tools/preview.js",
     "demo": "node tools/demo.js",
-    "test:mobile": "node tools/mobile-shopping.mjs"
+    "test:mobile": "node tools/mobile-shopping.mjs",
+    "preview:isolated": "node tools/preview.js --isolated-preview",
+    "test:preview": "node --test test/review-config.test.js test/isolated-preview.test.js"
   },
   "dependencies": {
     "csv-parse": "7.0.3",
