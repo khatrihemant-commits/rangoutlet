@@ -50,6 +50,18 @@ jobs:
           test -n "$ID" || { echo "::error::Could not create or find the VIDEOS KV namespace. Check the token has Workers KV Storage: Edit permission and the account ID is correct."; exit 1; }
           sed -i "s/00000000000000000000000000000000/$ID/g" wrangler.json
           echo "VIDEOS KV id configured."
+      - name: Stage missing immutable ROUTES keys before deploying their Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node worker/free/build.mjs --hosted
+          D=.cache/free-worker
+          npx wrangler kv key list --binding ROUTES --prefix 'rang:b1:' --remote > "$D/remote-keys.json"
+          node worker/free/seed-missing.mjs "$D/seed.json" "$D/remote-keys.json" "$D/missing.json"
+          if [ "$(jq length "$D/missing.json")" -gt 0 ]; then
+            npx wrangler kv bulk put "$D/missing.json" --binding ROUTES --remote
+          fi
       - name: Deploy Worker (attaches rangoutlet.com + www custom domains)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
