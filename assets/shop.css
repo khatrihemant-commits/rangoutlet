@@ -237,3 +237,22 @@
     gap: 6px;
   }
 }
+
+/* Let controls wrap instead of pushing the bag off a narrow screen. */
+@media (max-width: 360px) {
+  .head:has(.head-actions) {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 61px;
+    padding-block: 6px;
+    gap: 2px 6px;
+  }
+  .head-actions {
+    margin-left: auto;
+  }
+  .head-actions button, .head-actions .bag-link {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
