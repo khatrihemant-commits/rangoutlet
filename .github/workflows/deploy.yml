@@ -19,6 +19,17 @@ jobs:
         with: { node-version: '22' }
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Check required secrets are set (names only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID ADMIN_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Repo secret $name is NOT set. Add it in Settings -> Secrets and variables -> Actions."; missing=1; else echo "$name: set"; fi
+          done
+          exit $missing
       - name: Create VIDEOS KV namespace if still placeholder
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
