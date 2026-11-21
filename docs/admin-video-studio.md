@@ -69,3 +69,18 @@ When the traffic split happens, no code changes are needed: point
 `rangoutlet.com` DNS at this Worker, set the secrets above, and the admin is
 live at `https://www.rangoutlet.com/admin`. The other site's admin keeps its
 own Worker, password, KV and domain independently.
+
+## One-click production deploy (GitHub Actions)
+`.github/workflows/deploy.yml` (manual dispatch) tests, creates the `VIDEOS`
+KV namespace if the placeholder is still present, pushes the Worker secrets
+from GitHub repo secrets, and runs `wrangler deploy`. The Worker is attached
+to `rangoutlet.com` and `www.rangoutlet.com` as custom domains in
+`wrangler.jsonc`. Required repo secrets (Settings → Secrets and variables →
+Actions — set them in the GitHub UI, never in chat or code):
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ADMIN_PASSWORD`
+(optional: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`,
+`SHORTS_AUTOMATION_TOKEN`, `ORDERS_ADMIN_PASSWORD`).
+After it finishes: open https://www.rangoutlet.com/admin and log in.
+Note: the Worker serves the static storefront + admin. The Node checkout API
+(`/api/checkout`, payments) is not part of the Worker — keep the Node service
+for payments or bridge orders via `ORDERS_API_BASE` as documented above.
