@@ -61,3 +61,21 @@ test('upgrading the original routing KV restores both home URLs without replacin
  assert.deepEqual(missing(),[]);
  for(const {key,value} of original)assert.equal(store.get(key),value);
 });
+
+test('GSC aliases are exact, keep local clothing queries and use reviewed destination/SKU pairs',async()=>{
+ const aliases=require('../migration-review/gsc-nov/aliases.json');
+ const checked=new Set(rows('candidate-routes.jsonl').map(r=>r.candidateDestination));
+ for(const [p,[kind,to]] of Object.entries(aliases)){
+  if(kind==='perfume')assert.ok(checked.has(to));else assert.equal(kind,'nested');
+  for(const host of ['rangoutlet.com','www.rangoutlet.com']){
+   for(const [suffix,method] of [['','GET'],['?utm_source=google','HEAD'],['?variant=123','GET']]){
+    const res=await get(p+suffix,host,{method});
+    if(kind==='perfume' && suffix.includes('variant')){assert.equal(res.status,404);continue;}
+    assert.equal(res.status,301);assert.equal(res.headers.get('location'),to+(kind==='nested'?suffix:''));
+   }
+   if(kind==='nested')assert.equal((await get(to,host)).status,200);
+  }
+ }
+ for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/burberry-burberry-touch-by-burberry-3-3-oz-3'])assert.equal((await get(p)).status,404);
+ for(const p of ['/','/faq','/products/black-embroidered-voile-kurti'])assert.equal((await get(p)).status,200);
+});
