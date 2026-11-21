@@ -10,3 +10,5 @@ node_modules/
 .dev.vars
 .dev.vars.*
 public/
+
+__pycache__/

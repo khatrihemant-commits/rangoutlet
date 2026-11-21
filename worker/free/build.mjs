@@ -20,6 +20,8 @@ export function compile(){
   for(const [p] of Object.values(groups).flat())add(p,['doc',document(information(p,{}))]);
   for(const {path:p,inSitemap} of load('rangoutlet-clothing-route-inventory.json').exactServerPaths){if(inSitemap&&!Object.hasOwn(shards[bucket(p)],p))add(p,['doc',document(discovery(p))]);}
   for(const piece of pieces)for(const palette of palettes)for(const budget of budgets){const q=new URLSearchParams({piece,palette,budget});add('/quiz?'+q,['doc',document(discovery('/quiz',q))]);}
+  // Exact, collision-checked GSC aliases; never expand a brand, locale or product wildcard.
+  for(const [p,row] of Object.entries(load('migration-review/gsc-nov/aliases.json')))add(p,row);
   docs.set('/_documents/sitemap.xml',load('server/sitemap.js').sitemap('https://rangoutlet.com'));
   const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs};
 }
@@ -31,7 +33,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(process.argv.includes('--hosted')){
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
-    if(hex(JSON.stringify(seed))!=='dadd0978b26504658c232b949f8a8becbc802b25c914103b213d0fcbe2fc71ec')throw Error('Hosted route seed changed; stage and verify new shards before release');
+    if(hex(JSON.stringify(seed))!=='fd0af36ed6fffa9d1b5d6f9e658b23a9d175400bdc587ded808185c19748c630')throw Error('Hosted route seed changed; stage and verify new shards before release');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   let fileCount=docs.size;

@@ -61,3 +61,75 @@ test('upgrading the original routing KV restores both home URLs without replacin
  assert.deepEqual(missing(),[]);
  for(const {key,value} of original)assert.equal(store.get(key),value);
 });
+
+const patterns=new Map(fs.readFileSync(new URL('../migration-review/gsc-nov/pattern-routes.jsonl',import.meta.url),'utf8').trimEnd().split('\n').map(line=>{const r=JSON.parse(line);return [r.sourcePath,r];}));
+
+test('GSC aliases are exact, keep local clothing queries and use reviewed destination/SKU pairs',async()=>{
+ const aliases=require('../migration-review/gsc-nov/aliases.json');
+ const checked=new Set(rows('candidate-routes.jsonl').map(r=>r.candidateDestination));
+ for(const [p,[kind,to]] of Object.entries(aliases)){
+  if(kind==='perfume')assert.ok(checked.has(to)||patterns.get(p)?.candidateDestination===to);else assert.equal(kind,'nested');
+  for(const host of ['rangoutlet.com','www.rangoutlet.com']){
+   for(const [suffix,method] of [['','GET'],['?utm_source=google','HEAD'],['?variant=123','GET']]){
+    const res=await get(p+suffix,host,{method});
+    if(kind==='perfume' && suffix.includes('variant')){assert.equal(res.status,404);continue;}
+    assert.equal(res.status,301);assert.equal(res.headers.get('location'),to+(kind==='nested'?suffix:''));
+   }
+   if(kind==='nested')assert.equal((await get(to,host)).status,200);
+  }
+ }
+ for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/calvin-klein-ck-be-by-calvin-klein-3-4-oz'])assert.equal((await get(p)).status,404);
+ for(const p of ['/','/faq','/products/black-embroidered-voile-kurti'])assert.equal((await get(p)).status,200);
+});
+
+test('second GSC report: every row reconciled, exact identities only, holds never receive a new redirect',async()=>{
+ const {parse}=require('csv-parse/sync');
+ const report=file=>parse(fs.readFileSync(new URL('../migration-review/gsc-nov/'+file,import.meta.url)),{columns:true});
+ const input=report('supplement.csv'),review=report('supplement-review.csv');
+ assert.deepEqual(review.map(({url,last_crawled})=>({url,last_crawled})),input);
+ const aliases=require('../migration-review/gsc-nov/aliases.json');
+ const checked=new Set(rows('candidate-routes.jsonl').map(r=>JSON.stringify([r.expectedSku,r.candidateDestination])));
+ for(const r of review){
+  const {pathname,search}=new URL(r.url);
+  if(r.decision.startsWith('perfume alias')){
+   assert.ok(checked.has(JSON.stringify([r.expected_sku,r.destination_or_candidate])));
+   assert.deepEqual(aliases[pathname],['perfume',r.destination_or_candidate]);
+  }else if(r.decision.startsWith('pattern alias:')){
+   assert.deepEqual(aliases[pathname],['perfume',r.destination_or_candidate]);
+   assert.equal(patterns.get(pathname)?.expectedSku,r.expected_sku);
+  }else if(r.decision==='clothing alias')assert.deepEqual(aliases[pathname],['nested',r.destination_or_candidate]);
+  else{
+   assert.ok(!Object.hasOwn(aliases,pathname));
+   if(r.decision.startsWith('hold:'))for(const host of ['rangoutlet.com','www.rangoutlet.com']){
+    const res=await get(pathname+search,host);assert.equal(res.status,404,r.url);assert.equal(res.headers.get('Location'),null);
+   }
+  }
+ }
+});
+
+
+test('pattern aliases partition the original queue by exact source, expected SKU and catalog size',async()=>{
+ const {parse}=require('csv-parse/sync');
+ const read=name=>fs.readFileSync(new URL('../migration-review/gsc-nov/'+name,import.meta.url),'utf8');
+ const before=new Map(read('before-pattern.jsonl').trimEnd().split('\n').map(l=>{const r=JSON.parse(l);return [r.sourcePath,r];}));
+ const pending=new Set(read('pending-products.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
+ const aliases=require('../migration-review/gsc-nov/aliases.json');
+ assert.equal(patterns.size,585);assert.equal(pending.size,21);assert.equal(before.size,patterns.size+pending.size);
+ for(const r of parse(read('brand-pattern-review.csv'),{columns:true})){
+  const p=r.source_path;
+  assert.equal(before.get(p).expectedSku,r.expected_sku);
+  if(r.selection!=='held'){
+   if(r.selection==='full name and SKU'){
+    assert.equal(r.name_pair_count,'1');assert.equal(r.sku_target_count,'1');assert.notEqual(r.triage,'one archived SKU');
+   }else{
+    assert.equal(r.selection,'brand and size');assert.equal(r.triage,'one archived SKU');
+    assert.equal(r.matching_archived_skus,r.expected_sku);assert.ok(r.archived_size_slug);
+   }
+   assert.deepEqual(patterns.get(p),before.get(p));assert.ok(!pending.has(p));
+   assert.deepEqual(aliases[p],['perfume',before.get(p).candidateDestination]);
+  }else{
+   assert.ok(pending.has(p));assert.ok(!Object.hasOwn(aliases,p));
+   for(const host of ['rangoutlet.com','www.rangoutlet.com'])assert.equal((await get(p,host)).status,404);
+  }
+ }
+});
