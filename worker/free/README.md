@@ -45,6 +45,12 @@ If `/` says `Route store unavailable.`, the running version could not find a rou
 
 Use the gated GitHub deployment workflow as the single production publisher; disable the independent Cloudflare dashboard Git build for this Worker. The root Wrangler build now requires a matching `RANG_STAGED_SEED` from the workflow after destination checks and KV staging. Do not set that variable in dashboard Builds to work around a failed publish. Local `node worker/free/build.mjs --hosted` remains a prepare-only build. The generated Worker serves only `/` and `/index.html` directly from its own immutable home asset after host/auth checks; KV-backed routes still return 503 on missing/corrupt shards rather than redirect incorrectly.
 
+### Cloudflare Git build reports “Production publish blocked”
+
+This is the **publish** command being rejected, not a JavaScript compile error. Either disable the redundant Git integration, or keep it as a build check: under **rangoutlet → Settings → Builds**, edit the production **Deploy command** to `node worker/free/build.mjs --hosted` (equivalent to `npm run build:worker` after this change). Leave the optional Build command empty if it would run the same build twice. If non-production builds are enabled, use the same build-only command there instead of a version upload. Save and retry. Changing only the Build command while leaving `npx wrangler deploy` as the Deploy command will still invoke the guarded custom build. This build generates and validates local assets/seed; it does not change traffic, upload KV, or deploy a Worker.
+
+Use GitHub Actions → **Deploy RangOutlet (Cloudflare Worker + Admin)** to check the real deployment. A destination verification failure is separate; do not disable that check or copy `RANG_STAGED_SEED` into Cloudflare settings. The workflow records the per-URL check results for diagnosis.
+
 ## Historical setup: restore the cart before activating payments
 
 Use **repository root** and the tracked `wrangler.json` for the `rangoutlet` build. It runs `worker/free/build.mjs --hosted`, binds the existing seeded route namespace and serves the generated assets **through the Worker**, not by uploading the repository as a static website. `/cart` is a Worker route, not a file named `cart`. No seed upload, new DNS record or perfume route change is needed. Wrangler is pinned in the lockfile.
