@@ -24,7 +24,7 @@ export function makeWorker(keys) {
     if(p==='/api/checkout'||p==='/api/order'||p.startsWith('/api/webhooks/'))return reply(503,'{"error":"Checkout and order processing are disabled."}',{'Content-Type':'application/json'});
     if(!['HEAD','GET'].includes(req.method))return reply(405,'',{'Allow':'GET, HEAD'});
     if(p==='/api/shop')return reply(200,JSON.stringify({providers:{demo:false,stripe:false,paypal:false},shipping:0,taxes:{},states:[]}),{'Content-Type':'application/json'});
-    if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'Checkout is disabled. No orders are accepted.');
+    if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout unavailable · RangOutlet</title><main><h1>Checkout currently unavailable</h1><p>RangOutlet is not accepting online orders right now.</p><p><a href="/cart">View your bag</a> · <a href="/">Continue browsing</a></p></main></html>',{'Content-Type':'text/html; charset=utf-8'});
     if(p==='/robots.txt')return reply(200,preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: https://rangoutlet.com/sitemap.xml\n',{'Content-Type':'text/plain'});
     // Never forward request headers, secrets, cookies or queries to a destination or asset.
     async function asset(internal,expected=false){

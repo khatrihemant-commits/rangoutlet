@@ -186,12 +186,13 @@ function photoDownload(photo, total) {
   const url = photo.local.split("/").map(encodeURIComponent).join("/");
   return `<a href="${esc(url)}" download="${esc(photo.downloadName)}">Download image ${photo.position} of ${total} ↓</a>`;
 }
+let checkoutAvailable = false;
 function drawDetail() {
   const p = activeProduct,
     v = p.variants[currentVariant],
     pic = p.photos[currentPhoto];
   $("#detail-body").innerHTML =
-    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}${p.status === "active" ? `<div class="purchase"><button data-add class="primary">Add to cart</button><button data-buy class="secondary">Buy now</button></div><div class="bag-notice" role="status"></div>` : '<p class="archived">Archived · Not available to purchase</p>'}<h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p><div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
+    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}${p.status === "active" ? `<div class="purchase"><button data-add class="primary">Add to cart</button>${checkoutAvailable ? '<button data-buy class="secondary">Buy now</button>' : '<span>Checkout currently unavailable</span>'}</div><div class="bag-notice" role="status"></div>` : '<p class="archived">Archived · Not available to purchase</p>'}<h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p><div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
 }
 function route() {
   const id = location.hash.slice(1);
@@ -242,6 +243,7 @@ $("#detail-body").onclick = (e) => {
     };
     try {
       if (purchase.hasAttribute("data-buy")) {
+        if (!checkoutAvailable) return;
         sessionStorage.setItem("rang-buy", JSON.stringify([item]));
         location.assign("/checkout?buy=1");
       } else {
@@ -379,6 +381,13 @@ $("#more").onclick = () => {
   limit += 16;
   render();
 };
+fetch("/api/shop", {cache: "no-store", redirect: "error"})
+  .then(r => r.ok ? r.json() : null)
+  .then(settings => {
+    checkoutAvailable = Bag.canCheckout(settings);
+    if (checkoutAvailable && activeProduct) drawDetail();
+  })
+  .catch(() => {}); // Browsing and adding to the cart still work without payments.
 Promise.all([
   fetch("assets/catalog.json").then((r) => {
     if (!r.ok) throw Error();
