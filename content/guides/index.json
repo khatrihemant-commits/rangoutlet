@@ -1,5 +1,33 @@
 [
   {
+    "slug": "choosing-a-saree",
+    "title": "Choosing a saree",
+    "label": "Fabric & drape",
+    "match": "Sarees"
+  },
+  {
+    "slug": "fit-and-stitching",
+    "title": "A guide to fit & stitching",
+    "label": "Size notebook",
+    "match": [
+      "Kurtis",
+      "Salwar"
+    ]
+  },
+  {
+    "slug": "styling-accessories",
+    "title": "The finishing details",
+    "label": "Styling notes",
+    "match": [
+      "Earrings",
+      "Necklaces",
+      "Clutch",
+      "Handbags",
+      "Sling Bags",
+      "Dupattas"
+    ]
+  },
+  {
     "slug": "first-saree-rehearsal",
     "title": "Your first saree dress rehearsal",
     "label": "Drape diary",
@@ -197,6 +225,236 @@
     "source": {
       "id": 1,
       "url": "https://www.reddit.com/r/UKWeddingAttire/comments/1n359mo/clutch_bags_are_so_cute_until_you_actually_need/"
+    }
+  },
+  {
+    "slug": "gifting-a-saree",
+    "title": "A saree she will choose to wear",
+    "label": "Gifting",
+    "match": "Sarees",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/ThirtiesIndia/comments/1nmz5vj/planning_on_gifting_my_mom_a_kanchipuram_pattu/"
+    }
+  },
+  {
+    "slug": "reading-silk-labels",
+    "title": "What a silk label actually tells you",
+    "label": "Fabric notes",
+    "match": "Silk Sarees",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/unitedstatesofindia/comments/18cei07/help_me_to_select_a_saree_for_my_mother/"
+    }
+  },
+  {
+    "slug": "storing-occasion-wear",
+    "title": "Making room for occasion wear at home",
+    "label": "Garment care",
+    "match": [
+      "Lehenga",
+      "Sarees"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/y43khd/how_to_store_clothing/"
+    }
+  },
+  {
+    "slug": "family-saree",
+    "title": "Bringing a family saree back into use",
+    "label": "Garment care",
+    "match": "Sarees",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1otwwvh/bridal_saree_recommendations/"
+    }
+  },
+  {
+    "slug": "wedding-carry-on",
+    "title": "A wedding weekend in a small suitcase",
+    "label": "Travel notebook",
+    "match": [
+      "Kurtis",
+      "Dupattas"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/HerOneBag/comments/1hct3ng/feedback_on_packing_for_india_trip_including/"
+    }
+  },
+  {
+    "slug": "flying-with-a-lehenga",
+    "title": "Flying with a special lehenga",
+    "label": "Travel notebook",
+    "match": "Lehenga",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/weddingplanning/comments/11yikj9/any_indian_brides_travel_with_their_bridal_lengha/"
+    }
+  },
+  {
+    "slug": "bridal-skirt-again",
+    "title": "A second life for a bridal skirt",
+    "label": "Wardrobe notebook",
+    "match": "Lehenga",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1l9d08j/help_is_there_a_way_i_can_reuse_my_bridal_lehenga/"
+    }
+  },
+  {
+    "slug": "rent-borrow-buy",
+    "title": "Rent, borrow or buy for the invitation",
+    "label": "Shopping decisions",
+    "match": [
+      "Lehenga",
+      "Salwar"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1i0mjex/female_indian_wedding_guest_affordable_options/"
+    }
+  },
+  {
+    "slug": "preloved-outfit",
+    "title": "What to check before buying a worn outfit",
+    "label": "Shopping decisions",
+    "match": [
+      "Lehenga",
+      "Kurtis"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1r9vnb5/preloved_reselling_megathread/"
+    }
+  },
+  {
+    "slug": "last-minute-outfit",
+    "title": "An occasion outfit on a short deadline",
+    "label": "Shopping decisions",
+    "match": "Kurtis",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/bayarea/comments/1nx242g/affordable_indian_dress_for_firsttime_wedding/"
+    }
+  },
+  {
+    "slug": "mens-wedding-guest",
+    "title": "A first wedding guest wardrobe for men",
+    "label": "Guest notebook",
+    "match": "Men",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1qsb254/guest_clothing_as_an_mediterranean_male/"
+    }
+  },
+  {
+    "slug": "dressing-as-a-pair",
+    "title": "Dressing as a pair without matching sets",
+    "label": "Styling notes",
+    "match": [
+      "Men",
+      "Dupattas"
+    ],
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1ol1nn6/first_time_indian_wedding_guest_from_overseas_in/"
+    }
+  },
+  {
+    "slug": "bridesmaid-colours",
+    "title": "Choosing saree colours for a wedding party",
+    "label": "Colour study",
+    "match": "Sarees",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1rc1uht/is_it_offensive_to_wear_a_darker_shade_of_saree/"
+    }
+  },
+  {
+    "slug": "group-order",
+    "title": "Planning a group outfit order without surprises",
+    "label": "Wedding planning",
+    "match": "Sarees",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1ic6s7g/bridesmaid_rant/"
+    }
+  },
+  {
+    "slug": "mehendi-guest",
+    "title": "Dressing for a mehendi when your hands are busy",
+    "label": "Guest notebook",
+    "match": "Kurtis",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/q8vshn/what_to_wear_to_mehndi_for_nondesi_guests/"
+    }
+  },
+  {
+    "slug": "winter-saree",
+    "title": "Keeping warm in a winter saree",
+    "label": "Seasonal dressing",
+    "match": [
+      "Sarees",
+      "Dupattas"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1pueqj8/advice_sought_to_styling_sarees_and_lehengas_for/"
+    }
+  },
+  {
+    "slug": "jewelry-finish",
+    "title": "Looking after plated and antiqued jewelry",
+    "label": "Jewelry care",
+    "match": [
+      "Earrings",
+      "Necklaces"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/jewelry/comments/1nk1kju/how_do_you_prevent_jewelry_from_tarnishing_and/"
+    }
+  },
+  {
+    "slug": "jewelry-organiser",
+    "title": "A jewelry organiser that fits your pieces",
+    "label": "Jewelry care",
+    "match": [
+      "Necklaces",
+      "Earrings"
+    ],
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/bitcheswithtaste/comments/1fyyz1b/bwt_which_jewelry_boxes_are_we_buying/"
+    }
+  },
+  {
+    "slug": "sangeet-movement",
+    "title": "Choosing an outfit for a sangeet dance",
+    "label": "Guest notebook",
+    "match": [
+      "Lehenga",
+      "Kurtis"
+    ],
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1m17h0w/pls_help_me_pick_with_sangeet_outfitapt_for_jumpy/"
+    }
+  },
+  {
+    "slug": "trip-laundry",
+    "title": "Planning clothes for the trip after the wedding",
+    "label": "Travel notebook",
+    "match": [
+      "Kurtis",
+      "Dupattas"
+    ],
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/HerOneBag/comments/1hct3ng/feedback_on_packing_for_india_trip_including/"
     }
   }
 ]
