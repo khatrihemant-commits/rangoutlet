@@ -1,0 +1,28 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
+import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../worker/free/handler.mjs';
+const require=createRequire(import.meta.url),{seed,docs}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key));
+const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>new Response(docs.get(new URL(req.url).pathname)||null,{status:docs.has(new URL(req.url).pathname)?200:404})}};
+const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
+const rows=f=>fs.readFileSync(new URL('../migration-review/batch1/'+f,import.meta.url),'utf8').trimEnd().split('\n').map(JSON.parse);
+test('free Worker: entire batch and both authorities, valid tracking only',async()=>{
+  assert.equal(seed.length,64); const all=rows('candidate-routes.jsonl');assert.equal(all.length,3741);
+  for(const r of all)for(const host of ['rangoutlet.com','www.rangoutlet.com'])for(const q of ['','?utm_source=test&gclid=x']){const res=await get(r.sourcePath+q,host);assert.equal(res.status,301);assert.equal(res.headers.get('Location'),r.candidateDestination);}
+  for(const q of ['?','?variant=123','?utm_source=x&variant=123','?bad=x','/'])assert.equal((await get(all[0].sourcePath+q)).status,404);
+  for(const r of rows('excluded-missing.jsonl'))assert.equal((await get(r.sourcePath)).status,404);
+});
+test('free Worker clothing identities, redirects, exclusions and held API',async()=>{
+  const clothing=require('../rangoutlet-historical-clothing-ownership.json').clothingHandles;
+  for(const h of clothing){const res=await get(h.shopifyPath);assert.equal(res.status,200);const text=await res.text();assert.ok(text.includes(`data-catalog-id="${h.catalogId}"`)&&text.includes(`rel="canonical" href="${h.shopifyPath}"`));}
+  for(const c of require('../rangoutlet-historical-clothing-collections.json').collections){const on=c.restoration==='isolated_preview_same_path';assert.equal((await get(c.path)).status,on?200:404);for(const m of c.members){const q='?variant=unverified%2B1',res=await get(m.path+q);assert.equal(res.status,on?301:404);if(on){assert.equal(res.headers.get('Location'),'/products/'+m.handle+q);assert.match(await (await get(res.headers.get('Location'))).text(),/No variant has been selected/);}}}
+  assert.deepEqual((await (await get('/api/shop')).json()).providers,{demo:false,stripe:false,paypal:false});assert.equal((await get('/api/checkout',undefined,{method:'POST'})).status,503);
+  for(const p of ['/unknown','/collections','/collections/all','/_documents/hidden.html','/products/no-match'])assert.equal((await get(p)).status,404);
+});
+test('free Worker fails closed: wrong host, absent/corrupt KV, staging without authentication',async()=>{
+  const path=rows('candidate-routes.jsonl')[0].sourcePath,host='rangoutlet-store.khatrihemant.workers.dev';
+  assert.equal((await get(path,'other.invalid')).status,421);
+  for(const val of [null,'{}'])assert.equal((await get(path,host,{}, {...env,ROUTES:{get:()=>val}})).status,503);
+  assert.equal((await get(path,host,{}, {...env,ROUTING_MODE:'review'})).status,503);
+  const preview={...env,ROUTING_MODE:'review',REVIEW_PASSWORD:'fixture-not-real-password'};
+  assert.equal((await get('/assets/site.js',host,{},preview)).status,401);
+  const r=await get(path,host,{headers:{authorization:'Basic '+btoa('review:'+preview.REVIEW_PASSWORD)}},preview);assert.equal(r.status,301);assert.ok(r.headers.has('x-robots-tag'));
+});
