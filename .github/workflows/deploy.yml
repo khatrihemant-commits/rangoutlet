@@ -30,19 +30,26 @@ jobs:
             if [ -z "${!name}" ]; then echo "::error::Repo secret $name is NOT set. Add it in Settings -> Secrets and variables -> Actions."; missing=1; else echo "$name: set"; fi
           done
           exit $missing
-      - name: Create VIDEOS KV namespace if still placeholder
+      - name: Create or reuse VIDEOS KV namespace
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if grep -q '00000000000000000000000000000000' wrangler.json; then
-            OUT=$(npx wrangler kv namespace create VIDEOS)
-            echo "$OUT"
-            ID=$(echo "$OUT" | grep -oE '[0-9a-f]{32}' | head -1)
-            test -n "$ID"
-            sed -i "s/00000000000000000000000000000000/$ID/g" wrangler.json
-            echo "VIDEOS KV id set"
+          if ! grep -q '00000000000000000000000000000000' wrangler.json; then echo "VIDEOS KV id already configured"; exit 0; fi
+          API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/storage/kv/namespaces"
+          echo "Listing existing KV namespaces..."
+          LIST=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$API?per_page=100")
+          echo "$LIST" | jq -r 'if .success then (.result[] | "\(.title) \(.id)") else (.errors[]?.message // "Cloudflare API error") end' || true
+          ID=$(echo "$LIST" | jq -r '.result[]? | select(.title=="VIDEOS") | .id' | head -1)
+          if [ -z "$ID" ] || [ "$ID" = "null" ]; then
+            echo "Creating KV namespace VIDEOS..."
+            CREATE=$(curl -s -X POST -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -H "Content-Type: application/json" --data '{"title":"VIDEOS"}' "$API")
+            echo "$CREATE" | jq -r 'if .success then "created" else (.errors[]? | "\(.code) \(.message)") end'
+            ID=$(echo "$CREATE" | jq -r '.result.id // empty')
           fi
+          test -n "$ID" || { echo "::error::Could not create or find the VIDEOS KV namespace. Check the token has Workers KV Storage: Edit permission and the account ID is correct."; exit 1; }
+          sed -i "s/00000000000000000000000000000000/$ID/g" wrangler.json
+          echo "VIDEOS KV id configured."
       - name: Deploy Worker (attaches rangoutlet.com + www custom domains)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
