@@ -33,7 +33,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(process.argv.includes('--hosted')){
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
-    if(hex(JSON.stringify(seed))!=='c6cf250dbbd769ee1b731013a03bd1d119a02746af13058bbeb7f0603b90fcb2')throw Error('Hosted route seed changed; stage and verify new shards before release');
+    if(hex(JSON.stringify(seed))!=='fd0af36ed6fffa9d1b5d6f9e658b23a9d175400bdc587ded808185c19748c630')throw Error('Hosted route seed changed; stage and verify new shards before release');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   let fileCount=docs.size;

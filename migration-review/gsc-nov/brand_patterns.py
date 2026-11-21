@@ -18,10 +18,16 @@ def slug(text):
     return re.sub('[^a-z0-9]+', '-', ascii_text.lower()).strip('-')
 
 
+def full_name(text):
+    # Keep all identity tokens (tester, unboxed, concentration, size, etc.).
+    return ' '.join(unicodedata.normalize('NFKC', text).lower().split())
+
+
 def select(rows):
-    queue = []
+    queue, reasons = [], {}
     paths = {r['sourcePath'] for r in rows}
     variants, catalog = {}, defaultdict(set)
+    by_name, by_sku = defaultdict(set), defaultdict(set)
     with zipfile.ZipFile('perfume-migration-review.zip') as archive:
         for line in archive.open('candidates.jsonl'):
             r = json.loads(line)
@@ -29,6 +35,10 @@ def select(rows):
             if r['kind'] != 'product' or not dest.startswith(PRODUCT):
                 continue
             v = r['variant'] or {}
+            if r['locale'] == 'en':
+                by_sku[r['identity']].add(dest)
+                if v.get('name'):
+                    by_name[full_name(v['name'])].add((r['identity'], dest))
             if r['sourcePath'] in paths:
                 variants[r['sourcePath']] = v
             # Include competing SKUs even when their URL omits the size or ends in -2.
@@ -39,7 +49,7 @@ def select(rows):
     with (HERE / 'brand-pattern-review.csv').open('w') as f:
         out = csv.writer(f, lineterminator='\n')
         out.writerow(['source_path','candidate_destination_not_live_checked','expected_sku','pattern',
-                      'normalized_prefix','archived_size_slug','source_numeric_suffix','matching_archived_skus','triage'])
+                      'normalized_prefix','archived_size_slug','source_numeric_suffix','matching_archived_skus','triage','name_pair_count','sku_target_count','selection'])
         for r in rows:
             p = r['sourcePath']; handle = p.removeprefix('/products/')
             v = variants[p]; brand = slug(v['brand']); size = slug(v['size'])
@@ -65,13 +75,23 @@ def select(rows):
                 if (dest+'-').startswith(prefix+'-') and r['expectedSku'] in ids:
                     result = 'one archived SKU' if ids == {r['expectedSku']} else 'multiple archived SKUs'
                 break
-            out.writerow([p,r['candidateDestination'],r['expectedSku'],pattern,prefix,size,suffix,';'.join(sorted(ids)),result])
-            counts[pattern,result] += 1
+            pair = (r['expectedSku'], r['candidateDestination'])
+            pairs = by_name[full_name(r['expectedName'])]
+            targets = by_sku[r['expectedSku']]
+            selection = 'held'
             if result == 'one archived SKU':
+                selection = 'brand and size'
+            elif pairs == {pair} and targets == {pair[1]}:
+                selection = 'full name and SKU'
+            out.writerow([p,pair[1],pair[0],pattern,prefix,size,suffix,';'.join(sorted(ids)),result,
+                          len(pairs),len(targets),selection])
+            counts[pattern,result] += 1
+            if selection != 'held':
                 queue.append(r)
+                reasons[p] = selection
     for key, n in sorted(counts.items()):
         print(*key, n, sep=' | ', file=sys.stderr)
-    return queue
+    return queue, reasons
 
 
 def main():
@@ -79,7 +99,7 @@ def main():
     parser.add_argument('--queue', type=Path, help='Write the selected exact rows to a new checker input')
     args = parser.parse_args()
     rows = [json.loads(line) for line in (HERE / 'before-pattern.jsonl').read_text().splitlines()]
-    queue = select(rows)
+    queue, _ = select(rows)
     if args.queue:
         with args.queue.open('x') as f:
             for row in queue:

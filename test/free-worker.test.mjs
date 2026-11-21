@@ -78,7 +78,7 @@ test('GSC aliases are exact, keep local clothing queries and use reviewed destin
    if(kind==='nested')assert.equal((await get(to,host)).status,200);
   }
  }
- for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/burberry-burberry-touch-by-burberry-3-3-oz-3'])assert.equal((await get(p)).status,404);
+ for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/calvin-klein-ck-be-by-calvin-klein-3-4-oz'])assert.equal((await get(p)).status,404);
  for(const p of ['/','/faq','/products/black-embroidered-voile-kurti'])assert.equal((await get(p)).status,200);
 });
 
@@ -114,12 +114,17 @@ test('pattern aliases partition the original queue by exact source, expected SKU
  const before=new Map(read('before-pattern.jsonl').trimEnd().split('\n').map(l=>{const r=JSON.parse(l);return [r.sourcePath,r];}));
  const pending=new Set(read('pending-products.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
  const aliases=require('../migration-review/gsc-nov/aliases.json');
- assert.equal(patterns.size,451);assert.equal(pending.size,155);assert.equal(before.size,patterns.size+pending.size);
+ assert.equal(patterns.size,585);assert.equal(pending.size,21);assert.equal(before.size,patterns.size+pending.size);
  for(const r of parse(read('brand-pattern-review.csv'),{columns:true})){
   const p=r.source_path;
   assert.equal(before.get(p).expectedSku,r.expected_sku);
-  if(r.triage==='one archived SKU'){
-   assert.equal(r.matching_archived_skus,r.expected_sku);assert.ok(r.archived_size_slug);
+  if(r.selection!=='held'){
+   if(r.selection==='full name and SKU'){
+    assert.equal(r.name_pair_count,'1');assert.equal(r.sku_target_count,'1');assert.notEqual(r.triage,'one archived SKU');
+   }else{
+    assert.equal(r.selection,'brand and size');assert.equal(r.triage,'one archived SKU');
+    assert.equal(r.matching_archived_skus,r.expected_sku);assert.ok(r.archived_size_slug);
+   }
    assert.deepEqual(patterns.get(p),before.get(p));assert.ok(!pending.has(p));
    assert.deepEqual(aliases[p],['perfume',before.get(p).candidateDestination]);
   }else{

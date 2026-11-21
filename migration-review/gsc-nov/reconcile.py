@@ -87,7 +87,8 @@ def write_rows(name, data):
     (HERE/name).write_text(''.join(json.dumps(data[k])+'\n' for k in sorted(data)))
 
 write_rows('before-pattern.jsonl', pending)
-selected = {r['sourcePath']:r for r in select([pending[k] for k in sorted(pending)])}
+queue, reasons = select([pending[k] for k in sorted(pending)])
+selected = {r['sourcePath']:r for r in queue}
 for path, row in selected.items():
     assert path not in aliases and row == pending[path]
     del pending[path]
@@ -102,7 +103,9 @@ for filename, data in report_data.items():
             url = urlsplit(row[0])
             if not url.query and url.path in selected:
                 assert row[2] == 'hold: destination not verified'
-                row[2] = 'pattern alias: unique archived SKU; live check outstanding'
+                row[2] = ('pattern alias: unique archived full name and SKU; live check outstanding'
+                          if reasons[url.path] == 'full name and SKU' else
+                          'pattern alias: unique archived SKU; live check outstanding')
             out.writerow(row)
 (HERE/'aliases.json').write_text(json.dumps(aliases,sort_keys=True,indent=1)+'\n')
 (HERE/'pending-products.jsonl').write_text(''.join(json.dumps(pending[k])+'\n' for k in sorted(pending)))
