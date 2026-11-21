@@ -1,5 +1,6 @@
 """No-follow, read-only hosted preview test. Run from the candidate checkout. No SDK or token needed."""
-import argparse, base64, collections, concurrent.futures, datetime, getpass, hashlib, http.client, json, os, pathlib, re, sys, threading, time, zipfile
+import subprocess, tempfile
+import argparse, base64, concurrent.futures, datetime, getpass, hashlib, http.client, json, os, pathlib, re, sys, threading, time, zipfile
 
 
 def plan(root):
@@ -32,22 +33,47 @@ def plan(root):
     return cases
 
 
+def curl_get(host, path, auth):
+    # Reuse the operator's verified curl TLS stack. Credentials via stdin only;
+    # ignore curlrc, prohibit redirect following and accept only HTTPS URLs.
+    with tempfile.TemporaryFile() as bodyfile:
+        with tempfile.NamedTemporaryFile() as headers:
+            cmd = ['curl', '-q', '--silent', '--show-error', '--globoff', '--proto', '=https',
+                   '--max-time', '25', '--no-location', '--suppress-connect-headers',
+                   '--dump-header', headers.name]
+            if auth:
+                cmd.extend(['--header', '@-'])
+            subprocess.run(cmd + ['https://' + host + path],
+                                    input=(('Authorization: ' + auth + '\n').encode() if auth else b''),
+                                    stdout=bodyfile, check=True)
+            blocks = headers.read().rstrip(b'\r\n').split(b'\r\n\r\n')
+            lines = blocks[-1].splitlines()
+            code = int(lines[0].split()[1]); location = None
+            for line in lines[1:]:
+                k, _, v = line.partition(b':')
+                if k.lower() == b'location': location = v.strip().decode('latin1')
+            bodyfile.seek(0)
+            return code, location, bodyfile.read()
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument('--curl', action='store_true', help='Use system curl for verified HTTPS')
     args.add_argument('host');args.add_argument('--plan',action='store_true');a=args.parse_args()
     if not re.fullmatch(r'[0-9a-f]{8}-rangoutlet\.khatrihemant\.workers\.dev',a.host):
         args.error('Expected the exact version preview hostname, without https:// or a path')
     cases = plan(pathlib.Path.cwd());print(f'{len(cases)+2:,} preview GETs; no destination requests or writes.')
     if a.plan: return
-    auth = 'Basic '+base64.b64encode(('review:'+getpass.getpass('Preview password (hidden): ')).encode()).decode()
     local=threading.local()
     def get(path, private=True):
         if not path.startswith('/') or path.startswith('//'): raise ValueError('Not a local request target')
+        if a.curl: return curl_get(a.host,path,auth if private else None)
         if not hasattr(local,'conn'): local.conn=http.client.HTTPSConnection(a.host,timeout=25)
         # http.client does not follow redirects; the only connection authority is the pinned preview host.
         local.conn.request('GET',path,headers={'Authorization':auth} if private else {})
         r=local.conn.getresponse();return r.status,r.getheader('Location'),r.read()
     if get('/api/shop',False)[0]!=401:sys.exit('STOP: private gate did not return 401.')
+    auth = 'Basic '+base64.b64encode(('review:'+getpass.getpass('Preview password (hidden): ')).encode()).decode()
     status,_,body=get('/api/shop');
     if status!=200 or json.loads(body).get('providers')!={'demo':False,'stripe':False,'paypal':False}:sys.exit(f'STOP: login or disabled-provider check failed (HTTP {status}).')
     def run(case):
