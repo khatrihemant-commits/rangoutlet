@@ -6,13 +6,14 @@ const { sitemap } = require("../server/sitemap");
 const count = (s) =>
   (s.match(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu) || []).length;
 
-test("20 original long reads preserve the three existing guides", () => {
-  const long = guides.filter((g) => g.source);
-  assert.equal(long.length, 20);
-  assert.equal(guides.length, 23);
+test("all 43 long reads preserve the original guide URLs", () => {
+  assert.equal(guides.length, 43);
+  const originals = ["choosing-a-saree", "fit-and-stitching", "styling-accessories"];
+  for (const slug of originals)
+    assert.ok(guides.some((g) => g.slug === slug));
   assert.equal(new Set(guides.map((g) => g.slug)).size, guides.length);
   const paragraphs = new Set();
-  for (const g of long) {
+  for (const g of guides) {
     const prose = g.sections.map(([, s]) => s).join("\n\n");
     const full = [g.title, g.label, g.intro, ...g.sections.flat()].join(" ");
     assert.ok(count(prose) >= 1000 && count(full) <= 1200, g.slug);
@@ -21,12 +22,11 @@ test("20 original long reads preserve the three existing guides", () => {
       assert.ok(!paragraphs.has(p), "Repeated prose in " + g.slug);
       paragraphs.add(p);
     }
-    assert.match(
-      g.source.url,
-      /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\//,
-    );
     const html = discovery("/guides/" + g.slug);
-    assert.ok(html.includes(`href="${g.source.url}"`));
+    if (!originals.includes(g.slug)) {
+      assert.match(g.source.url, /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\//);
+      assert.ok(html.includes(`href="${g.source.url}"`));
+    }
     assert.ok(html.includes('id="section1"'));
   }
 });

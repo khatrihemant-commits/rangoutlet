@@ -122,14 +122,15 @@ function guideArticle(g) {
           .join("")}</section>`,
     )
     .join("");
-  if (!g.source) return `<article class="guide-copy">${sections}</article>`;
   const contents = g.sections
     .map(
       ([heading], i) => `<li><a href="#section${i + 1}">${e(heading)}</a></li>`,
     )
     .join("");
-  const community = new URL(g.source.url).pathname.split("/")[2];
-  return `<article class="guide-copy"><details class="guide-contents"><summary>In this guide</summary><ol>${contents}</ol></details>${sections}<aside class="guide-source">Topic inspiration: a reader discussion in r/${e(community)} <a href="${e(g.source.url)}" aria-label="Read the original Reddit discussion">[${e(g.source.id)}]</a>. The shopping advice is original to this guide.</aside></article>`;
+  const source = g.source
+    ? `<aside class="guide-source">Topic inspiration: a reader discussion in r/${e(new URL(g.source.url).pathname.split("/")[2])} <a href="${e(g.source.url)}" aria-label="Read the original Reddit discussion">[${e(g.source.id)}]</a>. The shopping advice is original to this guide.</aside>`
+    : "";
+  return `<article class="guide-copy"><details class="guide-contents"><summary>In this guide</summary><ol>${contents}</ol></details>${sections}${source}</article>`;
 }
 function quiz(params) {
   const answers = Object.fromEntries(
