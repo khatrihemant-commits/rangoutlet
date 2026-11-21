@@ -27,8 +27,6 @@ export function compile(){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const out=path.join(root,'.cache/free-worker'),pub=path.join(out,'public');
-  // Rebuild the staged asset directory so removed files never survive a rebuild.
-  fs.rmSync(pub,{recursive:true,force:true});fs.mkdirSync(pub,{recursive:true});
   const {seed,docs,home}=compile();
   if(process.argv.includes('--hosted')){
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: use the deployment workflow to validate destinations and stage this exact route seed first');
@@ -37,6 +35,10 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     if(hex(JSON.stringify(seed))!=='fd0af36ed6fffa9d1b5d6f9e658b23a9d175400bdc587ded808185c19748c630')throw Error('Hosted route seed changed; stage and verify new shards before release');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
+  // Preflight exercises the real publishing gates without modifying staged assets.
+  if(process.argv.includes('--check-only'))process.exit(0);
+  // Rebuild the staged asset directory so removed files never survive a rebuild.
+  fs.rmSync(pub,{recursive:true,force:true});fs.mkdirSync(pub,{recursive:true});
   let fileCount=docs.size;
   for(const p of execFileSync('git',['ls-files','-z','--','assets','images'],{cwd:root,maxBuffer:8e6}).toString().split('\0').filter(Boolean)){
     const src=path.join(root,p),dst=path.join(pub,p),st=fs.lstatSync(src);
