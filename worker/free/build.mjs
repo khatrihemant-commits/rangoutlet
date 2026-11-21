@@ -32,7 +32,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
     if(hex(JSON.stringify(seed))!=='dadd0978b26504658c232b949f8a8becbc802b25c914103b213d0fcbe2fc71ec')throw Error('Hosted route seed changed; stage and verify new shards before release');
-    if(process.env.RANGOUTLET_ORDERS_MODE)throw Error('Use the explicit generated config for a payment candidate, not the routing-only root config');
+    if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   let fileCount=docs.size;
   for(const p of execFileSync('git',['ls-files','-z','--','assets','images'],{cwd:root,maxBuffer:8e6}).toString().split('\0').filter(Boolean)){
