@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>RangOutlet Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header.top{background:#fff;border-bottom:1px solid #e8e8ed;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+h1{margin:0;font-size:22px}.sub{color:#6e6e73;font-size:13px;margin-top:4px}
+button{cursor:pointer;border:1px solid #e8e8ed;background:#fff;border-radius:9px;padding:9px 13px;font-weight:600;color:#1d1d1f}
+button.primary,.tab.active{background:#b8935a;color:#fff;border-color:#b8935a}button:disabled{opacity:.55;cursor:wait}
+input,select{padding:9px 10px;border:1px solid #e8e8ed;border-radius:8px;background:#fff;color:#1d1d1f}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px 22px}
+.card{background:#ffffff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.05);border:1px solid #e8e8ed;padding:16px}
+.stat b{font-size:22px;display:block}.stat span{color:#6e6e73;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+nav.tabs{display:flex;gap:8px;padding:0 22px;flex-wrap:wrap}.tab{padding:10px 14px}
+main{padding:16px 22px 30px}.panel-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e8e8ed;vertical-align:top}
+.pill{padding:3px 8px;border-radius:999px;background:#eee;font-size:11px}.pill.paid,.pill.completed,.pill.shipped{background:#e6f4ea}.pill.pending{background:#fff4d6}.pill.refunded,.pill.cancelled{background:#fde8e8}
+code{color:#b8935a}.muted{color:#6e6e73}
+#loginOverlay{position:fixed;inset:0;background:#f5f5f7;display:grid;place-items:center;z-index:50}
+#loginOverlay .card{width:min(380px,92vw);text-align:center}
+#loginOverlay input{width:100%;margin:12px 0}
+#dashboard{display:none}.actions button{margin:2px}
+canvas{background:#f7f5f1;border-radius:12px;max-width:100%;height:auto}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}.controls label{display:grid;gap:5px;font-size:12px;color:#6e6e73}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff4d6}
+.address{background:#f5f5f7;border:1px solid #e8e8ed;border-radius:8px;padding:8px;margin-top:6px;white-space:pre-line}
+.err{color:#b00020}
+</style></head><body>
+<div id="loginOverlay"><form class="card" id="loginForm"><h1>RangOutlet Admin</h1><p class="muted">Enter the admin password to continue.</p><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Admin password" required><button class="primary" type="submit" style="width:100%">Unlock Dashboard</button><div id="loginError" class="err"></div></form></div>
+
+<div id="dashboard">
+<header class="top"><div><h1>RangOutlet Admin</h1><div class="sub">Orders · Profit · Tracking · Videos · Newsletter · Influencer Outreach</div></div>
+<div><button id="exportOrdersBtn">Export Orders CSV</button> <button id="exportSubsBtn">Export Subs CSV</button> <button id="logoutBtn">Logout</button></div></header>
+
+<section class="stats">
+<div class="card stat"><span>Orders</span><b id="statOrders">0</b></div>
+<div class="card stat"><span>Revenue</span><b id="statRevenue">$0.00</b></div>
+<div class="card stat"><span>Est. Profit</span><b id="statProfit">$0.00</b></div>
+<div class="card stat"><span>Shipping Collected</span><b id="statShipping">$0.00</b></div>
+<div class="card stat"><span>Subscribers</span><b id="statSubs">0</b></div>
+<div class="card stat"><span>Paid Orders</span><b id="statPaid">0</b></div>
+</section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="orders">Orders</button>
+<button class="tab" data-tab="subs">Newsletter</button>
+<button class="tab" data-tab="video">Video Studio</button>
+<button class="tab" data-tab="outreach">🔥 Influencer Outreach</button>
+</nav>
+
+<main>
+<section id="tabContentOrders" class="card">
+<div class="panel-head"><h2>Orders List</h2><div><input id="orderSearch" style="width:min(260px,70vw)" placeholder="Search order / item ID / email..."> <button id="refreshOrdersBtn">Refresh</button></div></div>
+<div style="overflow:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items (ID &amp; Name)</th><th>Financials</th><th>Shipping / Address</th><th>Tracking</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="ordersBody"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+</section>
+
+<section id="tabContentSubs" class="card" hidden>
+<div class="panel-head"><h2>Newsletter Subscribers</h2><div><button id="refreshSubsBtn">Refresh</button> <button id="exportSubsBtn2">Export CSV</button></div></div>
+<div id="subsWrap"><table><thead><tr><th>#</th><th>Email</th><th>Source</th><th>Subscribed</th></tr></thead><tbody id="subsBody"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+</section>
+
+<section id="tabContentVideo" class="card" hidden>
+<h2>🎬 Automated Product Video Studio</h2>
+<p class="muted">Render 5-second 60fps luxury videos without price overlays, with synthesized audio. 1-click attach to live product page!</p>
+<div class="controls">
+<label>Product<select id="productSelect"><option value="">🎲 Random Product</option></select></label>
+<label>Video style<select id="videoStyleSelect"><option value="classic">Classic Product Ad</option><option value="cinematic">Cinematic Reveal</option></select></label>
+<label>Audio<select id="audioInstrumentSelect"><option value="random">🎲 Random Mix (Sax/Flute/Chimes)</option><option value="sax">🎷 Smooth Saxophone (5s)</option><option value="flute">🪈 Soft Flute (5s)</option><option value="chimes">✨ Luxury Chimes (5s)</option></select></label>
+<button class="primary" id="genVideoBtn">Render &amp; Attach Video</button>
+</div>
+<p class="muted">Style applies to product videos and queued Shorts. Cinematic Reveal animates the catalog photo with amber lighting and particles; it does not generate AI footage or new product angles. Render &amp; Attach publishes to the product page.</p>
+<canvas id="videoCanvas" width="720" height="720"></canvas><div id="videoStatus" role="status"></div>
+
+<div class="card" style="margin-top:18px">
+<h3>🤖 Auto-Shorts Publisher Queue <span id="queueBadge" class="badge">Queue: …</span></h3>
+<p class="muted">Queues price-free Shorts with brand, product name and size. Uploads queued clips to YouTube after OAuth setup. Make.com can trigger one upload at each scheduled time. Hashtag: #RangOutlet.</p>
+<button id="batch30Btn">⚡ Auto-Render 30 Days of Shorts (90 Videos)</button>
+<button id="batch1Btn">🎬 Render &amp; Queue 1 Test Short</button>
+<button id="publishNextBtn">🚀 Upload Next Short to YouTube</button>
+<button id="refreshQueueBtn">🔄 Refresh Queue</button>
+<button id="clearQueueBtn">🗑️ Clear Queue</button>
+<div id="batchStatus" role="status" style="margin-top:10px"></div>
+</div>
+</section>
+
+<section id="tabContentOutreach" class="card" hidden>
+<h2>🤖 Automated Product Influencer Prospector</h2>
+<p class="muted">Auto-discovers YouTube/TikTok creators (1k–20k subs) posting fashion / ethnic-wear reviews and generates $25 pitch DMs.</p>
+<button class="primary" id="prospectBtn">🔎 Find Fashion Creators (1k–20k Subs)</button>
+<div id="prospectStatus" role="status" style="margin:10px 0"></div>
+<table><thead><tr><th>Creator</th><th>Subscribers</th><th>Sample Video</th><th>Action</th></tr></thead><tbody id="prospectBody"><tr><td colspan="4">No creators loaded yet.</td></tr></tbody></table>
+</section>
+</main></div>
+
+<script>
+"use strict";
+const BRAND="RangOutlet", SITE_URL="https://www.rangoutlet.com", SITE_HASHTAG="#RangOutlet";
+const COOKIE_MODE = !!window.__MEDIA_ADMIN_SESSION;
+const MEDIA_API = COOKIE_MODE ? "" : "";
+const API_BASE = COOKIE_MODE ? "/admin/api" : "https://orders-api.khatrihemant.workers.dev/api";
+const ORDERS_API = COOKIE_MODE ? "/admin/api/orders" : API_BASE+"/orders";
+let catalog=[], allOrdersData=[], subscribersData=[];
+const $=(id)=>document.getElementById(id);
+const money=(n)=>"$"+Number(n||0).toFixed(2);
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function getAdminPass(){ if(window.__MEDIA_ADMIN_SESSION) return ""; return sessionStorage.getItem("rangoutlet_admin_pass")||""; }
+function authHeaders(extra={}){ const h={...extra}; const p=getAdminPass(); if(p) h["X-Admin-Password"]=p; return h; }
+function slugify(p){ return p.slug||p.id; }
+function normalizeProduct(p){
+  if(p.name||p.brand) return {id:String(p.id),name:p.name||p.title||"",brand:p.brand||p.vendor||"",size:p.size||"",type:p.type||"",category:p.category||p.type||"",price:Number(p.price||p.variants?.[0]?.price||0),cost:p.cost,image:p.image||p.photos?.[0]?.local||p.photos?.[0]?.src||"",slug:p.slug||p.id};
+  const v=p.variants?.[0]||{};
+  return {id:String(p.id),name:p.title||"",brand:p.vendor||"",size:(v.options||[]).filter(Boolean).join(" / "),type:p.type||"",category:p.type||"",price:Number(v.price||0),cost:p.cost,image:p.photos?.[0]?.local||p.photos?.[0]?.src||"",slug:p.id};
+}
+async function loadCatalog(){
+  try{ let r=await fetch("/products.json"); if(!r.ok) throw 0; let d=await r.json(); catalog=(Array.isArray(d)?d:d.products||[]).map(normalizeProduct); }
+  catch{ try{ let r=await fetch("/assets/catalog.json"); let d=await r.json(); catalog=(Array.isArray(d)?d:[]).map(normalizeProduct);}catch{catalog=[]} }
+  const sel=$("productSelect"); if(sel){ sel.innerHTML='<option value="">🎲 Random Product</option>'+catalog.slice(0,1500).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.brand)} - ${escapeHtml(p.name)} (${escapeHtml(p.size||p.type||"")}) - $${Number(p.price||0)}</option>`).join(""); }
+  return catalog;
+}
+const loadCatalogForVideo=loadCatalog;
+function getItemCost(it){
+  if(it.unitCost!=null) return Number(it.unitCost);
+  if(it.cost!=null) return Number(it.cost);
+  const p=catalog.find(x=>String(x.id)===String(it.id));
+  if(p&&p.cost!=null) return Number(p.cost);
+  if(p&&p.price) return Number(p.price)*0.70;
+  const price=Number(it.unitPrice??it.price??(it.cents?it.cents/100:0)||0);
+  return price*0.70;
+}
+function itemQty(it){return Number(it.quantity??it.qty??1)||1}
+function itemPrice(it){return Number(it.unitPrice??it.price??(it.cents?it.cents/100:0)||0)}
+function orderItems(o){return o.items||o.lineItems||[]}
+function orderTotal(o){return Number(o.total??(o.totalCents?o.totalCents/100:0)||0)}
+function orderShipping(o){return Number(o.shipping??o.shippingAmount??(o.shippingCents?o.shippingCents/100:0)||0)}
+function orderDiscount(o){return Number(o.discount??0)}
+function orderDate(o){return o.orderDate||o.date||o.created||o.createdAt||""}
+function orderIdOf(o){return o.orderId||o.id||""}
+function customerOf(o){ const c=o.customer||{}; return {name:o.customerName||c.name||c.fullName||"",email:o.customerEmail||o.email||c.email||"",phone:o.customerPhone||c.phone||""}; }
+function addressOf(o){ const a=o.shippingAddress||o.shipping_address||o.address||o.customer?.address; if(!a) return null; if(typeof a==="string") return {line1:a}; return {name:a.name||"",line1:a.line1||a.address_line_1||a.address||"",line2:a.line2||a.address_line_2||a.apartment||"",city:a.city||a.admin_area_2||"",state:a.state||a.admin_area_1||"",zip:a.postal_code||a.zip||"",country:a.country||a.country_code||""}; }
+function statusOf(o){return String(o.status||"pending").toLowerCase()}
+function financials(o){ const items=orderItems(o); const itemsTotal=items.reduce((s,it)=>s+Number(it.lineTotal??(itemPrice(it)*itemQty(it))||0),0); const cogs=items.reduce((s,it)=>s+getItemCost(it)*itemQty(it),0); const discount=orderDiscount(o); return {itemsTotal,cogs,discount,shipping:orderShipping(o),total:orderTotal(o),profit:itemsTotal-cogs-discount}; }
+function trackUrl(num,carrier){ const n=encodeURIComponent(num||""); switch(String(carrier||"").toLowerCase()){case "usps":return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${n}`;case "ups":return `https://www.ups.com/track?tracknum=${n}`;case "fedex":return `https://www.fedex.com/fedextrack/?trknbr=${n}`;case "dhl":return `https://www.dhl.com/en/express/tracking.html?AWB=${n}`;default:return `https://www.google.com/search?q=${n}+tracking`} }
+async function apiFetch(url,opts={}){ const r=await fetch(url,{...opts,headers:authHeaders(opts.headers||{})}); if(r.status===401){ showLogin("Unauthorized — incorrect password"); throw new Error("Unauthorized"); } return r; }
+async function loadOrders(){
+  try{ const r=await apiFetch(ORDERS_API); const d=await r.json().catch(()=>({})); const list=Array.isArray(d)?d:(d.orders||d.data||[]); allOrdersData=[...list].sort((a,b)=>new Date(orderDate(b)||0)-new Date(orderDate(a)||0)); renderStats(); renderTable(allOrdersData); }
+  catch(e){ if(e.message!=="Unauthorized") $("ordersBody").innerHTML=`<tr><td colspan="9">Failed to load orders: ${escapeHtml(e.message)} (upstream orders service may not be configured)</td></tr>`; }
+}
+function renderStats(){ let rev=0,profit=0,ship=0,paid=0; for(const o of allOrdersData){ const f=financials(o); rev+=f.total; profit+=f.profit; ship+=f.shipping; if(["paid","completed","shipped"].includes(statusOf(o))) paid++; } $("statOrders").textContent=allOrdersData.length; $("statRevenue").textContent=money(rev); $("statProfit").textContent=money(profit); $("statShipping").textContent=money(ship); $("statPaid").textContent=paid; $("statSubs").textContent=subscribersData.length||$("statSubs").textContent; }
+function renderTable(list){
+  const q=($("orderSearch")?.value||"").trim().toLowerCase();
+  const rows=(list||allOrdersData).filter(o=>{ if(!q) return true; const c=customerOf(o); const hay=[orderIdOf(o),o.paypalOrderId,o.paypalTransactionId,c.name,c.email,statusOf(o),o.trackingNumber,o.tracking,...orderItems(o).flatMap(it=>[it.id,it.brand,it.name])].join(" ").toLowerCase(); return hay.includes(q); });
+  $("ordersBody").innerHTML=rows.map(o=>{ const id=orderIdOf(o),c=customerOf(o),f=financials(o),a=addressOf(o),st=statusOf(o); const trk=o.trackingNumber||o.tracking||"",carrier=o.carrier||o.shippingCarrier||"USPS";
+    const itemsHtml=orderItems(o).map(it=>`<div><code>#${escapeHtml(it.id??it.sku??"")}</code> <strong>${escapeHtml(it.brand||"")} ${escapeHtml(it.name||it.title||"")}</strong> (${escapeHtml(it.size||it.options||"")}) × ${itemQty(it)} · ${money(itemPrice(it)*itemQty(it))} · <span style="color:#b8935a">cost ${money(getItemCost(it)*itemQty(it))}</span></div>`).join("");
+    const addr=a?`<div class="address">${escapeHtml([a.name,a.line1,a.line2,[a.city,a.state,a.zip].filter(Boolean).join(", "),a.country].filter(Boolean).join("\n"))}</div>`:"No address on file (older orders)";
+    return `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(c.name)}<br><span class="muted">${escapeHtml(c.email)}</span>${c.phone?`<br>${escapeHtml(c.phone)}`:""}</td><td>${itemsHtml}</td><td>Total ${money(f.total)}<br>Items ${money(f.itemsTotal)}<br>Shipping ${money(f.shipping)}<br>Discount ${money(f.discount)}<br>COGS ${money(f.cogs)}<br><strong>Profit ${money(f.profit)}</strong></td><td>${f.shipping?money(f.shipping):"Free"}${addr}</td><td><input id="trk-${escapeHtml(id)}" value="${escapeHtml(trk)}" placeholder="Tracking #"><select id="carrier-${escapeHtml(id)}">${["USPS","UPS","FedEx","DHL","Other"].map(x=>`<option ${x===carrier?"selected":""}>${x}</option>`).join("")}</select> ${trk?`<a href="${trackUrl(trk,carrier)}" target="_blank" rel="noopener">Track ↗</a>`:""}<br><button onclick="saveTracking('${escapeHtml(id)}')">Save Tracking</button></td><td><span class="pill ${escapeHtml(st)}">${escapeHtml(st)}</span></td><td>${escapeHtml(orderDate(o)?new Date(orderDate(o)).toLocaleString():"")}</td><td class="actions"><button onclick="editDetails('${escapeHtml(id)}')">✏️ Edit Details</button><button onclick="setStatus('${escapeHtml(id)}','paid')">Mark Paid</button><button onclick="setStatus('${escapeHtml(id)}','shipped')">Shipped</button><button onclick="setStatus('${escapeHtml(id)}','pending')">Pending</button><button onclick="deleteOrder('${escapeHtml(id)}')">Delete</button></td></tr>`; }).join("")||`<tr><td colspan="9">No orders found.</td></tr>`;
+  renderStats();
+}
+async function postOrder(o){ const r=await apiFetch(ORDERS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}); if(!r.ok) throw new Error("Save failed ("+r.status+")"); }
+async function saveTracking(id){ const o=allOrdersData.find(x=>String(orderIdOf(x))===String(id)); if(!o) return; const num=$("trk-"+id)?.value||"",carrier=$("carrier-"+id)?.value||"USPS"; const upd={...o,trackingNumber:num,tracking:num,carrier,shippingCarrier:carrier}; if(["pending","paid"].includes(statusOf(o))&&num){upd.status="shipped";upd.shippedAt=new Date().toISOString()} try{await postOrder(upd); alert("Tracking saved"); loadOrders()}catch(e){alert("Failed: "+e.message)} }
+async function setStatus(id,status){ const o=allOrdersData.find(x=>String(orderIdOf(x))===String(id)); if(!o) return; try{await postOrder({...o,status}); loadOrders()}catch(e){alert("Failed: "+e.message)} }
+async function editDetails(id){ const o=allOrdersData.find(x=>String(orderIdOf(x))===String(id)); if(!o) return; const c=customerOf(o),a=addressOf(o)||{}; const name=prompt("Full Name",c.name||""); if(name===null) return; const email=prompt("Email",c.email||""); const line1=prompt("Address Line 1",a.line1||""); const city=prompt("City",a.city||""); const state=prompt("State",a.state||""); const zip=prompt("Postal/Zip",a.zip||"");
+  const upd={...o,customer:{...(o.customer||{}),name,email,fullName:name},customerName:name,email,customerEmail:email,shippingAddress:{name,line1,line2:a.line2||"",city,state,postal_code:zip,country:a.country||"US"}}; try{await postOrder(upd); alert("Customer & Shipping details saved permanently to KV"); loadOrders()}catch(e){alert("Failed: "+e.message)} }
+async function deleteOrder(id){ if(!confirm("Delete this order?")) return; try{ const r=await apiFetch(ORDERS_API+"?id="+encodeURIComponent(id),{method:"DELETE"}); if(!r.ok) throw new Error(r.status); loadOrders()}catch(e){alert("Failed: "+e.message)} }
+function csvCell(v){return `"${String(v??"").replace(/"/g,'""')}"`}
+function downloadCsv(name,rows){ const blob=new Blob([rows.map(r=>r.map(csvCell).join(",")).join("\n")],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
+function exportOrdersCsv(){ const head=["orderId","date","status","customerName","customerEmail","customerPhone","items","itemsTotal","shipping","discount","total","cogs","profit","trackingNumber","carrier","shippedAt","shipName","shipLine1","shipLine2","shipCity","shipState","shipZip","shipCountry","paypalOrderId","paypalTransactionId"]; const rows=[head]; for(const o of allOrdersData){ const c=customerOf(o),a=addressOf(o)||{},f=financials(o); const items=orderItems(o).map(it=>`[#${it.id??""}] ${it.brand||""} ${it.name||it.title||""} x${itemQty(it)}`).join(" | "); rows.push([orderIdOf(o),orderDate(o),statusOf(o),c.name,c.email,c.phone,items,f.itemsTotal.toFixed(2),f.shipping.toFixed(2),f.discount.toFixed(2),f.total.toFixed(2),f.cogs.toFixed(2),f.profit.toFixed(2),o.trackingNumber||o.tracking||"",o.carrier||o.shippingCarrier||"",o.shippedAt||"",a.name||"",a.line1||"",a.line2||"",a.city||"",a.state||"",a.zip||"",a.country||"",o.paypalOrderId||"",o.paypalTransactionId||""]); } downloadCsv(`RangOutlet_Orders_${new Date().toISOString().slice(0,10)}.csv`,rows); }
+async function loadSubscribers(){ try{ const url=COOKIE_MODE?"/admin/api/newsletter":API_BASE+"/newsletter"; const r=await apiFetch(url); const d=await r.json().catch(()=>({})); subscribersData=d.subscribers||[]; const count=d.count??subscribersData.length; $("statSubs").textContent=count; $("subsBody").innerHTML=subscribersData.map((s,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(s.email||s)}</td><td>${escapeHtml(s.source||"")}</td><td>${escapeHtml(s.subscribedAt||s.date||"")}</td></tr>`).join("")||`<tr><td colspan="4">No subscribers yet.</td></tr>`; }catch(e){ if(e.message!=="Unauthorized") $("subsBody").innerHTML=`<tr><td colspan="4">Failed to load subscribers (upstream orders service may not be configured)</td></tr>`; } }
+function exportSubsCsv(){ downloadCsv("rangoutlet_subscribers.csv",[["email","source","subscribedAt"],...subscribersData.map(s=>[s.email||s,s.source||"",s.subscribedAt||s.date||""])]); }
+/* Video studio */
+function selectedVideoStyle(){return $("videoStyleSelect")?.value||"classic"}
+function formatPortionSize(p){ const size=p.size||"",type=p.type||""; if(size&&type&&!String(type).toLowerCase().includes(String(size).toLowerCase())) return `${size} · ${type}`; return size||type||"100% Authentic Piece"; }
+function ease(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
+function loadImage(url){ return new Promise((resolve,reject)=>{ const img=new Image(); img.crossOrigin="anonymous"; img.onload=()=>resolve(img); img.onerror=()=>reject?reject(new Error("image")):resolve(null); img.src=url; }); }
+async function loadProductImage(p,strict){ const raw=p.image||""; const url=raw.startsWith("http")?`https://images.weserv.nl/?url=${encodeURIComponent(raw.replace(/^https?:\/\//,""))}`:raw; if(!url) { if(strict) throw new Error("No image"); return null; } try{ return await loadImage(url); }catch{ if(strict) throw new Error("Image load failed"); return null; } }
+function createSaxophoneAudioDestination(ctx,duration=5){ const dest=ctx.createMediaStreamDestination(); const master=ctx.createGain(); const filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=1100; filter.Q.value=2.2; filter.connect(master); master.connect(dest); master.gain.setValueAtTime(0.001,ctx.currentTime); master.gain.exponentialRampToValueAtTime(0.28,ctx.currentTime+0.3); master.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration-0.1); const notes=[{t:0,f:293.66,d:1.0},{t:0.8,f:349.23,d:1.0},{t:1.6,f:440.00,d:1.0},{t:2.5,f:523.25,d:1.1},{t:3.5,f:659.25,d:1.5}]; for(const n of notes){ const o=ctx.createOscillator(); o.type="sawtooth"; const t=ctx.currentTime+n.t; o.frequency.setValueAtTime(n.f*0.95,t); o.frequency.exponentialRampToValueAtTime(n.f,t+0.12); const vib=ctx.createOscillator(); vib.frequency.value=5.5; const vg=ctx.createGain(); vg.gain.value=5; vib.connect(vg); vg.connect(o.frequency); const g=ctx.createGain(); g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.22,t+0.08); g.gain.exponentialRampToValueAtTime(0.001,t+n.d); o.connect(g); g.connect(filter); o.start(t); vib.start(t+0.18); o.stop(t+n.d); vib.stop(t+n.d);} return dest; }
+function createFluteAudioDestination(ctx,duration=5){ const dest=ctx.createMediaStreamDestination(); const master=ctx.createGain(); const filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=2400; filter.connect(master); master.connect(dest); master.gain.setValueAtTime(0.001,ctx.currentTime); master.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+0.4); master.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration-0.1); const freqs=[659.25,783.99,880.00,987.77,1174.66],times=[0,0.8,1.6,2.5,3.5],durs=[1.0,1.0,1.0,1.1,1.5]; freqs.forEach((f,i)=>{ const t=ctx.currentTime+times[i]; const o=ctx.createOscillator(); o.type="triangle"; o.frequency.value=f; const vib=ctx.createOscillator(); vib.frequency.value=5; const vg=ctx.createGain(); vg.gain.value=6; vib.connect(vg); vg.connect(o.frequency); const g=ctx.createGain(); g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.18,t+0.15); g.gain.exponentialRampToValueAtTime(0.001,t+durs[i]); o.connect(g); g.connect(filter); o.start(t); vib.start(t); o.stop(t+durs[i]); vib.stop(t+durs[i]); }); return dest; }
+function createLuxuryAudioDestination(ctx,duration=5){ const dest=ctx.createMediaStreamDestination(); const master=ctx.createGain(); master.connect(dest); master.gain.setValueAtTime(0.001,ctx.currentTime); master.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+0.8); master.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration-0.2); [261.63,329.63,392.00,493.88,587.33].forEach((f,idx)=>{ const o=ctx.createOscillator(); o.type="sine"; o.frequency.value=f; o.detune.value=idx%2===0?5:-5; const g=ctx.createGain(); g.gain.value=0.06; o.connect(g); g.connect(master); o.start(ctx.currentTime+idx*0.12); o.stop(ctx.currentTime+duration); }); return dest; }
+function createAudioDestination(ctx,duration=5){ let choice=$("audioInstrumentSelect")?.value||"sax"; if(choice==="random") choice=["sax","flute","chimes"][Math.floor(Math.random()*3)]; if(choice==="flute") return createFluteAudioDestination(ctx,duration); if(choice==="chimes") return createLuxuryAudioDestination(ctx,duration); return createSaxophoneAudioDestination(ctx,duration); }
+function drawClassic(ctx,p,img,progress){ ctx.fillStyle="#f7f5f1"; ctx.fillRect(0,0,720,720); ctx.strokeStyle="rgba(184,147,90,0.25)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(360,340,210+Math.sin(progress*Math.PI*2)*4,0,Math.PI*2); ctx.stroke(); const scale=1+Math.sin(progress*Math.PI*2)*0.02, ty=Math.sin(progress*Math.PI*2)*8; ctx.save(); ctx.translate(360,340+ty); ctx.scale(scale,scale); ctx.shadowColor="rgba(0,0,0,0.15)"; ctx.shadowBlur=30; ctx.shadowOffsetY=15; if(img){ const w=310,h=(img.height/img.width)*310; ctx.drawImage(img,-w/2,-h/2,w,h);} ctx.restore(); ctx.textAlign="center"; ctx.fillStyle="#8e8e93"; ctx.font="600 22px Inter, sans-serif"; ctx.fillText(String(p.brand||"").toUpperCase(),360,68); ctx.fillStyle="#1d1d1f"; const fs=p.name.length>28?20:p.name.length>20?24:28; ctx.font=`800 ${fs}px Inter, sans-serif`; ctx.fillText(p.name,360,108); ctx.fillStyle="#b8935a"; ctx.font="700 18px Inter, sans-serif"; ctx.fillText(formatPortionSize(p),360,152); ctx.font="600 15px Inter, sans-serif"; ctx.fillText(`100% AUTHENTIC • ${BRAND.toUpperCase()}`,360,685); }
+function drawCinematic(ctx,p,img,progress){ const grad=ctx.createRadialGradient(360+Math.sin(progress*Math.PI)*90,340,20,360,340,560); grad.addColorStop(0,"#76502b"); grad.addColorStop(0.55,"#30231c"); grad.addColorStop(1,"#100f13"); ctx.fillStyle=grad; ctx.fillRect(0,0,720,720); for(let i=0;i<28;i++){ const x=(i*137.5)%720; let y=((i*83.7-progress*(75+i))%720+720)%720; ctx.globalAlpha=0.15+0.2*(1+Math.sin(i+progress*6))/2; ctx.fillStyle="#e9c58c"; ctx.beginPath(); ctx.arc(x,y,1+i%3,0,Math.PI*2); ctx.fill(); } ctx.globalAlpha=1; ctx.fillStyle="#211c1a"; ctx.fillRect(155,558,410,34); if(img){ const s=0.94+0.06*ease(progress); const fit=Math.min(330/img.naturalWidth||330/img.width,345/img.naturalHeight||345/img.height)*s; const w=(img.naturalWidth||img.width)*fit,h=(img.naturalHeight||img.height)*fit; ctx.save(); ctx.globalAlpha=ease(progress/0.18); ctx.shadowColor="rgba(0,0,0,0.5)"; ctx.shadowBlur=28; ctx.drawImage(img,360-w/2,390-h/2+(1-ease(progress/0.35))*18,w,h); ctx.restore(); } ctx.textAlign="center"; ctx.fillStyle="#f3dfb8"; ctx.globalAlpha=ease(progress/0.18); ctx.font="600 20px Inter, sans-serif"; ctx.fillText(String(p.brand||"").toUpperCase(),360,66,650); ctx.globalAlpha=ease((progress-0.1)/0.2); ctx.font="700 25px Inter, sans-serif"; ctx.fillText(p.name,360,110,650); ctx.globalAlpha=ease((progress-0.1)/0.2); ctx.font="500 18px Inter, sans-serif"; ctx.fillText(formatPortionSize(p),360,150,650); ctx.globalAlpha=ease((progress-0.48)/0.18); ctx.font="600 18px Inter, sans-serif"; ctx.fillText("EXPLORE THE COLLECTION",360,635,650); ctx.font="500 15px Inter, sans-serif"; ctx.fillText(BRAND,360,685,650); ctx.globalAlpha=1; }
+function pickMime(){ const opts=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]; return opts.find(m=>window.MediaRecorder?.isTypeSupported?.(m))||"video/webm"; }
+async function renderVideoBlob(p,style,strict){
+  const canvas=$("videoCanvas"), ctx=canvas.getContext("2d");
+  const img=await loadProductImage(p,strict);
+  const audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const audioDest=createAudioDestination(audioCtx,5);
+  const stream=canvas.captureStream(60); const tracks=[...stream.getVideoTracks(),...(audioDest.stream.getAudioTracks?audioDest.stream.getAudioTracks():[])];
+  const combined=new MediaStream(tracks);
+  const rec=new MediaRecorder(combined,{mimeType:pickMime()}); const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const done=new Promise(res=>rec.onstop=res);
+  const started=performance.now(); let raf;
+  const draw=()=>{ const now=performance.now(); if(style==="cinematic") drawCinematic(ctx,p,img,Math.min(1,(now-started)/5000)); else drawClassic(ctx,p,img,((now-started)/1000*60)/(60*5)); if(now-started<5000) raf=requestAnimationFrame(draw); };
+  draw(); rec.start(200);
+  await new Promise(r=>setTimeout(r,5000)); cancelAnimationFrame(raf); rec.stop(); await done; try{await audioCtx.close()}catch{}
+  const blob=new Blob(chunks,{type:"video/webm"}); if(!blob.size) throw new Error("Empty video"); return blob;
+}
+const renderSingleVideoBlob=(p,style)=>renderVideoBlob(p,style,true);
+async function generateProductVideo(){
+  const btn=$("genVideoBtn"); btn.disabled=true; const status=$("videoStatus");
+  try{ if(!catalog.length) await loadCatalog(); const sel=$("productSelect").value; const p=sel?catalog.find(x=>String(x.id)===String(sel)):catalog[Math.floor(Math.random()*catalog.length)]; if(!p) throw new Error("No product");
+    status.textContent="Rendering… keep tab active";
+    const blob=await renderVideoBlob(p,selectedVideoStyle(),false);
+    const r=await fetch(`${MEDIA_API}/api/video?id=${encodeURIComponent(p.id)}`,{method:"POST",headers:authHeaders({"Content-Type":"video/webm","X-Video-Price-Free":"true"}),body:blob});
+    if(!r.ok) throw new Error("Upload failed ("+r.status+")");
+    status.textContent="✅ Video attached to product page"; setTimeout(()=>window.open("/#"+encodeURIComponent(p.id),"_blank"),800);
+  }catch(e){ $("videoStatus").textContent="❌ "+e.message; } finally{ btn.disabled=false; }
+}
+async function checkQueueStatus(){ try{ const r=await apiFetch(`${MEDIA_API}/api/shorts-queue`); const d=await r.json(); $("queueBadge").textContent=`Queue: ${d.queueCount??d.queue?.length??0} Videos Ready`; return d; }catch{ $("queueBadge").textContent="Queue: Error loading"; } }
+async function clearShortsQueue(){ if(!confirm("Clear shorts queue?")) return; try{ const r=await apiFetch(`${MEDIA_API}/api/shorts-queue`,{method:"DELETE"}); const d=await r.json(); alert(`Cleared ${d.deletedCount??0} clips`); checkQueueStatus(); }catch(e){alert(e.message)} }
+async function testPublishOneShort(){ if(!confirm("Upload next short to YouTube?")) return; const btn=$("publishNextBtn"); btn.disabled=true; try{ const r=await apiFetch(`${MEDIA_API}/api/publish-next-short`,{method:"POST"}); const d=await r.json().catch(()=>({})); if(r.ok&&d.ok) alert(`✅ Uploaded to YouTube (${d.privacyStatus}): "${d.title}"\n${d.youtubeUrl}`); else alert("❌ Failed: "+(d.error||r.status)); checkQueueStatus(); }catch(e){alert("❌ Failed: "+e.message)} finally{btn.disabled=false} }
+async function batchRenderShorts(daysCount,clipCount=null){
+  if(clipCount===null&&(daysCount<1||daysCount>30)){ alert("Days must be 1..30"); return; }
+  const totalVideos=clipCount===1?1:daysCount*3; const b1=$("batch30Btn"),b2=$("batch1Btn"); b1.disabled=true; b2.disabled=true;
+  let queued=0,failed=0,lastError="";
+  try{ if(!catalog.length) await loadCatalog(); const shuffled=[...catalog].sort(()=>Math.random()-0.5);
+    for(let i=0;i<totalVideos;i++){ const p=shuffled[i%shuffled.length]; $("batchStatus").textContent=`Rendering ${i+1}/${totalVideos}: ${p.name} — keep tab active`; try{ const blob=await renderSingleVideoBlob(p,selectedVideoStyle()); const q=new URLSearchParams({id:p.id,title:p.name,brand:p.brand,slug:p.slug||p.id,size:p.size||"",type:p.type||"",gender:p.category||""}); const r=await fetch(`${MEDIA_API}/api/enqueue-short?${q}`,{method:"POST",headers:authHeaders({"Content-Type":"video/webm","X-Video-Price-Free":"true"}),body:blob}); if(!r.ok) throw new Error("enqueue "+r.status); queued++; checkQueueStatus(); }catch(e){ failed++; lastError=e.message; } }
+    $("batchStatus").textContent=`${failed?"⚠️":"✅"} Queued ${queued}/${totalVideos} clips (${clipCount===1?1:daysCount} days at 3/day). Failed: ${failed}. ${lastError?"Last error: "+lastError:""}`;
+  } finally{ b1.disabled=false; b2.disabled=false; }
+}
+/* Outreach */
+async function prospectCreators(){
+  const btn=$("prospectBtn"); btn.disabled=true; $("prospectStatus").textContent="Searching…";
+  try{ const url=COOKIE_MODE?"/admin/api/prospect-creators":API_BASE+"/prospect-creators"; const r=await fetch(url,{headers:authHeaders()}); const d=await r.json().catch(()=>({})); const creators=d.creators||d.data||(Array.isArray(d)?d:[]); if(!r.ok) throw new Error(d.error||r.status);
+    $("prospectStatus").textContent=`✅ Found ${creators.length} qualified fashion creators ready for $25 voucher outreach!`;
+    $("prospectBody").innerHTML=creators.map(c=>{ const cleanHandle=String(c.handle||c.title||"").replace(/^@/,""); const voucherCode="CREATOR25-"+cleanHandle.toUpperCase().slice(0,8); const pitch=`Hey ${c.title||cleanHandle}! Love your fashion content 🪵 We're launching a creator seeding program at @${BRAND} and want to give you a $25 store voucher (Code: ${voucherCode}) to pick ANY authentic piece on our site for your next unboxing video! Claim here: ${SITE_URL}/#creator`; return `<tr><td>${escapeHtml(c.title||c.handle||"")}<br><span class="muted">@${escapeHtml(cleanHandle)}</span></td><td style="color:#b8935a">${Number(c.subscribers||0).toLocaleString()} subs</td><td>${c.sampleVideoUrl?`<a href="${escapeHtml(c.sampleVideoUrl)}" target="_blank" rel="noopener">"${escapeHtml(String(c.sampleVideoTitle||"").slice(0,45))}..." ↗</a>`:escapeHtml(String(c.sampleVideoTitle||"").slice(0,45))}</td><td><button onclick='copyPitch(${JSON.stringify(pitch)},${JSON.stringify(c.channelUrl||"")})'>📋 Copy Pitch &amp; Open Channel</button></td></tr>`}).join("")||`<tr><td colspan="4">No creators found.</td></tr>`;
+  }catch(e){ $("prospectStatus").textContent="❌ Error fetching creators: "+e.message; $("prospectBody").innerHTML=`<tr><td colspan="4">Failed to connect to YouTube API.</td></tr>`; } finally{ btn.disabled=false; }
+}
+async function copyPitch(msg,url){ try{ await navigator.clipboard.writeText(msg); alert("Pitch copied!"); if(url) window.open(url,"_blank"); }catch{ prompt("Copy pitch manually:",msg); if(url) window.open(url,"_blank"); } }
+/* Tabs / boot */
+function showTab(name){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name)); for(const n of ["orders","subs","video","outreach"]) $("tabContent"+n[0].toUpperCase()+n.slice(1)).hidden=n!==name; }
+function showLogin(msg){ $("dashboard").style.display="none"; $("loginOverlay").style.display="grid"; if(msg) $("loginError").textContent=msg; }
+async function bootDashboard(){ $("loginOverlay").style.display="none"; $("dashboard").style.display="block"; showTab("orders"); loadCatalogForVideo(); await Promise.all([loadOrders(),loadSubscribers()]); checkQueueStatus(); }
+function handleLogin(e){ e.preventDefault(); const pass=$("loginPassword").value; if(!pass) return; if(window.__MEDIA_ADMIN_SESSION){ bootDashboard(); return; } sessionStorage.setItem("rangoutlet_admin_pass",pass); bootDashboard(); }
+async function logout(){ if(window.__MEDIA_ADMIN_SESSION){ try{await fetch("/admin/logout",{method:"POST"})}catch{} window.location.replace("/admin.html"); return; } sessionStorage.removeItem("rangoutlet_admin_pass"); $("loginPassword").value=""; showLogin(""); }
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showTab(t.dataset.tab)));
+$("loginForm").addEventListener("submit",handleLogin);
+$("orderSearch").addEventListener("input",()=>renderTable(allOrdersData));
+$("refreshOrdersBtn").addEventListener("click",loadOrders);
+$("refreshSubsBtn").addEventListener("click",loadSubscribers);
+$("exportOrdersBtn").addEventListener("click",exportOrdersCsv);
+$("exportSubsBtn").addEventListener("click",exportSubsCsv);
+$("exportSubsBtn2").addEventListener("click",exportSubsCsv);
+$("logoutBtn").addEventListener("click",logout);
+$("genVideoBtn").addEventListener("click",generateProductVideo);
+$("batch30Btn").addEventListener("click",()=>batchRenderShorts(30));
+$("batch1Btn").addEventListener("click",()=>batchRenderShorts(1,1));
+$("publishNextBtn").addEventListener("click",testPublishOneShort);
+$("refreshQueueBtn").addEventListener("click",checkQueueStatus);
+$("clearQueueBtn").addEventListener("click",clearShortsQueue);
+$("prospectBtn").addEventListener("click",prospectCreators);
+window.saveTracking=saveTracking; window.setStatus=setStatus; window.editDetails=editDetails; window.deleteOrder=deleteOrder; window.copyPitch=copyPitch; window.showTab=showTab;
+if(window.__MEDIA_ADMIN_SESSION){ sessionStorage.removeItem("rangoutlet_admin_pass"); bootDashboard(); }
+else if(getAdminPass()) bootDashboard(); else showLogin("");
+</script></body></html>

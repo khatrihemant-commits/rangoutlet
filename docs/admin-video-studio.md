@@ -1,0 +1,26 @@
+# RangOutlet Admin Video Studio
+
+## Setup
+- Deploy via `bash build.sh` then Wrangler (worker name `rangoutlet`, `main: _worker.js`, `assets.directory: public`, `assets.run_worker_first: true` — never drop `run_worker_first`).
+- `build.sh` copies `admin.html` only to `public/_private/admin.html`. It is never copied to the public root; the Worker returns 404 for `/_private/*`.
+- Replace the placeholder `VIDEOS` KV id in `wrangler.jsonc` with a newly created namespace id (secrets/KV are operator-provisioned, not committed).
+- Set secrets (operator only, never in chat or source): `npx wrangler secret put ADMIN_PASSWORD --config wrangler.jsonc` and optionally `ORDERS_ADMIN_PASSWORD` (falls back to `ADMIN_PASSWORD` server-side).
+- Keep the `VIDEOS` KV binding. Add an edge/WAF rate limit on `/admin/login` (the Worker also throttles 5 attempts / 15 min per IP in-memory).
+
+## Upstream contract (orders / newsletter / prospectors)
+No upstream orders/newsletter/prospect service exists in this repo: orders are stored by the Node server (`server/store.js`, SQLite `orders.sqlite`) and there is no newsletter store. The Worker bridge therefore implements the fixed contract against `ORDERS_API_BASE` (default `https://orders-api.khatrihemant.workers.dev`, set as a Worker var):
+- `GET|POST|DELETE {ORDERS_API_BASE}/api/orders` (`POST` = full updated order JSON, `DELETE ?id=`)
+- `GET {ORDERS_API_BASE}/api/newsletter` → `{subscribers:[{email,source,subscribedAt}], count}`
+- `GET {ORDERS_API_BASE}/api/prospect-creators` → `{creators:[{handle,title,subscribers,channelUrl,sampleVideoTitle,sampleVideoUrl}]}`
+The upstream must require `X-Admin-Password`. Until such a service is deployed, Orders/Newsletter/Outreach panels show a load failure; the Video Studio and Shorts queue are fully local (KV) and unaffected.
+
+Products: the source of truth is `assets/catalog.json` (632 products: `{id,title,vendor,type,variants,photos}`). `build.sh` generates `public/products.json` (normalized `{id,slug,name,brand,type,size,price,image}`) for the admin picker; the admin also falls back to `/assets/catalog.json`. Product pages are the hash-routed modal in `assets/site.js` (`#detail-body .gallery`), linked as `/#<productId>`.
+
+## Owner workflow
+Open `/admin.html`, enter the password, choose Video Studio, keep the tab active while rendering (canvas + WebAudio require an active tab), then check the product page — it shows an image-first click-to-play tile below the packshot when a price-free video exists.
+
+## Access boundaries
+Anonymous visitors see the login form only; the full page lives under `_private` and is injected with `window.__MEDIA_ADMIN_SESSION=true;` only after a signed-cookie session (`__Host-rangoutlet_admin`, HMAC-SHA256, 4 h). Header + `X-Admin-Password` is the trusted-tooling path. POST/DELETE require a same-origin `Origin`. Reads bridge via fixed `/admin/api/*` routes; no upstream credentials ever reach the browser (they are not stored in localStorage; cookie mode stores no password at all).
+
+## Verification and known limits
+Run `npm test`. No automated OCR inspects video contents — price-free compliance is by renderer construction + the `X-Video-Price-Free: true` attestation. Legacy clips without `priceFree` metadata stay hidden until reviewed/regenerated.
