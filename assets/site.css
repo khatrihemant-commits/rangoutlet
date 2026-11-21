@@ -117,19 +117,25 @@ header {
   font-weight: 400;
 }
 .brand .brand-rang {
-  font-weight: 600;
-  color: #742d40;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #5F1317;
 }
+.brand .brand-rang + span { color: #060909; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .brand .brand-rang {
-    background: linear-gradient(100deg, #742d40 5%, #952e0c 30%, #855823 54%, #375d56 76%, #60364f 96%);
+    background-color: #5F1317;
+    background-image: url("buta-inlay.svg"), linear-gradient(110deg, #5F1317 4%, #A3561C 55%, #5F1317 96%);
+    background-size: .66em .495em, 100% 100%;
+    background-position: .04em .08em, center;
+    background-repeat: repeat, no-repeat;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 }
 @media (forced-colors: active), print {
-  .brand .brand-rang { background: none; color: inherit; }
+  .brand .brand-rang, .brand .brand-rang + span { background: none; color: inherit; }
 }
 .head nav {
   height: 100%;
