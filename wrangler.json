@@ -27,18 +27,8 @@
     },
     {
       "binding": "VIDEOS",
-      "id": "00000000000000000000000000000000",
-      "preview_id": "00000000000000000000000000000000"
-    }
-  ],
-  "routes": [
-    {
-      "pattern": "rangoutlet.com",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.rangoutlet.com",
-      "custom_domain": true
+      "id": "ea2d427c839e4f8285c794aa9dbf3ece",
+      "preview_id": "ea2d427c839e4f8285c794aa9dbf3ece"
     }
   ],
   "triggers": {

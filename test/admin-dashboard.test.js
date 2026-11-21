@@ -33,3 +33,10 @@ test("product gallery tile is image-first and price-free gated", ()=>{
   const g=fs.readFileSync(path.join(__dirname,"../assets/product-gallery.js"),"utf8");
   assert.ok(g.includes("initProductVideo")); assert.ok(g.includes("policy=price-free-v1")); assert.ok(g.includes("productVideoSlot")); assert.ok(g.includes("productVideoPlayer"));
 });
+
+test("admin.html inline script parses as valid JavaScript (login regression)", () => {
+  const vm = require("node:vm");
+  const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim());
+  assert.ok(scripts.length >= 1, "expected at least one inline script");
+  for (const code of scripts) assert.doesNotThrow(() => new vm.Script(code), "inline admin script must parse — a syntax error disables the entire dashboard including login");
+});

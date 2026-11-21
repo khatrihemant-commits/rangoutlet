@@ -124,21 +124,21 @@ function getItemCost(it){
   const p=catalog.find(x=>String(x.id)===String(it.id));
   if(p&&p.cost!=null) return Number(p.cost);
   if(p&&p.price) return Number(p.price)*0.70;
-  const price=Number(it.unitPrice??it.price??(it.cents?it.cents/100:0)||0);
+  const price=Number((it.unitPrice??it.price??(it.cents?it.cents/100:0))||0);
   return price*0.70;
 }
-function itemQty(it){return Number(it.quantity??it.qty??1)||1}
-function itemPrice(it){return Number(it.unitPrice??it.price??(it.cents?it.cents/100:0)||0)}
+function itemQty(it){return (Number(it.quantity??it.qty??1)||1)}
+function itemPrice(it){return Number((it.unitPrice??it.price??(it.cents?it.cents/100:0))||0)}
 function orderItems(o){return o.items||o.lineItems||[]}
-function orderTotal(o){return Number(o.total??(o.totalCents?o.totalCents/100:0)||0)}
-function orderShipping(o){return Number(o.shipping??o.shippingAmount??(o.shippingCents?o.shippingCents/100:0)||0)}
+function orderTotal(o){return Number((o.total??(o.totalCents?o.totalCents/100:0))||0)}
+function orderShipping(o){return Number((o.shipping??o.shippingAmount??(o.shippingCents?o.shippingCents/100:0))||0)}
 function orderDiscount(o){return Number(o.discount??0)}
 function orderDate(o){return o.orderDate||o.date||o.created||o.createdAt||""}
 function orderIdOf(o){return o.orderId||o.id||""}
 function customerOf(o){ const c=o.customer||{}; return {name:o.customerName||c.name||c.fullName||"",email:o.customerEmail||o.email||c.email||"",phone:o.customerPhone||c.phone||""}; }
 function addressOf(o){ const a=o.shippingAddress||o.shipping_address||o.address||o.customer?.address; if(!a) return null; if(typeof a==="string") return {line1:a}; return {name:a.name||"",line1:a.line1||a.address_line_1||a.address||"",line2:a.line2||a.address_line_2||a.apartment||"",city:a.city||a.admin_area_2||"",state:a.state||a.admin_area_1||"",zip:a.postal_code||a.zip||"",country:a.country||a.country_code||""}; }
 function statusOf(o){return String(o.status||"pending").toLowerCase()}
-function financials(o){ const items=orderItems(o); const itemsTotal=items.reduce((s,it)=>s+Number(it.lineTotal??(itemPrice(it)*itemQty(it))||0),0); const cogs=items.reduce((s,it)=>s+getItemCost(it)*itemQty(it),0); const discount=orderDiscount(o); return {itemsTotal,cogs,discount,shipping:orderShipping(o),total:orderTotal(o),profit:itemsTotal-cogs-discount}; }
+function financials(o){ const items=orderItems(o); const itemsTotal=items.reduce((s,it)=>s+Number((it.lineTotal??(itemPrice(it)*itemQty(it)))||0),0); const cogs=items.reduce((s,it)=>s+getItemCost(it)*itemQty(it),0); const discount=orderDiscount(o); return {itemsTotal,cogs,discount,shipping:orderShipping(o),total:orderTotal(o),profit:itemsTotal-cogs-discount}; }
 function trackUrl(num,carrier){ const n=encodeURIComponent(num||""); switch(String(carrier||"").toLowerCase()){case "usps":return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${n}`;case "ups":return `https://www.ups.com/track?tracknum=${n}`;case "fedex":return `https://www.fedex.com/fedextrack/?trknbr=${n}`;case "dhl":return `https://www.dhl.com/en/express/tracking.html?AWB=${n}`;default:return `https://www.google.com/search?q=${n}+tracking`} }
 async function apiFetch(url,opts={}){ const r=await fetch(url,{...opts,headers:authHeaders(opts.headers||{})}); if(r.status===401){ showLogin("Unauthorized — incorrect password"); throw new Error("Unauthorized"); } return r; }
 async function loadOrders(){
