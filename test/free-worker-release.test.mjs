@@ -23,3 +23,11 @@ test('production build rejects missing and stale stage receipts, accepts this ex
     else{assert.equal(result.status,1);assert.match(result.stderr,/Production publish blocked/);}
   }
 });
+
+test('standalone Worker build validates the pinned seed without publishing or requiring a receipt',()=>{
+  const env={...process.env};delete env.RANG_STAGED_SEED;
+  const result=spawnSync('npm',['run','build:worker','--','--check-only'],{
+    cwd:new URL('../',import.meta.url),env,encoding:'utf8',timeout:30000
+  });
+  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
+});

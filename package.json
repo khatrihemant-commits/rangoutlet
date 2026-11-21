@@ -10,6 +10,7 @@
     "admin": "node tools/admin-dev.js",
     "preview:isolated": "node tools/preview.js --isolated-preview",
     "test:preview": "node --test test/review-config.test.js test/isolated-preview.test.js",
+    "build:worker": "node worker/free/build.mjs --hosted",
     "build:orders-api": "node worker/orders-api/build.mjs"
   },
   "dependencies": {
