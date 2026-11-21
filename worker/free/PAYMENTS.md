@@ -1,0 +1,29 @@
+# Clothing checkout through the existing `orders-api` service
+
+**Not deployed.** The browser uses the same RangOutlet `/api/shop`, `/api/checkout`, `/api/order` and signed provider callback paths as before. The storefront forwards only those exact operations over the `ORDERS_API` service binding, targeting the **named** `RangOutletOrders` entrypoint. There is no public backend fallback, no store selector and no need for provider secrets on the storefront. The named handler verifies provider events and server-side catalogue prices, and only uses `RANG_…` bindings. The original perfume default export and scheduled handler are not part of this repository. **Never deploy the sandbox default export over them.** No changes to DNS, routing KV, perfume callbacks or cron are required.
+
+## Owner prerequisites for the existing production service
+
+- Rotate exposed credentials at their issuers, remove the embedded Stripe fallback and store replacements as Secrets. Secure perfume order/admin operations, remove customer seeds, make unknown routes return 404, verify payment notifications and reconcile against provider records. A named entrypoint isolates clothing traffic; it does not repair the old public handler. Do not import pasted source, customer data, or credentials into this repo.
+- Before any production change export the complete current Worker and bindings/config privately, record the active version, routes and schedules, and prepare rollback. Confirm a supported modules runtime (`WorkerEntrypoint`) and bundle/free-tier limits. Verify existing perfume integrations in isolation before promotion.
+
+## Prepare and test (no real money)
+
+1. From this revision run `npm ci && npm test && npm run build:orders-api`. The output `.cache/shared-orders/rangoutlet-orders.mjs` is a **companion module** containing the clothing handler and a server-side catalogue snapshot. Rebuild it when prices or the catalogue change.
+2. Use the separate, free **test target only**, `orders-api-rangoutlet-test`. `worker/orders-api/wrangler.test.jsonc` is its starter config: no public routes, no scheduled triggers, default fetch returns 404. Add the bindings below to a private copy of its config (keep `main` resolving to `sandbox-main.mjs`). Deploy that test service only. A service binding targets a deployed service, **not** a zero-traffic version preview URL of `orders-api`.
+3. Bind a dedicated free test D1 as `RANG_ORDERS`; apply `worker/free/orders.sql` and add one verified active `(product_id, variant_index, sku)` to `sellable_variants`. No approved variants means no sales. Do not bind perfume `ORDERS_KV`; KV is not a transactional payment ledger. This list does not manage stock. Stop rather than upgrade if free quotas are insufficient. Keep real customers out of test data.
+4. On the **backend** set vars `RANG_CHECKOUT_MODE=test`, `RANG_PAYPAL_MODE=sandbox`, `RANG_SHIPPING_CENTS` (integer cents), `RANG_STATE_TAX_BPS` (state-to-basis-points JSON string). Set Secrets `RANG_STRIPE_SECRET_KEY` (test), `RANG_STRIPE_WEBHOOK_SECRET`, `RANG_PAYPAL_CLIENT_ID`, `RANG_PAYPAL_CLIENT_SECRET`, `RANG_PAYPAL_WEBHOOK_ID`. Use separate RangOutlet endpoints/apps. Do not paste credentials into chat, code or shell history.
+5. On the **storefront**, build with `RANGOUTLET_ORDERS_MODE=test ROUTES_NAMESPACE_ID=<existing-id> node worker/free/build.mjs` (substitute the existing ID). Inspect `.cache/free-worker/wrangler.json`: `ROUTING_MODE=review`, service `orders-api-rangoutlet-test`, entrypoint `RangOutletOrders`. Compare seed with the existing routing seed; do not reseed. Configure `REVIEW_PASSWORD` on the candidate, and use `wrangler versions upload --preview-alias checkout-test -c .cache/free-worker/wrangler.json` **without promoting**. This is `rangoutlet`, not `rangoutlet-store`.
+6. At `https://checkout-test-rangoutlet.khatrihemant.workers.dev` register `/api/webhooks/stripe` for `checkout.session.completed` and `/api/webhooks/paypal` for `CHECKOUT.ORDER.APPROVED` and `PAYMENT.CAPTURE.COMPLETED`. Only signature-checked callbacks bypass the storefront preview login. Verify `/api/shop` after login shows both providers, mode test. Run a fictional order per provider, cancellation, duplicate callback, tab closed, wrong total and unapproved variant. Verify exactly one matching test order, no perfume order/email changes, and no real charges. Test backup/restore and receipt reconciliation.
+
+## Live integration (separate approval)
+
+On a private copy of the **complete existing production `orders-api` module project**, add the generated companion module as a sibling and add only this named export to its main module:
+
+```js
+export { RangOutletOrders } from './rangoutlet-orders.mjs';
+```
+
+Leave the perfume default/scheduled exports in place. Add only `RANG_…` bindings for clothing: separate live D1, live PayPal app and Stripe credentials, `RANG_CHECKOUT_MODE=live`, `RANG_PAYPAL_MODE=live`, approved tax/shipping and sellable variants. Upload without traffic first, review the complete bindings/config diff and confirm existing handlers, routes and cron survived. Promote the backend **before** the storefront. Only then build `rangoutlet` with `RANGOUTLET_ORDERS_MODE=live`, existing routing KV and `ROUTING_MODE=production` for the release config; verify its service binding targets `orders-api` / `RangOutletOrders`. Configure provider callbacks on `https://rangoutlet.com`, same paths as preview. Recheck both clothing homepages, historical perfume redirects, inventory, tax, shipping and fulfillment before enabling buyers. Provider fees apply to live charges.
+
+Rollback new checkout at the storefront first (routing-only version); preserve ledgers, acknowledge/reconcile in-flight provider events, never restore an old order DB to undo a code release. The binding is omitted unless explicitly built in. No hosted result or live activation is implied by local tests.

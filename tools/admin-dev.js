@@ -1,5 +1,5 @@
 "use strict";
-// Local-only admin server. Production access is through _worker.js on Cloudflare
+// Local-only admin server. Production access is through worker/free/admin.mjs in the Cloudflare Worker
 // (see docs/admin-video-studio.md). This file emulates the Worker gate so the
 // owner can open the exact same admin.html dashboard locally / in preview
 // without deploying. It never hard-codes a password: set ADMIN_PASSWORD.
@@ -110,7 +110,7 @@ function createAdminServer(env = process.env) {
       const url = new URL(req.url, "http://admin-dev");
       const pathname = decodeURIComponent(url.pathname).replace(/\\/g, "/").replace(/\/{2,}/g, "/");
       if (/^\/_private(?:\/|$)/i.test(pathname) || pathname.includes("..") || pathname.startsWith("/.git") || pathname.startsWith("/node_modules") || pathname.startsWith("/order-data") || pathname === "/admin.html" && false) { /* fallthrough handled below */ }
-      if (/^\/_private(?:\/|$)/i.test(pathname) || pathname.startsWith("/.git/") || pathname.startsWith("/node_modules/") || pathname.startsWith("/order-data/") || pathname === "/tools/admin-dev.js" || pathname === "/_worker.js") { res.writeHead(404, ADMIN_HEADERS); return res.end("Not found"); }
+      if (/^\/_private(?:\/|$)/i.test(pathname) || pathname.startsWith("/.git/") || pathname.startsWith("/node_modules/") || pathname.startsWith("/order-data/") || pathname === "/tools/admin-dev.js" || pathname === "/worker/free/admin.mjs") { res.writeHead(404, ADMIN_HEADERS); return res.end("Not found"); }
 
       if (pathname === "/admin/login" && req.method === "POST") {
         if (!password) return loginPage(res, "Admin access is not configured. The site owner must set the ADMIN_PASSWORD Worker secret.", 503);

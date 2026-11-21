@@ -37,7 +37,7 @@ function api(env) {
         });
       if (req.method !== "POST") return send(405, { error: "Use POST." });
       if (pathname === "/api/webhooks/stripe") {
-        gateway.webhook(await body(req), req.headers["stripe-signature"]);
+        await gateway.webhook(await body(req), req.headers["stripe-signature"]);
         return send(200, { received: true });
       }
       if (pathname === "/api/webhooks/paypal") {

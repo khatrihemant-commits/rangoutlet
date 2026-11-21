@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs"); const path = require("node:path");
-async function loadWorker(){ return import(path.join(__dirname, "../_worker.js")); }
+async function loadWorker(){ return import(path.join(__dirname, "../worker/free/admin.mjs")); }
 const adminHtml = fs.readFileSync(path.join(__dirname, "../admin.html"), "utf8");
 function mockKV(){ const m=new Map(); return { _m:m, async get(k){ return m.has(k)?m.get(k).value:null; }, async put(k,v,o={}){ m.set(k,{value: typeof v==="string"||v instanceof Uint8Array||v instanceof ArrayBuffer?v: v, metadata:o.metadata}); if(v instanceof Uint8Array) m.get(k).value=v; }, async delete(k){ m.delete(k); }, async getWithMetadata(k){ const e=m.get(k); if(!e) return {value:null,metadata:null}; return {value:e.value, metadata:e.metadata||null}; } }; }
 function env(over={}){ const kv=mockKV(); return { ADMIN_PASSWORD:"test-pass", VIDEOS:kv, ASSETS:{ async fetch(req){ const u=new URL(req.url); if(u.pathname==="/_private/admin.html") return new Response(adminHtml,{status:200,headers:{"Content-Type":"text/html"}}); return new Response("public",{status:200}); } }, ...over, _kv:kv }; }
@@ -42,6 +42,6 @@ test("admin api 401 without auth; header auth works and bridges only allowlisted
 test("build output: admin only under _private", async ()=>{
   const { execFileSync } = require("node:child_process");
   // static checks without running full image copy: build.sh source guarantees
-  const build=fs.readFileSync(path.join(__dirname,"../build.sh"),"utf8");
-  assert.match(build,/public\/_private\/admin\.html/); assert.match(build,/test ! -e public\/admin\.html/);
+  const build=fs.readFileSync(path.join(__dirname,"../worker/free/build.mjs"),"utf8");
+  assert.match(build,/_private/); assert.match(build,/admin\.html/); assert.ok(!build.includes("path.join(pub,'admin.html')"));
 });

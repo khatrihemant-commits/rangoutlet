@@ -1,4 +1,5 @@
-// RangOutlet admin + price-free video worker. Secrets are set via `wrangler secret put`; never commit them.
+// RangOutlet admin + price-free video module, integrated into worker/free/handler.mjs.
+// Secrets are set via `wrangler secret put`; never commit them.
 const BRAND = "RangOutlet";
 const SITE_URL = "https://www.rangoutlet.com";
 const SITE_HASHTAG = "#RangOutlet";
@@ -280,29 +281,35 @@ async function handlePublish(request, env) {
   const result = await publishNextShort(env);
   return adminJson(result.body, result.status);
 }
-export default {
+
+async function handleAdmin(request, env = {}, ctx) {
+  const url = new URL(request.url);
+  const path = normalizePath(url.pathname);
+  if (/^\/_private(?:\/|$)/i.test(path)) return adminResponse("Not found", { status: 404 });
+  if (path === "/admin/login" && request.method === "POST") return handleLogin(request, env);
+  if (path === "/admin/logout" && request.method === "POST") return handleLogout(request, env);
+  if (path === "/admin" || path === "/admin/" || path === "/admin.html") {
+    if (!["GET", "HEAD"].includes(request.method)) return adminJson({ error: "Method not allowed" }, 405);
+    return serveAdminPage(request, env);
+  }
+  if (BRIDGE[path]) return handleBridge(request, env, BRIDGE[path], url);
+  if (path.startsWith("/admin")) return adminResponse("Not found", { status: 404 });
+  if (path === "/api/video") return handleVideo(request, env, url);
+  if (path === "/api/shorts-queue") {
+    if (!(await authorizedAdmin(request, env))) return adminJson({ error: "Unauthorized" }, 401);
+    if (request.method === "GET") { const q = await getQueue(env); return adminJson({ queue: q, queueCount: q.length }); }
+    if (request.method === "DELETE") { const q = await getQueue(env); await env.VIDEOS.put("short_queue", "[]"); return adminJson({ success: true, deletedCount: q.length }); }
+    return adminJson({ error: "Method not allowed" }, 405);
+  }
+  if (path === "/api/enqueue-short" && request.method === "POST") return handleEnqueue(request, env, url);
+  if (path === "/api/publish-next-short" && request.method === "POST") return handlePublish(request, env);
+  return null;
+}
+// Standalone fetch used by tests / local harnesses; production routes through handleAdmin.
+const worker = {
   async fetch(request, env = {}, ctx) {
-    const url = new URL(request.url);
-    const path = normalizePath(url.pathname);
-    if (/^\/_private(?:\/|$)/i.test(path)) return adminResponse("Not found", { status: 404 });
-    if (path === "/admin/login" && request.method === "POST") return handleLogin(request, env);
-    if (path === "/admin/logout" && request.method === "POST") return handleLogout(request, env);
-    if (path === "/admin" || path === "/admin/" || path === "/admin.html") {
-      if (!["GET", "HEAD"].includes(request.method)) return adminJson({ error: "Method not allowed" }, 405);
-      return serveAdminPage(request, env);
-    }
-    if (BRIDGE[path]) return handleBridge(request, env, BRIDGE[path], url);
-    if (path.startsWith("/admin")) return adminResponse("Not found", { status: 404 });
-    if (path === "/api/video") return handleVideo(request, env, url);
-    if (path === "/api/shorts-queue") {
-      if (!(await authorizedAdmin(request, env))) return adminJson({ error: "Unauthorized" }, 401);
-      if (request.method === "GET") { const q = await getQueue(env); return adminJson({ queue: q, queueCount: q.length }); }
-      if (request.method === "DELETE") { const q = await getQueue(env); await env.VIDEOS.put("short_queue", "[]"); return adminJson({ success: true, deletedCount: q.length }); }
-      return adminJson({ error: "Method not allowed" }, 405);
-    }
-    if (path === "/api/enqueue-short" && request.method === "POST") return handleEnqueue(request, env, url);
-    if (path === "/api/publish-next-short" && request.method === "POST") return handlePublish(request, env);
-    if (path.startsWith("/api/")) return adminJson({ error: "Not found" }, 404);
+    const admin = await handleAdmin(request, env, ctx);
+    if (admin) return admin;
     if (env.ASSETS) return env.ASSETS.fetch(request);
     return new Response("Not found", { status: 404 });
   },
@@ -312,4 +319,5 @@ export default {
     if (!result.body.ok) throw new Error(result.body.error || "Scheduled publish failed");
   },
 };
-export { publishNextShort, publishYouTubeShort, authorizedAdmin, normalizePath, ADMIN_HEADERS };
+export { publishNextShort, publishYouTubeShort, authorizedAdmin, normalizePath, ADMIN_HEADERS, handleAdmin };
+export default worker;

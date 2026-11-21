@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "scope": "Partial historical evidence on www.rangoutlet.com, not a Shopify collections export or exhaustive archive crawl. A URL in navigation does not establish membership. Member rows across multiple captures need not have coexisted. No apex, locale, variant or pagination aliases inferred. Traditional Indian clothing and accessories only in preview. Retained Western historical records are evidence only. Link-only evidence is never sufficient to render a page.",
+  "productionApproved": false,
+  "counts": {
+    "collections": 69,
+    "collectionsWithReviewedMembers": 4,
+    "nestedUrls": 39,
+    "nestedUrlsWithCatalogMatch": 36,
+    "previewCollections": 3,
+    "previewNestedUrls": 36
+  },
+  "collections": [
+    {
+      "url": "https://www.rangoutlet.com/collections/plus-size-dresses-directory-of-plus-size-dresses",
+      "path": "/collections/plus-size-dresses-directory-of-plus-size-dresses",
+      "title": "Plus Size",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/plus-size-dresses-directory-of-plus-size-dresses-1",
+      "path": "/collections/plus-size-dresses-directory-of-plus-size-dresses-1",
+      "title": "Plus Size Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/plus-size-jumpsuits-directory-of-plus-size-jumpsuits-womens-clothing-accessories",
+      "path": "/collections/plus-size-jumpsuits-directory-of-plus-size-jumpsuits-womens-clothing-accessories",
+      "title": "Plus Size Jumpsuits",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/plus-size-party-dresses-directory-of-plus-size-party-dresses",
+      "path": "/collections/plus-size-party-dresses-directory-of-plus-size-party-dresses",
+      "title": "Plus Size Party Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/plus-size-tops-to-wear-with-leggings-for-women-at-rangoutlet",
+      "path": "/collections/plus-size-tops-to-wear-with-leggings-for-women-at-rangoutlet",
+      "title": "Plus Size Tops",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/dresses",
+      "path": "/collections/dresses",
+      "title": "Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/mini-dresses-directory-of-mini-dresses-womens-clothing-accessories",
+      "path": "/collections/mini-dresses-directory-of-mini-dresses-womens-clothing-accessories",
+      "title": "Mini Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/midi-dresses-directory-of-midi-dresses-womens-clothing-accessories",
+      "path": "/collections/midi-dresses-directory-of-midi-dresses-womens-clothing-accessories",
+      "title": "Midi Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/maxi-dresses-directory-of-maxi-dresses-womens-clothing-accessories",
+      "path": "/collections/maxi-dresses-directory-of-maxi-dresses-womens-clothing-accessories",
+      "title": "Maxi Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/party-dresses-directory-of-party-dresses-evening-dresses",
+      "path": "/collections/party-dresses-directory-of-party-dresses-evening-dresses",
+      "title": "Party Dresses",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/tops-directory-of-tops-womens-clothing-accessories",
+      "path": "/collections/tops-directory-of-tops-womens-clothing-accessories",
+      "title": "Tops",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/tanks-directory-of-tanks-womens-clothing-accessories",
+      "path": "/collections/tanks-directory-of-tanks-womens-clothing-accessories",
+      "title": "Tanks",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/tops-button-down",
+      "path": "/collections/tops-button-down",
+      "title": "Tops / Button Down",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/tops-tees",
+      "path": "/collections/tops-tees",
+      "title": "Tees, Tops, T Shirts",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/blouses-shirts",
+      "path": "/collections/blouses-shirts",
+      "title": "Blouses & Shirts",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/hoodies-sweatshirts",
+      "path": "/collections/hoodies-sweatshirts",
+      "title": "Hoodies & Sweatshirts",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/bottoms-directory-of-womens-bottoms-womens-clothing-accessories",
+      "path": "/collections/bottoms-directory-of-womens-bottoms-womens-clothing-accessories",
+      "title": "Bottoms",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/shorts-directory-of-shorts-womens-clothing-accessories",
+      "path": "/collections/shorts-directory-of-shorts-womens-clothing-accessories",
+      "title": "Shorts",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/skirts-directory-of-skirts-womens-clothing-accessories",
+      "path": "/collections/skirts-directory-of-skirts-womens-clothing-accessories",
+      "title": "Skirts",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/womens-capris-leggings-womens-exercise-capris",
+      "path": "/collections/womens-capris-leggings-womens-exercise-capris",
+      "title": "Capris",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/pants-directory-of-womens-pants-womens-clothing-accessories",
+      "path": "/collections/pants-directory-of-womens-pants-womens-clothing-accessories",
+      "title": "Pants",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/leggings-directory-of-leggings-bottom",
+      "path": "/collections/leggings-directory-of-leggings-bottom",
+      "title": "Leggings",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/jumpsuits-rompers",
+      "path": "/collections/jumpsuits-rompers",
+      "title": "Jumpsuits & Rompers",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/outer-wear-directory-of-outer-wears",
+      "path": "/collections/outer-wear-directory-of-outer-wears",
+      "title": "Outer Wear",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/jackets-directory-of-womens-jackets",
+      "path": "/collections/jackets-directory-of-womens-jackets",
+      "title": "Jackets",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/sweaters-directory-of-sweaters",
+      "path": "/collections/sweaters-directory-of-sweaters",
+      "title": "Sweaters",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/cardigans-directory-of-cardigans",
+      "path": "/collections/cardigans-directory-of-cardigans",
+      "title": "Cardigans",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/saree",
+      "path": "/collections/saree",
+      "title": "Wedding/Engagement Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/silk-sarees",
+      "path": "/collections/silk-sarees",
+      "title": "Pure Silk Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/chanderi-sarees",
+      "path": "/collections/chanderi-sarees",
+      "title": "Chanderi Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/chiffon-sarees",
+      "path": "/collections/chiffon-sarees",
+      "title": "Chiffon Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/cotton-sarees",
+      "path": "/collections/cotton-sarees",
+      "title": "Cotton Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/georgette-sarees",
+      "path": "/collections/georgette-sarees",
+      "title": "Georgette Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/net-sarees",
+      "path": "/collections/net-sarees",
+      "title": "Net Sarees",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/salwar-kameez-directory-of-salwar-kameez",
+      "path": "/collections/salwar-kameez-directory-of-salwar-kameez",
+      "title": "Salwar Kameez",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/designer-salwar-kameez-directory-of-designer-salwar-kameez",
+      "path": "/collections/designer-salwar-kameez-directory-of-designer-salwar-kameez",
+      "title": "Designer Salwar Kameez",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/unstitched-salwar-kameez",
+      "path": "/collections/unstitched-salwar-kameez",
+      "title": "Unstitched Salwar Kameez",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Unstitched Salwar Kameez",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/indian-kurtis",
+      "path": "/collections/indian-kurtis",
+      "title": "Indian Kurtis",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Indian Kurtis",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/designer-kurtis",
+      "path": "/collections/designer-kurtis",
+      "title": "Designer Kurtis",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Designer Kurtis",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/kids-girls-apparel-directory-of-kids-girls-apparel",
+      "path": "/collections/kids-girls-apparel-directory-of-kids-girls-apparel",
+      "title": "Kids - Girls - Apparel",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/kids-boys-apparel-directory-of-kids-boys-apparel",
+      "path": "/collections/kids-boys-apparel-directory-of-kids-boys-apparel",
+      "title": "Kids - Boys - Apparel",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/men",
+      "path": "/collections/men",
+      "title": "Men",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Dupattas / Wraps / Stole (men menu)",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/suits-blazers",
+      "path": "/collections/suits-blazers",
+      "title": "Suits & Blazers",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/t-shirt-tee",
+      "path": "/collections/t-shirt-tee",
+      "title": "T-Shirt & Tee",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/accessories",
+      "path": "/collections/accessories",
+      "title": "Accessories",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/clutch",
+      "path": "/collections/clutch",
+      "title": "Clutch",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "isolated_preview_same_path",
+      "members": [
+        {
+          "handle": "black-velvet-clutch-with-golden-thread-work",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/black-velvet-clutch-with-golden-thread-work",
+          "path": "/collections/clutch/products/black-velvet-clutch-with-golden-thread-work",
+          "title": "Black Velvet Clutch with Golden Thread Work",
+          "catalogId": "p58",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20190723044331/https://www.rangoutlet.com/collections/clutch/products/black-velvet-clutch-with-golden-thread-work"
+            }
+          ]
+        },
+        {
+          "handle": "golden-silver-zari-clutch",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/golden-silver-zari-clutch",
+          "path": "/collections/clutch/products/golden-silver-zari-clutch",
+          "title": "Golden & Silver Zari Clutch",
+          "catalogId": "p59",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20190723051716/https://www.rangoutlet.com/collections/clutch/products/golden-silver-zari-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-clutch",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/multicoloured-embroidered-afghani-clutch",
+          "path": "/collections/clutch/products/multicoloured-embroidered-afghani-clutch",
+          "title": "Multicoloured Embroidered Afghani Clutch",
+          "catalogId": "p60",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20190819222352/https://www.rangoutlet.com/collections/clutch/products/multicoloured-embroidered-afghani-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-clutch-100000052898",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/multicoloured-embroidered-afghani-clutch-100000052898",
+          "path": "/collections/clutch/products/multicoloured-embroidered-afghani-clutch-100000052898",
+          "title": "Multicoloured Embroidered Afghani Clutch (100000052898)",
+          "catalogId": "p61",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210227115352/https://www.rangoutlet.com/collections/clutch/products/multicoloured-embroidered-afghani-clutch-100000052898"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-oval-clutch",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/multicoloured-oval-clutch",
+          "path": "/collections/clutch/products/multicoloured-oval-clutch",
+          "title": "Multicoloured Oval Clutch",
+          "catalogId": "p62",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210227124556/https://www.rangoutlet.com/collections/clutch/products/multicoloured-oval-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "pink-yellow-zari-sequin-clutch",
+          "url": "https://www.rangoutlet.com/collections/clutch/products/pink-yellow-zari-sequin-clutch",
+          "path": "/collections/clutch/products/pink-yellow-zari-sequin-clutch",
+          "title": "Pink & Yellow Zari & Sequin Clutch",
+          "catalogId": "p63",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210227131119/https://www.rangoutlet.com/collections/clutch/products/pink-yellow-zari-sequin-clutch"
+            }
+          ]
+        }
+      ],
+      "supplied2023Link": {
+        "label": "Clutch",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/dupattas-wraps",
+      "path": "/collections/dupattas-wraps",
+      "title": "Dupattas - Wraps",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/earrings",
+      "path": "/collections/earrings",
+      "title": "Earrings",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/handbags",
+      "path": "/collections/handbags",
+      "title": "Handbags",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/necklaces",
+      "path": "/collections/necklaces",
+      "title": "Necklaces",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/phulkari-dupattas",
+      "path": "/collections/phulkari-dupattas",
+      "title": "Phulkari Dupattas",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Phulkari Dupattas",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/sling-bags",
+      "path": "/collections/sling-bags",
+      "title": "Sling Bags",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_navigation_link",
+      "restoration": "hold_membership_unknown",
+      "members": []
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "title": "Accessories: Clutch, Handbags, Sling Bags, Phulkaris",
+      "evidence": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidenceKind": "archived_collection_page",
+      "restoration": "isolated_preview_same_path",
+      "members": [
+        {
+          "handle": "beige-chanderi-silk-phulkari-dupatta",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/beige-chanderi-silk-phulkari-dupatta",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/beige-chanderi-silk-phulkari-dupatta",
+          "title": "Beige Chanderi Silk Phulkari Dupatta",
+          "catalogId": "p124",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            },
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20190821100208/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/beige-chanderi-silk-phulkari-dupatta"
+            }
+          ]
+        },
+        {
+          "handle": "black-maroon-phulkari-chiffon-stole",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-maroon-phulkari-chiffon-stole",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-maroon-phulkari-chiffon-stole",
+          "title": "Black & Maroon Phulkari Chiffon Stole",
+          "catalogId": "p264",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            },
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20190821092718/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-maroon-phulkari-chiffon-stole"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupatta-100000061125",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta-100000061125",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta-100000061125",
+          "title": "Black Chanderi Silk Phulkari -  Dupatta (100000061125)",
+          "catalogId": "p572",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupattas",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas",
+          "title": "Black Chanderi Silk Phulkari -  Dupattas",
+          "catalogId": "p348",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupatta",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta",
+          "title": "Black Chanderi Silk Phulkari Dupatta",
+          "catalogId": "p347",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupattas-100000061119",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061119",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061119",
+          "title": "Black Chanderi Silk Phulkari Dupattas (100000061119)",
+          "catalogId": "p620",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupattas-100000061120",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061120",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061120",
+          "title": "Black Chanderi Silk Phulkari Dupattas (100000061120)",
+          "catalogId": "p621",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-chanderi-silk-phulkari-dupattas-100000061123",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061123",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061123",
+          "title": "Black Chanderi Silk Phulkari Dupattas (100000061123)",
+          "catalogId": "p622",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "black-velvet-clutch-with-golden-thread-work",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-velvet-clutch-with-golden-thread-work",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-velvet-clutch-with-golden-thread-work",
+          "title": "Black Velvet Clutch with Golden Thread Work",
+          "catalogId": "p58",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "blue-black-embroidered-afghani-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-black-embroidered-afghani-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-black-embroidered-afghani-sling-bag",
+          "title": "Blue & Black Embroidered Afghani Sling Bag",
+          "catalogId": "p128",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            },
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191208131457/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-black-embroidered-afghani-sling-bag"
+            }
+          ]
+        },
+        {
+          "handle": "blue-orange-tie-dyed-suede-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-orange-tie-dyed-suede-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-orange-tie-dyed-suede-sling-bag",
+          "title": "Blue & Orange Tie Dyed Suede Sling Bag",
+          "catalogId": "p129",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "brown-chanderi-silk-phulkari-dupatta",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/brown-chanderi-silk-phulkari-dupatta",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/brown-chanderi-silk-phulkari-dupatta",
+          "title": "Brown Chanderi Silk Phulkari Dupatta",
+          "catalogId": "p353",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20190623030344/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada"
+            }
+          ]
+        },
+        {
+          "handle": "golden-silver-zari-clutch",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/golden-silver-zari-clutch",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/golden-silver-zari-clutch",
+          "title": "Golden & Silver Zari Clutch",
+          "catalogId": "p59",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191207092540/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/golden-silver-zari-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "green-black-tie-dyed-suede-sling-bag-100000052935",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052935",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052935",
+          "title": "Green & Black Tie Dyed Suede Sling Bag (100000052935)",
+          "catalogId": "p575",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210226184534/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052935"
+            }
+          ]
+        },
+        {
+          "handle": "green-black-tie-dyed-suede-sling-bag-100000052937",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052937",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052937",
+          "title": "Green & Black Tie Dyed Suede Sling Bag (100000052937)",
+          "catalogId": "p576",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210226182410/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052937"
+            }
+          ]
+        },
+        {
+          "handle": "multicolored-embroidered-afghani-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicolored-embroidered-afghani-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicolored-embroidered-afghani-sling-bag",
+          "title": "Multicolored Embroidered Afghani Sling Bag",
+          "catalogId": "p130",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210226181842/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicolored-embroidered-afghani-sling-bag"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-bag-100000052926",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-bag-100000052926",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-bag-100000052926",
+          "title": "Multicoloured Embroidered Afghani Bag (100000052926)",
+          "catalogId": "p106",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191208123503/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-bag-100000052926"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-clutch",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch",
+          "title": "Multicoloured Embroidered Afghani Clutch",
+          "catalogId": "p60",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191213215230/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-clutch-100000052898",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch-100000052898",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch-100000052898",
+          "title": "Multicoloured Embroidered Afghani Clutch (100000052898)",
+          "catalogId": "p61",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191208123444/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch-100000052898"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-embroidered-afghani-handbag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-handbag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-handbag",
+          "title": "Multicoloured Embroidered - Afghani HandBag",
+          "catalogId": "p105",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191208193552/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-handbag"
+            }
+          ]
+        },
+        {
+          "handle": "multicoloured-oval-clutch",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-oval-clutch",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-oval-clutch",
+          "title": "Multicoloured Oval Clutch",
+          "catalogId": "p62",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191208184557/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-oval-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "orange-pink-tie-dyed-cotton-tote-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/orange-pink-tie-dyed-cotton-tote-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/orange-pink-tie-dyed-cotton-tote-bag",
+          "title": "Orange & Pink Tie Dyed Cotton Tote Bag",
+          "catalogId": "p107",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191207104210/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/orange-pink-tie-dyed-cotton-tote-bag"
+            }
+          ]
+        },
+        {
+          "handle": "pink-yellow-tie-dyed-suede-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-tie-dyed-suede-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-tie-dyed-suede-sling-bag",
+          "title": "Pink & Yellow Tie Dyed Suede Sling Bag",
+          "catalogId": "p131",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191212113225/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-tie-dyed-suede-sling-bag"
+            }
+          ]
+        },
+        {
+          "handle": "pink-yellow-zari-sequin-clutch",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-zari-sequin-clutch",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-zari-sequin-clutch",
+          "title": "Pink & Yellow Zari & Sequin Clutch",
+          "catalogId": "p63",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191213204105/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-zari-sequin-clutch"
+            }
+          ]
+        },
+        {
+          "handle": "white-black-tie-dyed-suede-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/white-black-tie-dyed-suede-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/white-black-tie-dyed-suede-sling-bag",
+          "title": "White & Black Tie Dyed Suede Sling Bag",
+          "catalogId": "p132",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20191207093415/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/white-black-tie-dyed-suede-sling-bag"
+            }
+          ]
+        },
+        {
+          "handle": "yellow-white-tie-dyed-suede-sling-bag",
+          "url": "https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/yellow-white-tie-dyed-suede-sling-bag",
+          "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/yellow-white-tie-dyed-suede-sling-bag",
+          "title": "Yellow & White Tie Dyed Suede Sling Bag",
+          "catalogId": "p133",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "nested_url_200_in_wayback_cdx",
+              "url": "https://web.archive.org/web/20210226190313/https://www.rangoutlet.com/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/yellow-white-tie-dyed-suede-sling-bag"
+            }
+          ]
+        }
+      ],
+      "supplied2023Link": {
+        "label": "Accessories",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop",
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop",
+      "title": "7 Karigar Gali",
+      "evidence": "https://web.archive.org/web/20191019070356/https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop",
+      "evidenceKind": "archived_collection_page",
+      "restoration": "isolated_preview_same_path",
+      "members": [
+        {
+          "handle": "beige-green-handwoven-pochampally-silk-saree",
+          "url": "https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/beige-green-handwoven-pochampally-silk-saree",
+          "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/beige-green-handwoven-pochampally-silk-saree",
+          "title": "Beige & Green Handwoven Pochampally Silk Saree",
+          "catalogId": "p13",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20191019070356/https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop"
+            }
+          ]
+        },
+        {
+          "handle": "green-blue-handwoven-pochampally-silk-saree",
+          "url": "https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/green-blue-handwoven-pochampally-silk-saree",
+          "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/green-blue-handwoven-pochampally-silk-saree",
+          "title": "Green & Blue Handwoven Pochampally Silk Saree",
+          "catalogId": "p199",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20191019070356/https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop"
+            }
+          ]
+        },
+        {
+          "handle": "mustard-handwoven-pochampally-silk-saree",
+          "url": "https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/mustard-handwoven-pochampally-silk-saree",
+          "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/mustard-handwoven-pochampally-silk-saree",
+          "title": "Mustard Handwoven Pochampally Silk Saree",
+          "catalogId": "p263",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20191019070356/https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop"
+            }
+          ]
+        },
+        {
+          "handle": "pink-handwoven-pochampally-silk-saree",
+          "url": "https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/pink-handwoven-pochampally-silk-saree",
+          "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/pink-handwoven-pochampally-silk-saree",
+          "title": "Pink Handwoven Pochampally Silk Saree",
+          "catalogId": "p305",
+          "identity": "exact_verified_clothing_handle",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20191019070356/https://www.rangoutlet.com/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/2-piece-set",
+      "path": "/collections/2-piece-set",
+      "title": "2 Piece Set",
+      "evidence": "https://web.archive.org/web/20180623200445/https://www.rangoutlet.com/collections/2-piece-set",
+      "evidenceKind": "archived_collection_page",
+      "restoration": "excluded_western_archive_only",
+      "members": [
+        {
+          "handle": "wh8037705159",
+          "url": "https://www.rangoutlet.com/collections/2-piece-set/products/wh8037705159",
+          "path": "/collections/2-piece-set/products/wh8037705159",
+          "title": "Women's Plus Size Garment Jacket 2 Piece Set",
+          "catalogId": null,
+          "identity": "archive_only_no_catalog_match",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20180623200445/https://www.rangoutlet.com/collections/2-piece-set"
+            }
+          ]
+        },
+        {
+          "handle": "wh8037231751",
+          "url": "https://www.rangoutlet.com/collections/2-piece-set/products/wh8037231751",
+          "path": "/collections/2-piece-set/products/wh8037231751",
+          "title": "Women's 2 Piece Sleeveless Tank Dress with Printed Chiffon Overlay",
+          "catalogId": null,
+          "identity": "archive_only_no_catalog_match",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20180623200445/https://www.rangoutlet.com/collections/2-piece-set"
+            }
+          ]
+        },
+        {
+          "handle": "wh8037289927",
+          "url": "https://www.rangoutlet.com/collections/2-piece-set/products/wh8037289927",
+          "path": "/collections/2-piece-set/products/wh8037289927",
+          "title": "Women's 2 Piece Blouse and Sequin Waistband Pants",
+          "catalogId": null,
+          "identity": "archive_only_no_catalog_match",
+          "evidence": [
+            {
+              "kind": "collection_grid_link",
+              "url": "https://web.archive.org/web/20180623200445/https://www.rangoutlet.com/collections/2-piece-set"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-chanderi-silk-sarees-and-chanderi-cotton-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "path": "/collections/buy-chanderi-silk-sarees-and-chanderi-cotton-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "title": "Chanderi Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Chanderi Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-chiffon-sarees-online-on-sale-pure-chiffon-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "path": "/collections/buy-chiffon-sarees-online-on-sale-pure-chiffon-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "title": "Chiffon Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Chiffon Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-cotton-sarees-online-on-sale-pure-cotton-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "path": "/collections/buy-cotton-sarees-online-on-sale-pure-cotton-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "title": "Cotton Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Cotton Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/georgette-sarees-georgette-sarees-online-usa-uk-canada",
+      "path": "/collections/georgette-sarees-georgette-sarees-online-usa-uk-canada",
+      "title": "Georgette Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Georgette Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-net-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "path": "/collections/buy-net-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "title": "Net Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Net Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-silk-sarees-online-on-sale-pure-silk-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "path": "/collections/buy-silk-sarees-online-on-sale-pure-silk-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "title": "Silk Sarees",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Silk Sarees",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/designer-lehenga-choli-wedding-lehenga-choli-for-usa-uk-canada",
+      "path": "/collections/designer-lehenga-choli-wedding-lehenga-choli-for-usa-uk-canada",
+      "title": "Lehenga Choli",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Lehenga Choli",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/buy-salwar-kameez-online-on-sale-designer-salwar-suits-punjabi-suits-anarkali-suits-usa-uk-canada",
+      "path": "/collections/buy-salwar-kameez-online-on-sale-designer-salwar-suits-punjabi-suits-anarkali-suits-usa-uk-canada",
+      "title": "Salwar Kameez",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Salwar Kameez",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/salwar-kameez-salwar-suits-punjabi-suits-cotton-salwar-suits-anarkali-suits",
+      "path": "/collections/salwar-kameez-salwar-suits-punjabi-suits-cotton-salwar-suits-anarkali-suits",
+      "title": "Salwar Kameez / Anarkali",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Salwar Kameez / Anarkali",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/dupattas-cotton-dupattas-silk-dupattas-maheshwari-phulkari-dupatta-in-usa-uk-canada",
+      "path": "/collections/dupattas-cotton-dupattas-silk-dupattas-maheshwari-phulkari-dupatta-in-usa-uk-canada",
+      "title": "Dupattas",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Dupattas",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/earrings-jhumki-for-women-usa-uk-canada",
+      "path": "/collections/earrings-jhumki-for-women-usa-uk-canada",
+      "title": "Earrings",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Earrings",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/necklaces-silver-golden-necklaces-for-women-usa-uk-canada",
+      "path": "/collections/necklaces-silver-golden-necklaces-for-women-usa-uk-canada",
+      "title": "Necklaces",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Necklaces",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/handbags-purse-for-women-usa-uk-canada",
+      "path": "/collections/handbags-purse-for-women-usa-uk-canada",
+      "title": "Handbags",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Handbags",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    },
+    {
+      "url": "https://www.rangoutlet.com/collections/sabyasachi-mukherjee-collection",
+      "path": "/collections/sabyasachi-mukherjee-collection",
+      "title": "Sabyasachi Collection (hero link)",
+      "evidence": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+      "evidenceKind": "user_supplied_homepage_link_not_independently_fetched",
+      "restoration": "hold_membership_unknown",
+      "members": [],
+      "supplied2023Link": {
+        "label": "Sabyasachi Collection (hero link)",
+        "source": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+        "independentlyFetched": false,
+        "approval": "not_approved",
+        "membershipVerifiedByThisSource": false
+      }
+    }
+  ]
+}

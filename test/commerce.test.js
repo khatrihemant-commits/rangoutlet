@@ -135,9 +135,9 @@ test("Stripe hosted checkout sends exact prices and only accepts matching verifi
       payload,
       secret: env.STRIPE_WEBHOOK_SECRET,
     });
-  assert.throws(() => g.webhook(payload, "bad"));
-  g.webhook(payload, sig);
-  g.webhook(payload, sig);
+  await assert.rejects(g.webhook(payload, "bad"));
+  await g.webhook(payload, sig);
+  await g.webhook(payload, sig);
   assert.equal(store.read(row.id).status, "paid");
   assert.equal(store.read(row.id).payment, "pi_test");
 });

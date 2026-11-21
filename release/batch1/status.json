@@ -1,0 +1,13 @@
+{
+  "candidate": "rangoutlet-batch1-rc1",
+  "state": "prepared_not_deployed",
+  "cutoverAuthorized": false,
+  "productionHostnames": ["rangoutlet.com", "www.rangoutlet.com"],
+  "target": "Cloudflare proxied zone to proposed single-instance Render Node + persistent SQLite disk",
+  "productionServiceId": null,
+  "assignedOriginHostname": null,
+  "liveRedirectBackup": "pending_owner_capture",
+  "renderedDestinationValidation": {"status":"deferred_not_passed", "independentlyRendered":0, "distinctDestinations":3737},
+  "loopbackReleaseRehearsal": {"node":"22.22.3", "sourcePaths":3741, "bareAndTrackingFirstHopChecksAcrossTwoAuthorities":14964, "clothingProductPages":632, "nestedClothingRedirects":36, "missingDestinationsExcluded":8, "repositoryTestsPassed":24},
+  "doesNotAuthorize": ["production activation", "paid provisioning", "live payment enablement", "Cloudflare edits", "Search Console changes"]
+}

@@ -1,0 +1,16 @@
+{
+  "reviewOnly": true,
+  "deployable": false,
+  "approvedRows": 0,
+  "batchCandidates": 3741,
+  "excludedMissingDestinations": 8,
+  "missingDestinationDisposition": "hold_unresolved_no_redirect_no_substitute_user_requested_no_further_investigation",
+  "clothingExactProductCollisions": 0,
+  "notIncluded": "Other historical handles remain in prior review groups; absence here does not assign them to clothing or approve a 404 policy.",
+  "remainingGates": [
+    "Visible-content and soft-404 destination verification",
+    "Host, query, trailing-slash and collection-nested source policy",
+    "Combined routing preview: exact sources -> one 301 -> final correct identity",
+    "Separate production cutover approval; broad redirects and Google whole-site move remain unchanged"
+  ]
+}

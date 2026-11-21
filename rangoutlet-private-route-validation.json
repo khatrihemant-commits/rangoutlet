@@ -1,0 +1,6568 @@
+{
+  "scope": "Authenticated no-follow HTTP GET against private preview listener (not production). Catalogue active is not a stock assertion. Exact /products/ paths and client fragments are distinct.",
+  "preview": "https://3001-i443ywjp82gqj6y7w4tu9.e2b.app",
+  "products": [
+    {
+      "path": "/products/maroon-cotton-floral-print-bollywood-pakistani-indian-designer-anarkali-salwar-k",
+      "catalogId": "p1",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-p",
+      "catalogId": "p2",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/modern-pink-georgette-party-wear-designer-salwar-suit-15006-online-shopping-f",
+      "catalogId": "p3",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-bollywood-priyanka-pink-rose-designer-saree-onlin",
+      "catalogId": "p4",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/bollywood-pakistani-indian-anarkali-salwar-kameez-yellow-printed-cotton-churidar",
+      "catalogId": "p5",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-floral-print-bollywood-pakistani-indian-designer-anarkali-salwar-kame",
+      "catalogId": "p6",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-georgette-semi-stitch-salwar-kameez-dress-sreya705-dress-material-by",
+      "catalogId": "p7",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-yellow-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-ka",
+      "catalogId": "p8",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-color-unstitched-casualwear-suit-cotton-shirt-fabric-with-maroon-print-and",
+      "catalogId": "p9",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dashing-deep-pink-color-printed-unstitched-casualwear-salwar-suit-cotton-shirt-f",
+      "catalogId": "p10",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-black-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churid",
+      "catalogId": "p11",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-dark-brown-silk-saree",
+      "catalogId": "p12",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-green-handwoven-pochampally-silk-saree",
+      "catalogId": "p13",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-green-kota-silk-saree",
+      "catalogId": "p14",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-pink-kota-silk-saree",
+      "catalogId": "p15",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-pink-kota-silk-sarees",
+      "catalogId": "p16",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-yellow-kota-silk-saree",
+      "catalogId": "p17",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-silk-saree",
+      "catalogId": "p18",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-orange-yellow-kota-silk-saree",
+      "catalogId": "p19",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-grey-handwoven-ikat-silk-saree",
+      "catalogId": "p20",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-orange-cotton-silk-maheshwari-saree",
+      "catalogId": "p21",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-bhagalpuri-silk-saree",
+      "catalogId": "p22",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-cotton-silk-saree-with-zari-work",
+      "catalogId": "p23",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p24",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-tussar-muga-silk-saree-with-brocade-patch",
+      "catalogId": "p25",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-tussar-ikat-silk-saree",
+      "catalogId": "p26",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-tussar-silk-saree",
+      "catalogId": "p27",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-cotton-silk-saree-with-zari-work",
+      "catalogId": "p28",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/copper-brown-cotton-silk-saree-with-zari-work",
+      "catalogId": "p29",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/deep-pink-silk-saree",
+      "catalogId": "p30",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dull-green-silk-saree",
+      "catalogId": "p31",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-silk-floral-skirt-chanderi-saree",
+      "catalogId": "p32",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/magenta-silk-phool-meena-jaal-chanderi-saree",
+      "catalogId": "p33",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-silk-chanderi-saree-with-zari-work",
+      "catalogId": "p34",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chanderi-saree-with-green-block-printed-border",
+      "catalogId": "p35",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-mor-meena-jaal-chanderi-saree",
+      "catalogId": "p36",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-phool-zari-jaal-chanderi-saree",
+      "catalogId": "p37",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-silk-phool-meena-jaal-chanderi-saree",
+      "catalogId": "p38",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-silk-zari-stripes-and-border-skirt-pattern-chanderi-saree",
+      "catalogId": "p39",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/turquoise-silk-big-flower-booti-chanderi-saree",
+      "catalogId": "p40",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-silk-chanderi-saree-with-zari-work",
+      "catalogId": "p41",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-silk-phool-meena-jaal-chanderi-saree",
+      "catalogId": "p42",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-silk-zari-jaal-chanderi-saree",
+      "catalogId": "p43",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-embroidered-georgette-anarkali-suit",
+      "catalogId": "p44",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-off-white-cotton-unstitched-churidar-suit",
+      "catalogId": "p45",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-georgette-anarkali-suit",
+      "catalogId": "p46",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-green-cotton-unstitched-churidar-suit",
+      "catalogId": "p47",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-orange-cotton-unstitched-churidar-suit",
+      "catalogId": "p48",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cream-silk-blend-stole",
+      "catalogId": "p49",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-cream-silk-blend-stole",
+      "catalogId": "p50",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-mustard-silk-blend-stole",
+      "catalogId": "p51",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-silk-blend-stole",
+      "catalogId": "p52",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-silk-blend-stole-for-men",
+      "catalogId": "p53",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/men-maroon-silk-blend-stole",
+      "catalogId": "p54",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-blend-stole",
+      "catalogId": "p55",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-maroon-silk-blend-stole",
+      "catalogId": "p56",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/turquoise-cream-silk-blend-stole",
+      "catalogId": "p57",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-velvet-clutch-with-golden-thread-work",
+      "catalogId": "p58",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-silver-zari-clutch",
+      "catalogId": "p59",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embroidered-afghani-clutch",
+      "catalogId": "p60",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embroidered-afghani-clutch-100000052898",
+      "catalogId": "p61",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-oval-clutch",
+      "catalogId": "p62",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-yellow-zari-sequin-clutch",
+      "catalogId": "p63",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-blue-unstitched-chanderi-silk-kurta",
+      "catalogId": "p64",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-purple-unstitched-chanderi-cotton-kurta",
+      "catalogId": "p65",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-unstitched-chanderi-cotton-kurta",
+      "catalogId": "p66",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-unstitched-chanderi-cotton-kurta",
+      "catalogId": "p67",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-unstitched-chanderi-silk-kurta",
+      "catalogId": "p68",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-unstitched-chanderi-silk-kurta",
+      "catalogId": "p69",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-unstitched-chanderi-cotton-kurta",
+      "catalogId": "p70",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/rust-unstitched-chanderi-silk-kurta",
+      "catalogId": "p71",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-unstitched-chanderi-cotton-kurta",
+      "catalogId": "p72",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-cotton-jacquard-kurti",
+      "catalogId": "p73",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-cotton-printed-kurta",
+      "catalogId": "p74",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-jacquard-kurti-100000042555",
+      "catalogId": "p75",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-jacquard-kurti",
+      "catalogId": "p76",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/magenta-orange-silk-printed-tunic",
+      "catalogId": "p77",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-silk-printed-tunic-100000042455",
+      "catalogId": "p78",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-georgette-anarkali-kurta-with-chikankari",
+      "catalogId": "p79",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-pink-printed-cambric-kurti",
+      "catalogId": "p80",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-pink-printed-cambric-kurti-100000034332",
+      "catalogId": "p81",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-orange-silk-printed-tunic",
+      "catalogId": "p82",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-cotton-kurta-with-chikankari",
+      "catalogId": "p83",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-black-cotton-kurta-with-chikankari",
+      "catalogId": "p84",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-printed-kurta",
+      "catalogId": "p85",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/rust-cotton-jacquard-kurti",
+      "catalogId": "p86",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/violet-cotton-jacquard-kurti",
+      "catalogId": "p87",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-white-printed-cambric-kurti",
+      "catalogId": "p88",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-hand-printed-cotton-saree",
+      "catalogId": "p89",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-green-chequered-mangalgiri-cotton-saree",
+      "catalogId": "p90",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-handloom-cotton-saree",
+      "catalogId": "p91",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-handloom-cotton-saree-100000055398",
+      "catalogId": "p92",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-block-printed-chiffon-saree",
+      "catalogId": "p93",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-chiffon-saree-with-chikankari",
+      "catalogId": "p94",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/light-pink-chiffon-saree-with-chikankari",
+      "catalogId": "p95",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-block-printed-chiffon-saree",
+      "catalogId": "p96",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-block-printed-chiffon-saree-100000043790",
+      "catalogId": "p97",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sabyasachi-black-embroidered-net-saree",
+      "catalogId": "p98",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-lotus-block-printed-georgette-saree",
+      "catalogId": "p99",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-green-bandhej-banarasi-georgette-saree",
+      "catalogId": "p100",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-pink-georgette-saree",
+      "catalogId": "p101",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-georgette-saree-with-zari-border",
+      "catalogId": "p102",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-navy-blue-bandhani-georgette-saree",
+      "catalogId": "p103",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicolored-embroidered-afghani-handbag",
+      "catalogId": "p104",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embroidered-afghani-handbag",
+      "catalogId": "p105",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embroidered-afghani-bag-100000052926",
+      "catalogId": "p106",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-pink-tie-dyed-cotton-tote-bag",
+      "catalogId": "p107",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-golden-embellished-earrings",
+      "catalogId": "p108",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-white-embellished-earrings",
+      "catalogId": "p109",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-teardrop-embellished-earrings",
+      "catalogId": "p110",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-white-embellished-earrings",
+      "catalogId": "p111",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-stone-embellished-earrings",
+      "catalogId": "p112",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-and-red-necklace-set-with-meenakari",
+      "catalogId": "p113",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-silver-embellished-necklace",
+      "catalogId": "p114",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-and-red-embellished-necklace",
+      "catalogId": "p115",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-and-white-necklace-set",
+      "catalogId": "p116",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-necklace",
+      "catalogId": "p117",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-stone-embellished-necklace-set",
+      "catalogId": "p118",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-beads-embellished-necklace-set",
+      "catalogId": "p119",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/kundan-stone-embellished-necklace-set",
+      "catalogId": "p120",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-kundan-embellished-necklace-set",
+      "catalogId": "p121",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embellished-temple-necklace-set",
+      "catalogId": "p122",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-chanderi-dupatta-with-cut-work",
+      "catalogId": "p123",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p124",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-black-pink-tussar-silk-dupatta",
+      "catalogId": "p125",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-silk-scarf",
+      "catalogId": "p126",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-sequined-cashmere-shawl",
+      "catalogId": "p127",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-black-embroidered-afghani-sling-bag",
+      "catalogId": "p128",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-orange-tie-dyed-suede-sling-bag",
+      "catalogId": "p129",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicolored-embroidered-afghani-sling-bag",
+      "catalogId": "p130",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-yellow-tie-dyed-suede-sling-bag",
+      "catalogId": "p131",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-black-tie-dyed-suede-sling-bag",
+      "catalogId": "p132",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-white-tie-dyed-suede-sling-bag",
+      "catalogId": "p133",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-stone-changing-necklace-set",
+      "catalogId": "p134",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/embellished-golden-white-earrings",
+      "catalogId": "p135",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/embellished-golden-earrings",
+      "catalogId": "p136",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-dangler-earrings",
+      "catalogId": "p137",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061668",
+      "catalogId": "p138",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061669",
+      "catalogId": "p139",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061666",
+      "catalogId": "p140",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061664",
+      "catalogId": "p141",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-blue-dangler-earrings",
+      "catalogId": "p142",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-red-embellished-earrings",
+      "catalogId": "p143",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-ruby-embellished-earrings",
+      "catalogId": "p144",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-white-embellished-earrings",
+      "catalogId": "p145",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-white-embellished-ganesha-earrings",
+      "catalogId": "p146",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-white-round-earrings",
+      "catalogId": "p147",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cream-blue-cotton-unstitched-churidar-suit",
+      "catalogId": "p148",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-unstitched-churidar-suit",
+      "catalogId": "p149",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-embroidered-georgette-anarkali-suit",
+      "catalogId": "p150",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-cream-cotton-unstitched-churidar-suit",
+      "catalogId": "p151",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-cotton-unstitched-churidar-suit",
+      "catalogId": "p152",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-white-bandhani-georgette-saree",
+      "catalogId": "p153",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-red-georgette-saree-with-zari-border",
+      "catalogId": "p154",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-bandhej-banarasi-georgette-saree",
+      "catalogId": "p155",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-bandhej-banarasi-georgette-saree",
+      "catalogId": "p156",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-white-dip-dyed-georgette-saree-with-blue-block-print",
+      "catalogId": "p157",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-georgette-saree-with-chikankari",
+      "catalogId": "p158",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-chiffon-saree-with-chikankari",
+      "catalogId": "p159",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/peach-chiffon-saree",
+      "catalogId": "p160",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-block-printed-chiffon-saree",
+      "catalogId": "p161",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chiffon-saree-chikankari",
+      "catalogId": "p162",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chiffon-saree-with-sober-chikankari",
+      "catalogId": "p163",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-block-printed-chiffon-saree",
+      "catalogId": "p164",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-chiffon-saree-with-zari-border",
+      "catalogId": "p165",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sky-blue-chiffon-saree-with-chikankari",
+      "catalogId": "p166",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-green-handloom-cotton-saree",
+      "catalogId": "p167",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-mangalgiri-cotton-saree",
+      "catalogId": "p168",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-supernet-saree",
+      "catalogId": "p169",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-with-meenakari",
+      "catalogId": "p170",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-meenakari-earrings",
+      "catalogId": "p171",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-peacock-earrings",
+      "catalogId": "p172",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-embroidered-georgette-anarkali-suit",
+      "catalogId": "p173",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-blue-cotton-unstitched-churidar-suit",
+      "catalogId": "p174",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-embroidered-georgette-anarkali-suit",
+      "catalogId": "p175",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-embroidered-georgette-anarkali-suit",
+      "catalogId": "p176",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-embroidered-georgette-anarkali-suit",
+      "catalogId": "p177",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-green-cotton-unstitched-churidar-suit",
+      "catalogId": "p178",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-cotton-unstitched-churidar-suit",
+      "catalogId": "p179",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pearl-stone-embellished-necklace-set",
+      "catalogId": "p180",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-green-stone-embellished-necklace-set",
+      "catalogId": "p181",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/stone-embellished-necklace-set",
+      "catalogId": "p182",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-stone-embellished-necklace-set",
+      "catalogId": "p183",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-and-red-embellished-necklace-set-with-meenakari",
+      "catalogId": "p184",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-and-red-multi-layered-necklace",
+      "catalogId": "p185",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-pearl-kundan-embellished-necklace-set",
+      "catalogId": "p186",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-stone-embellished-earrings",
+      "catalogId": "p187",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-teardrop-embellished-earrings",
+      "catalogId": "p188",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/meenakari-gold-plated-dangler-earrings",
+      "catalogId": "p189",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-changing-stones-bali-earrings",
+      "catalogId": "p190",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-embellished-bali-earrings-with-multiple-drops",
+      "catalogId": "p191",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pearl-stone-embellished-earrings",
+      "catalogId": "p192",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-teardrop-embellished-earrings",
+      "catalogId": "p193",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-golden-embellished-earrings",
+      "catalogId": "p194",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-green-embellished-earrings",
+      "catalogId": "p195",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-stone-embellished-earrings",
+      "catalogId": "p196",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-stones-embellished-earrings",
+      "catalogId": "p197",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-silk-saree-with-embroidery",
+      "catalogId": "p198",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-blue-handwoven-pochampally-silk-saree",
+      "catalogId": "p199",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-blue-silk-saree",
+      "catalogId": "p200",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-bandhej-banarasi-georgette-saree",
+      "catalogId": "p201",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-mangalgiri-cotton-saree",
+      "catalogId": "p202",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-black-mangalgiri-cotton-saree",
+      "catalogId": "p203",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-red-cotton-saree-with-resham-border",
+      "catalogId": "p204",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-bengal-handloom-cotton-saree",
+      "catalogId": "p205",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-tant-cotton-saree-with-zari-border",
+      "catalogId": "p206",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-handloom-cotton-saree",
+      "catalogId": "p207",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-mangalgiri-cotton-saree",
+      "catalogId": "p208",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-brown-cotton-saree-with-chikankari",
+      "catalogId": "p209",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-mangalgiri-cotton-saree",
+      "catalogId": "p210",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-handloom-cotton-sarees",
+      "catalogId": "p211",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-mangalgiri-cotton-saree",
+      "catalogId": "p212",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-mangalgiri-cotton-sarees",
+      "catalogId": "p213",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-white-tie-dyed-block-printed-cotton-linen-saree",
+      "catalogId": "p214",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-supernet-saree",
+      "catalogId": "p215",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-handloom-cotton-saree",
+      "catalogId": "p216",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-kora-cotton-saree-with-zari-work",
+      "catalogId": "p217",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-mangalgiri-cotton-saree",
+      "catalogId": "p218",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sea-green-kora-cotton-saree-with-zari-work",
+      "catalogId": "p219",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-red-handwoven-ikat-cotton-saree",
+      "catalogId": "p220",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-mangalgiri-cotton-saree",
+      "catalogId": "p221",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-mangalgiri-cotton-sarees",
+      "catalogId": "p222",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-tant-cotton-saree-with-resham-border",
+      "catalogId": "p223",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-cotton-silk-stole",
+      "catalogId": "p224",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-grey-silk-saree",
+      "catalogId": "p225",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-chanderi-cotton-silk-saree-with-zari-work",
+      "catalogId": "p226",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-handwoven-tussar-silk-saree",
+      "catalogId": "p227",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-saree-with-zari-work",
+      "catalogId": "p228",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-sarees-with-zari-work",
+      "catalogId": "p229",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sabyasachi-black-khadi-anarkali-suit",
+      "catalogId": "p230",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cream-embroidered-georgette-anarkali-suit",
+      "catalogId": "p231",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-embroidered-georgette-anarkali-suits",
+      "catalogId": "p232",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-and-black-embroidered-georgette-anarkali-suit",
+      "catalogId": "p233",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/navy-blue-embroidered-georgette-anarkali-suit",
+      "catalogId": "p234",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-georgette-anarkali-suit-with-zari-work",
+      "catalogId": "p235",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/parrot-green-embroidered-georgette-anarkali-suit",
+      "catalogId": "p236",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-embroidered-georgette-anarkali-suits",
+      "catalogId": "p237",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-embroidered-georgette-anarkali-suit",
+      "catalogId": "p238",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-saree",
+      "catalogId": "p239",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-sarees",
+      "catalogId": "p240",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-tussar-muga-silk-saree-with-banarasi-brocade-patch",
+      "catalogId": "p241",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-blue-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p242",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-green-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p243",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-lime-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p244",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-lime-muga-silk-saree",
+      "catalogId": "p245",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-orange-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p246",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-peach-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p247",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-pink-muga-silk-saree-with-banarasi-silk-border",
+      "catalogId": "p248",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-muga-silk-saree-with-banarasi-brocade-border",
+      "catalogId": "p249",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-blue-pure-silk-saree",
+      "catalogId": "p250",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-cream-and-blue-silk-saree",
+      "catalogId": "p251",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-green-and-blue-kora-silk-saree",
+      "catalogId": "p252",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-pink-and-blue-silk-saree",
+      "catalogId": "p253",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-pink-and-blue-silk-sarees",
+      "catalogId": "p254",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-red-blue-and-green-silk-saree",
+      "catalogId": "p255",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-yellow-and-blue-silk-saree",
+      "catalogId": "p256",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/handwoven-yellow-and-orange-silk-saree",
+      "catalogId": "p257",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/magenta-kora-silk-saree",
+      "catalogId": "p258",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-handwoven-single-ikat-patola-silk-saree",
+      "catalogId": "p259",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-silk-saree",
+      "catalogId": "p260",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-silk-sarees",
+      "catalogId": "p261",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicolored-silk-saree",
+      "catalogId": "p262",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/mustard-handwoven-pochampally-silk-saree",
+      "catalogId": "p263",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-maroon-phulkari-chiffon-stole",
+      "catalogId": "p264",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-handwoven-raw-silk-stole",
+      "catalogId": "p265",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-silk-stole-with-kantha-work",
+      "catalogId": "p266",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-silk-stoles-with-kantha-work",
+      "catalogId": "p267",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-cotton-silk-stole",
+      "catalogId": "p268",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dull-red-cotton-silk-stole",
+      "catalogId": "p269",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dull-red-cotton-silk-stoles",
+      "catalogId": "p270",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-blue-cotton-silk-stole",
+      "catalogId": "p271",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-grey-blue-handwoven-raw-silk-stole",
+      "catalogId": "p272",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-silk-stole",
+      "catalogId": "p273",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-stole-with-kantha-work",
+      "catalogId": "p274",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-silk-stole-with-kantha-works",
+      "catalogId": "p275",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-striped-handwoven-raw-silk-stole",
+      "catalogId": "p276",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-silk-stole-with-kantha-work",
+      "catalogId": "p277",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-silk-stoles-with-kantha-work",
+      "catalogId": "p278",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/mustard-handwoven-raw-silk-stole",
+      "catalogId": "p279",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-cotton-silk-stole",
+      "catalogId": "p280",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-silk-stole-with-kantha-work",
+      "catalogId": "p281",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/peach-cotton-silk-stole",
+      "catalogId": "p282",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-blue-cotton-silk-stole",
+      "catalogId": "p283",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-orange-striped-handwoven-raw-silk-stole",
+      "catalogId": "p284",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-orange-striped-handwoven-raw-silk-stoles",
+      "catalogId": "p285",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-purple-striped-handwoven-raw-silk-stole",
+      "catalogId": "p286",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-yellow-cotton-silk-stole",
+      "catalogId": "p287",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-handwoven-raw-silk-stole",
+      "catalogId": "p288",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-silk-stole",
+      "catalogId": "p289",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sea-blue-green-striped-handwoven-raw-silk-stole",
+      "catalogId": "p290",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/turquoise-blue-cotton-silk-stole",
+      "catalogId": "p291",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-pink-phulkari-chiffon-stole",
+      "catalogId": "p292",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-cotton-silk-stole",
+      "catalogId": "p293",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/mustard-tussar-ikat-silk-saree",
+      "catalogId": "p294",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/navy-blue-art-silk-saree-with-zari-work",
+      "catalogId": "p295",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/neon-green-dupion-silk-saree",
+      "catalogId": "p296",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-golden-jamdani-cotton-silk-saree",
+      "catalogId": "p297",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-orange-jamdani-cotton-silk-saree",
+      "catalogId": "p298",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-pink-cotton-silk-maheshwari-saree",
+      "catalogId": "p299",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-cotton-silk-saree-with-zari-work",
+      "catalogId": "p300",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/parrot-green-cotton-silk-saree-with-zari-work",
+      "catalogId": "p301",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/peacock-green-uppada-silk-saree-with-zari-work",
+      "catalogId": "p302",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-orange-silk-saree",
+      "catalogId": "p303",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-cotton-silk-supernet-saree",
+      "catalogId": "p304",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-handwoven-pochampally-silk-saree",
+      "catalogId": "p305",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-handwoven-tussar-silk-saree",
+      "catalogId": "p306",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-saree-with-zari-work",
+      "catalogId": "p307",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-tussar-muga-silk-saree-with-banarasi-brocade-patch",
+      "catalogId": "p308",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-tussar-muga-silk-sarees-with-banarasi-brocade-patch",
+      "catalogId": "p309",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-and-white-pat-silk-saree",
+      "catalogId": "p310",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-chanderi-cotton-silk-saree-with-zari-work",
+      "catalogId": "p311",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-handloom-cotton-silk-saree",
+      "catalogId": "p312",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-silk-saree-with-embroidery",
+      "catalogId": "p313",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-tussar-silk-saree",
+      "catalogId": "p314",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-grey-handwoven-ikat-silk-saree",
+      "catalogId": "p315",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-pink-silk-saree",
+      "catalogId": "p316",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-bhagalpuri-silk-saree",
+      "catalogId": "p317",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-chanderi-cotton-silk-saree-with-zari-work",
+      "catalogId": "p318",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-saree-shawl",
+      "catalogId": "p319",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/teal-chanderi-cotton-silk-saree-with-zari-work",
+      "catalogId": "p320",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/tos-pat-silk-saree",
+      "catalogId": "p321",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/turquoise-pat-silk-saree",
+      "catalogId": "p322",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/tussar-purple-silk-saree",
+      "catalogId": "p323",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-chanderi-cotton-silk-saree-with-zari-work",
+      "catalogId": "p324",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-chanderi-cotton-silk-saree-with-zari-works",
+      "catalogId": "p325",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-and-magenta-silk-saree-with-zari-work",
+      "catalogId": "p326",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-silk-saree",
+      "catalogId": "p327",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-blue-green-black-tussar-silk-dupatta",
+      "catalogId": "p328",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-green-black-tussar-silk-dupatta",
+      "catalogId": "p329",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-mustard-green-tussar-silk-dupatta",
+      "catalogId": "p330",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-mustard-green-tussar-silk-dupattas",
+      "catalogId": "p331",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-mustard-green-black-tussar-silk-dupatta",
+      "catalogId": "p332",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-mustard-orange-pink-tussar-silk-dupatta",
+      "catalogId": "p333",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-mustard-red-black-tussar-silk-dupatta",
+      "catalogId": "p334",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-orange-black-tussar-silk-dupatta",
+      "catalogId": "p335",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-pink-purple-tussar-silk-dupatta",
+      "catalogId": "p336",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-yellow-green-black-tussar-silk-dupatta",
+      "catalogId": "p337",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-green-maroon-tussar-silk-dupatta",
+      "catalogId": "p338",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-red-block-printed-cotton-dupatta",
+      "catalogId": "p339",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-silver-cotton-silk-maheshwari-dupatta",
+      "catalogId": "p340",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-and-green-embellished-earrings",
+      "catalogId": "p341",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-and-red-embellished-earrings",
+      "catalogId": "p342",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-embellished-earring",
+      "catalogId": "p343",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-gold-plated-zircon-embellished-earrings",
+      "catalogId": "p344",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-stone-embellished-pearl-drop-earrings",
+      "catalogId": "p345",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-block-printed-cotton-dupatta",
+      "catalogId": "p346",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p347",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupattas",
+      "catalogId": "p348",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-cotton-dupatta-with-zari-border",
+      "catalogId": "p349",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-cotton-silk-maheshwari-dupatta",
+      "catalogId": "p350",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-dupatta-with-zari-work",
+      "catalogId": "p351",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-raw-silk-dupatta",
+      "catalogId": "p352",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p353",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cream-cotton-dupatta-with-kantha-work",
+      "catalogId": "p354",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cream-mangalgiri-cotton-dupatta",
+      "catalogId": "p355",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-green-dupatta-with-zari-work",
+      "catalogId": "p356",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-cotton-silk-dupatta",
+      "catalogId": "p357",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-blue-block-printed-cotton-silk-dupatta",
+      "catalogId": "p358",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-chanderi-dupatta-with-cut-work",
+      "catalogId": "p359",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p360",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-silk-dupatta",
+      "catalogId": "p361",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-raw-silk-dupatta",
+      "catalogId": "p362",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p363",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-cotton-dupatta-with-zari-border",
+      "catalogId": "p364",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indigo-block-printed-cotton-silk-dupatta",
+      "catalogId": "p365",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/light-blue-cotton-silk-dupatta",
+      "catalogId": "p366",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/lime-green-dupatta-with-zari-work",
+      "catalogId": "p367",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-cotton-dupatta-with-zari-border",
+      "catalogId": "p368",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-cotton-dupatta-with-zari-border",
+      "catalogId": "p369",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-cotton-silk-dupatta",
+      "catalogId": "p370",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p371",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-raw-silk-dupatta",
+      "catalogId": "p372",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-blue-block-printed-cotton-silk-dupatta",
+      "catalogId": "p373",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p374",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chanderi-silk-phulkari-dupattas",
+      "catalogId": "p375",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-raw-silk-dupatta",
+      "catalogId": "p376",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-chanderi-dupatta-with-cut-work",
+      "catalogId": "p377",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p378",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-cotton-silk-dupatta",
+      "catalogId": "p379",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-maroon-raw-silk-dupatta",
+      "catalogId": "p380",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p381",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-chanderi-silk-phulkari-dupattas",
+      "catalogId": "p382",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-silk-dupatta",
+      "catalogId": "p383",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-silk-maheshwari-dupatta",
+      "catalogId": "p384",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-dupatta-with-zari-work",
+      "catalogId": "p385",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sea-green-blue-black-off-white-warli-tussar-silk-dupatta",
+      "catalogId": "p386",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/turquoise-raw-silk-dupatta",
+      "catalogId": "p387",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-black-cotton-silk-dupatta",
+      "catalogId": "p388",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-black-cotton-silk-maheshwari-dupatta",
+      "catalogId": "p389",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-orange-organza-dupatta",
+      "catalogId": "p390",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-cotton-silk-maheshwari-dupatta",
+      "catalogId": "p391",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-ikat-orissa-cotton-dupatta",
+      "catalogId": "p392",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p393",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-chanderi-silk-phulkari-dupattas",
+      "catalogId": "p394",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-dupatta-with-zari-work",
+      "catalogId": "p395",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-black-off-white-tussar-silk-dupatta",
+      "catalogId": "p396",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-black-off-white-warli-tussar-silk-dupatta",
+      "catalogId": "p397",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-black-off-white-warli-tussar-silk-dupattas",
+      "catalogId": "p398",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-color-georgette-fabric-semi-stitched-suit-with-dupatta",
+      "catalogId": "p399",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/offwhite-color-georgette-fabric-semi-stitched-salwar-suit-with-dupatta",
+      "catalogId": "p400",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/grey-red-viscose-anarkali-salwar-kameez",
+      "catalogId": "p401",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-semi-stitched-salwar-kameez-set",
+      "catalogId": "p402",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-embroidered-blue-long-anarkali-suit-15005",
+      "catalogId": "p403",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-embroidered-shaded-yellow-long-anarkali-suit-15008",
+      "catalogId": "p404",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-cotton-anarkali-suit-churidar-salwar-kameez",
+      "catalogId": "p405",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/bollywood-pakistani-indian-anarkali-salwar-kameez-yellow-printed-cotton-churidar-suit-party-wear-salwar-kameez-designer-salwar-kameez",
+      "catalogId": "p406",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-cotton-salwar-kameez-515-3303b",
+      "catalogId": "p407",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-magenta-georgette-anarkali-salwar-kameez-with-dupatta-432-1301",
+      "catalogId": "p408",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-tussar-silk-cotton-kurta",
+      "catalogId": "p409",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-embroidered-katan-silk-kurta",
+      "catalogId": "p410",
+      "exportStatus": "active",
+      "variants": 2,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-linen-kurta",
+      "catalogId": "p411",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-tussar-silk-kurta-with-golden-motifs",
+      "catalogId": "p412",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-tussar-silk-kurta-with-golden-embroidery",
+      "catalogId": "p413",
+      "exportStatus": "active",
+      "variants": 2,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-linen-kurta",
+      "catalogId": "p414",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-linen-kurta",
+      "catalogId": "p415",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-embroidered-linen-kurti",
+      "catalogId": "p416",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-linen-kurti",
+      "catalogId": "p417",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-voile-kurti",
+      "catalogId": "p418",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-linen-kurta",
+      "catalogId": "p419",
+      "exportStatus": "active",
+      "variants": 2,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-silk-kurta-with-stitch-details",
+      "catalogId": "p420",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-tussar-cotton-kurta",
+      "catalogId": "p421",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-black-tussar-cotton-kurta",
+      "catalogId": "p422",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-printed-tussar-silk-kurta",
+      "catalogId": "p423",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-printed-tussar-silk-kurta",
+      "catalogId": "p424",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-printed-tussar-silk-kurta",
+      "catalogId": "p425",
+      "exportStatus": "active",
+      "variants": 2,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-chanderi-kurti",
+      "catalogId": "p426",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-red-cotton-printed-salwar-kameez",
+      "catalogId": "p427",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-printed-pure-cotton-semi-stitched-salwar-suit-with-dupatta",
+      "catalogId": "p428",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-and-green-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p429",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-printed-pure-cotton-salwar-suit-dress-material",
+      "catalogId": "p430",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/bright-yellow-cotton-printed-salwar-suit-dress-material",
+      "catalogId": "p431",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cotton-designer-parrot-green-salwar-suit-dress-materials",
+      "catalogId": "p432",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-and-yellow-cotton-printed-salwar-suit-dress-material",
+      "catalogId": "p433",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/light-cream-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p434",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-purple-cotton-printed-salwar-suit-dress-material",
+      "catalogId": "p435",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/light-blue-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p436",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-and-light-parrot-cotton-salwar-kameez-dress-material",
+      "catalogId": "p437",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-light-pink-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p438",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/mahendi-cotton-salwar-kameez-dress-material",
+      "catalogId": "p439",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-and-green-cotton-salwar-suits-dress-material",
+      "catalogId": "p440",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-and-yellow-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p441",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/mahendi-and-purple-cotton-salwar-kameez-dress-material",
+      "catalogId": "p442",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/cyan-and-black-printed-cotton-salwar-kameez-dress-material",
+      "catalogId": "p443",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pitch-and-light-yellow-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p444",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-and-purple-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p445",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-and-cyan-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p446",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-and-light-yellow-cotton-printed-salwar-kameez-dress-material",
+      "catalogId": "p447",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/minisha-lamba-suits-black-faux-georgette-salwar-kameez-with-embroidered-and-lace-work",
+      "catalogId": "p448",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/minisha-lamba-suits-blue-faux-georgette-salwar-kameez-with-embroidered-and-lace-work",
+      "catalogId": "p449",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/brown-embroidered-kurti",
+      "catalogId": "p450",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/olive-tussar-silk-cotton-kurta",
+      "catalogId": "p451",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-katan-silk-kurti",
+      "catalogId": "p452",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-linen-kurta",
+      "catalogId": "p453",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-tussar-cotton-kurta",
+      "catalogId": "p454",
+      "exportStatus": "active",
+      "variants": 4,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-matka-silk-cotton-kurti",
+      "catalogId": "p455",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-matka-silk-cotton-kurta",
+      "catalogId": "p456",
+      "exportStatus": "active",
+      "variants": 3,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-embroidered-cotton-cambric-shirt",
+      "catalogId": "p457",
+      "exportStatus": "active",
+      "variants": 2,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/minisha-lamba-straight-suit-d1801-yellow-georgette-top-green-nazneen-dupatta-with-yellow-and-golden-border",
+      "catalogId": "p458",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-katrina-kaif-bollywood-lehenga-with-zari-work-5173",
+      "catalogId": "p459",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-blue-lehenga-choli-bipasha-basu-ram-chand-punam-chand-rcpc",
+      "catalogId": "p460",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-bollywood-priyanka-pink-rose-designer-saree-online-shopping-for-net-sarees",
+      "catalogId": "p461",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-sonam-kapoor-lehenga-choli-228",
+      "catalogId": "p462",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-madhuri-dixit-masak-kali-pink-and-black-bollywood-lehenga-choli",
+      "catalogId": "p463",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/bollywood-designer-lehenga-choli-ram-chand-punam-chand-rcpc",
+      "catalogId": "p464",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-red-lehenga-choli-priyanka-chopra-ram-chand-punam-chand-rcpc",
+      "catalogId": "p465",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/ram-chand-punam-chand-rcpc-alia-bhatt-blue-bollywood-lehenga-choli",
+      "catalogId": "p466",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-black-cotton-dress-materials-rupa5405",
+      "catalogId": "p467",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-dashing-deep-pink-color-unstitched-casualwear-suit-cotton-shirt-fabric",
+      "catalogId": "p468",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-orange-cotton-salwar-kameez-dress-materials-rupa5404",
+      "catalogId": "p469",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/emma-cream-semi-stitched-georgette-salwar-kameez-with-chiffon-dupatta",
+      "catalogId": "p470",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-colour-viscose-anarkali-salwar-kameez",
+      "catalogId": "p471",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-black-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p472",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-cream-georgette-semi-stitch-dress-sreya-701-dress-material-by-hypnotex-online-shopping-for-dress-material-by-hypnotex",
+      "catalogId": "p473",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-green-georgette-semi-stitch-dress-sreya-706-dress-material-by-hypnotex-online-shopping-for-dress-material-by-hypnotex",
+      "catalogId": "p474",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-embroidered-anarkali-suit-set-15001",
+      "catalogId": "p475",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-green-zari-work-semi-stitched-long-anarkali-suit-15004",
+      "catalogId": "p476",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p477",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-pink-georgette-semi-stitch-dress-sreya704-dress-material-by-hypnotex-online-shopping-for-dress-material-by-hypnotex",
+      "catalogId": "p478",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-georgette-orange-long-anarkali-suit-with-patch-work-31026",
+      "catalogId": "p479",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-cream-cotton-salwar-kameez-dress-materials-rupa5406-dress-material-by-hypnotex-online-shopping-for-dress-material-by-hypnotex",
+      "catalogId": "p480",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p481",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/modern-pink-georgette-party-wear-designer-salwar-suit-15006-online-shopping-for-dress-material",
+      "catalogId": "p482",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-green-chanderi-cotton-salwar-suits-dress-materials",
+      "catalogId": "p483",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-orange-georgette-semi-stitch-salwar-kameez-dress-sreya705-dress-material-by-hypnotex-online-shopping-for-dress-material-by-hypnotex",
+      "catalogId": "p484",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-green-chanderi-cotton-salwar-kameez-dress-materials",
+      "catalogId": "p485",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-green-georgette-santoon-chiffon-semi-stitch-salwar-kameez-dress-alpita1815",
+      "catalogId": "p486",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-yellow-net-santoon-chiffon-semi-stitch-salwar-kameez-suits-dress",
+      "catalogId": "p487",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-dashing-deep-pink-color-printed-unstitched-casualwear-salwar-suit-cotton-shirt-fabric-with-resham-zaal-neck-embroidery",
+      "catalogId": "p488",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-maroon-georgette-santoon-chiffon-semi-stitch-salwar-kameez-dress",
+      "catalogId": "p489",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/rcpc-shilpa-shetty-blue-semi-stitched-bollywood-anarkali-suit-ram-chand-punam-chand",
+      "catalogId": "p490",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-color-unstitched-casualwear-suit-cotton-shirt-fabric-with-maroon-print-and-resham-zaal-neck-embroidery-with-maroon-cotton-bottom-fabric-and-blue-chiffon-dupatta",
+      "catalogId": "p491",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-maroon-chanderi-cotton-salwar-kameez-dress-materials",
+      "catalogId": "p492",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-blue-chanderi-cotton-salwar-kameez-dress-materials",
+      "catalogId": "p493",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-blue-colored-pure-cotton-printed-semi-stitched-salwar-suit-dress-material",
+      "catalogId": "p494",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/designer-semi-stitched-black-georgette-salwar-suit-with-dupatta",
+      "catalogId": "p495",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-colored-modern-georgette-party-wear-designer-salwar-suit-fm-15002",
+      "catalogId": "p496",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/rcpc-sonali-bendre-salwar-suits-orange-faux-georgette-anarkali-suits-pakistani-style-ram-chand-punam-chand",
+      "catalogId": "p497",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-sreya702-pink-georgette-semi-stitch-salwar-suits-dress-material",
+      "catalogId": "p498",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-cotton-floral-print-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p499",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-grey-colored-salwar-kameez-15003",
+      "catalogId": "p500",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/georgette-embroidered-orange-long-anarkali-suit-15012",
+      "catalogId": "p501",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-and-blue-georgette-salwar-kameez-suits-15007",
+      "catalogId": "p502",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/moksh-fashions-sonali-bendre-classic-designer-party-wear-salwar-suit-31031-designer-collections-by-moksh-fashions-online-shopping-for-clothing-by-moksh-fashions",
+      "catalogId": "p503",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-red-color-salwar-suit-with-zari-embroidery-lace-border-red-color-santoon-bottom-red-black-color-najneen-dupatta",
+      "catalogId": "p504",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/off-white-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p505",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p506",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-cotton-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p507",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-georgette-grey-black-long-anarkali-suit-with-resham-work-31022",
+      "catalogId": "p508",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p509",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-yellow-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p510",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-partywear",
+      "catalogId": "p511",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p512",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-georgette-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p513",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-cotton-floral-print-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p514",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-chikoo-georgette-semi-stitch-salwar-suits-dress-divya2510",
+      "catalogId": "p515",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/maroon-cotton-floral-print-bollywood-pakistani-indian-designer-anarkali-salwar-kameez-churidar-suit-party-wear",
+      "catalogId": "p516",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-cream-cotton-dress-materials-rupa5402-dress-material-by-hypnotex-dress-material-by-hypnotex-online-shopping-for-clothing-by-hypnotex",
+      "catalogId": "p517",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-pink-georgette-semi-stitched-salwar-suits-dress-alpita-1808",
+      "catalogId": "p518",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-heavy-sequince-embroidery-georgette-salwar-suit-with-leheria-border",
+      "catalogId": "p519",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-cotton-printed-salwar-suit-with-dupatta-material-rupa-5408",
+      "catalogId": "p520",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-striking-neck-embroidered-party-wear-faux-georgette-anarkali-suit-31021",
+      "catalogId": "p521",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-bollywood-georgette-suit-in-yellow-and-black-colour-31025",
+      "catalogId": "p522",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendres-black-faux-georgette-embroidered-salwar-suits-31030",
+      "catalogId": "p523",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-blue-georgette-semi-stitch-salwar-suits-dress-divya2504-dress-material-by-hypnotex-dress-material-by-hypnotex-online-shopping-for-clothing-by-hypnotex",
+      "catalogId": "p524",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-blue-georgette-semi-stitch-salwar-kameez-dress-divya2509",
+      "catalogId": "p525",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-yellow-georgette-semi-stitch-salwar-kameez-dress-divya2505-dress-material-by-hypnotex-dress-material-by-hypnotex-online-shopping-for-clothing-by-hypnotex",
+      "catalogId": "p526",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hypnotex-black-elegant-salwar-suits-with-embroidery-work-with-velvet-lace-border",
+      "catalogId": "p527",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sonali-bendre-cream-and-black-faux-georgette-anarkali-suit-online-shopping",
+      "catalogId": "p528",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pankhudi-georgette-semi-stitched-anarkali-suit",
+      "catalogId": "p529",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-light-blue-silk-dupattas",
+      "catalogId": "p530",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-red-black-silk-dupattas",
+      "catalogId": "p531",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-light-blue-silk-dupatta",
+      "catalogId": "p532",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-pink-with-blue-stripes-silk-dupattas",
+      "catalogId": "p533",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-pink-with-green-stripes-silk-dupattas",
+      "catalogId": "p534",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indian-artizans-green-silk-dupattas",
+      "catalogId": "p535",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-deep-carrot-orange-for-women-in-usa",
+      "catalogId": "p536",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-light-green-for-women-in-usa",
+      "catalogId": "p537",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-royal-blue-for-women-in-usa",
+      "catalogId": "p538",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-sky-blue-for-women-in-usa",
+      "catalogId": "p539",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-persian-blue-for-women-in-usa",
+      "catalogId": "p540",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-pumpkin-orange-for-women-in-usa",
+      "catalogId": "p541",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-white-blue-for-women-in-usa",
+      "catalogId": "p542",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-orange-for-women-in-usa",
+      "catalogId": "p543",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-in-sky-blue-for-women-in-usa",
+      "catalogId": "p544",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-for-women-in-sky-blue-in-usa",
+      "catalogId": "p545",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-for-women-in-sky-blue-in-usa",
+      "catalogId": "p546",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-yellow-for-women-in-usa",
+      "catalogId": "p547",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-deep-yellow-for-women-in-usa",
+      "catalogId": "p548",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-in-yellow-for-women-in-usa",
+      "catalogId": "p549",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-coral-pink-for-women-in-usa",
+      "catalogId": "p550",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-chanderi-silk-phulkari-dupatta-in-mint-green-for-women-in-usa",
+      "catalogId": "p551",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-for-women-in-yellow-in-usa",
+      "catalogId": "p552",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-in-royal-blue-for-women-in-usa",
+      "catalogId": "p553",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-for-women-in-royal-blue-in-usa",
+      "catalogId": "p554",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-blue-for-women-in-usa",
+      "catalogId": "p555",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-sky-blue-yellow-for-women-in-usa",
+      "catalogId": "p556",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupattas-in-orange-for-women-in-usa",
+      "catalogId": "p557",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/shopatplaces-phulkari-dupatta-in-salmon-orange-for-women-in-usa",
+      "catalogId": "p558",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/steel-grey-dupattas-indian-artizans",
+      "catalogId": "p559",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-purple-dupatta-indian-artizans",
+      "catalogId": "p560",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-dupatta-indian-artizans",
+      "catalogId": "p561",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-silk-dupatta",
+      "catalogId": "p562",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/light-purple-silk-duppatta",
+      "catalogId": "p563",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-silk-dupatta",
+      "catalogId": "p564",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/hot-pink-silk-saree",
+      "catalogId": "p565",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/firozi-silk-saree",
+      "catalogId": "p566",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-silk-saree",
+      "catalogId": "p567",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-handloom-cotton-saree-100000055386",
+      "catalogId": "p568",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-stone-changing-necklace-set-100000061503",
+      "catalogId": "p569",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-stone-changing-necklace-set-100000061499",
+      "catalogId": "p570",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/red-embroidered-georgette-anarkali-suit-100000060323",
+      "catalogId": "p571",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupatta-100000061125",
+      "catalogId": "p572",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-tussar-silk-cotton-kurta-100000061689",
+      "catalogId": "p573",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/beige-cotton-dupatta-with-cotton-woven-border-100000052805",
+      "catalogId": "p574",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-black-tie-dyed-suede-sling-bag-100000052935",
+      "catalogId": "p575",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-black-tie-dyed-suede-sling-bag-100000052937",
+      "catalogId": "p576",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-gold-plated-embellished-necklace-set-100000061497",
+      "catalogId": "p577",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-gold-plated-embellished-necklace-set-100000061512",
+      "catalogId": "p578",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061675",
+      "catalogId": "p579",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061665",
+      "catalogId": "p580",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061671",
+      "catalogId": "p581",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/gold-plated-ethnic-kundan-earrings-100000061670",
+      "catalogId": "p582",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-and-silver-embellished-earrings-100000061534",
+      "catalogId": "p583",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-and-silver-embellished-earrings-100000061538",
+      "catalogId": "p584",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-and-silver-embellished-earrings-100000061544",
+      "catalogId": "p585",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-georgette-saree-with-chikankari-100000029924",
+      "catalogId": "p586",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-georgette-saree-with-chikankari-100000035317",
+      "catalogId": "p587",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-lime-georgette-saree-with-zari-border-100000043775",
+      "catalogId": "p588",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/white-lime-georgette-saree-with-zari-border-100000043773",
+      "catalogId": "p589",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chiffon-saree-with-chikankari-100000034241",
+      "catalogId": "p590",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-chiffon-saree-with-chikankari-100000034251",
+      "catalogId": "p591",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-chiffon-saree-with-chikankari-100000043127",
+      "catalogId": "p592",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/yellow-chiffon-saree-with-chikankari-100000043144",
+      "catalogId": "p593",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-cotton-supernet-saree-100000032795",
+      "catalogId": "p594",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/dark-pink-cotton-supernet-saree-100000032804",
+      "catalogId": "p595",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061609",
+      "catalogId": "p596",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061614",
+      "catalogId": "p597",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061616",
+      "catalogId": "p598",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061623",
+      "catalogId": "p599",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061626",
+      "catalogId": "p600",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/golden-embellished-earrings-100000061627",
+      "catalogId": "p601",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-cotton-unstitched-churidar-suit-100000060661",
+      "catalogId": "p602",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pink-cotton-unstitched-churidar-suit-100000060656",
+      "catalogId": "p603",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sea-green-german-silver-necklace-set-100000061549",
+      "catalogId": "p604",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/sea-green-german-silver-necklace-set-100000061550",
+      "catalogId": "p605",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-embellished-necklace-100000061578",
+      "catalogId": "p606",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-embellished-necklace-100000061633",
+      "catalogId": "p607",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-red-earrings-with-lakh-work-100000061595",
+      "catalogId": "p608",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/green-and-red-earrings-with-lakh-work-100000061596",
+      "catalogId": "p609",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-stone-embellished-dangler-earrings-100000061552",
+      "catalogId": "p610",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/multicoloured-stone-embellished-dangler-earrings-100000061553",
+      "catalogId": "p611",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pearl-drop-gold-plated-earrings-100000061523",
+      "catalogId": "p612",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/pearl-drop-gold-plated-earrings-100000061535",
+      "catalogId": "p613",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-handloom-cotton-saree-100000055382",
+      "catalogId": "p614",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/purple-handloom-cotton-saree-100000055387",
+      "catalogId": "p615",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-embroidered-georgette-anarkali-suit-100000060331",
+      "catalogId": "p616",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-embroidered-georgette-anarkali-suit-100000060325",
+      "catalogId": "p617",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-embellished-earrings-100000061676",
+      "catalogId": "p618",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/silver-embellished-earrings-100000061618",
+      "catalogId": "p619",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupattas-100000061119",
+      "catalogId": "p620",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupattas-100000061120",
+      "catalogId": "p621",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/black-chanderi-silk-phulkari-dupattas-100000061123",
+      "catalogId": "p622",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-dupatta-with-zari-work-100000057595",
+      "catalogId": "p623",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/blue-dupatta-with-zari-work-100000057596",
+      "catalogId": "p624",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indigo-block-printed-cotton-silk-dupattas-100000050300",
+      "catalogId": "p625",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indigo-block-printed-cotton-silk-dupattas-100000050305",
+      "catalogId": "p626",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/indigo-block-printed-cotton-silk-dupattas-100000050307",
+      "catalogId": "p627",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-chanderi-silk-phulkari-dupattas-100000061127",
+      "catalogId": "p628",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/orange-chanderi-silk-phulkari-dupattas-100000061132",
+      "catalogId": "p629",
+      "exportStatus": "archived",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "archive_page",
+      "http": 200
+    },
+    {
+      "path": "/products/stone-embellished-dangler-earrings-100000061536",
+      "catalogId": "p630",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/stone-embellished-dangler-earrings-100000061541",
+      "catalogId": "p631",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    },
+    {
+      "path": "/products/stone-embellished-dangler-earrings-100000061542",
+      "catalogId": "p632",
+      "exportStatus": "active",
+      "variants": 1,
+      "canonical": true,
+      "disposition": "valid_product_page",
+      "http": 200
+    }
+  ],
+  "nested": [
+    {
+      "path": "/collections/clutch/products/black-velvet-clutch-with-golden-thread-work",
+      "catalogId": "p58",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-velvet-clutch-with-golden-thread-work",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/clutch/products/golden-silver-zari-clutch",
+      "catalogId": "p59",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/golden-silver-zari-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/clutch/products/multicoloured-embroidered-afghani-clutch",
+      "catalogId": "p60",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/clutch/products/multicoloured-embroidered-afghani-clutch-100000052898",
+      "catalogId": "p61",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-clutch-100000052898",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/clutch/products/multicoloured-oval-clutch",
+      "catalogId": "p62",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-oval-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/clutch/products/pink-yellow-zari-sequin-clutch",
+      "catalogId": "p63",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/pink-yellow-zari-sequin-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/beige-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p124",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/beige-chanderi-silk-phulkari-dupatta",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-maroon-phulkari-chiffon-stole",
+      "catalogId": "p264",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-maroon-phulkari-chiffon-stole",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta-100000061125",
+      "catalogId": "p572",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupatta-100000061125",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas",
+      "catalogId": "p348",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupattas",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p347",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupatta",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061119",
+      "catalogId": "p620",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupattas-100000061119",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061120",
+      "catalogId": "p621",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupattas-100000061120",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-chanderi-silk-phulkari-dupattas-100000061123",
+      "catalogId": "p622",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-chanderi-silk-phulkari-dupattas-100000061123",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/black-velvet-clutch-with-golden-thread-work",
+      "catalogId": "p58",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/black-velvet-clutch-with-golden-thread-work",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-black-embroidered-afghani-sling-bag",
+      "catalogId": "p128",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/blue-black-embroidered-afghani-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/blue-orange-tie-dyed-suede-sling-bag",
+      "catalogId": "p129",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/blue-orange-tie-dyed-suede-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/brown-chanderi-silk-phulkari-dupatta",
+      "catalogId": "p353",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/brown-chanderi-silk-phulkari-dupatta",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/golden-silver-zari-clutch",
+      "catalogId": "p59",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/golden-silver-zari-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052935",
+      "catalogId": "p575",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/green-black-tie-dyed-suede-sling-bag-100000052935",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/green-black-tie-dyed-suede-sling-bag-100000052937",
+      "catalogId": "p576",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/green-black-tie-dyed-suede-sling-bag-100000052937",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicolored-embroidered-afghani-sling-bag",
+      "catalogId": "p130",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicolored-embroidered-afghani-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-bag-100000052926",
+      "catalogId": "p106",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-bag-100000052926",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch",
+      "catalogId": "p60",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-clutch-100000052898",
+      "catalogId": "p61",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-clutch-100000052898",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-embroidered-afghani-handbag",
+      "catalogId": "p105",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-embroidered-afghani-handbag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/multicoloured-oval-clutch",
+      "catalogId": "p62",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/multicoloured-oval-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/orange-pink-tie-dyed-cotton-tote-bag",
+      "catalogId": "p107",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/orange-pink-tie-dyed-cotton-tote-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-tie-dyed-suede-sling-bag",
+      "catalogId": "p131",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/pink-yellow-tie-dyed-suede-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/pink-yellow-zari-sequin-clutch",
+      "catalogId": "p63",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/pink-yellow-zari-sequin-clutch",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/white-black-tie-dyed-suede-sling-bag",
+      "catalogId": "p132",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/white-black-tie-dyed-suede-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada/products/yellow-white-tie-dyed-suede-sling-bag",
+      "catalogId": "p133",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/yellow-white-tie-dyed-suede-sling-bag",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/beige-green-handwoven-pochampally-silk-saree",
+      "catalogId": "p13",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/beige-green-handwoven-pochampally-silk-saree",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/green-blue-handwoven-pochampally-silk-saree",
+      "catalogId": "p199",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/green-blue-handwoven-pochampally-silk-saree",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/mustard-handwoven-pochampally-silk-saree",
+      "catalogId": "p263",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/mustard-handwoven-pochampally-silk-saree",
+      "queryPreserved": true,
+      "targetCanonical": true
+    },
+    {
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop/products/pink-handwoven-pochampally-silk-saree",
+      "catalogId": "p305",
+      "http": 301,
+      "identityMatch": true,
+      "redirect": "/products/pink-handwoven-pochampally-silk-saree",
+      "queryPreserved": true,
+      "targetCanonical": true
+    }
+  ],
+  "collections": [
+    {
+      "path": "/collections/plus-size-dresses-directory-of-plus-size-dresses",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/plus-size-dresses-directory-of-plus-size-dresses-1",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/plus-size-jumpsuits-directory-of-plus-size-jumpsuits-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/plus-size-party-dresses-directory-of-plus-size-party-dresses",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/plus-size-tops-to-wear-with-leggings-for-women-at-rangoutlet",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/dresses",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/mini-dresses-directory-of-mini-dresses-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/midi-dresses-directory-of-midi-dresses-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/maxi-dresses-directory-of-maxi-dresses-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/party-dresses-directory-of-party-dresses-evening-dresses",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/tops-directory-of-tops-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/tanks-directory-of-tanks-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/tops-button-down",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/tops-tees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/blouses-shirts",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/hoodies-sweatshirts",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/bottoms-directory-of-womens-bottoms-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/shorts-directory-of-shorts-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/skirts-directory-of-skirts-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/womens-capris-leggings-womens-exercise-capris",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/pants-directory-of-womens-pants-womens-clothing-accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/leggings-directory-of-leggings-bottom",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/jumpsuits-rompers",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/outer-wear-directory-of-outer-wears",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/jackets-directory-of-womens-jackets",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/sweaters-directory-of-sweaters",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/cardigans-directory-of-cardigans",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/saree",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/silk-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/chanderi-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/chiffon-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/cotton-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/georgette-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/net-sarees",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/salwar-kameez-directory-of-salwar-kameez",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/designer-salwar-kameez-directory-of-designer-salwar-kameez",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/unstitched-salwar-kameez",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/indian-kurtis",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/designer-kurtis",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/kids-girls-apparel-directory-of-kids-girls-apparel",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/kids-boys-apparel-directory-of-kids-boys-apparel",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/men",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/suits-blazers",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/t-shirt-tee",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/accessories",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/clutch",
+      "expected": 200,
+      "http": 200,
+      "pass": true
+    },
+    {
+      "path": "/collections/dupattas-wraps",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/earrings",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/handbags",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/necklaces",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/phulkari-dupattas",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/sling-bags",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "expected": 200,
+      "http": 200,
+      "pass": true
+    },
+    {
+      "path": "/collections/7-karigar-gali-buy-7-karigar-gali-online-online-7-karigar-gali-shop",
+      "expected": 200,
+      "http": 200,
+      "pass": true
+    },
+    {
+      "path": "/collections/2-piece-set",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-chanderi-silk-sarees-and-chanderi-cotton-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-chiffon-sarees-online-on-sale-pure-chiffon-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-cotton-sarees-online-on-sale-pure-cotton-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/georgette-sarees-georgette-sarees-online-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-net-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-silk-sarees-online-on-sale-pure-silk-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/designer-lehenga-choli-wedding-lehenga-choli-for-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/buy-salwar-kameez-online-on-sale-designer-salwar-suits-punjabi-suits-anarkali-suits-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/salwar-kameez-salwar-suits-punjabi-suits-cotton-salwar-suits-anarkali-suits",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/dupattas-cotton-dupattas-silk-dupattas-maheshwari-phulkari-dupatta-in-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/earrings-jhumki-for-women-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/necklaces-silver-golden-necklaces-for-women-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/handbags-purse-for-women-usa-uk-canada",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/sabyasachi-mukherjee-collection",
+      "expected": 404,
+      "http": 404,
+      "pass": true
+    }
+  ],
+  "negativeChecks": [
+    {
+      "path": "/collections/fragrances-for-women",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/fragrances-for-men",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/calvin-klein-calvin-klein-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/givenchy-givenchy-perfume-online",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/bvlgari-bvlgari-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/yves-saint-laurent-yves-saint-laurent-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/dolce-gabbana-dolce-gabbana-perfume-online",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/guerlain-guerlain-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/giorgio-armani-giorgio-armani-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/burberry-burberry-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/hugo-boss-hugo-boss-perfume",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/christian-dior-christian-dior-perfume-online",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/azzaro-azzaro-perfume-online",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/creed-creed-perfume-online",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/all",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/2-piece-set/products/wh8037705159",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/2-piece-set/products/wh8037231751",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/2-piece-set/products/wh8037289927",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/random-missing-page",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/not-a-known-collection",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/collections/clutch/products/no-such-clutch",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/products/no-such-product",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/guides/no-such-guide",
+      "http": 404,
+      "pass": true
+    },
+    {
+      "path": "/es/guias/no-such-guide",
+      "http": 404,
+      "pass": true
+    }
+  ],
+  "perfume": {
+    "distinctPathsChecked": 56990,
+    "failures": []
+  },
+  "excludedWesternCandidateCount": 52
+}

@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-async function loadWorker(){ return import(path.join(__dirname, "../_worker.js")); }
+async function loadWorker(){ return import(path.join(__dirname, "../worker/free/admin.mjs")); }
 function mockKV(){ const m=new Map(); return { _m:m, async get(k){ return m.has(k)?m.get(k).value:null; }, async put(k,v,o={}){ m.set(k,{value:v,metadata:o.metadata}); }, async delete(k){ m.delete(k); }, async getWithMetadata(k,opts){ const e=m.get(k); if(!e) return {value:null,metadata:null}; let v=e.value; if(opts?.type==="arrayBuffer" && v instanceof Uint8Array) v=v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength); return {value:v,metadata:e.metadata||null}; } }; }
 const ORIGIN="https://www.rangoutlet.com";
 function baseEnv(over={}){ return { ADMIN_PASSWORD:"pw", VIDEOS:mockKV(), YOUTUBE_CLIENT_ID:"cid", YOUTUBE_CLIENT_SECRET:"csecret", YOUTUBE_REFRESH_TOKEN:"rtoken", YOUTUBE_PRIVACY_STATUS:"private", ...over }; }
