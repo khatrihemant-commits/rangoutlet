@@ -40,3 +40,8 @@ test('Buy now query serves an unavailable page or the configured checkout shell 
   const on=await get('/checkout?buy=1',host,{}, {...env,CHECKOUT_MODE:'live',ORDERS_API:{}});assert.equal(on.status,200);assert.match(await on.text(),/assets\/shop\.js/);
  }
 });
+test('cart loads on apex and www with and without orders service',async()=>{
+ for(const host of ['rangoutlet.com','www.rangoutlet.com']) for(const bindings of [env,{...env,CHECKOUT_MODE:'live',ORDERS_API:{fetch:()=>{throw Error('offline')}}}]){
+  const cart=await get('/cart',host,{},bindings);assert.equal(cart.status,200);assert.match(await cart.text(),/Your shopping bag/);
+ }
+});

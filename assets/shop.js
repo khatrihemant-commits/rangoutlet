@@ -90,7 +90,7 @@ function cart() {
     return;
   }
   const valid = lines.every((l) => l.available);
-  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, photo, available, cents }, idx) => `<article class="shop-row">${photo ? `<img src="${esc(photo.local || photo.src)}" alt="">` : ""}<div class="info"><h3><a href="/?pick=${encodeURIComponent(i.id + ":" + i.variant)}#${esc(i.id)}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${amounts(totals(""), "")}${!Bag.canCheckout(settings) ? "<p>Checkout currently unavailable.</p>" : valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
+  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, photo, available, cents }, idx) => `<article class="shop-row">${photo ? `<img src="${esc(photo.local || photo.src)}" alt="">` : ""}<div class="info"><h3><a href="/?pick=${encodeURIComponent(i.id + ":" + i.variant)}#${esc(i.id)}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${Bag.canCheckout(settings) ? amounts(totals(""), "") : sum("Items subtotal", usd(lines.reduce((n,l) => n + l.i.qty*l.cents,0)))}${!Bag.canCheckout(settings) ? "<p>Checkout currently unavailable.</p>" : valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
   content.onclick = (e) => {
     const b = e.target.closest("[data-action]");
     if (!b) return;
@@ -226,15 +226,18 @@ document.addEventListener("click", (e) => {
 });
 (async () => {
   if (page === "/receipt") return receipt();
-  const [data, cfg] = await Promise.all([
-    json("/assets/catalog.json"),
-    json("/api/shop"),
-  ]);
+  // The bag is local. Render it before contacting the payment service: a slow,
+  // disabled or failed gateway must not hide items or prevent quantity changes.
+  const data = await json("/assets/catalog.json");
   products = new Map(data.map((p) => [p.id, p]));
-  settings = cfg;
-  if (page === "/checkout") checkout();
-  else {
+  if (page !== "/checkout") {
     cart();
     window.addEventListener("storage", cart);
+    try { settings = await json("/api/shop"); } catch { return; }
+    cart();
+    return;
   }
+  settings = await json("/api/shop");
+  if (!Bag.canCheckout(settings)) throw Error("Checkout is currently unavailable. No payment was taken.");
+  checkout();
 })().catch(error);

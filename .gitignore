@@ -6,3 +6,6 @@ node_modules/
 .env.*
 !.env.example
 /order-data/
+.wrangler/
+.dev.vars
+.dev.vars.*

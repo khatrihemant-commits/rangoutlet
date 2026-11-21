@@ -4,6 +4,8 @@ const url=new URL('https://checkout-test-rangoutlet.khatrihemant.workers.dev/api
 const secrets={CHECKOUT_MODE:'test',ORDERS:{},SHIPPING_CENTS:'100',STATE_TAX_BPS:'{"NJ":500}',STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',PAYPAL_MODE:'sandbox',PAYPAL_CLIENT_ID:'fixture',PAYPAL_CLIENT_SECRET:'fixture',PAYPAL_WEBHOOK_ID:'fixture'};
 test('provider pair requires separate environment, scoped credentials, D1 and merchant settings',()=>{
  assert.deepEqual(settings(secrets,url,true).providers,{stripe:true,paypal:true,demo:false});
+ assert.ok(settings({...secrets,STRIPE_SECRET_KEY:'rk_test_scoped'},url,true));
+ assert.equal(settings({...secrets,STRIPE_SECRET_KEY:'rk_live_wrong'},url,true),null);
  const live=new URL('https://www.rangoutlet.com/checkout');
  assert.equal(settings(secrets,live,false),null);
  for(const change of [{ORDERS:null},{PAYPAL_MODE:'live'},{STRIPE_SECRET_KEY:'sk_live_wrong'},{STRIPE_WEBHOOK_SECRET:''},{PAYPAL_WEBHOOK_ID:''},{SHIPPING_CENTS:'-1'}])assert.equal(settings({...secrets,...change},url,true),null);
