@@ -45,3 +45,19 @@ test('cart loads on apex and www with and without orders service',async()=>{
   const cart=await get('/cart',host,{},bindings);assert.equal(cart.status,200);assert.match(await cart.text(),/Your shopping bag/);
  }
 });
+
+test('upgrading the original routing KV restores both home URLs without replacing rollback keys',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const {missingEntries}=await import('../worker/free/seed-missing.mjs');
+ const original=JSON.parse(execFileSync('unzip',['-p','rangoutlet-batch1-kv-seed.zip','seed.json'],{maxBuffer:2e6}));
+ const store=new Map(original.map(r=>[r.key,r.value]));
+ const bindings={...env,ROUTES:{get:k=>store.get(k)??null}};
+ const missing=()=>missingEntries(seed,Array.from(store.keys(),name=>({name})));
+ for(const path of ['/','/index.html'])assert.equal((await get(path,'rangoutlet.com',{},bindings)).status,503);
+ for(const {key,value} of missing())store.set(key,value);
+ for(const host of ['rangoutlet.com','www.rangoutlet.com'])for(const path of ['/','/index.html']){
+  const r=await get(path,host,{},bindings);assert.equal(r.status,200);assert.match(await r.text(),/RangOutlet/);
+ }
+ assert.deepEqual(missing(),[]);
+ for(const {key,value} of original)assert.equal(store.get(key),value);
+});
