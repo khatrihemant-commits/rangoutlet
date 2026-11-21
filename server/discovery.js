@@ -108,8 +108,28 @@ function shell(title, kicker, intro, content) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} · RangOutlet</title><meta name="description" content="${e(intro)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/info.css"><link rel="stylesheet" href="/assets/discovery.css"><script defer src="/assets/bag.js"></script></head><body id="page-start"><header><div class="head wrap">${brand}<a href="/">Shop the collection</a><a href="/cart">Bag (<b id="bag-count">0</b>)</a></div></header><main class="wrap discover"><nav class="discovery-bar" aria-label="Discover RangOutlet"><span>THE EDIT</span>${discoverLinks}</nav><div class="info-hero"><div class="eyebrow">${e(kicker)}</div><h1>${e(title)}</h1><p>${e(intro)}</p></div>${content}</main>${footer()}</body></html>`;
 }
 function guideCard(g, i) {
-  const p = catalog.find((p) => p.status === "active" && g.type(p.type));
-  return `<a class="guide-card" href="/guides/${g.slug}">${p ? photo(p) : ""}<div><small>FIELD GUIDE 0${i + 1} · ${e(g.label)}</small><h2>${e(g.title)}</h2><p>${e(g.intro)}</p><b>Read guide →</b></div></a>`;
+  const covers = catalog.filter((p) => p.status === "active" && g.type(p.type));
+  const p = covers[i % covers.length];
+  return `<a class="guide-card" href="/guides/${g.slug}">${p ? photo(p) : ""}<div><small>FIELD GUIDE ${String(i + 1).padStart(2, "0")} · ${e(g.label)}</small><h2>${e(g.title)}</h2><p>${e(g.intro)}</p><b>Read guide →</b></div></a>`;
+}
+function guideArticle(g) {
+  const sections = g.sections
+    .map(
+      ([heading, text], i) =>
+        `<section id="section${i + 1}"><h2>${e(heading)}</h2>${text
+          .split(/\n\s*\n/)
+          .map((p) => `<p>${e(p)}</p>`)
+          .join("")}</section>`,
+    )
+    .join("");
+  if (!g.source) return `<article class="guide-copy">${sections}</article>`;
+  const contents = g.sections
+    .map(
+      ([heading], i) => `<li><a href="#section${i + 1}">${e(heading)}</a></li>`,
+    )
+    .join("");
+  const community = new URL(g.source.url).pathname.split("/")[2];
+  return `<article class="guide-copy"><details class="guide-contents"><summary>In this guide</summary><ol>${contents}</ol></details>${sections}<aside class="guide-source">Topic inspiration: a reader discussion in r/${e(community)} <a href="${e(g.source.url)}" aria-label="Read the original Reddit discussion">[${e(g.source.id)}]</a>. The shopping advice is original to this guide.</aside></article>`;
 }
 function quiz(params) {
   const answers = Object.fromEntries(
@@ -185,7 +205,7 @@ function discovery(path, params = new URLSearchParams()) {
       g.title,
       g.label,
       g.intro,
-      `<p><a href="/guides">← All guides</a></p><article class="guide-copy">${g.sections.map(([h, t]) => `<h2>${e(h)}</h2><p>${e(t)}</p>`).join("")}</article><h2>Explore related pieces</h2><div class="piece-grid">${catalog
+      `<p><a href="/guides">← All guides</a></p>${guideArticle(g)}<h2>Explore related pieces</h2><div class="piece-grid">${catalog
         .filter((p) => p.status === "active" && g.type(p.type))
         .slice(0, 4)
         .map((p) => card(p))

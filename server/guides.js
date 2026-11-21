@@ -67,4 +67,5 @@ module.exports = [
       ],
     ],
   },
+  ...require("./field-guides"),
 ];

@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "first-saree-rehearsal",
+    "title": "Your first saree dress rehearsal",
+    "label": "Drape diary",
+    "match": "Sarees",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1sll1mo/first_time_wearing_saree_please_help/"
+    }
+  },
+  {
+    "slug": "petticoat-or-shapewear",
+    "title": "Choosing a base layer for a saree",
+    "label": "Under the drape",
+    "match": "Sarees",
+    "source": {
+      "id": 4,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1svmzcv/is_saree_shapewear_really_necessary/"
+    }
+  },
+  {
+    "slug": "saree-pleats",
+    "title": "Making saree pleats you can walk in",
+    "label": "Drape diary",
+    "match": "Sarees",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/179pwg9/any_suggestions_on_draping_a_saree_easily/"
+    }
+  },
+  {
+    "slug": "open-or-pleated-pallu",
+    "title": "An open pallu or a pleated shoulder",
+    "label": "Drape diary",
+    "match": "Sarees",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1d8qawj/how_do_i_style_this_saree_as_an_evening_wedding/"
+    }
+  },
+  {
+    "slug": "contrast-blouse",
+    "title": "Finding a blouse colour that works",
+    "label": "Colour study",
+    "match": "Sarees",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/17flro5/how_should_i_style_this_saree/"
+    }
+  },
+  {
+    "slug": "sheer-saree",
+    "title": "Trying a sheer saree before an evening out",
+    "label": "Fabric notes",
+    "match": "Sarees",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1d8qawj/how_do_i_style_this_saree_as_an_evening_wedding/"
+    }
+  },
+  {
+    "slug": "neckline-and-necklace",
+    "title": "Pairing a necklace with a neckline",
+    "label": "Jewelry notebook",
+    "match": "Necklaces",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1d8qawj/how_do_i_style_this_saree_as_an_evening_wedding/"
+    }
+  },
+  {
+    "slug": "earrings-for-events",
+    "title": "Choosing earrings for a long celebration",
+    "label": "Jewelry notebook",
+    "match": "Earrings",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1iuvcqp/hacks_to_wear_heavy_earrings/"
+    }
+  },
+  {
+    "slug": "haldi-guest",
+    "title": "What to wear as a guest at a haldi",
+    "label": "Guest notebook",
+    "match": "Salwar Kameez",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1k1lh5c/need_advice_on_haldi_outfit_as_a_guest/"
+    }
+  },
+  {
+    "slug": "haldi-colour",
+    "title": "Dressing for colour and turmeric at a haldi",
+    "label": "Guest notebook",
+    "match": "Dupattas",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1fa3r5j/haldi_question_dumb_question_lol/"
+    }
+  },
+  {
+    "slug": "outdoor-celebration",
+    "title": "An outfit for a celebration on grass",
+    "label": "Guest notebook",
+    "match": "Designer Kurtis",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/DesiWeddings/comments/1k1lh5c/need_advice_on_haldi_outfit_as_a_guest/"
+    }
+  },
+  {
+    "slug": "reception-look",
+    "title": "From the ceremony to the evening reception",
+    "label": "Guest notebook",
+    "match": "Sarees",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1d8qawj/how_do_i_style_this_saree_as_an_evening_wedding/"
+    }
+  },
+  {
+    "slug": "kurta-three-ways",
+    "title": "Three ways to wear a favourite kurta",
+    "label": "Wardrobe notebook",
+    "match": "Designer Kurtis",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1gm005q/styling_this_pretty_kurta/"
+    }
+  },
+  {
+    "slug": "kurta-fit",
+    "title": "Finding a kurta that fits hips and shoulders",
+    "label": "Fit notebook",
+    "match": "Designer Kurtis",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/181caug/deleted_by_user/"
+    }
+  },
+  {
+    "slug": "unstitched-suit",
+    "title": "Before you send suit fabric to a tailor",
+    "label": "Fit notebook",
+    "match": "Unstitched Salwar Kameez",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/181caug/deleted_by_user/"
+    }
+  },
+  {
+    "slug": "workwear-capsule",
+    "title": "Building a small work wardrobe with kurtis",
+    "label": "Everyday dressing",
+    "match": "Designer Kurtis",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/AskIndianWomen/comments/1inp176/working_women_in_india_where_do_you_buy_your/"
+    }
+  },
+  {
+    "slug": "commute-to-desk",
+    "title": "Choosing a kurta for your commute",
+    "label": "Everyday dressing",
+    "match": "Designer Kurtis",
+    "source": {
+      "id": 2,
+      "url": "https://www.reddit.com/r/AskIndianWomen/comments/1inp176/working_women_in_india_where_do_you_buy_your/"
+    }
+  },
+  {
+    "slug": "dupatta-with-print",
+    "title": "Pairing a dupatta with a printed kurta",
+    "label": "Colour study",
+    "match": "Dupattas",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1c2so30/any_suggestions_on_how_to_style_this_kurta/"
+    }
+  },
+  {
+    "slug": "wrap-or-stole",
+    "title": "Choosing a wrap you will actually carry",
+    "label": "Everyday dressing",
+    "match": "Dupattas",
+    "source": {
+      "id": 3,
+      "url": "https://www.reddit.com/r/IndianFashionAddicts/comments/1c2so30/any_suggestions_on_how_to_style_this_kurta/"
+    }
+  },
+  {
+    "slug": "clutch-or-sling",
+    "title": "Picking a bag for a wedding guest outfit",
+    "label": "Finishing touches",
+    "match": "Clutch",
+    "source": {
+      "id": 1,
+      "url": "https://www.reddit.com/r/UKWeddingAttire/comments/1n359mo/clutch_bags_are_so_cute_until_you_actually_need/"
+    }
+  }
+]

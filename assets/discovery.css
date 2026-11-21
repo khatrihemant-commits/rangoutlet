@@ -185,3 +185,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+.guide-contents,
+.guide-source {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 24px 0;
+}
+.guide-contents summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.guide-contents li {
+  margin: 6px 0;
+}
+.guide-copy section {
+  scroll-margin-top: 20px;
+}
+.guide-source {
+  background: #faf6f2;
+  font-size: 14px;
+}
+.guide-source a,
+.guide-contents a {
+  text-decoration: underline;
+}
