@@ -51,3 +51,21 @@ clearly instead of faking success. **Never commit the password.**
    the only thing that serves `public/_private/admin.html`.
 4. Open **https://www.rangoutlet.com/admin** (or `/admin.html`) and log in with
    `ADMIN_PASSWORD`. Anonymous visitors only ever see the login card.
+
+## Domain separation (planned)
+This repo's admin is fully self-contained for RangOutlet — it shares no state
+with any other site's admin:
+- Worker: `name: "rangoutlet"` in `wrangler.jsonc`, `main: _worker.js`
+- Brand/URLs: `BRAND=RangOutlet`, `SITE_URL=https://www.rangoutlet.com`, `#RangOutlet`
+- Secrets are per-Worker: `ADMIN_PASSWORD` (and optional `ORDERS_ADMIN_PASSWORD`,
+  `YOUTUBE_*`, `SHORTS_AUTOMATION_TOKEN`) set on **this** Worker only
+- Storage: this site's own `VIDEOS` KV namespace (replace the placeholder id in
+  `wrangler.jsonc` with the RangOutlet namespace before deploying)
+- Orders/newsletter/prospect data: `ORDERS_API_BASE` Worker var — point it at
+  RangOutlet's own upstream service once the domain is separated (the default
+  in `wrangler.jsonc` is only a placeholder pattern)
+
+When the traffic split happens, no code changes are needed: point
+`rangoutlet.com` DNS at this Worker, set the secrets above, and the admin is
+live at `https://www.rangoutlet.com/admin`. The other site's admin keeps its
+own Worker, password, KV and domain independently.
