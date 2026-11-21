@@ -11,7 +11,7 @@ export function settings(env, url, preview) {
      (preview && !/-rangoutlet\.khatrihemant\.workers\.dev$/.test(url.hostname)) ||
      !env.SHIPPING_CENTS?.match(/^\d+$/) || !env.STATE_TAX_BPS ||
      env.PAYPAL_MODE!==(preview?'sandbox':'live') ||
-     !env.STRIPE_SECRET_KEY?.startsWith(preview?'sk_test_':'sk_live_')) return null;
+     !(preview ? /^(sk|rk)_test_.+/ : /^(sk|rk)_live_.+/).test(env.STRIPE_SECRET_KEY || '')) return null;
   try {
     const cfg=config({...env,NODE_ENV:'production',PUBLIC_ORIGIN:url.origin});
     return cfg.providers.stripe && cfg.providers.paypal ? cfg : null;

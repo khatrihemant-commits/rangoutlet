@@ -7,7 +7,7 @@ const enc=new TextEncoder();
 const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(text))),v=>v.toString(16).padStart(2,'0')).join('');
 export function makeWorker(keys) {
   return {async fetch(req,env){
-    const url=new URL(req.url),host=url.host,preview=env.ROUTING_MODE!=='production' || versionHost.test(host);
+    const url=new URL(req.url),host=url.host,preview=env.ROUTING_MODE!=='production' || host===service || versionHost.test(host);
     const reply=(status,text='',headers={})=>new Response(req.method==='HEAD'?null:text,{status,headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer',...(preview?{'X-Robots-Tag':'noindex, nofollow'}:{}),...headers}});
     if(host!==service&&!versionHost.test(host)&&!(!preview && ['rangoutlet.com','www.rangoutlet.com'].includes(host)))return reply(421);
     // Version preview and workers.dev must not be an unauthenticated staging bypass.
