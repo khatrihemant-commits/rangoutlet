@@ -1,6 +1,6 @@
 "use strict";
 const Stripe = require("stripe");
-const { fail } = require("./store");
+const { fail } = require("./order-pricing");
 const dollars = (cents) => (cents / 100).toFixed(2);
 function payments(env, cfg, store, request = fetch, stripeClient) {
   const stripe =
@@ -24,9 +24,7 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
         headers: {
           Authorization:
             "Basic " +
-            Buffer.from(
-              env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET,
-            ).toString("base64"),
+            btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET),
           "Content-Type": "application/x-www-form-urlencoded",
         },
         body: "grant_type=client_credentials",
@@ -59,8 +57,10 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     const receipt = "/receipt?id=" + row.id;
     if (row.status !== "pending") return receipt;
     if (row.redirect) return row.redirect;
+    if (row.created && Date.now() - Date.parse(row.created.replace(' ', 'T') + 'Z') > 5 * 3600000)
+      fail('Checkout attempt expired. Start a new checkout.', 409);
     if (row.provider === "demo") {
-      store.demo(row.id);
+      await store.demo(row.id);
       return receipt;
     }
     const o = JSON.parse(row.data),
@@ -109,7 +109,7 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
         },
         { idempotencyKey: row.id },
       );
-      store.attach(row.id, session.id, session.url);
+      await store.attach(row.id, session.id, session.url);
       return session.url;
     }
     const result = await paypal("/v2/checkout/orders", {
@@ -180,10 +180,10 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     )?.href;
     if (!result.id || !url)
       fail("PayPal did not provide an approval link.", 502);
-    store.attach(row.id, result.id, url);
+    await store.attach(row.id, result.id, url);
     return url;
   }
-  function stripePaid(row, s) {
+  async function stripePaid(row, s) {
     if (
       !row ||
       row.provider !== "stripe" ||
@@ -195,12 +195,12 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     )
       fail("Payment does not match the order.", 409);
     if (s.payment_status === "paid" && s.status === "complete")
-      store.paid(row.id, s.payment_intent, s.livemode === true);
+      await store.paid(row.id, s.payment_intent, s.livemode === true);
   }
   async function confirm(row) {
     if (row.status !== "pending" || !row.remote) return;
     if (row.provider === "stripe") {
-      stripePaid(row, await stripe.checkout.sessions.retrieve(row.remote));
+      await stripePaid(row, await stripe.checkout.sessions.retrieve(row.remote));
       return;
     }
     if (row.provider !== "paypal") return;
@@ -233,13 +233,13 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
         c.amount.value === dollars(o.total),
     );
     if (matches(remote) && remote.status === "COMPLETED" && capture)
-      store.paid(row.id, capture.id, env.PAYPAL_MODE === "live");
+      await store.paid(row.id, capture.id, env.PAYPAL_MODE === "live");
   }
-  function webhook(body, signature) {
+  async function webhook(body, signature) {
     if (!stripe) fail("Stripe not configured.", 503);
     let event;
     try {
-      event = stripe.webhooks.constructEvent(
+      event = await stripe.webhooks.constructEventAsync(
         body,
         signature,
         env.STRIPE_WEBHOOK_SECRET,
@@ -249,8 +249,8 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     }
     if (event.type === "checkout.session.completed") {
       const s = event.data.object,
-        row = store.read(s.metadata?.order || "");
-      if (row) stripePaid(row, s);
+        row = await store.read(s.metadata?.order || "");
+      if (row) await stripePaid(row, s);
     }
   }
   // Approval may arrive even if the shopper closes the provider tab before returning.
@@ -286,9 +286,7 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     if (event.event_type === "PAYMENT.CAPTURE.COMPLETED")
       remote = event.resource?.supplementary_data?.related_ids?.order_id;
     if (remote) {
-      const row = store.db
-        .prepare("SELECT * FROM orders WHERE provider='paypal' AND remote=?")
-        .get(remote);
+      const row = await store.findRemote('paypal',remote);
       if (row) await confirm(row);
     }
   }
