@@ -118,11 +118,11 @@ header {
 }
 .brand .brand-rang {
   font-weight: 600;
-  color: #8d324e;
+  color: #742d40;
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .brand .brand-rang {
-    background: linear-gradient(100deg, #a6254c 6%, #b95614 32%, #147763 60%, #4457a1 82%, #824387);
+    background: linear-gradient(100deg, #742d40 5%, #952e0c 30%, #855823 54%, #375d56 76%, #60364f 96%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

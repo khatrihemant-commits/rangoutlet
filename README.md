@@ -58,3 +58,9 @@ The hosted storefront serves `/about`, `/contact`, `/shipping`, `/returns`, `/fa
 ## Discover the collection
 
 `/brands` lists the labels in the Shopify export; each label has its own `/brands/<slug>` page with its catalogue pieces (including labelled archives). `/quiz` is a no-signup, three-question style finder: it matches category, colour and per-piece USD budget against active variants, then opens the matching option in the product view. Answers travel in the page URL; the quiz does not create a profile or write answers to the order database. `/guides` contains illustrated guides to choosing a saree, fit and stitching, and styling accessories, with links to relevant pieces. Edit guide copy in `server/guides.js`. These pages are part of the hosted storefront, not the offline HTML export.
+
+### Long reads and sitemap
+
+The reading room includes the three original field guides plus twenty longer customer guides. Each new guide has its own text in `content/guides/<slug>.md`. Use an introductory paragraph, `##` section headings and blank lines between paragraphs. Metadata, related product type and the Reddit discussion that inspired each topic are in `content/guides/index.json`. The links document the questions behind the guides, not an endorsement, market ranking or reproduction of commenters’ advice. Have a human editor review the copy before publication if a human editorial signoff is required.
+
+`/sitemap.xml` lists the canonical public pages including every guide. `/robots.txt` points crawlers to it. Deploy with `PUBLIC_ORIGIN` set to the public HTTPS origin; if unset, the sitemap uses `https://rangoutlet.com`. The sitemap deliberately omits shopping bags, checkout, receipts, product hash fragments and quiz answer URLs. After deployment the owner can submit the sitemap to their search engine webmaster accounts.

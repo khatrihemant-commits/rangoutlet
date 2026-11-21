@@ -1,0 +1,47 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const guides = require("../server/guides");
+const { discovery } = require("../server/discovery");
+const { sitemap } = require("../server/sitemap");
+const count = (s) =>
+  (s.match(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu) || []).length;
+
+test("20 original long reads preserve the three existing guides", () => {
+  const long = guides.filter((g) => g.source);
+  assert.equal(long.length, 20);
+  assert.equal(guides.length, 23);
+  assert.equal(new Set(guides.map((g) => g.slug)).size, guides.length);
+  const paragraphs = new Set();
+  for (const g of long) {
+    const prose = g.sections.map(([, s]) => s).join("\n\n");
+    const full = [g.title, g.label, g.intro, ...g.sections.flat()].join(" ");
+    assert.ok(count(prose) >= 1000 && count(full) <= 1200, g.slug);
+    assert.doesNotMatch(full, /[\p{Dash_Punctuation}\u2212]/u, g.slug);
+    for (const p of prose.split(/\n\s*\n/)) {
+      assert.ok(!paragraphs.has(p), "Repeated prose in " + g.slug);
+      paragraphs.add(p);
+    }
+    assert.match(
+      g.source.url,
+      /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\//,
+    );
+    const html = discovery("/guides/" + g.slug);
+    assert.ok(html.includes(`href="${g.source.url}"`));
+    assert.ok(html.includes('id="section1"'));
+  }
+});
+
+test("sitemap includes each canonical guide URL exactly once and no private checkout state", () => {
+  const xml = sitemap("https://shop.example.com");
+  assert.match(
+    xml,
+    /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/,
+  );
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const g of guides)
+    assert.ok(urls.includes("https://shop.example.com/guides/" + g.slug));
+  assert.ok(
+    !urls.some((url) => /\?|#|\/(cart|checkout|receipt|api)(\/|$)/.test(url)),
+  );
+});

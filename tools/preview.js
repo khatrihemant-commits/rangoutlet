@@ -23,6 +23,10 @@ for (const file of ["index.html", "shop.html"]) {
       ),
   );
 }
+const publicOrigin = new URL(
+  process.env.PUBLIC_ORIGIN || "https://rangoutlet.com",
+).origin;
+const sitemapXml = require("../server/sitemap").sitemap(publicOrigin);
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -46,6 +50,19 @@ http
       return;
     }
     res.setHeader("Referrer-Policy", "no-referrer");
+    if (pathname === "/sitemap.xml" || pathname === "/robots.txt") {
+      const xml = pathname === "/sitemap.xml";
+      res.writeHead(200, {
+        "Content-Type":
+          (xml ? "application/xml" : "text/plain") + "; charset=utf-8",
+      });
+      res.end(
+        xml
+          ? sitemapXml
+          : `User-agent: *\nAllow: /\nSitemap: ${publicOrigin}/sitemap.xml\n`,
+      );
+      return;
+    }
     if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
     if (["/cart", "/checkout", "/receipt"].includes(pathname))
       pathname = "/shop.html";
