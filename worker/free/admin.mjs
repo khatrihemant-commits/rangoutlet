@@ -3,7 +3,9 @@
 const BRAND = "RangOutlet";
 const SITE_URL = "https://www.rangoutlet.com";
 const SITE_HASHTAG = "#RangOutlet";
-const DEFAULT_ORDERS_API_BASE = "https://orders-api.khatrihemant.workers.dev";
+// RangOutlet separation: admin data comes ONLY from RangOutlet's own ORDERS_API
+// service binding (orders-api#RangOutletOrders). There is deliberately no public
+// URL fallback — the old shared orders hostname served PerfumeRegistry data.
 const ADMIN_COOKIE = "__Host-rangoutlet_admin";
 const ADMIN_HEADERS = {
   "Cache-Control": "no-store, private",
@@ -163,16 +165,21 @@ async function handleBridge(request, env, route, url) {
     try { body = await readStreamLimited(request, 1024 * 1024); } catch (e) { return adminJson({ error: e.message }, e.status || 413); }
     try { const parsed = JSON.parse(new TextDecoder().decode(body)); if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad"); } catch { return adminJson({ error: "Invalid JSON object" }, 400); }
   }
-  const base = (env.ORDERS_API_BASE || DEFAULT_ORDERS_API_BASE).replace(/\/$/, "");
-  const upstream = new URL(base + route.upstream);
+  // Upstream is RangOutlet's named entrypoint, addressed on a RangOutlet origin
+  // (the entrypoint derives its live/test mode from the origin hostname).
+  const upstream = new URL("https://www.rangoutlet.com" + route.upstream);
   if (url.searchParams.get("id")) upstream.searchParams.set("id", url.searchParams.get("id"));
   const headers = { "X-Admin-Password": env.ORDERS_ADMIN_PASSWORD || env.ADMIN_PASSWORD || "", Accept: "application/json" };
   if (body) headers["Content-Type"] = "application/json";
   const init = { method: request.method, headers, redirect: "manual" };
   if (body) init.body = body;
   let up;
-  try { up = env.ORDERS_SERVICE ? await env.ORDERS_SERVICE.fetch(new Request(upstream, init)) : await fetch(upstream, init); }
-  catch { return adminJson({ error: "Orders service unavailable." }, 502); }
+  if (!env.ORDERS_API && !env.ORDERS_API_BASE) return adminJson({ error: "RangOutlet orders service is not configured (ORDERS_API binding missing). No fallback is configured." }, 502);
+  try {
+    if (env.ORDERS_API) up = await env.ORDERS_API.fetch(new Request(upstream, init));
+    else { const base = String(env.ORDERS_API_BASE).replace(/\/$/, ""); const u2 = new URL(base + route.upstream); if (url.searchParams.get("id")) u2.searchParams.set("id", url.searchParams.get("id")); up = await fetch(u2, init); }
+  }
+  catch { return adminJson({ error: "RangOutlet orders service unavailable." }, 502); }
   if (up.status >= 300 && up.status < 400) return adminJson({ error: "Orders service returned an unexpected redirect." }, 502);
   if (up.status === 401 || up.status === 403) return adminJson({ error: "Orders service rejected server credentials. Check the ORDERS_ADMIN_PASSWORD Worker secret." }, 502);
   if (up.status === 204) return adminResponse(null, { status: 204 });
