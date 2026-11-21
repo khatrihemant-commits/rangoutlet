@@ -30,7 +30,7 @@ test('legacy or unavailable service cannot leak orders or enable either provider
 test('production release advertises Stripe and PayPal together on both clothing hosts', async () => {
   const {readFileSync} = await import('node:fs');
   const release = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url)));
-  assert.deepEqual(release.services, [{binding:'ORDERS_API', service:'orders-api', entrypoint:'RangOutletOrders'}]);
+  assert.deepEqual(release.services, [{binding:'ORDERS_API', service:'rangoutlet-orders', entrypoint:'RangOutletOrders'}]);
   const live = {...backend, RANG_CHECKOUT_MODE:'live', RANG_PAYPAL_MODE:'live', RANG_STRIPE_SECRET_KEY:'rk_live_fixture'};
   for (const origin of ['https://rangoutlet.com','https://www.rangoutlet.com']) {
     const shop = bindings => makeWorker([]).fetch(new Request(origin+'/api/shop'), {
@@ -44,5 +44,17 @@ test('production release advertises Stripe and PayPal together on both clothing 
     for (const key of ['RANG_PAYPAL_CLIENT_SECRET','RANG_STRIPE_WEBHOOK_SECRET']) {
       assert.equal((await shop({...live,[key]:''})).status,503);
     }
+  }
+});
+
+test('RangOutlet uses distinct private backends, never the perfume worker',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
+  for(const mode of ['live','test']){
+    const backend=read(`../worker/orders-api/wrangler.${mode}.jsonc`);
+    assert.equal(backend.name,mode==='live'?'rangoutlet-orders':'rangoutlet-orders-test');
+    assert.equal(backend.workers_dev,false);assert.equal(backend.preview_urls,false);
+    assert.ok(!backend.routes && !backend.triggers); assert.equal(backend.vars.RANG_CHECKOUT_MODE,mode);
+    if(mode==='live')assert.equal(read('../wrangler.json').services[0].service,backend.name);
   }
 });

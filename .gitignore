@@ -10,3 +10,4 @@ node_modules/
 .dev.vars
 .dev.vars.*
 public/
+/worker/orders-api/*.private.jsonc

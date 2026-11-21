@@ -4,7 +4,7 @@ const BRAND = "RangOutlet";
 const SITE_URL = "https://www.rangoutlet.com";
 const SITE_HASHTAG = "#RangOutlet";
 // RangOutlet separation: admin data comes ONLY from RangOutlet's own ORDERS_API
-// service binding (orders-api#RangOutletOrders). There is deliberately no public
+// service binding (rangoutlet-orders#RangOutletOrders). There is deliberately no public
 // URL fallback — the old shared orders hostname served PerfumeRegistry data.
 const ADMIN_COOKIE = "__Host-rangoutlet_admin";
 const ADMIN_HEADERS = {

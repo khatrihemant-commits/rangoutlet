@@ -1,0 +1,11 @@
+{
+  "name": "rangoutlet-orders",
+  "main": "private-main.mjs",
+  "compatibility_date": "2026-02-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "RANG_CHECKOUT_MODE": "live",
+    "RANG_PAYPAL_MODE": "live"
+  }
+}
