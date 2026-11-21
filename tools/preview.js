@@ -9,6 +9,9 @@ const review = process.argv.includes("--isolated-preview")
 const reviewCollection = review ? require("./review-collections") : null;
 const reviewProduct = review ? require('./review-products') : null;
 const env = review?.env || process.env;
+const combined = process.argv.includes('--combined-batch1');
+if (combined && !review) throw Error('Combined batch requires authenticated isolated preview');
+const perfumeTarget = combined ? require('./review-perfume-batch')(env.PUBLIC_ORIGIN, process.env.PREVIEW_ARENA_ORIGIN) : null;
 const commerce = require("../server/api").api(env);
 const { information, footer, groups } = require("../server/information");
 const { discovery } = require("../server/discovery");
@@ -78,6 +81,11 @@ const server = http.createServer((req, res) => {
   if (pathname === "/") pathname = "/index.html";
   // Match literal historical paths only; a query is not part of product identity.
   const exact = req.url.split('?', 1)[0];
+  const perfume = perfumeTarget?.(req.method, req.headers.host, req.url);
+  if (perfume) {
+    res.writeHead(301, { Location: perfume }).end();
+    return;
+  }
   const target = reviewCollection?.redirect(exact);
   if (target) {
     res.writeHead(301, { Location: target + req.url.slice(exact.length) }).end();
