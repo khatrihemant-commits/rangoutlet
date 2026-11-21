@@ -214,4 +214,4 @@ function discovery(path, params = new URLSearchParams()) {
     );
   return null;
 }
-module.exports = { discovery, brands, recommend };
+module.exports = { discovery, brands, recommend, shell, photo };

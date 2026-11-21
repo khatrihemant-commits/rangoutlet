@@ -29,6 +29,11 @@ module.exports = function reviewConfig(env) {
   const expected = digest(
     "Basic " + Buffer.from(`review:${env.PREVIEW_PASSWORD}`).toString("base64"),
   );
+  const passwordHash = digest(env.PREVIEW_PASSWORD);
+  const arenaOrigin = env.PREVIEW_ARENA_ORIGIN;
+  if (arenaOrigin && !/^https:\/\/sbx-[a-z0-9-]+\.arena\.site$/.test(arenaOrigin))
+    throw Error('Use the exact HTTPS Arena sandbox origin.');
+  const login = require('./review-login')(origin, value => timingSafeEqual(passwordHash, digest(value)), arenaOrigin);
   return {
     env: {
       PUBLIC_ORIGIN: origin.origin,
@@ -41,14 +46,18 @@ module.exports = function reviewConfig(env) {
     allow(req, res) {
       res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
       res.setHeader("Cache-Control", "private, no-store");
+      if (req.url === '/review-login' || (req.method === 'GET' && req.url === '/review-session-check')) {
+        login.handle(req, res).catch(() => res.destroy());
+        return false;
+      }
+      if (login.accepts(req.headers.cookie)) return true;
       if (timingSafeEqual(expected, digest(req.headers.authorization || "")))
         return true;
-      res
-        .writeHead(401, {
-          "WWW-Authenticate":
-            'Basic realm="RangOutlet preview", charset="UTF-8"',
-        })
-        .end();
+      // Never challenge embedded browsers (including their subresource requests).
+      // Explicit Basic credentials still work for the validation runner.
+      if (req.method === 'GET' && (req.url === '/' || req.headers.accept?.includes('text/html')))
+        res.writeHead(303, { Location: '/review-login' }).end();
+      else res.writeHead(401).end();
       return false;
     },
   };

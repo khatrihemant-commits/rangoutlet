@@ -28,6 +28,7 @@ test(
         [path.resolve(__dirname, "../tools/preview.js"), "--isolated-preview"],
         {
           env: {
+            PREVIEW_ARENA_ORIGIN: "https://sbx-fixture.arena.site",
             PORT: "0",
             PREVIEW_ORIGIN: origin,
             PREVIEW_PASSWORD: password,
@@ -74,7 +75,6 @@ test(
     try {
       await start(original);
       for (const route of [
-        "/",
         "/guides",
         "/assets/catalog.json",
         "/api/shop",
@@ -84,13 +84,36 @@ test(
       ]) {
         const r = await get(route, {});
         assert.equal(r.status, 401, route);
-        assert.match(r.headers.get("www-authenticate"), /Basic/);
+        assert.equal(r.headers.get("www-authenticate"), null);
         assert.match(r.headers.get("x-robots-tag"), /noindex/);
       }
-      assert.equal(
-        (await get("/", { Authorization: "Basic incorrect" })).status,
-        401,
-      );
+      const landing = await fetch(base, {redirect: 'manual'});
+      assert.equal(landing.status, 303);
+      assert.equal(landing.headers.get('location'), '/review-login');
+      assert.match(await (await get('/review-login', {})).text(), /Preview password/);
+      const submit = (pwd, origin) => fetch(base + '/review-login', {
+        method:'POST', headers:{origin}, body:new URLSearchParams({password:pwd}), redirect:'manual'
+      });
+      assert.equal((await submit(password, 'https://sbx-other.arena.site')).status, 403);
+      const rejected = await submit('incorrect', origin);
+      assert.equal(rejected.status, 401);
+      assert.equal(rejected.headers.get('www-authenticate'), null);
+      const accepted = await submit(password, 'https://sbx-fixture.arena.site');
+      assert.equal(accepted.status, 303);
+      assert.equal(accepted.headers.get('location'), '/review-session-check');
+      const noCookie = await get('/review-session-check', {});
+      assert.match(await noCookie.text(), /session cookie did not reach/);
+      const form = await (await get('/review-login', {})).text();
+      const ticket = /name="ticket" value="([^"]+)"/.exec(form)[1];
+      const browse = (pwd) => fetch(base + '/review-login', {method:'POST', headers:{origin:'null'},
+        body:new URLSearchParams({password:pwd, ticket, mode:'catalogue'}), redirect:'error'});
+      assert.equal((await browse('wrong')).status, 401);
+      const catalogue = await browse(password);
+      assert.equal(catalogue.status, 200);
+      assert.equal(catalogue.headers.get('set-cookie'), null);
+      assert.match(await catalogue.text(), /The Collection · RangOutlet/);
+      const cookie = accepted.headers.get('set-cookie').split(';')[0];
+      assert.equal((await get('/', {cookie})).status, 200);
       assert.deepEqual((await (await get("/api/shop")).json()).providers, {
         demo: true,
         stripe: false,
@@ -114,6 +137,16 @@ test(
         "/isolated-review-orders/orders.sqlite",
       ])
         assert.equal((await get(route)).status, 404, route);
+
+      const target = '/products/golden-silver-zari-clutch';
+      const query = '?utm_source=review&variant=unverified%2Bvalue';
+      const nested = await fetch(base + '/collections/clutch' + target + query, {headers:auth,redirect:'manual'});
+      assert.equal(nested.status, 301);
+      assert.equal(nested.headers.get('location'), target + query);
+      const doc = await get(target + query);
+      assert.equal(doc.status, 200);
+      assert.match(await doc.text(), /<link rel="canonical" href="\/products\/golden-silver-zari-clutch">/);
+      assert.equal((await get('/collections/unknown' + target)).status, 404);
 
       const catalog = await (await get("/assets/catalog.json")).json();
       const product = catalog.find(

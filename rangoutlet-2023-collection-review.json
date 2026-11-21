@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "productionApproved": false,
+  "source": {
+    "kind": "user_pasted_archived_homepage_extraction",
+    "originalUrl": "https://www.rangoutlet.com/",
+    "archiveUrl": "https://web.archive.org/web/20230922061010/https://www.rangoutlet.com/",
+    "captureTimestampUTC": "2023-09-22T06:10:10Z",
+    "independentlyFetched": false
+  },
+  "handleReference": {
+    "file": "rangoutlet-clothing-only-handles.csv",
+    "sha256": "29fc9d8e19c1a0fe4a048dc191d2cbf69d277f95705a6babc2cce0e5945e8c4c",
+    "productHandles": 632,
+    "variantRows": 683
+  },
+  "method": "Exact path reconciliation only. Similar labels, brand names, product types, and historical counts do not establish aliases or membership. Only dated membership evidence plus a verified product handle can support preview routing.",
+  "clothingCollections": [
+    {
+      "label": "Sarees",
+      "path": "/collections/saree",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Chanderi Sarees",
+      "path": "/collections/buy-chanderi-silk-sarees-and-chanderi-cotton-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Chiffon Sarees",
+      "path": "/collections/buy-chiffon-sarees-online-on-sale-pure-chiffon-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Cotton Sarees",
+      "path": "/collections/buy-cotton-sarees-online-on-sale-pure-cotton-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Georgette Sarees",
+      "path": "/collections/georgette-sarees-georgette-sarees-online-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Net Sarees",
+      "path": "/collections/buy-net-sarees-online-on-sale-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Silk Sarees",
+      "path": "/collections/buy-silk-sarees-online-on-sale-pure-silk-sarees-indian-sarees-wedding-sarees-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Lehenga Choli",
+      "path": "/collections/designer-lehenga-choli-wedding-lehenga-choli-for-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Salwar Kameez",
+      "path": "/collections/buy-salwar-kameez-online-on-sale-designer-salwar-suits-punjabi-suits-anarkali-suits-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Unstitched Salwar Kameez",
+      "path": "/collections/unstitched-salwar-kameez",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Salwar Kameez / Anarkali",
+      "path": "/collections/salwar-kameez-salwar-suits-punjabi-suits-cotton-salwar-suits-anarkali-suits",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Designer Kurtis",
+      "path": "/collections/designer-kurtis",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Indian Kurtis",
+      "path": "/collections/indian-kurtis",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Accessories",
+      "path": "/collections/accessories-clutch-handbags-sling-bags-phulkaris-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 26
+    },
+    {
+      "label": "Clutch",
+      "path": "/collections/clutch",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 6
+    },
+    {
+      "label": "Dupattas",
+      "path": "/collections/dupattas-cotton-dupattas-silk-dupattas-maheshwari-phulkari-dupatta-in-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Phulkari Dupattas",
+      "path": "/collections/phulkari-dupattas",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Earrings",
+      "path": "/collections/earrings-jhumki-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Necklaces",
+      "path": "/collections/necklaces-silver-golden-necklaces-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Handbags",
+      "path": "/collections/handbags-purse-for-women-usa-uk-canada",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Dupattas / Wraps / Stole (men menu)",
+      "path": "/collections/men",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": true,
+      "independentlyEvidencedMembers": 0
+    },
+    {
+      "label": "Sabyasachi Collection (hero link)",
+      "path": "/collections/sabyasachi-mukherjee-collection",
+      "evidence": "link_present_in_supplied_html",
+      "approval": "not_approved",
+      "productMembership": "not_verified",
+      "priorExactPathMatch": false,
+      "independentlyEvidencedMembers": 0
+    }
+  ],
+  "excludedPerfumeCollections": [
+    {
+      "path": "/collections/fragrances-for-women",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/fragrances-for-men",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/calvin-klein-calvin-klein-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/givenchy-givenchy-perfume-online",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/bvlgari-bvlgari-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/yves-saint-laurent-yves-saint-laurent-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/dolce-gabbana-dolce-gabbana-perfume-online",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/guerlain-guerlain-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/giorgio-armani-giorgio-armani-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/burberry-burberry-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/hugo-boss-hugo-boss-perfume",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/christian-dior-christian-dior-perfume-online",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/azzaro-azzaro-perfume-online",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    },
+    {
+      "path": "/collections/creed-creed-perfume-online",
+      "approval": "not_approved",
+      "disposition": "exclude_from_clothing_no_redirect"
+    }
+  ],
+  "sharedCollectionIndexes": [
+    {
+      "path": "/collections",
+      "ownership": "unresolved_mixed_store_index",
+      "approval": "not_approved"
+    },
+    {
+      "path": "/collections/all",
+      "ownership": "unresolved_mixed_store_index",
+      "approval": "not_approved"
+    }
+  ],
+  "counts": {
+    "suppliedClothingLinks": 22,
+    "priorExactPathMatches": 8,
+    "newLinkOnlyPaths": 14,
+    "suppliedLinksWithPriorMemberEvidence": 2,
+    "excludedPerfume": 14,
+    "sharedIndexes": 2
+  },
+  "scopeExclusions": {
+    "westernClothing": "Excluded by owner. No recovery, review queue, membership reconstruction or implementation.",
+    "westernCandidateCountExcluded": 52
+  }
+}

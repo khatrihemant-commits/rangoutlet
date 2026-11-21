@@ -6,6 +6,8 @@ const root = path.join(__dirname, "..");
 const review = process.argv.includes("--isolated-preview")
   ? require("./review-config")(process.env)
   : null;
+const reviewCollection = review ? require("./review-collections") : null;
+const reviewProduct = review ? require('./review-products') : null;
 const env = review?.env || process.env;
 const commerce = require("../server/api").api(env);
 const { information, footer, groups } = require("../server/information");
@@ -74,7 +76,15 @@ const server = http.createServer((req, res) => {
     pathname = "/shop.html";
   if (pathname === "/favicon.ico") pathname = "/assets/favicon.ico";
   if (pathname === "/") pathname = "/index.html";
-  const page = pages.get(pathname) ?? discovery(pathname, url.searchParams);
+  // Match literal historical paths only; a query is not part of product identity.
+  const exact = req.url.split('?', 1)[0];
+  const target = reviewCollection?.redirect(exact);
+  if (target) {
+    res.writeHead(301, { Location: target + req.url.slice(exact.length) }).end();
+    return;
+  }
+  const page = pages.get(pathname) ?? discovery(pathname, url.searchParams) ??
+    reviewProduct?.(exact) ?? (!url.search && reviewCollection ? reviewCollection(exact) : null);
   if (page) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     res.end(page);
