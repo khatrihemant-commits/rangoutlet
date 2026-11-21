@@ -56,7 +56,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     if(!['test','live'].includes(mode))throw Error('Invalid shared orders mode');
     config.vars.CHECKOUT_MODE=mode;
     config.vars.ROUTING_MODE=mode==='live'?'production':'review';
-    config.services=[{binding:'ORDERS_API',service:mode==='live'?'rangoutlet-orders':'rangoutlet-orders-test',entrypoint:'RangOutletOrders'}];
+    config.services=[{binding:'ORDERS_API',service:mode==='live'?'orders-api':'orders-api-rangoutlet-test',entrypoint:'RangOutletOrders'}];
   }
   fs.writeFileSync(path.join(out,'wrangler.json'),JSON.stringify(config,null,2)+'\n');console.log(`${seed.length} immutable KV entries (${seed.reduce((n,r)=>n+Buffer.byteLength(r.value),0)} bytes); ${fileCount} public assets; ${id?'operator-supplied namespace':'local-only config'}`);
 }

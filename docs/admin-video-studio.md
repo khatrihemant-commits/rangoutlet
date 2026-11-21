@@ -81,23 +81,29 @@ Actions — set them in the GitHub UI, never in chat or code):
 (optional: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`,
 `SHORTS_AUTOMATION_TOKEN`, `ORDERS_ADMIN_PASSWORD`).
 After it finishes: open https://www.rangoutlet.com/admin and log in.
+Note: the Worker serves the static storefront + admin. The Node checkout API
+(`/api/checkout`, payments) is not part of the Worker — keep the Node service
+for payments or bridge orders via `ORDERS_API_BASE` as documented above.
+
 ## RangOutlet-only data (separation from PerfumeRegistry)
 The admin bridge (`worker/free/admin.mjs`) fetches **only** RangOutlet's own
-`ORDERS_API` service binding (`rangoutlet-orders#RangOutletOrders`) addressed on a
+`ORDERS_API` service binding (`orders-api#RangOutletOrders`) addressed on a
 RangOutlet origin. There is no public-URL fallback: if the binding is missing
 the bridge returns a RangOutlet-specific 502. The old shared orders hostname
 must never be reintroduced here — it serves the other store's data.
 The entrypoint (`worker/orders-api/handle.mjs`) serves `/api/orders`,
 `/api/newsletter` and `/api/prospect-creators` from RangOutlet's own D1
 (`RANG_ORDERS`, live environment), gated by the RangOutlet-specific secret
-`RANG_ORDERS_ADMIN_PASSWORD` **on the rangoutlet-orders service**. Newsletter and
+`RANG_ORDERS_ADMIN_PASSWORD` **on the orders-api service**. Newsletter and
 prospector return RangOutlet-specific empty results until RangOutlet has its
 own store/prospector. Videos use RangOutlet's own `VIDEOS` KV namespace only.
 
 ### Owner step to activate live order data
 1. `npm run build:orders-api` (regenerates `.cache/shared-orders/rangoutlet-orders.mjs`).
-2. Deploy that module on the dedicated private `rangoutlet-orders` service as in `worker/free/PAYMENTS.md`. Do not install it on PerfumeRegistry’s Worker.
-3. On **rangoutlet-orders** set secret `RANG_ORDERS_ADMIN_PASSWORD` to the
+2. Install that companion module on the production `orders-api` Worker exactly
+   as in `worker/free/PAYMENTS.md` (named export only; perfume default/scheduled
+   handlers untouched).
+3. On the **orders-api** Worker set secret `RANG_ORDERS_ADMIN_PASSWORD` to the
    same value as the RangOutlet Worker's `ORDERS_ADMIN_PASSWORD` (or its
    `ADMIN_PASSWORD` if the former is unset).
 Until then the dashboard correctly shows zero RangOutlet orders (never the
