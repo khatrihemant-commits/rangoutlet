@@ -24,3 +24,30 @@ Anonymous visitors see the login form only; the full page lives under `_private`
 
 ## Verification and known limits
 Run `npm test`. No automated OCR inspects video contents — price-free compliance is by renderer construction + the `X-Video-Price-Free: true` attestation. Legacy clips without `priceFree` metadata stay hidden until reviewed/regenerated.
+
+## How to access the dashboard
+
+### A. Local / preview (no deployment, works today)
+```bash
+npm ci --ignore-scripts
+ADMIN_PASSWORD='choose-a-strong-local-password' npm run admin
+# open http://localhost:3000/admin
+```
+You will see only a login card. Enter the `ADMIN_PASSWORD` you just set; a signed,
+HttpOnly, SameSite=Strict cookie (4 h) unlocks the dashboard (Orders, Newsletter,
+Video Studio, Influencer Outreach). Logout is top-right. Locally, uploaded videos
+and the Shorts queue persist under `.cache/admin-videos/` (gitignored); local
+orders are read read-only from `order-data/orders.sqlite` if present (otherwise
+the Orders list is empty). Order edits/deletes, newsletter sends and YouTube
+publishing require the upstream/YouTube configuration below and report that
+clearly instead of faking success. **Never commit the password.**
+
+### B. Production (Cloudflare, the real URL)
+1. Create a KV namespace and put its id in `wrangler.jsonc` (`VIDEOS` binding).
+2. `npx wrangler secret put ADMIN_PASSWORD --config wrangler.jsonc` (and optionally
+   `ORDERS_ADMIN_PASSWORD`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
+   `YOUTUBE_REFRESH_TOKEN`, `SHORTS_AUTOMATION_TOKEN`).
+3. Deploy (`bash build.sh` runs via the Wrangler build command). The Worker is
+   the only thing that serves `public/_private/admin.html`.
+4. Open **https://www.rangoutlet.com/admin** (or `/admin.html`) and log in with
+   `ADMIN_PASSWORD`. Anonymous visitors only ever see the login card.

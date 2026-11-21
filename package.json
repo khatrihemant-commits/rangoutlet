@@ -5,7 +5,8 @@
     "test": "node --test",
     "start": "node tools/preview.js",
     "demo": "node tools/demo.js",
-    "test:mobile": "node tools/mobile-shopping.mjs"
+    "test:mobile": "node tools/mobile-shopping.mjs",
+    "admin": "node tools/admin-dev.js"
   },
   "dependencies": {
     "csv-parse": "7.0.3",
