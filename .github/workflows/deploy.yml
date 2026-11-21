@@ -4,6 +4,9 @@ name: Deploy RangOutlet (Cloudflare Worker + Admin)
 # CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSWORD (Settings -> Secrets and variables -> Actions).
 on:
   workflow_dispatch:
+  push:
+    branches: [main, "arena/24cd4791-rangoutlet"]
+    paths: ["worker/**", "admin.html", "wrangler.json", "assets/**", "index.html", ".github/workflows/deploy.yml"]
 permissions:
   contents: read
 jobs:
