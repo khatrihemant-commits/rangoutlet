@@ -6,7 +6,7 @@ const service='rangoutlet.khatrihemant.workers.dev';
 const versionHost=/^[a-z0-9-]+-rangoutlet\.khatrihemant\.workers\.dev$/;
 const enc=new TextEncoder();
 const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(text))),v=>v.toString(16).padStart(2,'0')).join('');
-export function makeWorker(keys) {
+export function makeWorker(keys,homeDocument) {
   return {async fetch(req,env){
     const url=new URL(req.url),host=url.host,preview=env.ROUTING_MODE!=='production' || host===service || versionHost.test(host);
     const reply=(status,text='',headers={})=>new Response(req.method==='HEAD'?null:text,{status,headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer',...(preview?{'X-Robots-Tag':'noindex, nofollow'}:{}),...headers}});
@@ -41,6 +41,9 @@ export function makeWorker(keys) {
       return new Response(req.method==='HEAD'?null:r.body,{status:200,headers});
     }
     try {
+      // The build pins the real home document from this same asset deployment.
+      // Only these two known routes may skip KV (never fall back on a lookup miss).
+      if(homeDocument && (p==='/' || p==='/index.html'))return await asset(homeDocument,true);
       if(p==='/favicon.ico')return await asset('/assets/favicon.ico');
       if(p.startsWith('/assets/')||p.startsWith('/images/')){
         if(/%2f|%5c|%2e/i.test(p))return reply(404);

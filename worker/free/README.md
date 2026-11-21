@@ -39,7 +39,13 @@ Local tests exercised 14,964 Worker first hops (3,741 sources × two simulated p
 
 **Optional checkout candidate (not the deployed routing-only version):** see [Stripe + PayPal setup](PAYMENTS.md). With no explicit checkout mode and named orders service binding, the original checkout-disabled behavior remains unchanged.
 
-## Workers Builds: restore the cart before activating payments
+## Production route-store recovery
+
+If `/` says `Route store unavailable.`, the running version could not find a route shard with the expected digest. In Cloudflare → Workers & Pages → **rangoutlet** → Deployments, roll back to the last version that served both public hosts correctly. Keep the immutable KV keys for rollback. Do not delete/reseed the namespace, change DNS, or enable a catch-all redirect. Verify HTTP 200 (without following redirects) on `/`, `/index.html` and a known clothing product on **both** hosts.
+
+Use the gated GitHub deployment workflow as the single production publisher; disable the independent Cloudflare dashboard Git build for this Worker. The root Wrangler build now requires a matching `RANG_STAGED_SEED` from the workflow after destination checks and KV staging. Do not set that variable in dashboard Builds to work around a failed publish. Local `node worker/free/build.mjs --hosted` remains a prepare-only build. The generated Worker serves only `/` and `/index.html` directly from its own immutable home asset after host/auth checks; KV-backed routes still return 503 on missing/corrupt shards rather than redirect incorrectly.
+
+## Historical setup: restore the cart before activating payments
 
 Use **repository root** and the tracked `wrangler.json` for the `rangoutlet` build. It runs `worker/free/build.mjs --hosted`, binds the existing seeded route namespace and serves the generated assets **through the Worker**, not by uploading the repository as a static website. `/cart` is a Worker route, not a file named `cart`. No seed upload, new DNS record or perfume route change is needed. Wrangler is pinned in the lockfile.
 
