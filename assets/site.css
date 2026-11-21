@@ -594,7 +594,7 @@ body:has(dialog[open]) {
 }
 #detail-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .gallery {
   background: #f5f2ef;
@@ -770,7 +770,7 @@ body:has(dialog[open]) {
     padding: 7px 11px;
   }
   #detail-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .gallery {
     padding: 18px 12px 6px;

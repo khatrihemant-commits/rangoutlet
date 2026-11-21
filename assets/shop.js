@@ -56,6 +56,7 @@ function getLines() {
       i,
       p,
       v,
+      photo: p?.photos.find((photo) => photo.src === v?.image) || p?.photos[0],
       available: p?.status === "active" && v?.sku === i.sku && v?.price > 0,
       cents: Math.round((v?.price || 0) * 100),
     };
@@ -89,7 +90,7 @@ function cart() {
     return;
   }
   const valid = lines.every((l) => l.available);
-  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, available, cents }, idx) => `<article class="shop-row">${p?.photos[0] ? `<img src="${esc(p.photos[0].local || p.photos[0].src)}" alt="">` : ""}<div class="info"><h3><a href="/#${esc(i.id)}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${amounts(totals(""), "")}${valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
+  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, photo, available, cents }, idx) => `<article class="shop-row">${photo ? `<img src="${esc(photo.local || photo.src)}" alt="">` : ""}<div class="info"><h3><a href="/?pick=${encodeURIComponent(i.id + ":" + i.variant)}#${esc(i.id)}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${amounts(totals(""), "")}${valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
   content.onclick = (e) => {
     const b = e.target.closest("[data-action]");
     if (!b) return;
