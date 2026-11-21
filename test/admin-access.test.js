@@ -33,7 +33,7 @@ test("login: origin check, wrong 401, throttle 429, right 303 signed cookie, ses
   r=await w.fetch(req("/admin/logout",{method:"POST",headers:{Origin:origin,Cookie:pair}}), e); assert.equal(r.status,303); assert.match(r.headers.get("Set-Cookie"),/Max-Age=0/);
 });
 test("admin api 401 without auth; header auth works and bridges only allowlisted", async ()=>{
-  const w=(await loadWorker()).default; const e=env({ ORDERS_SERVICE:{ async fetch(request){ return new Response(JSON.stringify({orders:[]}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"nope=1"}}); } } });
+  const w=(await loadWorker()).default; const e=env({ ORDERS_API:{ async fetch(request){ return new Response(JSON.stringify({orders:[]}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"nope=1"}}); } } });
   let r=await w.fetch(req("/admin/api/orders"), e); assert.equal(r.status,401);
   r=await w.fetch(req("/admin/api/orders",{headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,200); assert.equal(r.headers.get("Set-Cookie"),null); assert.deepEqual(await r.json(),{orders:[]});
   r=await w.fetch(req("/admin/api/newsletter",{method:"POST",headers:{"X-Admin-Password":"test-pass",Origin:"https://www.rangoutlet.com"}}), e); assert.equal(r.status,405);
@@ -44,4 +44,21 @@ test("build output: admin only under _private", async ()=>{
   // static checks without running full image copy: build.sh source guarantees
   const build=fs.readFileSync(path.join(__dirname,"../worker/free/build.mjs"),"utf8");
   assert.match(build,/_private/); assert.match(build,/admin\.html/); assert.ok(!build.includes("path.join(pub,'admin.html')"));
+});
+
+test("bridge uses RangOutlet ORDERS_API binding on a RangOutlet origin — never the perfume hostname", async () => {
+  const worker = (await import("../worker/free/admin.mjs")).default;
+  const seen = [];
+  const e = { ADMIN_PASSWORD: "pw", ORDERS_API: { async fetch(request) { seen.push(request.url); return new Response(JSON.stringify({ orders: [], source: "rangoutlet" }), { status: 200, headers: { "Content-Type": "application/json" } }); } } };
+  const oldFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("public fetch must not be used for admin data"); };
+  try {
+    const r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), e);
+    assert.equal(r.status, 200); assert.equal((await r.json()).source, "rangoutlet");
+  } finally { globalThis.fetch = oldFetch; }
+  assert.equal(seen.length, 1); assert.ok(seen[0].startsWith("https://www.rangoutlet.com/api/orders"), seen[0]);
+  assert.ok(!seen[0].includes("orders-api.khatrihemant"));
+  // No binding configured -> explicit RangOutlet 502, still no perfume fallback
+  const r2 = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), { ADMIN_PASSWORD: "pw" });
+  assert.equal(r2.status, 502); assert.match((await r2.json()).error, /RangOutlet orders service is not configured/);
 });

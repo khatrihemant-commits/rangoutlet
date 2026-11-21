@@ -24,7 +24,7 @@ test('legacy or unavailable service cannot leak orders or enable either provider
  for(const service of [{fetch:()=>Response.json([{order:'private'}])},{fetch(){throw Error();}}]){
  const res=await send('/api/shop',{headers:auth},service);assert.equal(res.status,503);assert.doesNotMatch(await res.text(),/private/);
  }
- for(const bindings of [{...backend,RANG_ORDERS:null,ORDERS_KV:{}},{...backend,RANG_STRIPE_SECRET_KEY:'',STRIPE_SECRET_KEY:'sk_test_fixture'}])assert.equal(handle(new Request(host+'/api/shop'),bindings,new Map()).status,503);
+ for(const bindings of [{...backend,RANG_ORDERS:null,ORDERS_KV:{}},{...backend,RANG_STRIPE_SECRET_KEY:'',STRIPE_SECRET_KEY:'sk_test_fixture'}])assert.equal((await handle(new Request(host+'/api/shop'),bindings,new Map())).status,503);
 });
 
 test('production release advertises Stripe and PayPal together on both clothing hosts', async () => {

@@ -9,7 +9,6 @@
   "vars": {
     "ROUTING_MODE": "production",
     "YOUTUBE_PRIVACY_STATUS": "private",
-    "ORDERS_API_BASE": "https://orders-api.khatrihemant.workers.dev",
     "CHECKOUT_MODE": "live"
   },
   "preview_urls": true,

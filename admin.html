@@ -97,7 +97,7 @@ canvas{background:#f7f5f1;border-radius:12px;max-width:100%;height:auto}
 const BRAND="RangOutlet", SITE_URL="https://www.rangoutlet.com", SITE_HASHTAG="#RangOutlet";
 const COOKIE_MODE = !!window.__MEDIA_ADMIN_SESSION;
 const MEDIA_API = COOKIE_MODE ? "" : "";
-const API_BASE = COOKIE_MODE ? "/admin/api" : "https://orders-api.khatrihemant.workers.dev/api";
+const API_BASE = "/admin/api"; // always same-origin: RangOutlet Worker bridge only (never a shared/public orders hostname)
 const ORDERS_API = COOKIE_MODE ? "/admin/api/orders" : API_BASE+"/orders";
 let catalog=[], allOrdersData=[], subscribersData=[];
 const $=(id)=>document.getElementById(id);

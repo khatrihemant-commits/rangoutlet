@@ -84,3 +84,27 @@ After it finishes: open https://www.rangoutlet.com/admin and log in.
 Note: the Worker serves the static storefront + admin. The Node checkout API
 (`/api/checkout`, payments) is not part of the Worker — keep the Node service
 for payments or bridge orders via `ORDERS_API_BASE` as documented above.
+
+## RangOutlet-only data (separation from PerfumeRegistry)
+The admin bridge (`worker/free/admin.mjs`) fetches **only** RangOutlet's own
+`ORDERS_API` service binding (`orders-api#RangOutletOrders`) addressed on a
+RangOutlet origin. There is no public-URL fallback: if the binding is missing
+the bridge returns a RangOutlet-specific 502. The old shared orders hostname
+must never be reintroduced here — it serves the other store's data.
+The entrypoint (`worker/orders-api/handle.mjs`) serves `/api/orders`,
+`/api/newsletter` and `/api/prospect-creators` from RangOutlet's own D1
+(`RANG_ORDERS`, live environment), gated by the RangOutlet-specific secret
+`RANG_ORDERS_ADMIN_PASSWORD` **on the orders-api service**. Newsletter and
+prospector return RangOutlet-specific empty results until RangOutlet has its
+own store/prospector. Videos use RangOutlet's own `VIDEOS` KV namespace only.
+
+### Owner step to activate live order data
+1. `npm run build:orders-api` (regenerates `.cache/shared-orders/rangoutlet-orders.mjs`).
+2. Install that companion module on the production `orders-api` Worker exactly
+   as in `worker/free/PAYMENTS.md` (named export only; perfume default/scheduled
+   handlers untouched).
+3. On the **orders-api** Worker set secret `RANG_ORDERS_ADMIN_PASSWORD` to the
+   same value as the RangOutlet Worker's `ORDERS_ADMIN_PASSWORD` (or its
+   `ADMIN_PASSWORD` if the former is unset).
+Until then the dashboard correctly shows zero RangOutlet orders (never the
+other store's), and the Video Studio/queue work independently.
