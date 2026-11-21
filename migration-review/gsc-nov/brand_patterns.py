@@ -18,12 +18,8 @@ def slug(text):
     return re.sub('[^a-z0-9]+', '-', ascii_text.lower()).strip('-')
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--queue", type=Path, help="Write unique-SKU candidates for the live checker to a new JSONL file")
-    args = parser.parse_args()
+def select(rows):
     queue = []
-    rows = [json.loads(line) for line in (HERE / 'pending-products.jsonl').read_text().splitlines()]
     paths = {r['sourcePath'] for r in rows}
     variants, catalog = {}, defaultdict(set)
     with zipfile.ZipFile('perfume-migration-review.zip') as archive:
@@ -73,12 +69,22 @@ def main():
             counts[pattern,result] += 1
             if result == 'one archived SKU':
                 queue.append(r)
-    if args.queue:
-        with args.queue.open('x') as f:
-            for r in queue:
-                print(json.dumps(r), file=f)
     for key, n in sorted(counts.items()):
         print(*key, n, sep=' | ', file=sys.stderr)
+    return queue
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--queue', type=Path, help='Write the selected exact rows to a new checker input')
+    args = parser.parse_args()
+    rows = [json.loads(line) for line in (HERE / 'before-pattern.jsonl').read_text().splitlines()]
+    queue = select(rows)
+    if args.queue:
+        with args.queue.open('x') as f:
+            for row in queue:
+                print(json.dumps(row), file=f)
+
 
 
 if __name__ == '__main__':

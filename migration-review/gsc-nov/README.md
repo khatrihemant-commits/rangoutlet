@@ -1,4 +1,8 @@
-# Google crawl report: Oct 23–Nov 18, 2026
+# Google crawl reports: current routing decision
+
+PR #24 prepares **795 exact redirects**: 344 from the initial reconciliation plus 451 unique-SKU pattern matches. Of the original 606 product candidates, 155 remain unmapped (133 ambiguous and 22 manual). `pattern-routes.jsonl` lists the 451 selected source/SKU/target triples. They are catalog matches, not claims of live destination success. The deployment workflow runs the direct-200/canonical/visible-name/Product-SKU check before any production writes; a failure stops release. For manual deployment the same check is required.
+
+## Initial reconciliation: Oct 23–Nov 18, 2026
 
 Source: the owner’s pasted Search Console rows. `crawled.csv` preserves URL, scheme, host, path suffix and crawl date (date is not an HTTP result). `review.csv` records a decision per row. Count paths, not rows, when comparing to the Worker map.
 
@@ -27,7 +31,7 @@ Source: the owner’s pasted Search Console rows. `crawled.csv` preserves URL, s
 | 57 | No exact archive record, including brand aliases, shop and German product paths. |
 | 1 | German necklaces `?page=9`: no verified equivalent. This observation does not approve a rule for the path or any other page. |
 
-`aliases.json` and `pending-products.jsonl` are deduplicated across **both** reports: 344 active additions (341 perfume, three clothing) and 606 pending product candidates. The latter are checker inputs, not deployed routes. Neither the existing B.A.D Homme nor Michael Kors edge rule is changed.
+Before pattern resolution, both reports together yielded 344 additions (341 perfume, three clothing) and 606 further product candidates (`before-pattern.jsonl`). The tables above show this initial pass; the two review CSVs show the current decisions. Neither the existing B.A.D Homme nor Michael Kors edge rule is changed.
 
 ## Reproduce and release
 
@@ -47,7 +51,7 @@ Review the output before promoting further paths. For unverified brand, guide, s
 
 `brand_patterns.py` compares only existing pending records, not other paths on the site. It compares an exact archived size and a brand/name slug prefix against SKUs in `perfume-migration-review.zip`. It uses the catalogue size even when the destination slug doesn't spell it out, keeps each original source (including `-2` etc.), and never constructs a destination. `brand-pattern-review.csv` includes the competing SKUs. A single SKU in this archive is not proof of a live page.
 
-Of the 276 outside the original doubled-brand group, 266 use `{brand}-{name}-by-{brand}-{size}` (optionally followed by a numeric suffix), five match doubled brands after apostrophe handling, and five have no source size. 190/276 narrow to one archived SKU. Using catalogue size rather than requiring the size to appear in the destination slug yields 261 single-SKU matches among the original 330 doubled-brand rows. In all: 451 first-priority checks, 133 multiple-SKU pattern matches, 22 manual comparisons. None changes routing without destination evidence.
+Of the 276 outside the original doubled-brand group, 266 use `{brand}-{name}-by-{brand}-{size}` (optionally followed by a numeric suffix), five match doubled brands after apostrophe handling, and five have no source size. 190/276 narrow to one archived SKU. Using catalogue size rather than requiring the size to appear in the destination slug yields 261 single-SKU matches among the original 330 doubled-brand rows. The staged map takes only the 451 uniquely matched, original source paths. No pattern is evaluated on incoming traffic. The live checker uses the selected SKU and URL unchanged; the remaining 133 multiple-SKU and 22 manual comparisons are not in the Worker map.
 
 On a Mac with Chrome, from this branch, run `npm ci` first if dependencies aren't installed. Generate the queue and run the read-only checker (use fresh filenames; results are retained even when some checks fail):
 
