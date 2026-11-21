@@ -26,3 +26,23 @@ test('legacy or unavailable service cannot leak orders or enable either provider
  }
  for(const bindings of [{...backend,RANG_ORDERS:null,ORDERS_KV:{}},{...backend,RANG_STRIPE_SECRET_KEY:'',STRIPE_SECRET_KEY:'sk_test_fixture'}])assert.equal(handle(new Request(host+'/api/shop'),bindings,new Map()).status,503);
 });
+
+test('production release advertises Stripe and PayPal together on both clothing hosts', async () => {
+  const {readFileSync} = await import('node:fs');
+  const release = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url)));
+  assert.deepEqual(release.services, [{binding:'ORDERS_API', service:'orders-api', entrypoint:'RangOutletOrders'}]);
+  const live = {...backend, RANG_CHECKOUT_MODE:'live', RANG_PAYPAL_MODE:'live', RANG_STRIPE_SECRET_KEY:'rk_live_fixture'};
+  for (const origin of ['https://rangoutlet.com','https://www.rangoutlet.com']) {
+    const shop = bindings => makeWorker([]).fetch(new Request(origin+'/api/shop'), {
+      ...release.vars, ORDERS_API:{fetch:req=>handle(req,bindings,new Map())},
+    });
+    const response = await shop(live);
+    assert.equal(response.status,200);
+    const config = await response.json();
+    assert.equal(config.mode,'live');
+    assert.deepEqual(config.providers,{stripe:true,paypal:true,demo:false});
+    for (const key of ['RANG_PAYPAL_CLIENT_SECRET','RANG_STRIPE_WEBHOOK_SECRET']) {
+      assert.equal((await shop({...live,[key]:''})).status,503);
+    }
+  }
+});

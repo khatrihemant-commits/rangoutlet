@@ -4,7 +4,10 @@
   "main": ".cache/free-worker/entry.mjs",
   "compatibility_date": "2026-02-01",
   "build": { "command": "node worker/free/build.mjs --hosted" },
-  "vars": { "ROUTING_MODE": "production" },
+  "vars": { "ROUTING_MODE": "production", "CHECKOUT_MODE": "live" },
+  "services": [
+    { "binding": "ORDERS_API", "service": "orders-api", "entrypoint": "RangOutletOrders" }
+  ],
   "preview_urls": true,
   "assets": {
     "directory": ".cache/free-worker/public",
