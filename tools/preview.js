@@ -31,6 +31,7 @@ const types = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
+  ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
   ".json": "application/json",
   ".jpg": "image/jpeg",
@@ -66,6 +67,7 @@ http
     if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
     if (["/cart", "/checkout", "/receipt"].includes(pathname))
       pathname = "/shop.html";
+    if (pathname === "/favicon.ico") pathname = "/assets/favicon.ico";
     if (pathname === "/") pathname = "/index.html";
     const page = pages.get(pathname) ?? discovery(pathname, url.searchParams);
     if (page) {
