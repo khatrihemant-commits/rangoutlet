@@ -154,6 +154,51 @@ async function serveAdminPage(request, env) {
   if (injected === html) return adminResponse("Admin asset failed verification.", { status: 503 });
   return adminResponse(request.method === "HEAD" ? null : injected, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
+
+// --- RangOutlet orders, read from RangOutlet's own D1 (RANG_ORDERS_DB) ------
+// Bound by the deploy workflow to the SAME database the RangOutletOrders
+// entrypoint writes (discovered from the orders-api service settings).
+// This is RangOutlet data only; no other store's database is ever bound here.
+function rangOrderRow(row) {
+  let d = {}; try { d = JSON.parse(row.data); } catch {}
+  const c = d.customer || {};
+  return {
+    orderId: row.id, id: row.id, status: row.status, provider: row.provider,
+    date: row.created, orderDate: row.created, paidAt: row.paid_at || "",
+    customerName: c.name || "", customerEmail: c.email || "", email: c.email || "", customerPhone: c.phone || "",
+    customer: { name: c.name || "", email: c.email || "", phone: c.phone || "" },
+    shippingAddress: { name: c.name || "", line1: c.address || "", line2: c.apartment || "", city: c.city || "", state: c.state || "", postal_code: c.zip || "", country: c.country || "US" },
+    items: (d.items || []).map((i) => ({ id: i.id, sku: i.sku, name: i.name, size: i.options || "", quantity: i.qty, unitPrice: (i.cents || 0) / 100 })),
+    itemsTotal: (d.subtotal || 0) / 100, subtotal: (d.subtotal || 0) / 100,
+    shipping: (d.shipping || 0) / 100, tax: (d.tax || 0) / 100, discount: 0, total: (d.total || 0) / 100,
+    trackingNumber: d.trackingNumber || "", tracking: d.trackingNumber || "", carrier: d.carrier || "", shippedAt: d.shippedAt || "",
+    paypalOrderId: row.provider === "paypal" ? (row.remote || "") : "", paypalTransactionId: row.provider === "paypal" ? (row.payment || "") : "",
+  };
+}
+async function handleRangOrdersDb(request, env, url, body) {
+  const db = env.RANG_ORDERS_DB;
+  try {
+    if (request.method === "GET") {
+      const { results } = await db.prepare("SELECT id,provider,status,remote,payment,created,paid_at,data FROM orders WHERE environment=? ORDER BY created DESC LIMIT 500").bind("live").all();
+      return adminJson({ orders: (results || []).map(rangOrderRow), source: "rangoutlet" });
+    }
+    if (request.method === "DELETE") {
+      await db.prepare("DELETE FROM orders WHERE id=? AND environment=?").bind(url.searchParams.get("id"), "live").run();
+      return adminJson({ ok: true, source: "rangoutlet" });
+    }
+    const parsed = JSON.parse(new TextDecoder().decode(body));
+    const id = parsed.orderId || parsed.id;
+    if (!id) return adminJson({ error: "Missing order id" }, 400);
+    const row = await db.prepare("SELECT * FROM orders WHERE id=? AND environment=?").bind(id, "live").first();
+    if (!row) return adminJson({ error: "Order not found" }, 404);
+    let d = {}; try { d = JSON.parse(row.data); } catch {}
+    for (const key of ["trackingNumber", "tracking", "carrier", "shippingCarrier", "shippedAt"]) if (parsed[key] !== undefined) d[key] = parsed[key];
+    if (parsed.tracking && !parsed.trackingNumber) d.trackingNumber = parsed.tracking;
+    const status = ["pending", "paid", "shipped", "completed", "refunded", "cancelled", "test"].includes(String(parsed.status || "").toLowerCase()) ? String(parsed.status).toLowerCase() : row.status;
+    await db.prepare("UPDATE orders SET status=?, data=? WHERE id=? AND environment=?").bind(status, JSON.stringify(d), id, "live").run();
+    return adminJson({ ok: true, source: "rangoutlet" });
+  } catch { return adminJson({ error: "RangOutlet orders database unavailable." }, 502); }
+}
 const BRIDGE = { "/admin/api/orders": { upstream: "/api/orders", methods: ["GET", "POST", "DELETE"] }, "/admin/api/newsletter": { upstream: "/api/newsletter", methods: ["GET"] }, "/admin/api/prospect-creators": { upstream: "/api/prospect-creators", methods: ["GET"] } };
 async function handleBridge(request, env, route, url) {
   if (!(await authorizedAdmin(request, env))) return adminJson({ error: "Unauthorized" }, 401);
@@ -165,6 +210,12 @@ async function handleBridge(request, env, route, url) {
     try { body = await readStreamLimited(request, 1024 * 1024); } catch (e) { return adminJson({ error: e.message }, e.status || 413); }
     try { const parsed = JSON.parse(new TextDecoder().decode(body)); if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad"); } catch { return adminJson({ error: "Invalid JSON object" }, 400); }
   }
+  // Newsletter + prospector have no RangOutlet store yet: answer locally with
+  // RangOutlet-specific empty results. Another store's lists are never fetched.
+  if (route.upstream === "/api/newsletter") return adminJson({ subscribers: [], count: 0, source: "rangoutlet" });
+  if (route.upstream === "/api/prospect-creators") return adminJson({ creators: [], source: "rangoutlet" });
+  // Preferred path: read RangOutlet orders straight from RangOutlet's own D1.
+  if (route.upstream === "/api/orders" && env.RANG_ORDERS_DB) return handleRangOrdersDb(request, env, url, body);
   // Upstream is RangOutlet's named entrypoint, addressed on a RangOutlet origin
   // (the entrypoint derives its live/test mode from the origin hostname).
   const upstream = new URL("https://www.rangoutlet.com" + route.upstream);
@@ -184,7 +235,15 @@ async function handleBridge(request, env, route, url) {
   if (up.status === 401 || up.status === 403) return adminJson({ error: "Orders service rejected server credentials. Check the ORDERS_ADMIN_PASSWORD Worker secret." }, 502);
   if (up.status === 204) return adminResponse(null, { status: 204 });
   if (!(up.headers.get("Content-Type") || "").includes("application/json")) return adminJson({ error: "Orders service returned an unexpected response." }, 502);
-  return adminResponse(await up.text(), { status: up.status, headers: { "Content-Type": "application/json; charset=utf-8" } });
+  const text = await up.text();
+  // Separation guard: only RangOutlet-marked payloads may reach the dashboard.
+  // Anything else (older entrypoint, wrong service, another store's data) is
+  // rejected here instead of being displayed.
+  if (up.ok) {
+    let parsed = null; try { parsed = JSON.parse(text); } catch {}
+    if (!parsed || parsed.source !== "rangoutlet") return adminJson({ error: "RangOutlet orders entrypoint needs the RangOutlet admin update (no RangOutlet-marked data returned). Showing nothing rather than another store's data." }, 502);
+  }
+  return adminResponse(text, { status: up.status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 }
 function sanitizeId(v) { return String(v || "").replace(/[^a-zA-Z0-9_-]/g, ""); }
 async function getQueue(env) { try { const q = JSON.parse((await env.VIDEOS.get("short_queue")) || "[]"); return Array.isArray(q) ? q : []; } catch { return []; } }

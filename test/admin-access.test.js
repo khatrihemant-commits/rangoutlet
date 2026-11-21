@@ -33,9 +33,9 @@ test("login: origin check, wrong 401, throttle 429, right 303 signed cookie, ses
   r=await w.fetch(req("/admin/logout",{method:"POST",headers:{Origin:origin,Cookie:pair}}), e); assert.equal(r.status,303); assert.match(r.headers.get("Set-Cookie"),/Max-Age=0/);
 });
 test("admin api 401 without auth; header auth works and bridges only allowlisted", async ()=>{
-  const w=(await loadWorker()).default; const e=env({ ORDERS_API:{ async fetch(request){ return new Response(JSON.stringify({orders:[]}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"nope=1"}}); } } });
+  const w=(await loadWorker()).default; const e=env({ ORDERS_API:{ async fetch(request){ return new Response(JSON.stringify({orders:[],source:"rangoutlet"}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"nope=1"}}); } } });
   let r=await w.fetch(req("/admin/api/orders"), e); assert.equal(r.status,401);
-  r=await w.fetch(req("/admin/api/orders",{headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,200); assert.equal(r.headers.get("Set-Cookie"),null); assert.deepEqual(await r.json(),{orders:[]});
+  r=await w.fetch(req("/admin/api/orders",{headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,200); assert.equal(r.headers.get("Set-Cookie"),null); assert.deepEqual(await r.json(),{orders:[],source:"rangoutlet"});
   r=await w.fetch(req("/admin/api/newsletter",{method:"POST",headers:{"X-Admin-Password":"test-pass",Origin:"https://www.rangoutlet.com"}}), e); assert.equal(r.status,405);
   r=await w.fetch(req("/admin/api/orders",{method:"DELETE",headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,400);
 });
@@ -61,4 +61,27 @@ test("bridge uses RangOutlet ORDERS_API binding on a RangOutlet origin — never
   // No binding configured -> explicit RangOutlet 502, still no perfume fallback
   const r2 = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), { ADMIN_PASSWORD: "pw" });
   assert.equal(r2.status, 502); assert.match((await r2.json()).error, /RangOutlet orders service is not configured/);
+});
+
+test("separation guard: unmarked upstream data (another store) is rejected, never displayed", async () => {
+  const worker = (await import("../worker/free/admin.mjs")).default;
+  const e = { ADMIN_PASSWORD: "pw", ORDERS_API: { async fetch() { return new Response(JSON.stringify({ orders: [{ orderId: "PR-1", total: 99 }] }), { status: 200, headers: { "Content-Type": "application/json" } }); } } };
+  const r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), e);
+  assert.equal(r.status, 502);
+  const body = await r.text();
+  assert.ok(!body.includes("PR-1"), "perfume order must not leak to the RangOutlet dashboard");
+});
+
+test("RangOutlet D1 path: orders come from RangOutlet's own database; newsletter is RangOutlet-local", async () => {
+  const worker = (await import("../worker/free/admin.mjs")).default;
+  const rows = [{ id: "o1", provider: "stripe", status: "paid", remote: "", payment: "", created: "2026-11-01", paid_at: "", environment: "live",
+    data: JSON.stringify({ customer: { name: "Rang Buyer", email: "rang@example.com", address: "1 St", city: "NYC", state: "NY", zip: "10001", country: "US" }, items: [{ id: "p1", sku: "S1", name: "Silk Saree", options: "Free Size", qty: 1, cents: 5000 }], subtotal: 5000, shipping: 0, tax: 0, total: 5000 }) }];
+  const db = { prepare(sql) { const s = { bind(...a) { s.a = a; return s; }, async all() { return { results: rows }; }, async first() { return rows[0]; }, async run() { return {}; } }; return s; } };
+  const e = { ADMIN_PASSWORD: "pw", RANG_ORDERS_DB: db, ORDERS_API: { async fetch() { throw new Error("entrypoint must not be needed when D1 is bound"); } } };
+  let r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), e);
+  assert.equal(r.status, 200);
+  const d = await r.json();
+  assert.equal(d.source, "rangoutlet"); assert.equal(d.orders[0].total, 50); assert.equal(d.orders[0].items[0].name, "Silk Saree");
+  r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/newsletter", { headers: { "X-Admin-Password": "pw" } }), e);
+  assert.deepEqual(await r.json(), { subscribers: [], count: 0, source: "rangoutlet" });
 });
