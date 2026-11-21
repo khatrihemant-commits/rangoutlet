@@ -45,5 +45,9 @@ window.Bag = (() => {
   }
   window.addEventListener("storage", badge);
   badge();
-  return { read, write, same, add };
+  // A missing/static /api/shop or an unavailable backend must never enable payment links.
+  function canCheckout(settings) {
+    return ["stripe", "paypal", "demo"].some(k => settings?.providers?.[k] === true);
+  }
+  return { read, write, same, add, canCheckout };
 })();

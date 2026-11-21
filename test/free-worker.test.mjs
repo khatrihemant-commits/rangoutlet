@@ -34,3 +34,9 @@ test('private version previews only target the separate rangoutlet service',asyn
   assert.equal((await get('/api/shop',h,opts,review)).status,200);
   for(const wrong of ['rangoutlet-store.khatrihemant.workers.dev','batch1-review-rangoutlet-store.khatrihemant.workers.dev'])assert.equal((await get('/api/shop',wrong,opts,review)).status,421);
 });
+test('Buy now query serves an unavailable page or the configured checkout shell on both storefront hosts',async()=>{
+ for(const host of ['rangoutlet.com','www.rangoutlet.com']){
+  const off=await get('/checkout?buy=1',host);assert.equal(off.status,503);assert.match(await off.text(),/View your bag/);
+  const on=await get('/checkout?buy=1',host,{}, {...env,CHECKOUT_MODE:'live',ORDERS_API:{}});assert.equal(on.status,200);assert.match(await on.text(),/assets\/shop\.js/);
+ }
+});
