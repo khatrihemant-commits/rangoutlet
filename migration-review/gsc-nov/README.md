@@ -42,3 +42,16 @@ CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrom
 ```
 
 Review the output before promoting further paths. For unverified brand, guide, shop and localized routes, obtain the destination sitemap/route export including locale; do not manufacture targets by switching domains. The two URLs supplied before the crawl report (Bvlgari White and French Avenue Grow) are not part of its counts and still need destination verification.
+
+### Prioritize product checks using the brand patterns
+
+`brand_patterns.py` compares only existing pending records, not other paths on the site. It compares an exact archived size and a brand/name slug prefix against SKUs in `perfume-migration-review.zip`. It uses the catalogue size even when the destination slug doesn't spell it out, keeps each original source (including `-2` etc.), and never constructs a destination. `brand-pattern-review.csv` includes the competing SKUs. A single SKU in this archive is not proof of a live page.
+
+Of the 276 outside the original doubled-brand group, 266 use `{brand}-{name}-by-{brand}-{size}` (optionally followed by a numeric suffix), five match doubled brands after apostrophe handling, and five have no source size. 190/276 narrow to one archived SKU. Using catalogue size rather than requiring the size to appear in the destination slug yields 261 single-SKU matches among the original 330 doubled-brand rows. In all: 451 first-priority checks, 133 multiple-SKU pattern matches, 22 manual comparisons. None changes routing without destination evidence.
+
+On a Mac with Chrome, from this branch, run `npm ci` first if dependencies aren't installed. Generate the queue and run the read-only checker (use fresh filenames; results are retained even when some checks fail):
+
+```sh
+python3 migration-review/gsc-nov/brand_patterns.py --queue /tmp/rang-pattern-queue.jsonl
+CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node tools/check-visible-perfume-destinations.mjs --live /tmp/rang-pattern-queue.jsonl rang-pattern-results.jsonl
+```
