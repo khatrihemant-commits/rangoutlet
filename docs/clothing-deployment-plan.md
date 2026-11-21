@@ -56,11 +56,13 @@ Do not repurpose the existing Worker based on its name. In a separate private ro
 | Existing Cloudflare rule | Current state | Proposed treatment after approval only |
 |---|---|---|
 | Legacy Page Rule `*rangoutlet.com/*` → `301 https://perfumeregistry.com/$2` | Enabled; broad | Snapshot the pattern, literal `$2` substitution, status and priority. Disable, do not delete, in the cutover window; restore the same rule on rollback. |
-| Single Redirect Rule: **Domain Migration** | Enabled; broad | Snapshot the actual expression, target, status, query handling and position. Disable in the **same window** as the legacy rule; restore on rollback. Do not assume it uses the Page Rule's target or matches the same hosts. |
+| Single Redirect Rule: **Domain Migration** | Enabled; **all incoming requests**, after **Michael Kors** in the Single Redirect list | `301` to `concat("https://www.perfumeregistry.com", http.request.uri.path)`; **Preserve query string: on**. Disable only in the approved cutover window together with the legacy rule; restore these exact settings and position on rollback. |
 | Single Redirect Rule: **B.A.D Homme** | Enabled | Keep unchanged unless its exact source, identity and final destination are verified and a replacement is separately approved. Include its URLs in regression tests. |
 | Single Redirect Rule: **Michael Kors** | Enabled | Same gate as B.A.D Homme. Do not infer a product, locale or destination from the brand name. |
 
 **Before scheduling:** obtain a redacted export with rule IDs, enabled states, priority, filters, targets, status codes and query-string behavior. Save a read-only Cloudflare Trace and first-hop HTTP baseline (redirect following off) for apex and `www`, HTTP and HTTPS, both named exceptions, a clothing guide and a missing URL. Use the trace to establish which rule terminates each request. Turning off just one broad rule can expose the other instead of the clothing origin. The legacy rule points to the non-`www` perfume host; test for an extra canonical-host hop rather than copying that target into the exact map.
+
+**Query and order check:** record `Location` for `/guides/choosing-a-saree?review=1` using a fresh client, with redirect following off. If Domain Migration handles the request, expect `301` to `https://www.perfumeregistry.com/guides/choosing-a-saree?review=1`. This is a pre-cutover/rollback assertion, **not** a perfume map entry: the isolated partial router must instead serve this clothing guide locally with `200` and no `Location`. Also trace an owner-verified Michael Kors match to confirm the earlier exception wins. Do not infer the legacy rule's query behavior or cross-rule-system precedence from the Single Redirect settings.
 
 **Go/no-go evidence — both gates are required:**
 
