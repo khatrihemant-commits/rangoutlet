@@ -208,6 +208,7 @@ function route() {
   currentVariant = Math.max(0, p.variants.findIndex((_, i) => pick === `${p.id}:${i}`));
   if (pick) currentPhoto = Math.max(0, p.photos.findIndex(photo => photo.src === p.variants[currentVariant].image));
   drawDetail();
+  if (window.initProductVideo) window.initProductVideo(p);
   if (!$("#detail").open) $("#detail").showModal();
   $("#detail").scrollTop = 0;
 }

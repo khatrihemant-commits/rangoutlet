@@ -7,6 +7,7 @@
     "start:batch1": "node tools/preview.js --release-batch1",
     "demo": "node tools/demo.js",
     "test:mobile": "node tools/mobile-shopping.mjs",
+    "admin": "node tools/admin-dev.js",
     "preview:isolated": "node tools/preview.js --isolated-preview",
     "test:preview": "node --test test/review-config.test.js test/isolated-preview.test.js",
     "build:orders-api": "node worker/orders-api/build.mjs"

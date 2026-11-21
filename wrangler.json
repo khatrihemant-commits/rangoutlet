@@ -3,11 +3,15 @@
   "name": "rangoutlet",
   "main": ".cache/free-worker/entry.mjs",
   "compatibility_date": "2026-02-01",
-  "build": { "command": "node worker/free/build.mjs --hosted" },
-  "vars": { "ROUTING_MODE": "production", "CHECKOUT_MODE": "live" },
-  "services": [
-    { "binding": "ORDERS_API", "service": "orders-api", "entrypoint": "RangOutletOrders" }
-  ],
+  "build": {
+    "command": "node worker/free/build.mjs --hosted"
+  },
+  "vars": {
+    "ROUTING_MODE": "production",
+    "YOUTUBE_PRIVACY_STATUS": "private",
+    "ORDERS_API_BASE": "https://orders-api.khatrihemant.workers.dev",
+    "CHECKOUT_MODE": "live"
+  },
   "preview_urls": true,
   "assets": {
     "directory": ".cache/free-worker/public",
@@ -17,6 +21,36 @@
     "not_found_handling": "none"
   },
   "kv_namespaces": [
-    { "binding": "ROUTES", "id": "7a32ebc40b5746839592ff069a9a0645" }
+    {
+      "binding": "ROUTES",
+      "id": "7a32ebc40b5746839592ff069a9a0645"
+    },
+    {
+      "binding": "VIDEOS",
+      "id": "00000000000000000000000000000000",
+      "preview_id": "00000000000000000000000000000000"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "rangoutlet.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.rangoutlet.com",
+      "custom_domain": true
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 0,13,18 * * *"
+    ]
+  },
+  "services": [
+    {
+      "binding": "ORDERS_API",
+      "service": "orders-api",
+      "entrypoint": "RangOutletOrders"
+    }
   ]
 }

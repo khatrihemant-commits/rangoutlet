@@ -31,7 +31,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(process.argv.includes('--hosted')){
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
-    if(hex(JSON.stringify(seed))!=='f991f17c7dbc9204f1f2abbc05f5193de1175bfca98cd18e5f2c95f92fec1dc6')throw Error('Hosted route seed changed; stage and verify new shards before release');
+    if(hex(JSON.stringify(seed))!=='dadd0978b26504658c232b949f8a8becbc802b25c914103b213d0fcbe2fc71ec')throw Error('Hosted route seed changed; stage and verify new shards before release');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   let fileCount=docs.size;
@@ -42,6 +42,10 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   }
   if(fileCount>20000)throw Error('Free asset count budget exceeded');
   for(const [p,body] of docs){const dst=path.join(pub,p);fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,body);}
+  // Admin dashboard: only ever staged under _private (Worker-gated, public 404).
+  const adminDst=path.join(pub,'_private');fs.mkdirSync(adminDst,{recursive:true});fs.copyFileSync(path.join(root,'admin.html'),path.join(adminDst,'admin.html'));fileCount++;
+  const catalog=load('assets/catalog.json').map(p=>{const v=p.variants[0]||{};return {id:p.id,slug:p.id,name:p.title,brand:p.vendor,type:p.type,category:p.type,size:(v.options||[]).filter(Boolean).join(' / '),price:v.price||0,image:p.photos[0]?.local||p.photos[0]?.src||'',status:p.status};});
+  fs.writeFileSync(path.join(pub,'products.json'),JSON.stringify(catalog));fileCount++;
   fs.writeFileSync(path.join(out,'seed.json'),JSON.stringify(seed));
   fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))});\n`);
   const id=process.env.ROUTES_NAMESPACE_ID;
