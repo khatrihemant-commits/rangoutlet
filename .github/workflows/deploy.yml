@@ -5,7 +5,7 @@ name: Deploy RangOutlet (Cloudflare Worker + Admin)
 on:
   workflow_dispatch:
   push:
-    branches: [main, "arena/24cd4791-rangoutlet", "arena/cb72cba2-rangoutlet", "arena/44a14881-rangoutlet"]
+    branches: [main, "arena/24cd4791-rangoutlet", "arena/cb72cba2-rangoutlet", "arena/44a14881-rangoutlet", "arena/41f2d1e4-rangoutlet"]
     paths: ["worker/**", "admin.html", "wrangler.json", "assets/**", "index.html", ".github/workflows/deploy.yml"]
 permissions:
   contents: read
@@ -61,6 +61,20 @@ jobs:
           node worker/free/seed-missing.mjs "$D/seed.json" "$D/remote-keys.json" "$D/missing.json"
           if [ "$(jq length "$D/missing.json")" -gt 0 ]; then
             npx wrangler kv bulk put "$D/missing.json" --binding ROUTES --remote
+          fi
+      - name: Bind RangOutlet orders D1 (discovered from orders-api settings)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          SETTINGS=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/orders-api/settings")
+          DB_ID=$(echo "$SETTINGS" | jq -r '.result.bindings[]? | select(.name=="RANG_ORDERS" and .type=="d1") | .database_id' | head -1)
+          DB_NAME=$(echo "$SETTINGS" | jq -r '.result.bindings[]? | select(.name=="RANG_ORDERS" and .type=="d1") | .database_name' | head -1)
+          if [ -n "$DB_ID" ] && [ "$DB_ID" != "null" ]; then
+            jq --arg id "$DB_ID" --arg name "${DB_NAME:-rangoutlet-orders}" '.d1_databases = ((.d1_databases // []) | map(select(.binding != "RANG_ORDERS_DB")) + [{binding:"RANG_ORDERS_DB", database_name:$name, database_id:$id}])' wrangler.json > wrangler.tmp && mv wrangler.tmp wrangler.json
+            echo "RANG_ORDERS_DB bound to RangOutlet orders database."
+          else
+            echo "No RANG_ORDERS D1 found on orders-api; admin orders will use the entrypoint path."
           fi
       - name: Deploy Worker (attaches rangoutlet.com + www custom domains)
         env:
