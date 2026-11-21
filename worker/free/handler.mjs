@@ -1,4 +1,5 @@
 import {modeFor, forward} from './orders-link.mjs';
+import {handleAdmin, publishNextShort} from './admin.mjs';
 import {bucket, quizPath} from './shared.mjs';
 import trackingOnly from '../../release/batch1/tracking.cjs';
 const service='rangoutlet.khatrihemant.workers.dev';
@@ -10,6 +11,7 @@ export function makeWorker(keys) {
     const url=new URL(req.url),host=url.host,preview=env.ROUTING_MODE!=='production' || host===service || versionHost.test(host);
     const reply=(status,text='',headers={})=>new Response(req.method==='HEAD'?null:text,{status,headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer',...(preview?{'X-Robots-Tag':'noindex, nofollow'}:{}),...headers}});
     if(host!==service&&!versionHost.test(host)&&!(!preview && ['rangoutlet.com','www.rangoutlet.com'].includes(host)))return reply(421);
+    const adminReply=await handleAdmin(req,env); if(adminReply)return adminReply;
     // Version preview and workers.dev must not be an unauthenticated staging bypass.
     const p=url.pathname,i=req.url.indexOf('?'),q=i<0?null:req.url.slice(i+1);
     const cfg=env.ORDERS_API && env.CHECKOUT_MODE===(preview?'test':'live') && modeFor(url)===env.CHECKOUT_MODE;
@@ -58,5 +60,7 @@ export function makeWorker(keys) {
       if(kind==='collection' && q!==null)return reply(404);
       return await asset(variantDoc&&url.searchParams.has('variant')?variantDoc:to,true);
     } catch {return reply(503,'Preview or route storage unavailable.');}
-  }};
+  },
+  async scheduled(controller,env,ctx){ const result=await publishNextShort(env); console.log(JSON.stringify({event:'shorts.scheduled',cron:controller.cron,...result.body,status:result.status})); if(!result.body.ok)throw new Error(result.body.error||'Scheduled publish failed'); }
+  };
 }

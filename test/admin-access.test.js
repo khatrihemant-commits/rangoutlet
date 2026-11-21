@@ -1,0 +1,47 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"); const path = require("node:path");
+async function loadWorker(){ return import(path.join(__dirname, "../worker/free/admin.mjs")); }
+const adminHtml = fs.readFileSync(path.join(__dirname, "../admin.html"), "utf8");
+function mockKV(){ const m=new Map(); return { _m:m, async get(k){ return m.has(k)?m.get(k).value:null; }, async put(k,v,o={}){ m.set(k,{value: typeof v==="string"||v instanceof Uint8Array||v instanceof ArrayBuffer?v: v, metadata:o.metadata}); if(v instanceof Uint8Array) m.get(k).value=v; }, async delete(k){ m.delete(k); }, async getWithMetadata(k){ const e=m.get(k); if(!e) return {value:null,metadata:null}; return {value:e.value, metadata:e.metadata||null}; } }; }
+function env(over={}){ const kv=mockKV(); return { ADMIN_PASSWORD:"test-pass", VIDEOS:kv, ASSETS:{ async fetch(req){ const u=new URL(req.url); if(u.pathname==="/_private/admin.html") return new Response(adminHtml,{status:200,headers:{"Content-Type":"text/html"}}); return new Response("public",{status:200}); } }, ...over, _kv:kv }; }
+function req(pathname, opts={}, envOrigin="https://www.rangoutlet.com"){ return new Request(envOrigin+pathname, opts); }
+test("private paths denied incl encoded/backslash", async ()=>{
+  const w=(await loadWorker()).default; const e=env();
+  for(const p of ["/_private/admin.html","/%5fprivate/admin.html","/_private%2fadmin.html","/\\_private\\admin.html","/admin/evil","/administrator"]) {
+    const r=await w.fetch(req(p), e); assert.equal(r.status,404,p);
+  }
+});
+test("anonymous admin shows login only, no protected content", async ()=>{
+  const w=(await loadWorker()).default; const r=await w.fetch(req("/admin.html"), env()); const t=await r.text();
+  assert.equal(r.status,200); assert.match(t,/\/admin\/login/); assert.ok(!t.includes("genVideoBtn")); assert.equal(r.headers.get("X-Frame-Options"),"DENY"); assert.match(r.headers.get("Content-Security-Policy"),/frame-ancestors 'none'/);
+});
+test("no ADMIN_PASSWORD -> 503 configured message", async ()=>{
+  const w=(await loadWorker()).default; const e=env(); delete e.ADMIN_PASSWORD; const r=await w.fetch(req("/admin"), e); assert.equal(r.status,503); assert.match(await r.text(),/Admin access is not configured/);
+});
+test("login: origin check, wrong 401, throttle 429, right 303 signed cookie, session serves injected admin, tampered -> login, logout clears", async ()=>{
+  const w=(await loadWorker()).default; const e=env(); const origin="https://www.rangoutlet.com";
+  let r=await w.fetch(req("/admin/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"password=test-pass"}), e); assert.equal(r.status,403);
+  for(let i=0;i<5;i++){ r=await w.fetch(req("/admin/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Origin:origin,"CF-Connecting-IP":"1.2.3.4"},body:"password=wrong"}), e); assert.equal(r.status,401); assert.match(await r.text(),/Incorrect password/); }
+  r=await w.fetch(req("/admin/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Origin:origin,"CF-Connecting-IP":"1.2.3.4"},body:"password=test-pass"}), e); assert.equal(r.status,429);
+  r=await w.fetch(req("/admin/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Origin:origin,"CF-Connecting-IP":"5.6.7.8"},body:"password=test-pass"}), e); assert.equal(r.status,303);
+  const cookie=r.headers.get("Set-Cookie"); assert.match(cookie,/__Host-rangoutlet_admin=/); assert.match(cookie,/HttpOnly/); assert.match(cookie,/SameSite=Strict/);
+  const pair=cookie.split(";")[0];
+  r=await w.fetch(req("/admin.html",{headers:{Cookie:pair}}), e); assert.equal(r.status,200); const t=await r.text(); assert.ok(t.includes("window.__MEDIA_ADMIN_SESSION=true;")); assert.ok(t.includes('id="genVideoBtn"'));
+  r=await w.fetch(req("/admin.html",{headers:{Cookie:pair+"tamper"}}), e); assert.ok(!(await r.text()).includes("genVideoBtn"));
+  r=await w.fetch(req("/admin.html",{headers:{Cookie:"__Host-rangoutlet_admin=9999999999999.x."+"a".repeat(64)}}), e); assert.ok(!(await r.text()).includes("genVideoBtn"));
+  r=await w.fetch(req("/admin/logout",{method:"POST",headers:{Origin:origin,Cookie:pair}}), e); assert.equal(r.status,303); assert.match(r.headers.get("Set-Cookie"),/Max-Age=0/);
+});
+test("admin api 401 without auth; header auth works and bridges only allowlisted", async ()=>{
+  const w=(await loadWorker()).default; const e=env({ ORDERS_SERVICE:{ async fetch(request){ return new Response(JSON.stringify({orders:[]}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"nope=1"}}); } } });
+  let r=await w.fetch(req("/admin/api/orders"), e); assert.equal(r.status,401);
+  r=await w.fetch(req("/admin/api/orders",{headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,200); assert.equal(r.headers.get("Set-Cookie"),null); assert.deepEqual(await r.json(),{orders:[]});
+  r=await w.fetch(req("/admin/api/newsletter",{method:"POST",headers:{"X-Admin-Password":"test-pass",Origin:"https://www.rangoutlet.com"}}), e); assert.equal(r.status,405);
+  r=await w.fetch(req("/admin/api/orders",{method:"DELETE",headers:{"X-Admin-Password":"test-pass"}}), e); assert.equal(r.status,400);
+});
+test("build output: admin only under _private", async ()=>{
+  const { execFileSync } = require("node:child_process");
+  // static checks without running full image copy: build.sh source guarantees
+  const build=fs.readFileSync(path.join(__dirname,"../worker/free/build.mjs"),"utf8");
+  assert.match(build,/_private/); assert.match(build,/admin\.html/); assert.ok(!build.includes("path.join(pub,'admin.html')"));
+});
