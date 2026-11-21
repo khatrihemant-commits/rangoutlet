@@ -79,4 +79,4 @@ The preview does not read live commerce credentials or use the production order 
 
 ### Free Worker routing option (not live)
 
-For the routing-only alternative on the existing `rangoutlet-store` Worker, see [Workers Free + KV: build, private staging and rollback](worker/free/README.md). It does not provision Render, migrate SQLite orders or enable payments.
+For the routing-only alternative on the existing `rangoutlet` Worker, see [Workers Free + KV: build, private staging and rollback](worker/free/README.md). It does not provision Render, migrate SQLite orders or enable payments.

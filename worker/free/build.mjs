@@ -40,6 +40,6 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))});\n`);
   const id=process.env.ROUTES_NAMESPACE_ID;
   if(id&&!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid namespace ID');
-  const config={name:'rangoutlet-store',main:'entry.mjs',compatibility_date:'2026-02-01',preview_urls:true,vars:{ROUTING_MODE:'review'},assets:{directory:'public',binding:'ASSETS',run_worker_first:true,html_handling:'none',not_found_handling:'none'},kv_namespaces:[{binding:'ROUTES',id:id||'local-only'}]};
+  const config={name:'rangoutlet',main:'entry.mjs',compatibility_date:'2026-02-01',preview_urls:true,vars:{ROUTING_MODE:'review'},assets:{directory:'public',binding:'ASSETS',run_worker_first:true,html_handling:'none',not_found_handling:'none'},kv_namespaces:[{binding:'ROUTES',id:id||'local-only'}]};
   fs.writeFileSync(path.join(out,'wrangler.json'),JSON.stringify(config,null,2)+'\n');console.log(`${seed.length} immutable KV entries (${seed.reduce((n,r)=>n+Buffer.byteLength(r.value),0)} bytes); ${fileCount} public assets; ${id?'operator-supplied namespace':'local-only config'}`);
 }

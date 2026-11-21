@@ -18,11 +18,19 @@ test('free Worker clothing identities, redirects, exclusions and held API',async
   for(const p of ['/unknown','/collections','/collections/all','/_documents/hidden.html','/products/no-match'])assert.equal((await get(p)).status,404);
 });
 test('free Worker fails closed: wrong host, absent/corrupt KV, staging without authentication',async()=>{
-  const path=rows('candidate-routes.jsonl')[0].sourcePath,host='rangoutlet-store.khatrihemant.workers.dev';
+  const path=rows('candidate-routes.jsonl')[0].sourcePath,host='rangoutlet.khatrihemant.workers.dev';
   assert.equal((await get(path,'other.invalid')).status,421);
   for(const val of [null,'{}'])assert.equal((await get(path,host,{}, {...env,ROUTES:{get:()=>val}})).status,503);
   assert.equal((await get(path,host,{}, {...env,ROUTING_MODE:'review'})).status,503);
   const preview={...env,ROUTING_MODE:'review',REVIEW_PASSWORD:'fixture-not-real-password'};
   assert.equal((await get('/assets/site.js',host,{},preview)).status,401);
   const r=await get(path,host,{headers:{authorization:'Basic '+btoa('review:'+preview.REVIEW_PASSWORD)}},preview);assert.equal(r.status,301);assert.ok(r.headers.has('x-robots-tag'));
+});
+test('private version previews only target the separate rangoutlet service',async()=>{
+  const review={...env,ROUTING_MODE:'review',REVIEW_PASSWORD:'test-fixture-password-0001'};
+  const opts={headers:{authorization:'Basic '+btoa('review:'+review.REVIEW_PASSWORD)}};
+  const h='batch1-review-rangoutlet.khatrihemant.workers.dev';
+  assert.equal((await get('/api/shop',h,{},review)).status,401);
+  assert.equal((await get('/api/shop',h,opts,review)).status,200);
+  for(const wrong of ['rangoutlet-store.khatrihemant.workers.dev','batch1-review-rangoutlet-store.khatrihemant.workers.dev'])assert.equal((await get('/api/shop',wrong,opts,review)).status,421);
 });

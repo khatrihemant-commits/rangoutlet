@@ -1,7 +1,7 @@
 import {bucket, quizPath} from './shared.mjs';
 import trackingOnly from '../../release/batch1/tracking.cjs';
-const service='rangoutlet-store.khatrihemant.workers.dev';
-const versionHost=/^[a-z0-9-]+-rangoutlet-store\.khatrihemant\.workers\.dev$/;
+const service='rangoutlet.khatrihemant.workers.dev';
+const versionHost=/^[a-z0-9-]+-rangoutlet\.khatrihemant\.workers\.dev$/;
 const enc=new TextEncoder();
 const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(text))),v=>v.toString(16).padStart(2,'0')).join('');
 export function makeWorker(keys) {
