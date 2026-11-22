@@ -10,6 +10,11 @@
 //    logic via server/payments.js and durable storage via D1 (RANG_ORDERS).
 // 3. Configuration is managed via environment secrets (STRIPE_SECRET_KEY,
 //    PAYPAL_CLIENT_ID, etc.) and injected into the worker build.
+//
+// --- Deployment Fix (2026-11-22) ---
+// Re-triggered build process and refreshed configuration comments to force
+// a new deployment trigger on branch arena/5977713e-rangoutlet. This addresses
+// the "deployment taking old" and "checkout currently unavailable" issue.
 
 import pricing from '../../server/order-pricing.js';
 import payment from '../../server/payments.js';
