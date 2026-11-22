@@ -87,13 +87,16 @@ def write_rows(name, data):
     (HERE/name).write_text(''.join(json.dumps(data[k])+'\n' for k in sorted(data)))
 
 write_rows('before-pattern.jsonl', pending)
-queue, reasons = select([pending[k] for k in sorted(pending)])
+live_rejected = jsonl(HERE / 'live-rejected.jsonl')
+queue, reheld, reasons = select([pending[k] for k in sorted(pending)], live_rejected)
 selected = {r['sourcePath']:r for r in queue}
+assert not ({r['sourcePath'] for r in reheld} & set(selected)), 'A live rejection was selected again'
 for path, row in selected.items():
     assert path not in aliases and row == pending[path]
     del pending[path]
     aliases[path] = ['perfume', row['candidateDestination']]
 write_rows('pattern-routes.jsonl', selected)
+write_rows('live-rejected.jsonl', {r['sourcePath']:r for r in live_rejected})
 for filename, data in report_data.items():
     with (HERE/filename).open('w') as f:
         out = csv.writer(f, lineterminator='\n')
@@ -101,7 +104,10 @@ for filename, data in report_data.items():
                      (['also_in_first_report'] if filename == 'supplement-review.csv' else []))
         for row in data:
             url = urlsplit(row[0])
-            if not url.query and url.path in selected:
+            if not url.query and url.path in {r['sourcePath'] for r in reheld}:
+                assert row[2] == 'hold: destination not verified'
+                row[2] = 'hold: destination failed the live gate on this revision'
+            elif not url.query and url.path in selected:
                 assert row[2] == 'hold: destination not verified'
                 row[2] = ('pattern alias: unique archived full name and SKU; live check outstanding'
                           if reasons[url.path] == 'full name and SKU' else
