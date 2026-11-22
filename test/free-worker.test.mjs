@@ -117,8 +117,10 @@ test('pattern aliases partition the original queue by exact source, expected SKU
  const read=name=>fs.readFileSync(new URL('../migration-review/gsc-nov/'+name,import.meta.url),'utf8');
  const before=new Map(read('before-pattern.jsonl').trimEnd().split('\n').map(l=>{const r=JSON.parse(l);return [r.sourcePath,r];}));
  const pending=new Set(read('pending-products.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
+ const rejected=new Set(read('live-rejected.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
+ assert.equal(rejected.size,11);
  const aliases=require('../migration-review/gsc-nov/aliases.json');
- assert.equal(patterns.size,585);assert.equal(pending.size,21);assert.equal(before.size,patterns.size+pending.size);
+ assert.equal(patterns.size,574);assert.equal(pending.size,32);assert.equal(before.size,patterns.size+pending.size);
  for(const r of parse(read('brand-pattern-review.csv'),{columns:true})){
   const p=r.source_path;
   assert.equal(before.get(p).expectedSku,r.expected_sku);
@@ -133,6 +135,7 @@ test('pattern aliases partition the original queue by exact source, expected SKU
    assert.deepEqual(aliases[p],['perfume',before.get(p).candidateDestination]);
   }else{
    assert.ok(pending.has(p));assert.ok(!Object.hasOwn(aliases,p));
+   assert.equal(r.selection_note==='live gate rejected on this revision',rejected.has(p));
    for(const host of ['rangoutlet.com','www.rangoutlet.com'])assert.equal((await get(p,host)).status,404);
   }
  }
