@@ -39,11 +39,11 @@ function adminOrder(row) {
 
 export async function handleAdmin(req, bindings, url, mode, reply) {
   const expected = bindings.RANG_ORDERS_ADMIN_PASSWORD || '';
-  if (!expected) return reply(503, '{\"error\":\"RangOutlet admin is not configured on the orders service (RANG_ORDERS_ADMIN_PASSWORD).\"}');
-  if (!(await secretMatches(req.headers.get('x-admin-password') || '', expected))) return reply(401, '{\"error\":\"Unauthorized\"}');
+  if (!expected) return reply(503, '{"error":"RangOutlet admin is not configured on the orders service (RANG_ORDERS_ADMIN_PASSWORD)."}');
+  if (!(await secretMatches(req.headers.get('x-admin-password') || '', expected))) return reply(401, '{"error":"Unauthorized"}');
   
   const db = bindings.RANG_ORDERS;
-  if (!db) return reply(503, '{\"error\":\"RangOutlet orders database is not bound.\"}');
+  if (!db) return reply(503, '{"error":"RangOutlet orders database is not bound."}');
   
   const environment = mode || 'live';
   const p = url.pathname;
@@ -65,16 +65,16 @@ export async function handleAdmin(req, bindings, url, mode, reply) {
       }
       if (req.method === 'DELETE') {
         const id = url.searchParams.get('id');
-        if (!id) return reply(400, '{\"error\":\"Missing id\"}');
+        if (!id) return reply(400, '{"error":"Missing id"}');
         await db.prepare('DELETE FROM orders WHERE id=? AND environment=?').bind(id, environment).run();
-        return reply(200, '{\"ok\":true}');
+        return reply(200, '{"ok":true}');
       }
       if (req.method === 'POST') {
-        let body; try { body = JSON.parse(await req.text()); } catch { return reply(400, '{\"error\":\"Invalid JSON\"}'); }
+        let body; try { body = JSON.parse(await req.text()); } catch { return reply(400, '{"error":"Invalid JSON"}'); }
         const id = body.orderId || body.id;
-        if (!id) return reply(400, '{\"error\":\"Missing order id\"}');
+        if (!id) return reply(400, '{"error":"Missing order id"}');
         const row = await db.prepare('SELECT * FROM orders WHERE id=? AND environment=?').bind(id, environment).first();
-        if (!row) return reply(404, '{\"error\":\"Order not found\"}');
+        if (!row) return reply(404, '{"error":"Order not found"}');
         
         let d = {}; try { d = JSON.parse(row.data); } catch {}
         for (const key of ['trackingNumber', 'tracking', 'carrier', 'shippingCarrier', 'shippedAt']) 
@@ -85,13 +85,13 @@ export async function handleAdmin(req, bindings, url, mode, reply) {
           ? String(body.status).toLowerCase() : row.status;
         
         await db.prepare('UPDATE orders SET status=?, data=? WHERE id=? AND environment=?').bind(status, JSON.stringify(d), id, environment).run();
-        return reply(200, '{\"ok\":true}');
+        return reply(200, '{"ok":true}');
       }
       return reply(405, '{}');
     }
     return reply(405, '{}');
   } catch { 
-    return reply(502, '{\"error\":\"RangOutlet orders database unavailable.\"}'); 
+    return reply(502, '{"error":"RangOutlet orders database unavailable."}'); 
   }
 }
 
@@ -116,7 +116,7 @@ export async function handle(req, bindings, catalog) {
   }
   
   const cfg = mode && mode===env.CHECKOUT_MODE && settings(env,url,mode==='test');
-  if (!cfg) return reply(503,'{\"error\":\"Clothing checkout unavailable.\"}');
+  if (!cfg) return reply(503,'{"error":"Clothing checkout unavailable."}');
   
   return api(req,env,url,cfg,reply);
 }

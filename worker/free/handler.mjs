@@ -28,22 +28,22 @@ export function makeWorker(keys,homeDocument) {
       if(preview&&!callback){
         if(!env.REVIEW_PASSWORD || env.REVIEW_PASSWORD.length<20)return reply(503,'Private review is not configured.');
         const provided=req.headers.get('Authorization')||'';
-        if(!provided.startsWith('Basic ') || await sha(provided)!==await sha('Basic '+btoa('review:'+env.REVIEW_PASSWORD)))return reply(401,'Private review',{'WWW-Authenticate':'Basic realm=\"Private routing review\"'});
+        if(!provided.startsWith('Basic ') || await sha(provided)!==await sha('Basic '+btoa('review:'+env.REVIEW_PASSWORD)))return reply(401,'Private review',{'WWW-Authenticate':'Basic realm="Private routing review"'});
       }
       
       // Forward payment gateway requests to the Orders API service binding
       if(cfg && p.startsWith('/api/'))return forward(req,env,url,reply);
       
       // If checkout is disabled (cfg is null), return 503 for payment routes
-      if(p==='/api/checkout'||p==='/api/order'||p.startsWith('/api/webhooks/'))return reply(503,'{\"error\":\"Checkout and order processing are disabled.\"}',{'Content-Type':'application/json'});
+      if(p==='/api/checkout'||p==='/api/order'||p.startsWith('/api/webhooks/'))return reply(503,'{"error":"Checkout and order processing are disabled."}',{'Content-Type':'application/json'});
       
       if(!['HEAD','GET'].includes(req.method))return reply(405,'',{'Allow':'GET, HEAD'});
       
       if(p==='/api/shop')return reply(200,JSON.stringify({providers:{demo:false,stripe:false,paypal:false},shipping:0,taxes:{},states:[]}),{'Content-Type':'application/json'});
       
-      if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Checkout unavailable · RangOutlet</title><main><h1>Checkout currently unavailable</h1><p>RangOutlet is not accepting online orders right now.</p><p><a href=\"/cart\">View your bag</a> · <a href=\"/\">Continue browsing</a></p></main></html>',{'Content-Type':'text/html; charset=utf-8'});
+      if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout unavailable · RangOutlet</title><main><h1>Checkout currently unavailable</h1><p>RangOutlet is not accepting online orders right now.</p><p><a href="/cart">View your bag</a> · <a href="/">Continue browsing</a></p></main></html>',{'Content-Type':'text/html; charset=utf-8'});
       
-      if(p==='/robots.txt')return reply(200,preview?'User-agent: *\\nDisallow: /\\n':'User-agent: *\\nAllow: /\\nSitemap: https://rangoutlet.com/sitemap.xml\\n',{'Content-Type':'text/plain'});
+      if(p==='/robots.txt')return reply(200,preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: https://rangoutlet.com/sitemap.xml\n',{'Content-Type':'text/plain'});
       
       // Never forward request headers, secrets, cookies or queries to a destination or asset.
       async function asset(internal,expected=false){
@@ -68,7 +68,7 @@ export function makeWorker(keys,homeDocument) {
           return await asset(p);
         }
         if(p==='/sitemap.xml')return await asset('/_documents/sitemap.xml',true);
-        if(!/^\\/[a-z0-9./-]*$/.test(p)||p.includes('..')||p.includes('//')||p.startsWith('/_'))return reply(404);
+        if(!/^\/[a-z0-9./-]*$/.test(p)||p.includes('..')||p.includes('//')||p.startsWith('/_'))return reply(404);
         
         const path=p==='/quiz'?quizPath(url.searchParams):(cfg && ['/checkout','/receipt'].includes(p)?'/cart':p);
         const key=keys[bucket(path)],data=await env.ROUTES.get(key);
