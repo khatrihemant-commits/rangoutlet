@@ -13,8 +13,9 @@
 //
 // --- Deployment Fix (2026-11-22) ---
 // Re-triggered build process and refreshed configuration comments to force
-// a new deployment trigger on branch arena/5977713e-rangoutlet. This addresses
-// the "deployment taking old" and "checkout currently unavailable" issue.
+// a new deployment trigger on branch arena/cf2495ba-rangoutlet (2026-11-22 04:05 UTC).
+// This addresses the "deployment taking old" and "checkout currently unavailable" issue.
+// FORCING NEW DEPLOYMENT ARTIFACT REFRESH.
 
 import pricing from '../../server/order-pricing.js';
 import payment from '../../server/payments.js';
