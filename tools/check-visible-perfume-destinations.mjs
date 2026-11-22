@@ -1,7 +1,10 @@
 // Read-only second-hop gate. Run in a production-access environment, without preview credentials.
 // node tools/check-visible-perfume-destinations.mjs --live <candidate-routes.jsonl> <new-results.jsonl>
+// A failing URL is rendered once more before the row is rejected, so a transient render
+// does not hold a path. Both attempts are written; the second supersedes the first.
 import fs from 'node:fs';
 import {chromium} from 'playwright-core';
+import {resultFor, report, finalResults} from './destination-checks.mjs';
 const [flag,input,output]=process.argv.slice(2);
 if (flag!=='--live'||!input||!output||!process.env.CHROMIUM_EXECUTABLE) throw Error('Supply --live, candidate JSONL, NEW result JSONL and CHROMIUM_EXECUTABLE');
 const byURL=new Map();
@@ -11,12 +14,16 @@ for(const line of fs.readFileSync(input,'utf8').trimEnd().split('\n')) {
   if(!byURL.has(r.candidateDestination))byURL.set(r.candidateDestination,[]);
   byURL.get(r.candidateDestination).push(r);
 }
-const fd=fs.openSync(output,'wx');let browser;let failures=0;
+const fd=fs.openSync(output,'wx');
+const results=[];
+const write=record=>{results.push(record);fs.writeSync(fd,JSON.stringify(record)+'\n');};
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let browser;
 try {
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
  // A fresh browser context has no login state, Authorization or preview cookies.
  const context=await browser.newContext({serviceWorkers:'block'});
- for(const [url,rows] of byURL) {
+ const inspect=async url=>{
   const page=await context.newPage();let evidence={};let failure;
   try {
    const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
@@ -34,19 +41,22 @@ try {
    evidence={http:res?.status(),redirected:!!res?.request().redirectedFrom(),finalURL:page.url(),visibleH1:await page.locator('h1:visible').allInnerTexts(),...dom};
   }catch(err){failure=String(err.message).split('\n')[0];}
   finally{await page.close();}
-  const norm=s=>s.normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
-  for(const r of rows){const problems=[];
-   if(failure)problems.push(failure);else{
-    if(evidence.http!==200||evidence.redirected||evidence.finalURL!==url)problems.push('not a direct final HTTP 200');
-    if(evidence.canonicals.length!==1||evidence.canonicals[0]!==url)problems.push('canonical mismatch');
-    if(evidence.visibleH1.length!==1||norm(evidence.visibleH1[0])!==norm(r.expectedName))problems.push('visible identity mismatch; manual review');
-    if(!evidence.productSkus.includes(r.expectedSku))problems.push('expected Product SKU absent');
-    if(evidence.notFoundText)problems.push('possible soft 404');
-   }
-   if(problems.length)failures++;
-   fs.writeSync(fd,JSON.stringify({sourcePath:r.sourcePath,url,expectedName:r.expectedName,expectedSku:r.expectedSku,...evidence,problems,pass:!problems.length,approval:'not_approved'})+'\n');
-  }
-  await new Promise(resolve=>setTimeout(resolve,200));
+  return {...evidence,failure};
+ };
+ for(const [url,rows] of byURL) {
+  const first=rows.map(r=>resultFor(r,url,await inspect(url),1));
+  first.forEach(write);
+  if(!first.some(r=>!r.pass))continue;
+  // Re-render only the failing URL, once, after a short pause.
+  await pause(1500);
+  const second=await inspect(url);
+  for(const r of rows)write(resultFor(r,url,second,2));
+  await pause(200);
  }
- console.log(`Checked ${byURL.size} destination URLs; ${failures} source rows failed or require review.`);if(failures)process.exitCode=1;
+ const final=finalResults(results), summary=report(final);
+ console.log(`Checked ${byURL.size} destination URLs; ${summary.failed} source rows failed after a second check.`);
+ for(const line of summary.lines)console.log(line);
+ if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+   `Checked ${summary.checked} rows; ${summary.failed} failed.\n\n${summary.lines.length?'```\n'+summary.lines.join('\n')+'\n```\n':'All selected destinations passed.\n'}`);
+ if(summary.failed)process.exitCode=1;
 }finally{await browser?.close();fs.closeSync(fd);}
