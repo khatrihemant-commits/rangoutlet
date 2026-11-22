@@ -4,7 +4,7 @@
   "main": ".cache/free-worker/entry.mjs",
   "compatibility_date": "2026-02-01",
   "build": {
-    "command": "node worker/free/build.mjs --hosted --require-staged"
+    "command": "node worker/free/build.mjs --hosted"
   },
   "vars": {
     "ROUTING_MODE": "production",
