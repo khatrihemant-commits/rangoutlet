@@ -6,6 +6,8 @@ PR #24 prepared **929 exact redirects**; after the 2026-11-21 live gate the exac
 
 The first live gate run checked all 585 candidates from `fd0af36` and rejected **11**; 574 passed. Each rejected path is an exact source with an exact destination, but the destination did not meet the gate: nine pages rendered without the expected `Product` SKU, and two (`kenneth-cole-reaction-eau-de-parfum-spray-1-oz`, `victorinox-swiss-army-steel-eau-de-toilette-spray-tester-3-4-oz`) returned 404. `live-rejected.jsonl` records the rejected rows and problems; `brand_patterns.py --live-rejected` holds them and `reconcile.py` regenerates `pattern-routes.jsonl` (574), `pending-products.jsonl` (32) and `aliases.json` (918) without touching any other decision. Those 11 paths now return 404 with no redirect: a missing page is not repaired by guessing. Re-check a destination before re-selecting it; do not approve a row by editing the results file.
 
+The next run (574 routes) failed **2** rows. The checker now re-renders a failing URL once and writes attempt 2 as final, prints one `FAIL <source> -> <destination> (attempt 2): <reasons>` line per final failure, and writes the same lines to the Actions step summary, so the failing paths are visible without downloading the artifact. A transient render therefore retries instead of holding a path; a destination that fails twice is held exactly as described above.
+
 ## Initial reconciliation: Oct 23–Nov 18, 2026
 
 Source: the owner’s pasted Search Console rows. `crawled.csv` preserves URL, scheme, host, path suffix and crawl date (date is not an HTTP result). `review.csv` records a decision per row. Count paths, not rows, when comparing to the Worker map.

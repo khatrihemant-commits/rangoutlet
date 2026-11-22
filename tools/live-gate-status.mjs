@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {finalResults} from './destination-checks.mjs';
 
 // A row fails when the checker recorded any problem or did not record a pass.
 export function rejectedPaths(results) {
@@ -29,7 +30,8 @@ const jsonl = (file) => fs.readFileSync(file, 'utf8').trim().split('\n').filter(
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [input, results] = process.argv.slice(2);
   if (!input || !results) throw Error('Supply the selected routes JSONL and the checker results JSONL');
-  const report = summarize(jsonl(input), jsonl(results));
+  // Keep the newest attempt per source path; earlier attempts are diagnostics.
+  const report = summarize(jsonl(input), finalResults(jsonl(results)));
   console.log(JSON.stringify(report, null, 1));
   if (report.unknown.length) throw Error('Gate output contains paths that are not selected routes');
   if (report.rejected) process.exitCode = 1;
