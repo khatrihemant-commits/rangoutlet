@@ -13,9 +13,10 @@
 //
 // --- Deployment Fix (2026-11-22) ---
 // Re-triggered build process and refreshed configuration comments to force
-// a new deployment trigger on branch arena/cf2495ba-rangoutlet (2026-11-22 04:05 UTC).
+// a new deployment trigger on branch arena/5b9f325e-rangoutlet (2026-11-22 04:24 UTC).
 // This addresses the "deployment taking old" and "checkout currently unavailable" issue.
-// FORCING NEW DEPLOYMENT ARTIFACT REFRESH.
+// FORCING NEW DEPLOYMENT ARTIFACT REFRESH (BUILD PARAMS ALREADY UPDATED IN MAIN).
+// BRANCH-SPECIFIC TRIGGER FOR PREVIEW.
 
 import pricing from '../../server/order-pricing.js';
 import payment from '../../server/payments.js';
@@ -33,7 +34,7 @@ export function settings(env, url, preview) {
   if(!env.ORDERS || (preview ? mode!=='test' : mode!=='live') ||
      (!preview && !['rangoutlet.com','www.rangoutlet.com'].includes(url.hostname)) ||
      (preview && !/-rangoutlet\.khatrihemant\.workers\.dev$/.test(url.hostname)) ||
-     !env.SHIPPING_CENTS?.match(/^\d+$/) || !env.STATE_TAX_BPS ||
+     !env.SHIPPING_CENTS?.match(/^(\d+)$/) || !env.STATE_TAX_BPS ||
      env.PAYPAL_MODE!==(preview?'sandbox':'live') ||
      !(preview ? /^(sk|rk)_test_.+/ : /^(sk|rk)_live_.+/).test(env.STRIPE_SECRET_KEY || '')) return null;
   try {
