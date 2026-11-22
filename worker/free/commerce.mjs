@@ -13,7 +13,7 @@
 //
 // --- Deployment Fix (2026-11-22) ---
 // Re-triggered build process and refreshed configuration comments to force
-// a new deployment trigger on branch arena/79ac52a9-rangoutlet (2026-11-22 04:46 UTC).
+// a new deployment trigger on branch arena/6fd76293-rangoutlet (2026-11-22 08:06 UTC).
 // This addresses the "deployment taking old" and "checkout currently unavailable" issue.
 // FORCING NEW DEPLOYMENT ARTIFACT REFRESH (BUILD PARAMS ALREADY UPDATED IN MAIN).
 // BRANCH-SPECIFIC TRIGGER FOR PREVIEW.
@@ -70,49 +70,49 @@ export function orders(db,mode) {
 
 // API handler (reused pattern from worker/free/commerce.mjs)
 export async function api(req,env,url,cfg,reply,createGateway=payment.payments) {
- const json=(code,obj)=>reply(code,JSON.stringify(obj),{'Content-Type':'application/json'});
- try {
-   const p=url.pathname;
-   // Shop info endpoint
-   if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE});
-   // POST only for checkout, order confirmation, and webhooks
-   if(req.method!=='POST')return json(405,{error:'Use POST.'});
-   
-   const store=orders(env.ORDERS,env.CHECKOUT_MODE),gateway=createGateway(env,cfg,store);
-   
-   // Webhooks (Stripe & PayPal)
-   if(p==='/api/webhooks/stripe'){await gateway.webhook(await limitedBody(req),req.headers.get('stripe-signature'));return json(200,{received:true});}
-   if(p==='/api/webhooks/paypal'){await gateway.paypalWebhook(await limitedBody(req),Object.fromEntries(req.headers));return json(200,{received:true});}
-   
-   // Origin and content type checks
-   if(req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')fail('Invalid origin.',403);
-   if(req.headers.get('content-type')?.split(';')[0]!=='application/json')fail('JSON required.',415);
-   
-   let data;try{data=JSON.parse(await limitedBody(req));}catch(e){if(e.status)throw e;fail('Invalid JSON.');}
-   if(!data||typeof data!=='object')fail('Invalid request.');
-   
-   // Order confirmation endpoint
-   if(p==='/api/order'){
-     const row=uuid.test(data.id)?await store.read(data.id):null;if(!row)fail('Order not found.',404);
-     await gateway.confirm(row);const {items,total,subtotal,tax,shipping}=JSON.parse(row.data);
-     return json(200,{id:row.id,status:(await store.read(row.id)).status,items,total,subtotal,tax,shipping,provider:row.provider});
-   }
-   
-   // Checkout endpoint
-   if(p!=='/api/checkout')return json(404,{error:'Not found.'});
-   if(!['stripe','paypal'].includes(data.provider))fail('Unknown payment provider.');
-   
-   const order=priceOrder(data,cfg,env.catalog);
-   if(order.total!==data.total)fail('Prices changed. Review the cart.',409);
-   
-   // Verify sellable variants (D1 table sellable_variants)
-   const available=await env.ORDERS.prepare('SELECT product_id,variant_index,sku FROM sellable_variants').all();
-   const keys=new Set(available.results.map(v=>JSON.stringify([v.product_id,v.variant_index,v.sku])));
-   if(order.items.some(v=>!keys.has(JSON.stringify([v.id,v.variant,v.sku]))))fail('This selection is not currently offered for sale.',409);
-   
-   const row=await store.begin(data.attempt,data.provider,order);
-   return json(200,{id:row.id,url:await gateway.start(row)});
- }catch(e){return json(Number.isInteger(e.status)&&e.status>=400&&e.status<600?e.status:502,{error:e.status?e.message:'Payment service unavailable. Please try again.'});}
+  const json=(code,obj)=>reply(code,JSON.stringify(obj),{'Content-Type':'application/json'});
+  try {
+    const p=url.pathname;
+    // Shop info endpoint
+    if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE});
+    // POST only for checkout, order confirmation, and webhooks
+    if(req.method!=='POST')return json(405,{error:'Use POST.'});
+    
+    const store=orders(env.ORDERS,env.CHECKOUT_MODE),gateway=createGateway(env,cfg,store);
+    
+    // Webhooks (Stripe & PayPal)
+    if(p==='/api/webhooks/stripe'){await gateway.webhook(await limitedBody(req),req.headers.get('stripe-signature'));return json(200,{received:true});}
+    if(p==='/api/webhooks/paypal'){await gateway.paypalWebhook(await limitedBody(req),Object.fromEntries(req.headers));return json(200,{received:true});}
+    
+    // Origin and content type checks
+    if(req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')fail('Invalid origin.',403);
+    if(req.headers.get('content-type')?.split(';')[0]!=='application/json')fail('JSON required.',415);
+    
+    let data;try{data=JSON.parse(await limitedBody(req));}catch(e){if(e.status)throw e;fail('Invalid JSON.');}
+    if(!data||typeof data!=='object')fail('Invalid request.');
+    
+    // Order confirmation endpoint
+    if(p==='/api/order'){
+      const row=uuid.test(data.id)?await store.read(data.id):null;if(!row)fail('Order not found.',404);
+      await gateway.confirm(row);const {items,total,subtotal,tax,shipping}=JSON.parse(row.data);
+      return json(200,{id:row.id,status:(await store.read(row.id)).status,items,total,subtotal,tax,shipping,provider:row.provider});
+    }
+    
+    // Checkout endpoint
+    if(p!=='/api/checkout')return json(404,{error:'Not found.'});
+    if(!['stripe','paypal'].includes(data.provider))fail('Unknown payment provider.');
+    
+    const order=priceOrder(data,cfg,env.catalog);
+    if(order.total!==data.total)fail('Prices changed. Review the cart.',409);
+    
+    // Verify sellable variants (D1 table sellable_variants)
+    const available=await env.ORDERS.prepare('SELECT product_id,variant_index,sku FROM sellable_variants').all();
+    const keys=new Set(available.results.map(v=>JSON.stringify([v.product_id,v.variant_index,v.sku])));
+    if(order.items.some(v=>!keys.has(JSON.stringify([v.id,v.variant,v.sku]))))fail('This selection is not currently offered for sale.',409);
+    
+    const row=await store.begin(data.attempt,data.provider,order);
+    return json(200,{id:row.id,url:await gateway.start(row)});
+  }catch(e){return json(Number.isInteger(e.status)&&e.status>=400&&e.status<600?e.status:502,{error:e.status?e.message:'Payment service unavailable. Please try again.'});}
 }
 
 // Helper for reading limited request body (mirrors worker/free/commerce.mjs)
