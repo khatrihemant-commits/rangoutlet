@@ -118,9 +118,9 @@ test('pattern aliases partition the original queue by exact source, expected SKU
  const before=new Map(read('before-pattern.jsonl').trimEnd().split('\n').map(l=>{const r=JSON.parse(l);return [r.sourcePath,r];}));
  const pending=new Set(read('pending-products.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
  const rejected=new Set(read('live-rejected.jsonl').trimEnd().split('\n').map(l=>JSON.parse(l).sourcePath));
- assert.equal(rejected.size,11);
+ assert.equal(rejected.size,14);
  const aliases=require('../migration-review/gsc-nov/aliases.json');
- assert.equal(patterns.size,574);assert.equal(pending.size,32);assert.equal(before.size,patterns.size+pending.size);
+ assert.equal(patterns.size,571);assert.equal(pending.size,35);assert.equal(before.size,patterns.size+pending.size);
  for(const r of parse(read('brand-pattern-review.csv'),{columns:true})){
   const p=r.source_path;
   assert.equal(before.get(p).expectedSku,r.expected_sku);

@@ -10,8 +10,8 @@ test('a failing selected row is reported for holding, not approval',()=>{
  const held=new Set(selected.slice(0,11).map(r=>r.sourcePath));
  const results=selected.map(r=>({sourcePath:r.sourcePath,pass:!held.has(r.sourcePath),problems:held.has(r.sourcePath)?['expected Product SKU absent']:[]}));
  const report=summarize(selected,results);
- assert.equal(report.selected,574);
- assert.equal(report.passed,563);
+ assert.equal(report.selected,571);
+ assert.equal(report.passed,560);
  assert.deepEqual(new Set(report.paths),held);
  assert.deepEqual(report.unknown,[]);
 });

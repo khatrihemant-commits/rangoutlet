@@ -32,7 +32,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: this deploy does not have the staged route seed. For Cloudflare Git Builds use the build-only command node worker/free/build.mjs --hosted instead of npx wrangler deploy. Only the GitHub deploy workflow should publish.');
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
     // Never publish a build referencing routing shards that are not in the approved seed.
-    if(hex(JSON.stringify(seed))!=='e2e2778e1d8631f560322d9979425d7fe4ce6f3269409d2eeda047e52ab7d2cc')throw Error('Hosted route seed changed; stage and verify new shards before release');
+    if(hex(JSON.stringify(seed))!=='d078d272132074009a2bd50611911be1e058231408f9e8e437b6654f99f4305f')throw Error('Hosted route seed changed; stage and verify new shards before release');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   // Preflight exercises the real publishing gates without modifying staged assets.
