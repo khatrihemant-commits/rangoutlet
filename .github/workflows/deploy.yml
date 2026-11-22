@@ -93,6 +93,11 @@ jobs:
           else
             echo "No RANG_ORDERS D1 found on orders-api; admin orders will use the entrypoint path."
           fi
+      - name: Verify staged route seed receipt before production deploy
+        run: |
+          test -n "$RANG_STAGED_SEED" || { echo "::error::No staged route seed receipt was produced."; exit 1; }
+          ACTUAL=$(sha256sum .cache/free-worker/seed.json | cut -d' ' -f1)
+          test "$ACTUAL" = "$RANG_STAGED_SEED" || { echo "::error::Staged route seed receipt does not match the build."; exit 1; }
       - name: Deploy Worker (attaches rangoutlet.com + www custom domains)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
