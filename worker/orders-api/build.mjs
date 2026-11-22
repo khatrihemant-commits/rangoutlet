@@ -12,10 +12,13 @@ const rows=JSON.parse(readFileSync(new URL('../../assets/catalog.json',import.me
 // Build the worker entrypoint
 await build({
   stdin:{
-    contents:`// BUILD_PARAM_VERSION: 2026-11-22-0806-FIX-AGAIN-6FD7
+    contents:`// BUILD_PARAM_VERSION: 2026-11-22-1330-FIX-AGAIN-92EA
 import {WorkerEntrypoint} from 'cloudflare:workers';
 import {handle} from './handle.mjs';
-const catalog=new Map(${JSON.stringify(rows)});\nexport class RangOutletOrders extends WorkerEntrypoint {\n  fetch(req){return handle(req,this.env,catalog);}\n}`,
+const catalog=new Map(${JSON.stringify(rows)});
+export class RangOutletOrders extends WorkerEntrypoint {
+  fetch(req){return handle(req,this.env,catalog);}
+}`,
     resolveDir:dir
   },
   bundle:true,
