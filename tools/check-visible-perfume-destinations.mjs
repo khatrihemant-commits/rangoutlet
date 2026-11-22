@@ -44,7 +44,8 @@ try {
   return {...evidence,failure};
  };
  for(const [url,rows] of byURL) {
-  const first=rows.map(r=>resultFor(r,url,await inspect(url),1));
+  const firstEvidence=await inspect(url);
+  const first=rows.map(r=>resultFor(r,url,firstEvidence,1));
   first.forEach(write);
   if(!first.some(r=>!r.pass))continue;
   // Re-render only the failing URL, once, after a short pause.
