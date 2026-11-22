@@ -12,7 +12,7 @@ const rows=JSON.parse(readFileSync(new URL('../../assets/catalog.json',import.me
 // Build the worker entrypoint
 await build({
   stdin:{
-    contents:`// BUILD_PARAM_VERSION: 2026-11-22-1330-FIX-AGAIN-92EA
+    contents:`// BUILD_PARAM_VERSION: 2026-11-22-1400-FIX-AGAIN-A42C
 import {WorkerEntrypoint} from 'cloudflare:workers';
 import {handle} from './handle.mjs';
 const catalog=new Map(${JSON.stringify(rows)});
