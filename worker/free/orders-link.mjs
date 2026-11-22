@@ -36,5 +36,5 @@ export async function forward(req, env, url, reply) {
       return reply(res.status,res.body,{'Content-Type':'application/json'});
     }
   } catch { /* Misconfigured or unavailable service: do not retry a payment here. */ }
-  return reply(503, '{\"error\":\"Orders service unavailable.\"}', {'Content-Type':'application/json'});
+  return reply(503, '{"error":"Orders service unavailable."}', {'Content-Type':'application/json'});
 }
