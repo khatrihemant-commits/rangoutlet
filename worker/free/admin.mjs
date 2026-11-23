@@ -225,10 +225,9 @@ async function handleBridge(request, env, route, url) {
   const init = { method: request.method, headers, redirect: "manual" };
   if (body) init.body = body;
   let up;
-  if (!env.ORDERS_API && !env.ORDERS_API_BASE) return adminJson({ error: "RangOutlet orders service is not configured (ORDERS_API binding missing). No fallback is configured." }, 502);
+  if (!env.ORDERS_API) return adminJson({ error: "RangOutlet orders service is not configured (ORDERS_API binding missing). No fallback is configured." }, 502);
   try {
-    if (env.ORDERS_API) up = await env.ORDERS_API.fetch(new Request(upstream, init));
-    else { const base = String(env.ORDERS_API_BASE).replace(/\/$/, ""); const u2 = new URL(base + route.upstream); if (url.searchParams.get("id")) u2.searchParams.set("id", url.searchParams.get("id")); up = await fetch(u2, init); }
+    up = await env.ORDERS_API.fetch(new Request(upstream, init));
   }
   catch { return adminJson({ error: "RangOutlet orders service unavailable." }, 502); }
   if (up.status >= 300 && up.status < 400) return adminJson({ error: "Orders service returned an unexpected redirect." }, 502);

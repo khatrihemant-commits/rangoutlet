@@ -8,11 +8,11 @@
 - Keep the `VIDEOS` KV binding. Add an edge/WAF rate limit on `/admin/login` (the Worker also throttles 5 attempts / 15 min per IP in-memory).
 
 ## Upstream contract (orders / newsletter / prospectors)
-No upstream orders/newsletter/prospect service exists in this repo: orders are stored by the Node server (`server/store.js`, SQLite `orders.sqlite`) and there is no newsletter store. The Worker bridge therefore implements the fixed contract against `ORDERS_API_BASE` (default `https://orders-api.khatrihemant.workers.dev`, set as a Worker var):
-- `GET|POST|DELETE {ORDERS_API_BASE}/api/orders` (`POST` = full updated order JSON, `DELETE ?id=`)
-- `GET {ORDERS_API_BASE}/api/newsletter` → `{subscribers:[{email,source,subscribedAt}], count}`
-- `GET {ORDERS_API_BASE}/api/prospect-creators` → `{creators:[{handle,title,subscribers,channelUrl,sampleVideoTitle,sampleVideoUrl}]}`
-The upstream must require `X-Admin-Password`. Until such a service is deployed, Orders/Newsletter/Outreach panels show a load failure; the Video Studio and Shorts queue are fully local (KV) and unaffected.
+Production order data belongs to RangOutlet's own D1 database (`RANG_ORDERS`) and the named `RangOutletOrders` entrypoint on the `orders-api` service. The storefront Admin bridge uses the `RANG_ORDERS_DB` D1 binding when available; otherwise it calls the same named entrypoint through the `ORDERS_API` service binding on a RangOutlet origin. It has no public-URL fallback and must never point at PerfumeRegistry's legacy API.
+
+- `GET|POST|DELETE /admin/api/orders` is authenticated; the bridge reads and updates only RangOutlet's live rows. The service verifies the RangOutlet-specific admin secret.
+- `/admin/api/newsletter` and `/admin/api/prospect-creators` return RangOutlet-specific empty results until RangOutlet provisions those stores.
+- Missing D1 and service bindings fail closed with an explicit error. Video Studio and Shorts queue remain local to RangOutlet's `VIDEOS` KV namespace.
 
 Products: the source of truth is `assets/catalog.json` (632 products: `{id,title,vendor,type,variants,photos}`). the Worker build generates `products.json` in the staged assets (normalized `{id,slug,name,brand,type,size,price,image}`) for the admin picker; the admin also falls back to `/assets/catalog.json`. Product pages are the hash-routed modal in `assets/site.js` (`#detail-body .gallery`), linked as `/#<productId>`.
 
@@ -52,23 +52,14 @@ clearly instead of faking success. **Never commit the password.**
 4. Open **https://www.rangoutlet.com/admin** (or `/admin.html`) and log in with
    `ADMIN_PASSWORD`. Anonymous visitors only ever see the login card.
 
-## Domain separation (planned)
-This repo's admin is fully self-contained for RangOutlet — it shares no state
-with any other site's admin:
-- Worker: `name: "rangoutlet"` in `wrangler.json`, admin module `worker/free/admin.mjs`
-- Brand/URLs: `BRAND=RangOutlet`, `SITE_URL=https://www.rangoutlet.com`, `#RangOutlet`
-- Secrets are per-Worker: `ADMIN_PASSWORD` (and optional `ORDERS_ADMIN_PASSWORD`,
-  `YOUTUBE_*`, `SHORTS_AUTOMATION_TOKEN`) set on **this** Worker only
-- Storage: this site's own `VIDEOS` KV namespace (replace the placeholder id in
-  `wrangler.json` with the RangOutlet namespace before deploying)
-- Orders/newsletter/prospect data: `ORDERS_API_BASE` Worker var — point it at
-  RangOutlet's own upstream service once the domain is separated (the default
-  in `wrangler.json` is only a placeholder pattern)
-
-When the traffic split happens, no code changes are needed: point
-`rangoutlet.com` DNS at this Worker, set the secrets above, and the admin is
-live at `https://www.rangoutlet.com/admin`. The other site's admin keeps its
-own Worker, password, KV and domain independently.
+## Store separation
+This Worker and admin are RangOutlet-specific and share no state with PerfumeRegistry:
+- Worker: `name: "rangoutlet"` in `wrangler.json`; admin module `worker/free/admin.mjs`.
+- Hostnames: `rangoutlet.com` and `www.rangoutlet.com`.
+- Admin secrets are set on the RangOutlet Worker; payment secrets are set only on the Orders API service under `RANG_…` names.
+- Video storage uses RangOutlet's own `VIDEOS` KV namespace.
+- Order storage uses RangOutlet's own D1, accessed by the named `RangOutletOrders` entrypoint. The admin bridge uses the D1 binding or the `ORDERS_API` service binding only; never configure a public upstream URL.
+- PerfumeRegistry retains its own default Worker, KV, payment integration, and scheduled handlers.
 
 ## One-click production deploy (GitHub Actions)
 `.github/workflows/deploy.yml` (manual dispatch) tests, creates the `VIDEOS`
@@ -81,9 +72,10 @@ Actions — set them in the GitHub UI, never in chat or code):
 (optional: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`,
 `SHORTS_AUTOMATION_TOKEN`, `ORDERS_ADMIN_PASSWORD`).
 After it finishes: open https://www.rangoutlet.com/admin and log in.
-Note: the Worker serves the static storefront + admin. The Node checkout API
-(`/api/checkout`, payments) is not part of the Worker — keep the Node service
-for payments or bridge orders via `ORDERS_API_BASE` as documented above.
+The storefront Worker serves static pages and the admin UI. Checkout requests
+are forwarded only through the `ORDERS_API` service binding to the named
+`RangOutletOrders` entrypoint; payment processing and durable orders live in
+that RangOutlet-specific service/D1 integration, not in the Node preview server.
 
 ## RangOutlet-only data (separation from PerfumeRegistry)
 The admin bridge (`worker/free/admin.mjs`) fetches **only** RangOutlet's own
