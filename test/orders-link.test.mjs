@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {makeWorker} from '../worker/free/handler.mjs';
 import {handle} from '../worker/orders-api/handle.mjs';
 const host='https://checkout-test-rangoutlet.khatrihemant.workers.dev';
@@ -8,6 +9,17 @@ const password='fixture-preview-password';
 const auth={authorization:'Basic '+btoa('review:'+password)};
 const send=(path,opts,service,origin=host)=>makeWorker([]).fetch(new Request(origin+path,opts),{
  ROUTING_MODE:'production',REVIEW_PASSWORD:password,CHECKOUT_MODE:'test',ORDERS_API:service,
+});
+test('Orders API build emits only a named RangOutlet entrypoint; sandbox default is a 404',()=>{
+ const build=readFileSync(new URL('../worker/orders-api/build.mjs',import.meta.url),'utf8');
+ const sandbox=readFileSync(new URL('../worker/orders-api/sandbox-main.mjs',import.meta.url),'utf8');
+ const guide=readFileSync(new URL('../worker/free/PAYMENTS.md',import.meta.url),'utf8');
+ assert.ok(build.includes('export class RangOutletOrders extends WorkerEntrypoint'));
+ assert.ok(!build.includes('export default'));
+ assert.ok(!build.includes('scheduled('));
+ assert.ok(sandbox.includes('export {RangOutletOrders}'));
+ assert.ok(sandbox.includes('status:404'));
+ assert.ok(guide.includes('Leave the perfume default/scheduled exports in place'));
 });
 test('storefront calls only named checkout service, not public perfume endpoints',async()=>{
  let calls=0;

@@ -63,6 +63,19 @@ test("bridge uses RangOutlet ORDERS_API binding on a RangOutlet origin — never
   assert.equal(r2.status, 502); assert.match((await r2.json()).error, /RangOutlet orders service is not configured/);
 });
 
+test("legacy ORDERS_API_BASE is ignored; no public URL fallback is attempted", async () => {
+  const worker = (await import("../worker/free/admin.mjs")).default;
+  const oldFetch = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("public fallback must not be used"); };
+  try {
+    const r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), {
+      ADMIN_PASSWORD: "pw", ORDERS_API_BASE: "https://orders-api.khatrihemant.workers.dev",
+    });
+    assert.equal(r.status, 502); assert.match((await r.json()).error, /ORDERS_API binding missing/);
+  } finally { globalThis.fetch = oldFetch; }
+  assert.equal(calls, 0);
+});
+
 test("separation guard: unmarked upstream data (another store) is rejected, never displayed", async () => {
   const worker = (await import("../worker/free/admin.mjs")).default;
   const e = { ADMIN_PASSWORD: "pw", ORDERS_API: { async fetch() { return new Response(JSON.stringify({ orders: [{ orderId: "PR-1", total: 99 }] }), { status: 200, headers: { "Content-Type": "application/json" } }); } } };

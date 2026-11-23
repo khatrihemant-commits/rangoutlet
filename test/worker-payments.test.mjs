@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {DatabaseSync} from 'node:sqlite';
 import {api,orders,settings} from '../worker/free/commerce.mjs';
+import payment from '../server/payments.js';
 const url=new URL('https://checkout-test-rangoutlet.khatrihemant.workers.dev/api/checkout');
 const secrets={CHECKOUT_MODE:'test',ORDERS:{},SHIPPING_CENTS:'100',STATE_TAX_BPS:'{"NJ":500}',STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',PAYPAL_MODE:'sandbox',PAYPAL_CLIENT_ID:'fixture',PAYPAL_CLIENT_SECRET:'fixture',PAYPAL_WEBHOOK_ID:'fixture'};
 test('provider pair requires separate environment, scoped credentials, D1 and merchant settings',()=>{
@@ -43,5 +44,69 @@ test('signed Stripe callback updates asynchronous order store exactly once; unsi
  assert.equal((await send('bad')).status,400);assert.equal((await store.read(row.id)).status,'pending');
  for(let i=0;i<2;i++)assert.equal((await send(signature)).status,200);
  assert.equal((await store.read(row.id)).status,'test');assert.equal((await store.read(row.id)).payment,'pi_fixture');
+ }finally{sql.close()}
+});
+
+function paypalRequestFixture(row, verifyStatus, counts) {
+ return async (input,init={})=>{
+  const u=new URL(input);
+  if(u.pathname==='/v1/oauth2/token')return new Response(JSON.stringify({access_token:'test-token',expires_in:3600}),{status:200,headers:{'content-type':'application/json'}});
+  if(u.pathname==='/v1/notifications/verify-webhook-signature'){
+   counts.verify++;
+   const sent=JSON.parse(init.body);
+   assert.equal(sent.webhook_id,secrets.PAYPAL_WEBHOOK_ID);
+   assert.equal(sent.transmission_sig,'fixture-transmission-signature');
+   assert.equal(sent.webhook_event.id,'event-fixture');
+   return new Response(JSON.stringify({verification_status:verifyStatus}),{status:200,headers:{'content-type':'application/json'}});
+  }
+  if(u.pathname==='/v2/checkout/orders/paypal-order-fixture'){
+   counts.orderRead++;
+   assert.equal(init.method,undefined);
+   return new Response(JSON.stringify({id:'paypal-order-fixture',status:'COMPLETED',purchase_units:[{reference_id:row.id,amount:{currency_code:'USD',value:'22.00'},payments:{captures:[{id:'paypal-capture-fixture',status:'COMPLETED',amount:{currency_code:'USD',value:'22.00'}}]}}]}),{status:200,headers:{'content-type':'application/json'}});
+  }
+  throw Error('Unexpected PayPal request '+u.pathname);
+ };
+}
+const paypalHeaders={
+ 'paypal-auth-algo':'SHA256withRSA',
+ 'paypal-cert-url':'https://api.paypal.com/certs/fixture',
+ 'paypal-transmission-id':'transmission-fixture',
+ 'paypal-transmission-sig':'fixture-transmission-signature',
+ 'paypal-transmission-time':'2026-11-22T00:00:00Z',
+};
+for(const [eventType,resource] of [
+ ['CHECKOUT.ORDER.APPROVED',{id:'paypal-order-fixture'}],
+ ['PAYMENT.CAPTURE.COMPLETED',{supplementary_data:{related_ids:{order_id:'paypal-order-fixture'}}}],
+])test(`PayPal ${eventType} webhook verifies signature and duplicate delivery is idempotent`,async()=>{
+ const sql=new DatabaseSync(':memory:');sql.exec(fs.readFileSync(new URL('../worker/free/orders.sql',import.meta.url),'utf8'));
+ try{
+  const env={...secrets,ORDERS:d1(sql)},cfg=settings(env,url,true),store=orders(env.ORDERS,'test');
+  const row=await store.begin(crypto.randomUUID(),'paypal',{total:2200});
+  await store.attach(row.id,'paypal-order-fixture','https://www.paypal.com/checkoutnow?token=fixture');
+  const counts={verify:0,orderRead:0},request=paypalRequestFixture(row,'SUCCESS',counts);
+  const gateway=payment.payments(env,cfg,store,request,{});
+  const event=JSON.stringify({id:'event-fixture',event_type:eventType,resource});
+  const u=new URL('/api/webhooks/paypal',url);
+  const send=()=>api(new Request(u,{method:'POST',headers:paypalHeaders,body:event}),env,u,cfg,(status,text,headers)=>new Response(text,{status,headers}),()=>gateway);
+  assert.equal((await send()).status,200);
+  const paid=await store.read(row.id);assert.equal(paid.status,'test');assert.equal(paid.payment,'paypal-capture-fixture');
+  assert.equal((await send()).status,200);
+  const duplicate=await store.read(row.id);assert.equal(duplicate.status,'test');assert.equal(duplicate.payment,'paypal-capture-fixture');
+  assert.equal(counts.verify,2);assert.equal(counts.orderRead,1);
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM orders').get().n,1);
+ }finally{sql.close()}
+});
+test('PayPal webhook with failed signature verification cannot mark the order paid',async()=>{
+ const sql=new DatabaseSync(':memory:');sql.exec(fs.readFileSync(new URL('../worker/free/orders.sql',import.meta.url),'utf8'));
+ try{
+  const env={...secrets,ORDERS:d1(sql)},cfg=settings(env,url,true),store=orders(env.ORDERS,'test');
+  const row=await store.begin(crypto.randomUUID(),'paypal',{total:2200});
+  await store.attach(row.id,'paypal-order-fixture','https://www.paypal.com/checkoutnow?token=fixture');
+  const counts={verify:0,orderRead:0},request=paypalRequestFixture(row,'FAILURE',counts);
+  const gateway=payment.payments(env,cfg,store,request,{}),u=new URL('/api/webhooks/paypal',url);
+  const event=JSON.stringify({id:'event-fixture',event_type:'CHECKOUT.ORDER.APPROVED',resource:{id:'paypal-order-fixture'}});
+  const response=await api(new Request(u,{method:'POST',headers:paypalHeaders,body:event}),env,u,cfg,(status,text,headers)=>new Response(text,{status,headers}),()=>gateway);
+  assert.equal(response.status,400);assert.equal((await store.read(row.id)).status,'pending');
+  assert.equal(counts.verify,1);assert.equal(counts.orderRead,0);
  }finally{sql.close()}
 });
