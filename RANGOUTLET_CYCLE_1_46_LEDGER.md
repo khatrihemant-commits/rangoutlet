@@ -156,3 +156,25 @@ Do not promote historical/reserved product paths to public routes or sitemap ent
 - A previous screenshot showed a PR build row as Ready while the active deployment remained on version `236bd881` at 100% traffic and no PR version ID was visible. That screenshot is not proof of promotion, live checkout, or payment processing.
 - GitHub Actions for the prior change did not start because of account billing/spending-limit status; local tests are not remote CI evidence.
 - Historical clothing URL reservations remain unapproved and non-deployable. Do not turn them into live routes or sitemap entries without explicit approval and validated source evidence.
+
+## Cycle 47 addendum — Merchant feeds, clothing links, schema, and consent hygiene
+
+**Status:** Repository audit and local implementation complete; inventory-dependent and production checks remain blocked/unverified. Full detailed handover: `docs/seo-cycle-47-handover.md`.
+
+### Merchant Center and reviews
+- **Exists in source:** no Merchant Center product-feed generator or review-feed generator found. `worker/free/build.mjs` produces an admin-picker `products.json`, not a Google feed; the Worker does not serve `/products.json`. Tests assert 404 for likely public product/review feed paths. Catalog has 632 rows (397 marked `active`), variant SKU values, but no stock/quantity, GTIN, or MPN fields. No approved-review repository/data source was found.
+- **Intended/configured:** no Merchant Center/review feed is configured. No `product_highlight`, fabricated identifiers, availability, review/rating claims, or video links are emitted.
+- **Actually deployed/live-verified:** no Merchant Center account/feed or production feed endpoint was inspected.
+
+### Links and structured data
+- **Exists in source:** 43 guides link to up to four matching active catalog entries (`/#p…`); tests now assert every linked record exists, is active in catalog, and matches the guide type. 44 brand hubs link to their catalog records; archive labels remain visible. Catalog `active` is not an inventory/stock assertion and the D1 sellability rows do not contain stock quantities.
+- Worker public-page response now adds visible breadcrumbs and `BreadcrumbList` JSON-LD for guide and brand pages, and an `ItemList` derived from the visible guide/hub links. List entries contain only visible labels, URLs, and positions; no `Product`, `Offer`, `availability`, review, rating, or FAQ schema is emitted. Existing Worker canonicals and sitemap coverage remain covered by the local test suite.
+- **Intended/configured:** English-only routes are identified in source; no `hreflang` is emitted because route inventory lists no locale-prefixed translations.
+- **Actually deployed/live-verified:** new breadcrumb/schema/canonical/list output was tested in the compiled local Worker only; production output and inventory were not queried. No SKU is represented as “in stock” or prioritized by inventory without an authorized current D1 export.
+
+### Consent/tracking hygiene
+- **Exists in source:** no Analytics/Tag Manager/Ads/Meta tracking script or Enhanced Conversions implementation found in reviewed storefront templates/scripts. `release/batch1/tracking.cjs` is a redirect query allowlist, not an analytics pixel. Checkout PII remains used for order/payment flows; no advertising conversion transfer was found.
+- **Intended/configured:** no marketing tracking is installed by this repository; therefore none runs without consent. If added later, consent-gate it and keep PII out of default conversion events.
+- **Actually deployed/live-verified:** no production browser-network trace was captured.
+
+**Cycle 47 verification:** focused source tests cover 43 guide associations, public feed-path 404s, visible breadcrumb/schema parity, 43 guide and 44 brand ItemLists, no FAQ/Review/AggregateRating/Product schema, no locale `hreflang`, and absence of tracking scripts. `npm run build:orders-api` passed; `npm run build:worker` passed (64 immutable KV entries, 4,735 public assets); `npm test` passed (87/87); `git diff --check` passed. Local verification only.
