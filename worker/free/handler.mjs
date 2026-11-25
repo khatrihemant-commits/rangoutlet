@@ -22,6 +22,25 @@ function linkedItems(html,pattern,labelPattern){
   }
   return rows;
 }
+function relatedDiscoveryLinks(path,meta){
+  if(!meta?.guides?.length||!meta?.brands?.length)return '';
+  const guideMatch=(guide,type)=>guide.match.some(part=>type.includes(part));
+  const section=(label,rows,kind)=>rows.length?`<nav class="related-links" aria-label="${label}"><h2>${label}</h2><ul>${rows.map(row=>`<li><a href="/${kind}/${row.slug}">${escapeHTML(row.name)}</a></li>`).join('')}</ul></nav>`:'';
+  const guidePath=path.match(/^\/guides\/([^/]+)$/);
+  if(guidePath){
+    const guide=meta.guides.find(item=>item.slug===guidePath[1]);if(!guide)return '';
+    const brands=meta.brands.map(brand=>({slug:brand.slug,name:brand.name,count:brand.activeTypes.filter(type=>guideMatch(guide,type)).length})).filter(row=>row.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,3);
+    const siblings=meta.guides.map(item=>({slug:item.slug,name:item.title,count:meta.activeTypes.filter(type=>guideMatch(guide,type)&&guideMatch(item,type)).length})).filter(row=>row.count>0&&row.slug!==guide.slug).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,3);
+    return section('Related catalogue labels',brands,'brands')+section('Related shopping guides',siblings,'guides');
+  }
+  const brandPath=path.match(/^\/brands\/([^/]+)$/);
+  if(brandPath){
+    const brand=meta.brands.find(item=>item.slug===brandPath[1]);if(!brand)return '';
+    const guides=meta.guides.map(item=>({slug:item.slug,name:item.title,count:brand.activeTypes.filter(type=>guideMatch(item,type)).length})).filter(row=>row.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,3);
+    return section('Related shopping guides',guides,'guides');
+  }
+  return '';
+}
 function pageSchemas(path,html){
   const family=path==='/guides'||path.startsWith('/guides/')?'guides':path==='/brands'||path.startsWith('/brands/')?'brands':null;
   if(!family)return [];
@@ -43,8 +62,10 @@ function pageSchemas(path,html){
   if(rows.length)schemas.push({'@context':'https://schema.org','@type':'ItemList','name':path===base?section:(family==='guides'?'Related catalogue pieces':title),'numberOfItems':rows.length,'itemListElement':rows.map((row,i)=>({'@type':'ListItem',position:i+1,name:row.name,url:row.url}))});
   return schemas;
 }
-function addDiscoverySemantics(path,html){
+function addDiscoverySemantics(path,html,discoveryMeta){
   if(!path.startsWith('/guides')&&!path.startsWith('/brands'))return html;
+  const related=relatedDiscoveryLinks(path,discoveryMeta);
+  if(related)html=html.replace(/<\/main>/i,`${related}</main>`);
   const title=pageHeading(html),family=path.startsWith('/guides')?'guides':'brands',section=family==='guides'?'Guides':'Brands';
   const crumb=path==='/'+family
     ? `<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">${section}</span></nav>`
@@ -56,7 +77,7 @@ function addDiscoverySemantics(path,html){
   return html;
 }
 
-export function makeWorker(keys,homeDocument) {
+export function makeWorker(keys,homeDocument,discoveryMeta) {
   return {
     async fetch(req,env){
       const url=new URL(req.url),host=url.host,preview=env.ROUTING_MODE!=='production' || host===service || versionHost.test(host);
@@ -115,7 +136,7 @@ export function makeWorker(keys,homeDocument) {
           if(replaceCheckoutNotice)html=html.replace('Catalogue only · Checkout is disabled.',env.CHECKOUT_MODE==='test'?'Test checkout · No real payments.':'Secure checkout · Stripe or PayPal');
           if(decorateIndexable){
             const canonicalPath=p==='/index.html'?'/':p;
-            html=addDiscoverySemantics(canonicalPath,html);
+            html=addDiscoverySemantics(canonicalPath,html,discoveryMeta);
             const canonical='https://rangoutlet.com'+canonicalPath;
             if(!/rel=["']canonical["']/i.test(html))html=html.replace(/<\/head>/i,`<link rel="canonical" href="${canonical}"></head>`);
             if(canonicalPath==='/'&&!/<meta\s+name=["']description["']/i.test(html))html=html.replace(/<\/head>/i,'<meta name="description" content="Explore RangOutlet’s collection of Indian clothing, textiles and adornments, with shopping guides, brand pages, and a style finder."></head>');

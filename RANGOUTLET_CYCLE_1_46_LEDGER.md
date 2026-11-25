@@ -178,3 +178,24 @@ Do not promote historical/reserved product paths to public routes or sitemap ent
 - **Actually deployed/live-verified:** no production browser-network trace was captured.
 
 **Cycle 47 verification:** focused source tests cover 43 guide associations, public feed-path 404s, visible breadcrumb/schema parity, 43 guide and 44 brand ItemLists, no FAQ/Review/AggregateRating/Product schema, no locale `hreflang`, and absence of tracking scripts. `npm run build:orders-api` passed; `npm run build:worker` passed (64 immutable KV entries, 4,735 public assets); `npm test` passed (87/87); `git diff --check` passed. Local verification only.
+
+## Cycle 48 addendum — guide/hub cross-links and release checklist
+
+**Status:** source change and local validation complete. Current live inventory, actual “in stock” priority, production deployment, Merchant Center/review feeds, and production crawl are unverified. Full checklist: `docs/seo-cycle-48-handover.md`.
+
+### Guide and brand internal links
+- **Exists in source:** Worker embeds checked-in guide matching terms plus brand active-category metadata at build time. On public guide detail responses it inserts visible, deterministic links to up to three matching brand hubs and up to three sister guides sharing an active catalogue category. Public brand detail responses link to up to three guides whose matching category intersects that brand's active catalogue categories. The links are rendered into Worker responses, so the pinned static document route seed does not change. Local tests exercise all sitemap guide and brand detail routes and validate every related link against the embedded metadata.
+- Existing guide product cards still link to up to four matching active catalogue records at `/#p…`; brand hubs retain their prior catalogue links and visible archive labels. These are catalogue-active/category checks only. Neither `assets/catalog.json` nor D1 contents accessed in this run establish physical availability. No item is called “in stock” or prioritized by inventory.
+- **Intended/configured:** response metadata is derived from repository catalogue and guide records; ranking means relevant matching categories, not availability or purchase eligibility.
+- **Actually deployed/live-verified:** not verified. No live stock feed, D1 inventory export, production HTML crawl, or deployment/version record was accessed.
+
+### Feeds and structured data
+- **Exists in source:** Cycle 47 feed audit remains current: no Merchant Center feed or review-feed generator; admin picker `products.json` is not a merchant feed. No stock/availability, GTIN, MPN, product-highlight, or video-link fields are present in the catalogue. No approved-review data source exists. Worker emits homepage `WebSite` and guide/brand `BreadcrumbList`/`ItemList`; no `Product`, `Offer`, `Review`, `AggregateRating`, `Organization`, verified `sameAs`, or unsupported FAQ schema was found/emitted. New response navigation links are not product-list entries; ItemList remains derived from visible product cards/hub records.
+- **Intended/configured:** no Merchant Center or review feed connection; no `hreflang` since no localized route tree; Worker canonical behavior and sitemap remain source-configured.
+- **Actually deployed/live-verified:** not verified; feed diagnostics, production JSON-LD/canonicals/sitemap, and live review approvals were not accessed.
+
+### Release checks and verification
+- Keep release unpromoted until authorized current inventory is available to identify real in-stock SKUs, and production deployment/version/KV evidence is captured. Do not equate `active` or `sellable_variants` approval with physical stock.
+- Preserve store isolation, `RangOutletOrders`/`ORDERS_API`, server-side catalogue prices, D1 sale-approval checks, signature-verified idempotent webhooks, fail-closed provider configuration, all existing route/redirect approvals, and PerfumeRegistry's default Worker/data/jobs.
+- Repository `npm test` here has 88 tests; the Cycle 47 run was 87/87. The supplied 236/236 number is not the current checkout's `npm test` count; use final command output below.
+- **Cycle 48 verification:** `npm run build:orders-api` passed; `npm run build:worker` passed (64 immutable KV entries, 1,022,610 bytes; 4,735 public assets; local-only config); `npm test` passed (88/88); `git diff --check` passed. Local only, not remote CI or production evidence. The user-provided 236/236 prior baseline does not match the current checkout's `npm test` suite; Cycle 47 was 87/87 and this Cycle 48 run was 88/88.
