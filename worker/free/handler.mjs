@@ -7,6 +7,54 @@ const service='rangoutlet.khatrihemant.workers.dev';
 const versionHost=/^[a-z0-9-]+-rangoutlet\.khatrihemant\.workers\.dev$/;
 const enc=new TextEncoder();
 const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(text))),v=>v.toString(16).padStart(2,'0')).join('');
+const decodeText=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\s+/g,' ').trim();
+const escapeHTML=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+function pageHeading(html){return decodeText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');}
+function linkedItems(html,pattern,labelPattern){
+  const rows=[];
+  for(const match of html.matchAll(pattern)){
+    const href=match[1],inner=match[2],label=decodeText(inner.match(labelPattern)?.[1]||'');
+    if(!label)continue;
+    const url=new URL(href,'https://rangoutlet.com');
+    if(url.origin!=='https://rangoutlet.com')continue;
+    rows.push({name:label,url:url.href});
+  }
+  return rows;
+}
+function pageSchemas(path,html){
+  const family=path==='/guides'||path.startsWith('/guides/')?'guides':path==='/brands'||path.startsWith('/brands/')?'brands':null;
+  if(!family)return [];
+  const title=pageHeading(html),base='/'+family,section=family==='guides'?'Guides':'Brands';
+  const crumbs=[{name:'Home',url:'https://rangoutlet.com/'},{name:section,url:'https://rangoutlet.com'+base}];
+  if(path!==base)crumbs.push({name:title,url:'https://rangoutlet.com'+path});
+  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))};
+  let rows=[];
+  if(path===base){
+    const prefix=base+'/';
+    const pattern=new RegExp(`<a\\b[^>]*href=["'](${prefix}[a-z0-9-]+)["'][^>]*>([\\s\\S]*?)<\\/a>`,'gi');
+    rows=linkedItems(html,pattern,family==='guides'?/<h2\b[^>]*>([\s\S]*?)<\/h2>/i:/<strong\b[^>]*>([\s\S]*?)<\/strong>/i);
+  }else{
+    const pattern=/<a\b[^>]*class=["'][^"']*\bpiece-card\b[^"']*["'][^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    rows=linkedItems(html,pattern,/<strong\b[^>]*>([\s\S]*?)<\/strong>/i);
+  }
+  const schemas=[breadcrumb];
+  // Mirror only rendered links; ItemList entries make no stock or sale-eligibility assertion.
+  if(rows.length)schemas.push({'@context':'https://schema.org','@type':'ItemList','name':path===base?section:(family==='guides'?'Related catalogue pieces':title),'numberOfItems':rows.length,'itemListElement':rows.map((row,i)=>({'@type':'ListItem',position:i+1,name:row.name,url:row.url}))});
+  return schemas;
+}
+function addDiscoverySemantics(path,html){
+  if(!path.startsWith('/guides')&&!path.startsWith('/brands'))return html;
+  const title=pageHeading(html),family=path.startsWith('/guides')?'guides':'brands',section=family==='guides'?'Guides':'Brands';
+  const crumb=path==='/'+family
+    ? `<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">${section}</span></nav>`
+    : `<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/${family}">${section}</a> / <span aria-current="page">${escapeHTML(title)}</span></nav>`;
+  if(!/aria-label=["']Breadcrumb["']/i.test(html))html=html.replace(/(<main\b[^>]*>)/i,`$1${crumb}`);
+  for(const schema of pageSchemas(path,html)){
+    if(!html.includes(`"@type":"${schema['@type']}"`))html=html.replace(/<\/head>/i,`<script type="application/ld+json">${safeJSON(schema)}</script></head>`);
+  }
+  return html;
+}
 
 export function makeWorker(keys,homeDocument) {
   return {
@@ -67,6 +115,7 @@ export function makeWorker(keys,homeDocument) {
           if(replaceCheckoutNotice)html=html.replace('Catalogue only · Checkout is disabled.',env.CHECKOUT_MODE==='test'?'Test checkout · No real payments.':'Secure checkout · Stripe or PayPal');
           if(decorateIndexable){
             const canonicalPath=p==='/index.html'?'/':p;
+            html=addDiscoverySemantics(canonicalPath,html);
             const canonical='https://rangoutlet.com'+canonicalPath;
             if(!/rel=["']canonical["']/i.test(html))html=html.replace(/<\/head>/i,`<link rel="canonical" href="${canonical}"></head>`);
             if(canonicalPath==='/'&&!/<meta\s+name=["']description["']/i.test(html))html=html.replace(/<\/head>/i,'<meta name="description" content="Explore RangOutlet’s collection of Indian clothing, textiles and adornments, with shopping guides, brand pages, and a style finder."></head>');

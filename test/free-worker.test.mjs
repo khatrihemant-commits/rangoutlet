@@ -3,6 +3,7 @@ import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../wo
 const require=createRequire(import.meta.url),{seed,docs,home}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home);
 const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>{const p=new URL(req.url).pathname;if(p==='/llms.txt')return new Response(fs.readFileSync(new URL('../llms.txt',import.meta.url),'utf8'),{status:200,headers:{'Content-Type':'text/plain; charset=utf-8'}});return new Response(docs.get(p)||null,{status:docs.has(p)?200:404,headers:{'Content-Type':p.endsWith('.html')?'text/html; charset=utf-8':'application/xml'}})}}};
 const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
+const jsonld=html=>[...html.matchAll(new RegExp('<script type="application/ld[+]json">([\\s\\S]*?)</script>','gi'))].map(m=>JSON.parse(m[1]));
 const rows=f=>fs.readFileSync(new URL('../migration-review/batch1/'+f,import.meta.url),'utf8').trimEnd().split('\n').map(JSON.parse);
 test('free Worker: entire batch and both authorities, valid tracking only',async()=>{
   assert.equal(seed.length,64); const all=rows('candidate-routes.jsonl');assert.equal(all.length,3741);
@@ -32,8 +33,35 @@ test('SEO crawl controls: apex canonicals, homepage description, private noindex
   const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.equal(listed.length,101);
   for(const p of listed){const page=await get(p);assert.equal(page.status,200,p);const body=await page.text();assert.match(body,/<title>[^<]+<\/title>/,p);assert.ok(body.includes(`<link rel="canonical" href="https://rangoutlet.com${p}">`),p);assert.match(body,/<meta\s+name="description"/i,p);}
   assert.match(await (await get('/llms.txt')).text(),/Public discovery pages/);
+  for(const path of ['/products.json','/reviews.xml','/product-feed.xml','/reviews-feed.xml'])assert.equal((await get(path)).status,404,path);
   const preview={...env,ROUTING_MODE:'review',REVIEW_PASSWORD:'fixture-review-only-password'};const auth={headers:{authorization:'Basic '+btoa('review:'+preview.REVIEW_PASSWORD)}};
   assert.match(await (await get('/robots.txt','batch-preview-rangoutlet.khatrihemant.workers.dev',auth,preview)).text(),/Disallow: \/\n/);
+});
+test('discovery hubs and guide pages emit visible matching breadcrumbs and truthful ItemLists',async()=>{
+  for(const [path,expected] of [['/guides',43],['/brands',44]]){
+    const response=await get(path),html=await response.text(),schemas=jsonld(html);
+    const breadcrumb=schemas.find(s=>s['@type']==='BreadcrumbList'),list=schemas.find(s=>s['@type']==='ItemList');
+    assert.equal(response.status,200);assert.ok(html.includes('aria-label="Breadcrumb"'));
+    assert.ok(breadcrumb);assert.ok(list);assert.equal(list.numberOfItems,expected);assert.equal(list.itemListElement.length,expected);
+    assert.deepEqual(breadcrumb.itemListElement.map(x=>x.name),['Home',path==='/guides'?'Guides':'Brands']);
+    assert.doesNotMatch(JSON.stringify(schemas),/FAQPage|AggregateRating|Review|availability|"@type":"Product"/);
+  }
+  const sitemap=await (await get('/sitemap.xml')).text(),paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  const guidePath=paths.find(p=>p.startsWith('/guides/')),brandPath=paths.find(p=>p.startsWith('/brands/'));
+  for(const path of [guidePath,brandPath]){
+    const html=await (await get(path)).text(),schemas=jsonld(html),crumb=schemas.find(s=>s['@type']==='BreadcrumbList'),list=schemas.find(s=>s['@type']==='ItemList');
+    assert.ok(html.includes('aria-label="Breadcrumb"'));assert.ok(crumb);assert.ok(list);
+    assert.equal(crumb.itemListElement.length,3);assert.equal(crumb.itemListElement.at(-1).item,'https://rangoutlet.com'+path);
+    assert.ok(list.itemListElement.length>0);assert.ok(list.itemListElement.every(x=>x.url.startsWith('https://rangoutlet.com/#p')));
+    assert.doesNotMatch(JSON.stringify(schemas),/FAQPage|AggregateRating|Review|availability|"@type":"Product"/);
+  }
+  const routes=require('../rangoutlet-clothing-route-inventory.json');assert.deepEqual(routes.locales.localePrefixedPaths,[]);
+  for(const path of paths){const html=await (await get(path)).text();assert.doesNotMatch(html,/<link[^>]+hreflang=/i);}
+});
+test('tracking remains absent by default and no enhanced-conversion identifiers are added',()=>{
+  const files=['index.html','shop.html','assets/site.js','assets/shop.js','assets/bag.js','assets/product-gallery.js','server/discovery.js','server/information.js','worker/free/handler.mjs'];
+  const source=files.map(f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8')).join('\n');
+  assert.doesNotMatch(source,/gtag|googletagmanager|google-analytics|googleadservices|doubleclick|fbq\s*\(|enhanced.?conversions/i);
 });
 test('free Worker fails closed: wrong host, absent/corrupt KV, staging without authentication',async()=>{
   const path=rows('candidate-routes.jsonl')[0].sourcePath,host='rangoutlet.khatrihemant.workers.dev';

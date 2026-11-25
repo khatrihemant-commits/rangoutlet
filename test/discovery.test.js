@@ -16,12 +16,21 @@ test("brand directory links every vendor to exactly its own catalogue pieces", (
   }
   assert.equal(discovery("/brands/nonexistent"), null);
 });
-test("all field guides have readable content and related products", () => {
+test("all field guides link to relevant active catalogue pieces without stock claims", () => {
   for (const g of guides) {
     assert.ok(discovery("/guides").includes(`/guides/${g.slug}`));
     const page = discovery("/guides/" + g.slug);
     assert.match(page, /<article/);
     assert.match(page, /href="\/#p\d+"/);
+    const linkedIds = [...page.matchAll(/class="piece-card" href="\/#(p\d+)"/g)].map((m) => m[1]);
+    assert.ok(linkedIds.length > 0 && linkedIds.length <= 4);
+    for (const id of linkedIds) {
+      const product = catalog.find((p) => p.id === id);
+      assert.ok(product, `guide ${g.slug} links known catalogue id ${id}`);
+      assert.equal(product.status, "active");
+      assert.ok(g.type(product.type), `guide ${g.slug} links a matching type`);
+    }
+    assert.doesNotMatch(page, /\b(?:in stock|available now|stock count)\b/i);
   }
   assert.equal(discovery("/guides/missing"), null);
 });
