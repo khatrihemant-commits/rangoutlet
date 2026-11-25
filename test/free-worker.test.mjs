@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
 import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../worker/free/handler.mjs';
-const require=createRequire(import.meta.url),{seed,docs,home}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home);
+const require=createRequire(import.meta.url),{seed,docs,home,discoveryMeta}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home,discoveryMeta);
 const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>{const p=new URL(req.url).pathname;if(p==='/llms.txt')return new Response(fs.readFileSync(new URL('../llms.txt',import.meta.url),'utf8'),{status:200,headers:{'Content-Type':'text/plain; charset=utf-8'}});return new Response(docs.get(p)||null,{status:docs.has(p)?200:404,headers:{'Content-Type':p.endsWith('.html')?'text/html; charset=utf-8':'application/xml'}})}}};
 const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
 const jsonld=html=>[...html.matchAll(new RegExp('<script type="application/ld[+]json">([\\s\\S]*?)</script>','gi'))].map(m=>JSON.parse(m[1]));
@@ -57,6 +57,26 @@ test('discovery hubs and guide pages emit visible matching breadcrumbs and truth
   }
   const routes=require('../rangoutlet-clothing-route-inventory.json');assert.deepEqual(routes.locales.localePrefixedPaths,[]);
   for(const path of paths){const html=await (await get(path)).text();assert.doesNotMatch(html,/<link[^>]+hreflang=/i);}
+});
+test('Worker adds relevant guide and brand cross-links without inventory claims',async()=>{
+  const sitemap=await (await get('/sitemap.xml')).text(),paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  const match=(guide,type)=>guide.match.some(part=>type.includes(part));
+  for(const path of paths.filter(p=>p.startsWith('/guides/'))){
+    const guide=discoveryMeta.guides.find(row=>path==='/guides/'+row.slug),html=await (await get(path)).text();assert.ok(guide);
+    const brandNav=html.match(/<nav class="related-links" aria-label="Related catalogue labels">([\s\S]*?)<\/nav>/),guideNav=html.match(/<nav class="related-links" aria-label="Related shopping guides">([\s\S]*?)<\/nav>/);
+    const brandSlugs=[...(brandNav?.[1]||'').matchAll(/href="\/brands\/([a-z0-9-]+)"/g)].map(m=>m[1]);
+    const siblingSlugs=[...(guideNav?.[1]||'').matchAll(/href="\/guides\/([a-z0-9-]+)"/g)].map(m=>m[1]);
+    assert.ok(brandSlugs.length>0&&brandSlugs.length<=3,path);assert.ok(siblingSlugs.length>0&&siblingSlugs.length<=3,path);
+    for(const slug of brandSlugs){const brand=discoveryMeta.brands.find(row=>row.slug===slug);assert.ok(brand);assert.ok(brand.activeTypes.some(type=>match(guide,type)));}
+    for(const slug of siblingSlugs){const sibling=discoveryMeta.guides.find(row=>row.slug===slug);assert.ok(sibling&&sibling.slug!==guide.slug);assert.ok(discoveryMeta.activeTypes.some(type=>match(guide,type)&&match(sibling,type)));}
+    assert.doesNotMatch(brandNav?.[0]||'',/in stock|available now/i);
+  }
+  for(const path of paths.filter(p=>p.startsWith('/brands/'))){
+    const brand=discoveryMeta.brands.find(row=>path==='/brands/'+row.slug),html=await (await get(path)).text();assert.ok(brand);
+    const nav=html.match(/<nav class="related-links" aria-label="Related shopping guides">([\s\S]*?)<\/nav>/),slugs=[...(nav?.[1]||'').matchAll(/href="\/guides\/([a-z0-9-]+)"/g)].map(m=>m[1]);
+    assert.ok(slugs.length<=3,path);
+    for(const slug of slugs){const guide=discoveryMeta.guides.find(row=>row.slug===slug);assert.ok(guide);assert.ok(brand.activeTypes.some(type=>match(guide,type)));}
+  }
 });
 test('tracking remains absent by default and no enhanced-conversion identifiers are added',()=>{
   const files=['index.html','shop.html','assets/site.js','assets/shop.js','assets/bag.js','assets/product-gallery.js','server/discovery.js','server/information.js','worker/free/handler.mjs'];

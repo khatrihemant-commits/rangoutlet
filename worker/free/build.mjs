@@ -13,7 +13,13 @@ export function compile(){
   const product=load('tools/review-products.js'),collection=load('tools/review-collections.js');
   for(const h of load('rangoutlet-historical-clothing-ownership.json').clothingHandles){const html=product(h.shopifyPath);add(h.shopifyPath,['product',document(html),document(html.replace('</h1>','</h1><p>The requested historical variant cannot be verified. No variant has been selected.</p>'))]);}
   for(const c of load('rangoutlet-historical-clothing-collections.json').collections){if(!collection(c.path))continue;add(c.path,['collection',document(collection(c.path))]);for(const m of c.members)add(m.path,['nested',collection.redirect(m.path)]);}
-  const {groups,information,footer,discoverLinks}=load('server/information.js'),{discovery}=load('server/discovery.js');
+  const {groups,information,footer,discoverLinks}=load('server/information.js'),{discovery,brands}=load('server/discovery.js');
+  const catalog=load('assets/catalog.json');
+  const discoveryMeta={
+    guides:load('content/guides/index.json').map(({slug,title,match})=>({slug,title,match:Array.isArray(match)?match:[match]})),
+    brands:[...brands].map(([slug,brand])=>({slug,name:brand.name,activeTypes:[...new Set(brand.products.filter(p=>p.status==='active').map(p=>p.type))]})),
+    activeTypes:[...new Set(catalog.filter(p=>p.status==='active').map(p=>p.type))]
+  };
   const shell=p=>read(p).replace('<!--STORE_FOOTER-->',footer()).replace('<!--DISCOVER_LINKS-->',discoverLinks).replace(/(<body[^>]*>)/,'$1<p style="text-align:center">Catalogue only · Checkout is disabled.</p>');
   const home=document(shell('index.html')),cart=document(shell('shop.html'));
   for(const p of ['/','/index.html'])add(p,['doc',home]);for(const p of ['/cart','/shop.html'])add(p,['doc',cart]);
@@ -23,11 +29,11 @@ export function compile(){
   // Exact, collision-checked GSC aliases; never expand a brand, locale or product wildcard.
   for(const [p,row] of Object.entries(load('migration-review/gsc-nov/aliases.json')))add(p,row);
   docs.set('/_documents/sitemap.xml',load('server/sitemap.js').sitemap('https://rangoutlet.com'));
-  const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs,home};
+  const seed=shards.map(shard=>{const value=JSON.stringify(shard);return {key:'rang:b1:'+hex(value),value};});return {seed,docs,home,discoveryMeta};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const out=path.join(root,'.cache/free-worker'),pub=path.join(out,'public');
-  const {seed,docs,home}=compile();
+  const {seed,docs,home,discoveryMeta}=compile();
   if(process.argv.includes('--hosted')){
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: this deploy does not have the staged route seed. For Cloudflare Git Builds use the build-only command node worker/free/build.mjs --hosted instead of npx wrangler deploy. Only the GitHub deploy workflow should publish.');
     // A repo-root Workers Build uses wrangler.json, not the generated staging config.
@@ -50,10 +56,10 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   for(const [p,body] of docs){const dst=path.join(pub,p);fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,body);}
   // Admin dashboard: only ever staged under _private (Worker-gated, public 404).
   const adminDst=path.join(pub,'_private');fs.mkdirSync(adminDst,{recursive:true});fs.copyFileSync(path.join(root,'admin.html'),path.join(adminDst,'admin.html'));fileCount++;
-  const catalog=load('assets/catalog.json').map(p=>{const v=p.variants[0]||{};return {id:p.id,slug:p.id,name:p.title,brand:p.vendor,type:p.type,category:p.type,size:(v.options||[]).filter(Boolean).join(' / '),price:v.price||0,image:p.photos[0]?.local||p.photos[0]?.src||'',status:p.status};});
-  fs.writeFileSync(path.join(pub,'products.json'),JSON.stringify(catalog));fileCount++;
+  const adminCatalog=load('assets/catalog.json').map(p=>{const v=p.variants[0]||{};return {id:p.id,slug:p.id,name:p.title,brand:p.vendor,type:p.type,category:p.type,size:(v.options||[]).filter(Boolean).join(' / '),price:v.price||0,image:p.photos[0]?.local||p.photos[0]?.src||'',status:p.status};});
+  fs.writeFileSync(path.join(pub,'products.json'),JSON.stringify(adminCatalog));fileCount++;
   fs.writeFileSync(path.join(out,'seed.json'),JSON.stringify(seed));
-  fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))},${JSON.stringify(home)});\n`);
+  fs.writeFileSync(path.join(out,'entry.mjs'),`import {makeWorker} from '../../worker/free/handler.mjs';\nexport default makeWorker(${JSON.stringify(seed.map(r=>r.key))},${JSON.stringify(home)},${JSON.stringify(discoveryMeta)});\n`);
   const id=process.env.ROUTES_NAMESPACE_ID;
   if(id&&!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid namespace ID');
   const config={name:'rangoutlet',main:'entry.mjs',compatibility_date:'2026-02-01',preview_urls:true,vars:{ROUTING_MODE:'review'},assets:{directory:'public',binding:'ASSETS',run_worker_first:true,html_handling:'none',not_found_handling:'none'},kv_namespaces:[{binding:'ROUTES',id:id||'local-only'}]};
