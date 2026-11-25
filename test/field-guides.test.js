@@ -42,6 +42,8 @@ test("sitemap includes each canonical guide URL exactly once and no private chec
   for (const g of guides)
     assert.ok(urls.includes("https://shop.example.com/guides/" + g.slug));
   assert.ok(
-    !urls.some((url) => /\?|#|\/(cart|checkout|receipt|api)(\/|$)/.test(url)),
+    !urls.some((url) => /\?|#|\/(cart|checkout|receipt|api|products)(\/|$)/.test(url)),
   );
+  assert.ok(urls.includes("https://shop.example.com/"));
+  assert.ok(urls.includes("https://shop.example.com/brands"));
 });

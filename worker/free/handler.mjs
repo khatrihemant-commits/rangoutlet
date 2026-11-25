@@ -41,27 +41,49 @@ export function makeWorker(keys,homeDocument) {
       
       if(p==='/api/shop')return reply(200,JSON.stringify({providers:{demo:false,stripe:false,paypal:false},shipping:0,taxes:{},states:[]}),{'Content-Type':'application/json'});
       
-      if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout unavailable · RangOutlet</title><main><h1>Checkout currently unavailable</h1><p>RangOutlet is not accepting online orders right now.</p><p><a href="/cart">View your bag</a> · <a href="/">Continue browsing</a></p></main></html>',{'Content-Type':'text/html; charset=utf-8'});
+      if(!cfg && (p==='/checkout'||p==='/receipt'))return reply(503,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout unavailable · RangOutlet</title><main><h1>Checkout currently unavailable</h1><p>RangOutlet is not accepting online orders right now.</p><p><a href="/cart">View your bag</a> · <a href="/">Continue browsing</a></p></main></html>',{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow'});
       
       if(p==='/robots.txt')return reply(200,preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: https://rangoutlet.com/sitemap.xml\n',{'Content-Type':'text/plain'});
       
       // Never forward request headers, secrets, cookies or queries to a destination or asset.
-      async function asset(internal,expected=false){
+      async function asset(internal,expected=false,indexable=false){
         const r=await env.ASSETS.fetch(new Request(new URL(internal,url.origin),{method:req.method}));
         if(r.status!==200)return reply(expected?503:404);
-        if(cfg && ['/', '/index.html', '/cart', '/shop.html', '/checkout', '/receipt'].includes(p) && r.headers.get('Content-Type')?.includes('text/html')){
-          const html=req.method==='HEAD'?'':(await r.text()).replace('Catalogue only · Checkout is disabled.',env.CHECKOUT_MODE==='test'?'Test checkout · No real payments.':'Secure checkout · Stripe or PayPal');
-          return reply(200,html,{'Content-Type':'text/html; charset=utf-8'});
-        }
         const headers=new Headers(r.headers);headers.set('Referrer-Policy','no-referrer');
+        const privatePage=['/cart','/shop.html','/checkout','/receipt'].includes(p);
+        const queryPage=p==='/quiz'&&url.search.length>0;
         if(preview){headers.set('Cache-Control','private, no-store');headers.set('X-Robots-Tag','noindex, nofollow');}
-        return new Response(req.method==='HEAD'?null:r.body,{status:200,headers});
+        else if(privatePage||queryPage)headers.set('X-Robots-Tag','noindex, follow');
+        const htmlResponse=r.headers.get('Content-Type')?.includes('text/html');
+        const replaceCheckoutNotice=cfg&&['/','/index.html','/cart','/shop.html','/checkout','/receipt'].includes(p);
+        const decorateIndexable=!preview&&indexable&&!privatePage;
+        let html='';
+        let bodyRead=false;
+        let bodyChanged=false;
+        if(htmlResponse&&req.method!=='HEAD'&&(replaceCheckoutNotice||decorateIndexable)){
+          html=await r.text();
+          bodyRead=true;
+          const originalHtml=html;
+          if(replaceCheckoutNotice)html=html.replace('Catalogue only · Checkout is disabled.',env.CHECKOUT_MODE==='test'?'Test checkout · No real payments.':'Secure checkout · Stripe or PayPal');
+          if(decorateIndexable){
+            const canonicalPath=p==='/index.html'?'/':p;
+            const canonical='https://rangoutlet.com'+canonicalPath;
+            if(!/rel=["']canonical["']/i.test(html))html=html.replace(/<\/head>/i,`<link rel="canonical" href="${canonical}"></head>`);
+            if(canonicalPath==='/'&&!/<meta\s+name=["']description["']/i.test(html))html=html.replace(/<\/head>/i,'<meta name="description" content="Explore RangOutlet’s collection of Indian clothing, textiles and adornments, with shopping guides, brand pages, and a style finder."></head>');
+            if(canonicalPath==='/'&&!/application\/ld\+json/i.test(html))html=html.replace(/<\/head>/i,'<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RangOutlet","url":"https://rangoutlet.com/","inLanguage":"en"}</script></head>');
+          }
+          bodyChanged=html!==originalHtml;
+        }
+        if(indexable&&!preview&&!privatePage)headers.set('Link',`<https://rangoutlet.com${p==='/index.html'?'/':p}>; rel="canonical"`);
+        if(bodyChanged)for(const h of ['content-length','content-encoding','etag','last-modified'])headers.delete(h);
+        return new Response(req.method==='HEAD'?null:(bodyRead?html:r.body),{status:200,headers});
       }
       
       try {
         // The build pins the real home document from this same asset deployment.
         // Only these two known routes may skip KV (never fall back on a lookup miss).
-        if(homeDocument && (p==='/' || p==='/index.html'))return await asset(homeDocument,true);
+        if(homeDocument && (p==='/' || p==='/index.html'))return await asset(homeDocument,true,true);
+        if(p==='/llms.txt')return await asset('/llms.txt',true);
         if(p==='/favicon.ico')return await asset('/assets/favicon.ico');
         if(p.startsWith('/assets/')||p.startsWith('/images/')){
           if(/%2f|%5c|%2e/i.test(p))return reply(404);
@@ -82,9 +104,11 @@ export function makeWorker(keys,homeDocument) {
         const [kind,to,variantDoc]=row;
         if(kind==='perfume')return q===null||trackingOnly(q)?reply(301,'',{Location:to}):reply(404);
         if(kind==='nested')return reply(301,'',{Location:to+(q===null?'':'?'+q)});
-        if(kind==='collection' && q!==null)return reply(404);
+        // Historical product reservations are not approved public route inventory.
+        // Keep their documents unreachable even if an older immutable KV seed contains them.
+        if(kind==='product'||kind==='collection')return reply(404);
         
-        return await asset(variantDoc&&url.searchParams.has('variant')?variantDoc:to,true);
+        return await asset(variantDoc&&url.searchParams.has('variant')?variantDoc:to,true,kind==='doc');
       } catch {
         return reply(503,'Preview or route storage unavailable.');
       }

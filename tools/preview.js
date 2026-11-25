@@ -52,6 +52,7 @@ const types = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".gif": "image/gif",
+  ".txt": "text/plain; charset=utf-8",
 };
 const server = http.createServer((req, res) => {
   if (review && !review.allow(req, res)) return;
@@ -113,7 +114,7 @@ const server = http.createServer((req, res) => {
     pathname.includes("..") ||
     pathname.includes("\\") ||
     pathname.includes("\0") ||
-    !/^\/((?:index|shop)\.html$|assets\/|images\/)/.test(pathname)
+    !/^\/(?:llms\.txt$|(?:index|shop)\.html$|assets\/|images\/)/.test(pathname)
   ) {
     res.writeHead(404).end();
     return;

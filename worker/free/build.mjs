@@ -45,6 +45,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
     if(!st.isFile()||st.size>25*1024*1024)throw Error('Invalid asset: '+p);
     fs.mkdirSync(path.dirname(dst),{recursive:true});fs.copyFileSync(src,dst);fileCount++;
   }
+  fs.copyFileSync(path.join(root,'llms.txt'),path.join(pub,'llms.txt'));fileCount++;
   if(fileCount>20000)throw Error('Free asset count budget exceeded');
   for(const [p,body] of docs){const dst=path.join(pub,p);fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,body);}
   // Admin dashboard: only ever staged under _private (Worker-gated, public 404).
