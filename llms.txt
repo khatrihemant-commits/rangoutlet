@@ -1,0 +1,20 @@
+# RangOutlet
+
+> RangOutlet is a storefront for Indian clothing, textiles, and adornments, with editorial shopping guides and brand discovery.
+
+## Public discovery pages
+- [Home](https://rangoutlet.com/): browse the collection.
+- [Brands](https://rangoutlet.com/brands): catalogue brand directory.
+- [Style quiz](https://rangoutlet.com/quiz): preference-based discovery tool.
+- [Shopping guides](https://rangoutlet.com/guides): editorial notes on fabric, fit, and finishing.
+- [About](https://rangoutlet.com/about)
+- [Contact](https://rangoutlet.com/contact)
+- [Shipping](https://rangoutlet.com/shipping)
+- [Returns](https://rangoutlet.com/returns)
+- [Privacy](https://rangoutlet.com/privacy)
+
+## Crawl information
+- [XML sitemap](https://rangoutlet.com/sitemap.xml)
+- [Robots policy](https://rangoutlet.com/robots.txt)
+
+This file describes public site sections only. Product availability, prices, payment status, reviews, ratings, and stock must be checked on the relevant live page; this file makes no such claims. Checkout, account, order, admin, and private preview paths are not public discovery content.
