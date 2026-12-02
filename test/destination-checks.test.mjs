@@ -13,6 +13,19 @@ test('an unreported failure is still a failure, not an empty pass',()=>{
  assert.equal(resultFor(row,url,{failure:'net::ERR_FAILED'},1).pass,false);
 });
 
+test('a product H1 may append structured catalog metadata to the exact expected title',()=>{
+ const heading=`${row.expectedName} · Eau De Parfum · 1.7 oz · Unspecified · SKU ${row.expectedSku}`;
+ assert.deepEqual(problemsFor(row,url,{...good,visibleH1:[heading]}),[]);
+});
+
+test('appended H1 metadata must retain the exact title and expected SKU',()=>{
+ const validPrefix=`${row.expectedName} · Eau De Parfum · 1.7 oz · Unspecified · SKU `;
+ assert.deepEqual(problemsFor(row,url,{...good,visibleH1:[`${validPrefix}463402`]}),['visible identity mismatch; manual review']);
+ assert.deepEqual(problemsFor(row,url,{...good,visibleH1:[`Different Product · Eau De Parfum · 1.7 oz · Unspecified · SKU ${row.expectedSku}`]}),['visible identity mismatch; manual review']);
+ assert.deepEqual(problemsFor(row,url,{...good,visibleH1:[`${row.expectedName} · Eau De Parfum · Unspecified · SKU ${row.expectedSku}`]}),['visible identity mismatch; manual review']);
+ assert.deepEqual(problemsFor(row,url,{...good,visibleH1:[row.expectedName,row.expectedName]}),['visible identity mismatch; manual review']);
+});
+
 test('missing Product SKU, canonical drift and soft 404 are each rejected',()=>{
  assert.deepEqual(problemsFor(row,url,{...good,productSkus:['463402']}),['expected Product SKU absent']);
  assert.deepEqual(problemsFor(row,url,{...good,canonicals:[url+'?variant=1']}),['canonical mismatch']);
