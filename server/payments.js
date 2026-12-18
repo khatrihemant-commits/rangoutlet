@@ -84,7 +84,6 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
       const session = await stripe.checkout.sessions.create(
         {
           mode: "payment",
-          payment_method_types: ["card"],
           customer_email: c.email,
           line_items: lines,
           client_reference_id: row.id,

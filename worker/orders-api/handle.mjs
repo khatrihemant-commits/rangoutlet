@@ -183,7 +183,7 @@ async function payTest(req, bindings, url, db, reply, p) {
       const lines = order.items.map(i => line('[TEST] ' + [i.name, i.options].filter(Boolean).join(' · '), i.cents, i.qty));
       if (order.shipping) lines.push(line('Standard shipping', order.shipping, 1));
       if (order.tax) lines.push(line('Sales tax', order.tax, 1));
-      const params = {mode: 'payment', payment_method_types: ['card'], line_items: lines, client_reference_id: id,
+      const params = {mode: 'payment', line_items: lines, client_reference_id: id,
         metadata: {purpose: PAY_TEST_PURPOSE, test_order: id},
         payment_intent_data: {metadata: {purpose: PAY_TEST_PURPOSE, test_order: id}, description: 'Rang Outlet admin payment test ' + id.slice(0, 8).toUpperCase(), receipt_email: order.customer.email},
         customer_email: order.customer.email,
