@@ -45,6 +45,7 @@ canvas{background:#f7f5f1;border-radius:12px;max-width:100%;height:auto}
 <button class="tab active" data-tab="orders">Orders</button>
 <button class="tab" data-tab="subs">Newsletter</button>
 <button class="tab" data-tab="video">Video Studio</button>
+<button class="tab" data-tab="paytest">Payment Test</button>
 <button class="tab" data-tab="outreach">🔥 Influencer Outreach</button>
 </nav>
 
@@ -52,6 +53,22 @@ canvas{background:#f7f5f1;border-radius:12px;max-width:100%;height:auto}
 <section id="tabContentOrders" class="card">
 <div class="panel-head"><h2>Orders List</h2><div><input id="orderSearch" style="width:min(260px,70vw)" placeholder="Search order / item ID / email..."> <button id="refreshOrdersBtn">Refresh</button></div></div>
 <div style="overflow:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Items (ID &amp; Name)</th><th>Financials</th><th>Shipping / Address</th><th>Tracking</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="ordersBody"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+</section>
+
+<section id="tabContentPaytest" class="card" hidden>
+<div class="panel-head"><h2>Payment Test</h2></div>
+<p class="muted">Run a full end-to-end test of the Rang Outlet checkout pipeline. Test orders appear in the Orders tab with a TEST badge, real products and totals, and never count toward revenue or fulfilment.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">
+<select id="ptProduct" style="max-width:420px"></select><input id="ptQty" type="number" min="1" max="10" value="1" style="width:70px">
+<input id="ptEmail" placeholder="Receipt email (optional)" style="width:240px">
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button id="ptCreate">Create test order (no charge)</button>
+<button id="ptStripe">Real Stripe test charge (refundable)</button>
+<button id="ptRefresh">Refresh payments</button>
+</div>
+<div id="ptMsg" class="muted"></div>
+<div style="overflow:auto"><table><thead><tr><th>Payment</th><th>Order</th><th>Amount</th><th>Status</th><th>Receipt email</th><th></th></tr></thead><tbody id="ptBody"><tr><td colspan="6">No test payments yet.</td></tr></tbody></table></div>
 </section>
 
 <section id="tabContentSubs" class="card" hidden>
@@ -145,14 +162,14 @@ async function loadOrders(){
   try{ const r=await apiFetch(ORDERS_API); const d=await r.json().catch(()=>({})); const list=Array.isArray(d)?d:(d.orders||d.data||[]); allOrdersData=[...list].sort((a,b)=>new Date(orderDate(b)||0)-new Date(orderDate(a)||0)); renderStats(); renderTable(allOrdersData); }
   catch(e){ if(e.message!=="Unauthorized") $("ordersBody").innerHTML=`<tr><td colspan="9">Failed to load orders: ${escapeHtml(e.message)} (upstream orders service may not be configured)</td></tr>`; }
 }
-function renderStats(){ let rev=0,profit=0,ship=0,paid=0; for(const o of allOrdersData){ const f=financials(o); rev+=f.total; profit+=f.profit; ship+=f.shipping; if(["paid","completed","shipped"].includes(statusOf(o))) paid++; } $("statOrders").textContent=allOrdersData.length; $("statRevenue").textContent=money(rev); $("statProfit").textContent=money(profit); $("statShipping").textContent=money(ship); $("statPaid").textContent=paid; $("statSubs").textContent=subscribersData.length||$("statSubs").textContent; }
+function renderStats(){ let rev=0,profit=0,ship=0,paid=0; for(const o of allOrdersData){ if(o.isTest) continue; const f=financials(o); rev+=f.total; profit+=f.profit; ship+=f.shipping; if(["paid","completed","shipped"].includes(statusOf(o))) paid++; } $("statOrders").textContent=allOrdersData.filter(o=>!o.isTest).length; $("statRevenue").textContent=money(rev); $("statProfit").textContent=money(profit); $("statShipping").textContent=money(ship); $("statPaid").textContent=paid; $("statSubs").textContent=subscribersData.length||$("statSubs").textContent; }
 function renderTable(list){
   const q=($("orderSearch")?.value||"").trim().toLowerCase();
   const rows=(list||allOrdersData).filter(o=>{ if(!q) return true; const c=customerOf(o); const hay=[orderIdOf(o),o.paypalOrderId,o.paypalTransactionId,c.name,c.email,statusOf(o),o.trackingNumber,o.tracking,...orderItems(o).flatMap(it=>[it.id,it.brand,it.name])].join(" ").toLowerCase(); return hay.includes(q); });
   $("ordersBody").innerHTML=rows.map(o=>{ const id=orderIdOf(o),c=customerOf(o),f=financials(o),a=addressOf(o),st=statusOf(o); const trk=o.trackingNumber||o.tracking||"",carrier=o.carrier||o.shippingCarrier||"USPS";
     const itemsHtml=orderItems(o).map(it=>`<div><code>#${escapeHtml(it.id??it.sku??"")}</code> <strong>${escapeHtml(it.brand||"")} ${escapeHtml(it.name||it.title||"")}</strong> (${escapeHtml(it.size||it.options||"")}) × ${itemQty(it)} · ${money(itemPrice(it)*itemQty(it))} · <span style="color:#b8935a">cost ${money(getItemCost(it)*itemQty(it))}</span></div>`).join("");
     const addr=a?`<div class="address">${escapeHtml([a.name,a.line1,a.line2,[a.city,a.state,a.zip].filter(Boolean).join(", "),a.country].filter(Boolean).join("\n"))}</div>`:"No address on file (older orders)";
-    return `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(c.name)}<br><span class="muted">${escapeHtml(c.email)}</span>${c.phone?`<br>${escapeHtml(c.phone)}`:""}</td><td>${itemsHtml}</td><td>Total ${money(f.total)}<br>Items ${money(f.itemsTotal)}<br>Shipping ${money(f.shipping)}<br>Discount ${money(f.discount)}<br>COGS ${money(f.cogs)}<br><strong>Profit ${money(f.profit)}</strong></td><td>${f.shipping?money(f.shipping):"Free"}${addr}</td><td><input id="trk-${escapeHtml(id)}" value="${escapeHtml(trk)}" placeholder="Tracking #"><select id="carrier-${escapeHtml(id)}">${["USPS","UPS","FedEx","DHL","Other"].map(x=>`<option ${x===carrier?"selected":""}>${x}</option>`).join("")}</select> ${trk?`<a href="${trackUrl(trk,carrier)}" target="_blank" rel="noopener">Track ↗</a>`:""}<br><button onclick="saveTracking('${escapeHtml(id)}')">Save Tracking</button></td><td><span class="pill ${escapeHtml(st)}">${escapeHtml(st)}</span></td><td>${escapeHtml(orderDate(o)?new Date(orderDate(o)).toLocaleString():"")}</td><td class="actions"><button onclick="editDetails('${escapeHtml(id)}')">✏️ Edit Details</button><button onclick="setStatus('${escapeHtml(id)}','paid')">Mark Paid</button><button onclick="setStatus('${escapeHtml(id)}','shipped')">Shipped</button><button onclick="setStatus('${escapeHtml(id)}','pending')">Pending</button><button onclick="deleteOrder('${escapeHtml(id)}')">Delete</button></td></tr>`; }).join("")||`<tr><td colspan="9">No orders found.</td></tr>`;
+    return `<tr><td><code>${escapeHtml(id)}</code>${o.isTest?`<br><span class="pill" style="background:#ffe08a;color:#6b4a00;font-weight:700">TEST ORDER</span><div class="muted" style="max-width:190px">${escapeHtml(o.testNote||"Test order - no real sale. Excluded from revenue totals.")}${o.paymentStatus?"<br>Payment: "+escapeHtml(o.paymentStatus):""}</div>`:""}</td><td>${escapeHtml(c.name)}<br><span class="muted">${escapeHtml(c.email)}</span>${c.phone?`<br>${escapeHtml(c.phone)}`:""}</td><td>${itemsHtml}</td><td>Total ${money(f.total)}<br>Items ${money(f.itemsTotal)}<br>Shipping ${money(f.shipping)}<br>Discount ${money(f.discount)}<br>COGS ${money(f.cogs)}<br><strong>Profit ${money(f.profit)}</strong></td><td>${f.shipping?money(f.shipping):"Free"}${addr}</td><td><input id="trk-${escapeHtml(id)}" value="${escapeHtml(trk)}" placeholder="Tracking #"><select id="carrier-${escapeHtml(id)}">${["USPS","UPS","FedEx","DHL","Other"].map(x=>`<option ${x===carrier?"selected":""}>${x}</option>`).join("")}</select> ${trk?`<a href="${trackUrl(trk,carrier)}" target="_blank" rel="noopener">Track ↗</a>`:""}<br><button onclick="saveTracking('${escapeHtml(id)}')">Save Tracking</button></td><td><span class="pill ${escapeHtml(st)}">${escapeHtml(st)}</span></td><td>${escapeHtml(orderDate(o)?new Date(orderDate(o)).toLocaleString():"")}</td><td class="actions"><button onclick="editDetails('${escapeHtml(id)}')">✏️ Edit Details</button><button onclick="setStatus('${escapeHtml(id)}','paid')">Mark Paid</button><button onclick="setStatus('${escapeHtml(id)}','shipped')">Shipped</button><button onclick="setStatus('${escapeHtml(id)}','pending')">Pending</button><button onclick="deleteOrder('${escapeHtml(id)}')">Delete</button></td></tr>`; }).join("")||`<tr><td colspan="9">No orders found.</td></tr>`;
   renderStats();
 }
 async function postOrder(o){ const r=await apiFetch(ORDERS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}); if(!r.ok) throw new Error("Save failed ("+r.status+")"); }
@@ -228,8 +245,29 @@ async function prospectCreators(){
 }
 async function copyPitch(msg,url){ try{ await navigator.clipboard.writeText(msg); alert("Pitch copied!"); if(url) window.open(url,"_blank"); }catch{ prompt("Copy pitch manually:",msg); if(url) window.open(url,"_blank"); } }
 /* Tabs / boot */
-function showTab(name){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name)); for(const n of ["orders","subs","video","outreach"]) $("tabContent"+n[0].toUpperCase()+n.slice(1)).hidden=n!==name; }
+function showTab(name){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name)); for(const n of ["orders","subs","video","paytest","outreach"]) $("tabContent"+n[0].toUpperCase()+n.slice(1)).hidden=n!==name; }
 function showLogin(msg){ $("dashboard").style.display="none"; $("loginOverlay").style.display="grid"; if(msg) $("loginError").textContent=msg; }
+
+function ptItems(){ const id=$("ptProduct").value||(catalog[0]&&catalog[0].id); return [{id:String(id),variant:0,qty:Math.max(1,Number($("ptQty").value)||1)}]; }
+function ptBody(){ const b={items:ptItems()}; const e=$("ptEmail").value.trim(); if(e) b.customer={email:e}; return b; }
+async function ptPost(path,body){ const r=await apiFetch("/admin/api/pay-test/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||"Request failed"); return d; }
+async function ptLoad(){
+  const sel=$("ptProduct"); if(sel&&!sel.options.length){ if(!catalog.length) await loadCatalog(); sel.innerHTML=catalog.slice(0,1500).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml([p.brand,p.name].filter(Boolean).join(" - "))} - $${Number(p.price||0)}</option>`).join(""); }
+  try{ const r=await apiFetch("/admin/api/pay-test/list"); const d=await r.json(); const rows=d.payments||[];
+    $("ptBody").innerHTML=rows.map(x=>`<tr><td><code>${escapeHtml(x.id)}</code></td><td><code>${escapeHtml(x.order)}</code></td><td>${money(x.amount/100)}</td><td>${escapeHtml(x.fullyRefunded?"refunded":x.status)}</td><td>${escapeHtml(x.email)}</td><td>${x.status==="succeeded"&&!x.fullyRefunded?`<button onclick="ptRefund('${escapeHtml(x.id)}')">Refund</button>`:""}</td></tr>`).join("")||'<tr><td colspan="6">No test payments yet.</td></tr>'; }
+  catch(e){ if(e.message!=="Unauthorized") $("ptMsg").textContent="Could not load payments: "+e.message; }
+}
+async function ptRefund(id){ if(!confirm("Refund this test payment in full?")) return; try{ await ptPost("refund",{paymentIntentId:id}); $("ptMsg").textContent="Refunded."; await ptLoad(); await loadOrders(); }catch(e){ $("ptMsg").textContent="Refund failed: "+e.message; } }
+document.addEventListener("click",async ev=>{
+  const t=ev.target.id; if(!["ptCreate","ptStripe","ptRefresh"].includes(t)) return;
+  $("ptMsg").textContent="Working...";
+  try{
+    if(t==="ptRefresh"){ await ptLoad(); $("ptMsg").textContent=""; return; }
+    if(t==="ptCreate"){ const d=await ptPost("order",ptBody()); $("ptMsg").textContent="Test order "+d.id+" created (no charge). See it in the Orders tab."; await loadOrders(); }
+    if(t==="ptStripe"){ const d=await ptPost("session",ptBody()); $("ptMsg").textContent="Opening Stripe checkout..."; window.open(d.url,"_blank","noopener"); await loadOrders(); }
+  }catch(e){ $("ptMsg").textContent="Failed: "+e.message; }
+});
+const _showTab=showTab; showTab=function(n){ _showTab(n); if(n==="paytest") ptLoad(); };
 async function bootDashboard(){ $("loginOverlay").style.display="none"; $("dashboard").style.display="block"; showTab("orders"); loadCatalogForVideo(); await Promise.all([loadOrders(),loadSubscribers()]); checkQueueStatus(); }
 function handleLogin(e){ e.preventDefault(); const pass=$("loginPassword").value; if(!pass) return; if(window.__MEDIA_ADMIN_SESSION){ bootDashboard(); return; } sessionStorage.setItem("rangoutlet_admin_pass",pass); bootDashboard(); }
 async function logout(){ if(window.__MEDIA_ADMIN_SESSION){ try{await fetch("/admin/logout",{method:"POST"})}catch{} window.location.replace("/admin.html"); return; } sessionStorage.removeItem("rangoutlet_admin_pass"); $("loginPassword").value=""; showLogin(""); }

@@ -90,7 +90,7 @@ test("RangOutlet D1 path: orders come from RangOutlet's own database; newsletter
   const rows = [{ id: "o1", provider: "stripe", status: "paid", remote: "", payment: "", created: "2026-11-01", paid_at: "", environment: "live",
     data: JSON.stringify({ customer: { name: "Rang Buyer", email: "rang@example.com", address: "1 St", city: "NYC", state: "NY", zip: "10001", country: "US" }, items: [{ id: "p1", sku: "S1", name: "Silk Saree", options: "Free Size", qty: 1, cents: 5000 }], subtotal: 5000, shipping: 0, tax: 0, total: 5000 }) }];
   const db = { prepare(sql) { const s = { bind(...a) { s.a = a; return s; }, async all() { return { results: rows }; }, async first() { return rows[0]; }, async run() { return {}; } }; return s; } };
-  const e = { ADMIN_PASSWORD: "pw", RANG_ORDERS_DB: db, ORDERS_API: { async fetch() { throw new Error("entrypoint must not be needed when D1 is bound"); } } };
+  const e = { ADMIN_PASSWORD: "pw", RANG_ORDERS_DB: db, RANG_DIRECT_D1: "1", ORDERS_API: { async fetch() { throw new Error("entrypoint must not be needed when D1 is bound"); } } };
   let r = await worker.fetch(new Request("https://www.rangoutlet.com/admin/api/orders", { headers: { "X-Admin-Password": "pw" } }), e);
   assert.equal(r.status, 200);
   const d = await r.json();

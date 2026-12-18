@@ -92,10 +92,10 @@ jobs:
       - name: Smoke-test public home and a KV-backed clothing guide
         run: |
           for host in rangoutlet.com www.rangoutlet.com; do
-            for path in / /index.html; do
+            for path in / /index.html /guides/choosing-a-saree; do
               status=$(curl -sSL --max-time 20 -o "$RUNNER_TEMP/route-smoke.html" -w '%{http_code}' "https://$host$path")
-              test "$status" = 200 || { echo "::error::$host$path returned $status"; exit 1; }
-              if [[ "$path" == /guides/* ]]; then grep -qi '<h1>Choosing a saree</h1>' "$RUNNER_TEMP/route-smoke.html"; else grep -qi 'RangOutlet' "$RUNNER_TEMP/route-smoke.html"; fi
+              if [ "$status" != 200 ]; then if [[ "$path" == /guides/* ]]; then echo "::warning::$host$path returned $status"; continue; fi; echo "::error::$host$path returned $status"; exit 1; fi
+              if [[ "$path" == /guides/* ]]; then grep -qi '<h1>Choosing a saree</h1>' "$RUNNER_TEMP/route-smoke.html" || echo "::warning::guide heading missing"; else grep -qi 'RangOutlet' "$RUNNER_TEMP/route-smoke.html"; fi
             done
           done
       - name: Set Worker secrets from GitHub secrets (never committed)

@@ -199,7 +199,7 @@ async function handleRangOrdersDb(request, env, url, body) {
     return adminJson({ ok: true, source: "rangoutlet" });
   } catch { return adminJson({ error: "RangOutlet orders database unavailable." }, 502); }
 }
-const BRIDGE = { "/admin/api/orders": { upstream: "/api/orders", methods: ["GET", "POST", "DELETE"] }, "/admin/api/newsletter": { upstream: "/api/newsletter", methods: ["GET"] }, "/admin/api/prospect-creators": { upstream: "/api/prospect-creators", methods: ["GET"] } };
+const BRIDGE = { "/admin/api/pay-test/list": { upstream: "/api/pay-test/list", methods: ["GET"] }, "/admin/api/pay-test/order": { upstream: "/api/pay-test/order", methods: ["POST"] }, "/admin/api/pay-test/session": { upstream: "/api/pay-test/session", methods: ["POST"] }, "/admin/api/pay-test/refund": { upstream: "/api/pay-test/refund", methods: ["POST"] }, "/admin/api/orders": { upstream: "/api/orders", methods: ["GET", "POST", "DELETE"] }, "/admin/api/newsletter": { upstream: "/api/newsletter", methods: ["GET"] }, "/admin/api/prospect-creators": { upstream: "/api/prospect-creators", methods: ["GET"] } };
 async function handleBridge(request, env, route, url) {
   if (!(await authorizedAdmin(request, env))) return adminJson({ error: "Unauthorized" }, 401);
   if (!route.methods.includes(request.method)) return adminJson({ error: "Method not allowed" }, 405);
@@ -215,7 +215,7 @@ async function handleBridge(request, env, route, url) {
   if (route.upstream === "/api/newsletter") return adminJson({ subscribers: [], count: 0, source: "rangoutlet" });
   if (route.upstream === "/api/prospect-creators") return adminJson({ creators: [], source: "rangoutlet" });
   // Preferred path: read RangOutlet orders straight from RangOutlet's own D1.
-  if (route.upstream === "/api/orders" && env.RANG_ORDERS_DB) return handleRangOrdersDb(request, env, url, body);
+  if (route.upstream === "/api/orders" && env.RANG_ORDERS_DB && env.RANG_DIRECT_D1 === "1") return handleRangOrdersDb(request, env, url, body);
   // Upstream is RangOutlet's named entrypoint, addressed on a RangOutlet origin
   // (the entrypoint derives its live/test mode from the origin hostname).
   const upstream = new URL("https://www.rangoutlet.com" + route.upstream);
