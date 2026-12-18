@@ -117,7 +117,7 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
     const redirect=await gateway.start(row);
     if(redirect===null)return json(200,{id:row.id,sdk:true,clientId:cfg.paypalClientId,order:{subtotal:order.subtotal,shipping:order.shipping,tax:order.tax,total:order.total,items:order.items,customer:order.customer}});
     return json(200,{id:row.id,url:redirect});
-  }catch(e){return json(Number.isInteger(e.status)&&e.status>=400&&e.status<600?e.status:502,{error:e.status?e.message:'Payment service unavailable. Please try again.'});}
+  }catch(e){return json(Number.isInteger(e.status)&&e.status>=400&&e.status<600?e.status:502,{error:e.status?e.message:'Payment service unavailable. Please try again.',detail:String(e&&e.message).slice(0,200)});}
 }
 
 // Helper for reading limited request body (mirrors worker/free/commerce.mjs)
