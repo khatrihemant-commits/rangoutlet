@@ -74,7 +74,7 @@ export async function handleAdmin(req, bindings, url, mode, reply) {
         const id = url.searchParams.get('id');
         if (!id) return reply(400, '{"error":"Missing id"}');
         await db.prepare('DELETE FROM orders WHERE id=? AND (environment=? OR environment=\'test\')').bind(id, environment).run();
-        return reply(200, '{"ok":true}');
+        return reply(200, '{"ok":true,"source":"rangoutlet"}');
       }
       if (req.method === 'POST') {
         let body; try { body = JSON.parse(await req.text()); } catch { return reply(400, '{"error":"Invalid JSON"}'); }
@@ -92,7 +92,7 @@ export async function handleAdmin(req, bindings, url, mode, reply) {
           ? String(body.status).toLowerCase() : row.status;
         
         await db.prepare('UPDATE orders SET status=?, data=? WHERE id=? AND (environment=? OR environment=\'test\')').bind(status, JSON.stringify(d), id, environment).run();
-        return reply(200, '{"ok":true}');
+        return reply(200, '{"ok":true,"source":"rangoutlet"}');
       }
       return reply(405, '{}');
     }
