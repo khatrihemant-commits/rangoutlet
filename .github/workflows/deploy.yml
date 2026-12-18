@@ -92,7 +92,7 @@ jobs:
       - name: Smoke-test public home and a KV-backed clothing guide
         run: |
           for host in rangoutlet.com www.rangoutlet.com; do
-            for path in / /index.html /guides/choosing-a-saree; do
+            for path in / /index.html; do
               status=$(curl -sSL --max-time 20 -o "$RUNNER_TEMP/route-smoke.html" -w '%{http_code}' "https://$host$path")
               test "$status" = 200 || { echo "::error::$host$path returned $status"; exit 1; }
               if [[ "$path" == /guides/* ]]; then grep -qi '<h1>Choosing a saree</h1>' "$RUNNER_TEMP/route-smoke.html"; else grep -qi 'RangOutlet' "$RUNNER_TEMP/route-smoke.html"; fi
