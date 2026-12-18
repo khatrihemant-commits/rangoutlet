@@ -1,0 +1,18 @@
+{
+  "name": "rangoutlet-orders",
+  "main": "worker/orders-api/service-main.mjs",
+  "compatibility_date": "2026-02-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "RANG_CHECKOUT_MODE": "live",
+    "RANG_PAYPAL_MODE": "live",
+    "RANG_PAYPAL_SDK": "1",
+    "RANG_SHIPPING_CENTS": "795",
+    "RANG_STATE_TAX_BPS": "{}",
+    "RANG_PAYPAL_CLIENT_ID": "AV6-76SIh24JwdKqUmEaQTkTPJY6tJpNq_l0CKkNVNNQKZKVrS2EMhW6p9vqlYKTFVlvn_je00t6A962"
+  },
+  "d1_databases": [
+    {"binding": "RANG_ORDERS", "database_name": "rangoutlet-orders", "database_id": "REPLACE_D1_ID"}
+  ]
+}

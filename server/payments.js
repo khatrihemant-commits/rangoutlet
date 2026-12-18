@@ -91,6 +91,8 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
           metadata: { order: row.id },
           payment_intent_data: {
             metadata: { order: row.id },
+            receipt_email: c.email,
+            description: "Rang Outlet order " + row.id.slice(0, 8).toUpperCase(),
             shipping: {
               name: c.name,
               phone: c.phone || undefined,
@@ -112,6 +114,7 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
       await store.attach(row.id, session.id, session.url);
       return session.url;
     }
+    if (cfg.paypalMode === "sdk") return null;
     const result = await paypal("/v2/checkout/orders", {
       method: "POST",
       headers: { "PayPal-Request-Id": row.id },
@@ -235,6 +238,21 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     if (matches(remote) && remote.status === "COMPLETED" && capture)
       await store.paid(row.id, capture.id, env.PAYPAL_MODE === "live");
   }
+  // SDK mode: the buyer approved and captured in the PayPal buttons. Without the
+  // REST secret the capture cannot be re-read, so it is recorded as paid but
+  // flagged unverified for reconciliation in the PayPal dashboard.
+  async function paypalSdkComplete(row, info) {
+    if (!row || row.provider !== "paypal" || cfg.paypalMode !== "sdk")
+      fail("Not a PayPal checkout.", 409);
+    const id = /^[A-Za-z0-9-]{8,40}$/;
+    if (!id.test(info.paypalOrderId || "") || !id.test(info.captureId || ""))
+      fail("Invalid PayPal reference.");
+    const o = JSON.parse(row.data);
+    if (info.status !== "COMPLETED" || info.amount !== dollars(o.total) || info.currency !== "USD")
+      fail("Payment does not match the order.", 409);
+    if (row.status !== "pending") return;
+    if (store.sdkPaid) await store.sdkPaid(row.id, info.paypalOrderId, info.captureId, env.PAYPAL_MODE === "live");
+  }
   async function webhook(body, signature) {
     if (!stripe) fail("Stripe not configured.", 503);
     let event;
@@ -290,6 +308,6 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
       if (row) await confirm(row);
     }
   }
-  return { start, confirm, webhook, paypalWebhook };
+  return { start, confirm, webhook, paypalWebhook, paypalSdkComplete };
 }
 module.exports = { payments };

@@ -84,7 +84,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          SETTINGS=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/orders-api/settings")
+          SETTINGS=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/rangoutlet-orders/settings")
           DB_ID=$(echo "$SETTINGS" | jq -r '.result.bindings[]? | select(.name=="RANG_ORDERS" and .type=="d1") | .database_id' | head -1)
           DB_NAME=$(echo "$SETTINGS" | jq -r '.result.bindings[]? | select(.name=="RANG_ORDERS" and .type=="d1") | .database_name' | head -1)
           if [ -n "$DB_ID" ] && [ "$DB_ID" != "null" ]; then
@@ -107,7 +107,7 @@ jobs:
         run: |
           for host in rangoutlet.com www.rangoutlet.com; do
             for path in / /index.html /guides/choosing-a-saree; do
-              status=$(curl -sS --max-time 20 -o "$RUNNER_TEMP/route-smoke.html" -w '%{http_code}' "https://$host$path")
+              status=$(curl -sSL --max-time 20 -o "$RUNNER_TEMP/route-smoke.html" -w '%{http_code}' "https://$host$path")
               test "$status" = 200 || { echo "::error::$host$path returned $status"; exit 1; }
               if [[ "$path" == /guides/* ]]; then grep -qi '<h1>Choosing a saree</h1>' "$RUNNER_TEMP/route-smoke.html"; else grep -qi 'RangOutlet' "$RUNNER_TEMP/route-smoke.html"; fi
             done

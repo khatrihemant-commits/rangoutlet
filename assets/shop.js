@@ -138,12 +138,14 @@ function checkout() {
       ? "Payments are not configured. No orders or charges can be placed."
       : provider === "demo"
         ? "Preview only. Use fictional shipping details. This is not a paid order."
-        : "You’ll be redirected to the payment provider. We never collect your card details.";
+        : provider === "paypal" && settings.paypalMode === "sdk"
+          ? "You’ll pay with the PayPal buttons on this page. We never collect your card details."
+          : "You’ll be redirected to the payment provider. We never collect your card details.";
     $("#pay").textContent =
       provider === "demo"
         ? "Place test order"
         : provider === "paypal"
-          ? "Continue to PayPal →"
+          ? (settings.paypalMode === "sdk" ? "Pay with PayPal →" : "Continue to PayPal →")
           : "Continue to secure checkout →";
   }
   form.onchange = review;
@@ -175,6 +177,11 @@ function checkout() {
       }
       const result = await post("/api/checkout", { ...payload, attempt });
       sessionStorage.setItem("rang-mode", buy ? "buy" : "cart");
+      if (result.sdk) {
+        sessionStorage.setItem("rang-order-" + result.id, JSON.stringify({ items, buy }));
+        sessionStorage.removeItem("rang-attempt");
+        return paypalButtons(result);
+      }
       sessionStorage.setItem(
         "rang-order-" + result.id,
         JSON.stringify({ items, buy }),
@@ -186,6 +193,66 @@ function checkout() {
       $("#pay").disabled = false;
     }
   };
+}
+// PayPal JS buttons (used when the server has no PayPal REST secret): the buyer
+// approves and captures with PayPal; the server then records the capture.
+function loadPayPal(clientId) {
+  return new Promise((resolve, reject) => {
+    if (window.paypal) return resolve(window.paypal);
+    const s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=USD&intent=capture&components=buttons";
+    s.onload = () => resolve(window.paypal);
+    s.onerror = () => reject(Error("PayPal could not be loaded. Please try again or use card checkout."));
+    document.head.appendChild(s);
+  });
+}
+async function paypalButtons(result) {
+  const o = result.order, money = (c) => (c / 100).toFixed(2), c = o.customer;
+  const form = $("#checkout");
+  form.querySelectorAll("input,select,button").forEach((el) => (el.disabled = true));
+  $("#pay").style.display = "none";
+  const slot = document.createElement("div");
+  slot.id = "paypal-slot";
+  slot.style.cssText = "margin-top:16px;max-width:420px";
+  slot.innerHTML = '<p class="shop-hint">Complete your payment with PayPal below. Your order is only placed after PayPal confirms the payment.</p><div id="paypal-buttons"></div>';
+  form.appendChild(slot);
+  try {
+    const paypal = await loadPayPal(result.clientId);
+    paypal.Buttons({
+      style: { color: "gold", shape: "rect", label: "paypal", height: 45 },
+      createOrder: (data, actions) => actions.order.create({
+        purchase_units: [{
+          reference_id: result.id, custom_id: result.id,
+          description: "RangOutlet order " + result.id.slice(0, 8).toUpperCase(),
+          amount: { currency_code: "USD", value: money(o.total), breakdown: {
+            item_total: { currency_code: "USD", value: money(o.subtotal) },
+            shipping: { currency_code: "USD", value: money(o.shipping) },
+            tax_total: { currency_code: "USD", value: money(o.tax) } } },
+          shipping: { name: { full_name: c.name }, address: { address_line_1: c.address, address_line_2: c.apartment || undefined, admin_area_2: c.city, admin_area_1: c.state, postal_code: c.zip, country_code: c.country } },
+        }],
+        application_context: { shipping_preference: "SET_PROVIDED_ADDRESS", user_action: "PAY_NOW" },
+      }),
+      onApprove: async (data, actions) => {
+        const d = await actions.order.capture();
+        const cap = d.purchase_units?.[0]?.payments?.captures?.[0];
+        try {
+          await post("/api/paypal-complete", { id: result.id, paypalOrderId: d.id, captureId: cap?.id, status: cap?.status, amount: cap?.amount?.value, currency: cap?.amount?.currency_code });
+        } catch (e) {
+          sessionStorage.setItem("rang-paypal-retry-" + result.id, JSON.stringify({ paypalOrderId: d.id, captureId: cap?.id }));
+          $("#error").textContent = "PayPal accepted your payment but we could not record it (" + e.message + "). Do not pay again. Contact support with PayPal reference " + (cap?.id || d.id) + ".";
+          return;
+        }
+        location.assign("/receipt?id=" + result.id);
+      },
+      onCancel: () => { $("#error").textContent = "PayPal checkout was cancelled. Your items are still here."; },
+      onError: () => { $("#error").textContent = "PayPal could not complete the payment. Nothing was charged unless PayPal confirmed it."; },
+    }).render("#paypal-buttons");
+  } catch (e) {
+    $("#error").textContent = e.message;
+    form.querySelectorAll("input,select,button").forEach((el) => (el.disabled = false));
+    $("#pay").style.display = "";
+    slot.remove();
+  }
 }
 async function receipt() {
   title("Order status");

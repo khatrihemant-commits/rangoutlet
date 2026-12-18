@@ -42,7 +42,7 @@ test('legacy or unavailable service cannot leak orders or enable either provider
 test('production release advertises Stripe and PayPal together on both clothing hosts', async () => {
   const {readFileSync} = await import('node:fs');
   const release = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url)));
-  assert.deepEqual(release.services, [{binding:'ORDERS_API', service:'orders-api', entrypoint:'RangOutletOrders'}]);
+  assert.deepEqual(release.services, [{binding:'ORDERS_API', service:'rangoutlet-orders', entrypoint:'RangOutletOrders'}]);
   const live = {...backend, RANG_CHECKOUT_MODE:'live', RANG_PAYPAL_MODE:'live', RANG_STRIPE_SECRET_KEY:'rk_live_fixture'};
   for (const origin of ['https://rangoutlet.com','https://www.rangoutlet.com']) {
     const shop = bindings => makeWorker([]).fetch(new Request(origin+'/api/shop'), {

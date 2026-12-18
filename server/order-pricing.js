@@ -38,13 +38,19 @@ function config(env) {
     shipping,
     taxes,
     origin,
+    // "redirect": server creates/captures PayPal orders (needs the REST secret).
+    // "sdk": the buyer approves and captures with the PayPal JS buttons using the
+    // public client id only; the server records the result for the dashboard.
+    paypalMode:
+      env.PAYPAL_CLIENT_SECRET && env.PAYPAL_WEBHOOK_ID ? "redirect" : "sdk",
+    paypalClientId: env.PAYPAL_CLIENT_ID || "",
     providers: {
       stripe: !!(origin && env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET),
       paypal: !!(
         origin &&
         env.PAYPAL_CLIENT_ID &&
-        env.PAYPAL_CLIENT_SECRET &&
-        env.PAYPAL_WEBHOOK_ID
+        ((env.PAYPAL_CLIENT_SECRET && env.PAYPAL_WEBHOOK_ID) ||
+          env.PAYPAL_SDK === "1")
       ),
       demo: env.NODE_ENV !== "production" && env.DEMO_CHECKOUT === "1",
     },

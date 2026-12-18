@@ -1,0 +1,45 @@
+name: Deploy RangOutlet orders service (Stripe + PayPal gateway)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["worker/orders-api/**", "server/**", "worker/free/commerce.mjs", "worker/free/orders.sql", "wrangler.orders.json", ".github/workflows/deploy-orders.yml"]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - run: node worker/orders-api/build.mjs
+      - name: Create or reuse D1 database
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/d1/database"
+          ID=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$API?name=rangoutlet-orders" | jq -r '.result[]? | select(.name=="rangoutlet-orders") | .uuid' | head -1)
+          if [ -z "$ID" ]; then
+            CREATE=$(curl -s -X POST -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -H "Content-Type: application/json" --data '{"name":"rangoutlet-orders"}' "$API")
+            echo "$CREATE" | jq -r '.errors[]? | "\(.code) \(.message)"'
+            ID=$(echo "$CREATE" | jq -r '.result.uuid // empty')
+          fi
+          test -n "$ID" || { echo "::error::Could not create or find D1 rangoutlet-orders (token needs D1 Edit)."; exit 1; }
+          sed -i "s/REPLACE_D1_ID/$ID/" wrangler.orders.json
+      - name: Apply schema
+        run: npx wrangler d1 execute rangoutlet-orders --remote --config wrangler.orders.json --file worker/free/orders.sql
+      - name: Deploy orders service
+        run: npx wrangler deploy --config wrangler.orders.json
+      - name: Set service secrets
+        env:
+          S1: ${{ secrets.RANGOUTLET_STRIPE_SECRET_KEY }}
+          S2: ${{ secrets.RANGOUTLET_STRIPE_WEBHOOK_SECRET }}
+          S3: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          printf '%s' "$S1" | npx wrangler secret put RANG_STRIPE_SECRET_KEY --config wrangler.orders.json
+          printf '%s' "$S2" | npx wrangler secret put RANG_STRIPE_WEBHOOK_SECRET --config wrangler.orders.json
+          printf '%s' "$S3" | npx wrangler secret put RANG_ORDERS_ADMIN_PASSWORD --config wrangler.orders.json

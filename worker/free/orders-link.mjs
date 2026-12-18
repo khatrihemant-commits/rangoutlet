@@ -8,7 +8,7 @@ export const modeFor = url => origins.get(url.origin);
 
 // Payment API routes (reused from PerfumeRegistry but scoped to RangOutlet)
 const routes = new Map([
-  ['/api/shop', ['GET','HEAD']], ['/api/checkout', ['POST']], ['/api/order', ['POST']],
+  ['/api/shop', ['GET','HEAD']], ['/api/checkout', ['POST']], ['/api/order', ['POST']], ['/api/paypal-complete', ['POST']],
   ['/api/webhooks/stripe', ['POST']], ['/api/webhooks/paypal', ['POST']],
 ]);
 export const methodsFor = path => routes.get(path);

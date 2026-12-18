@@ -61,6 +61,7 @@ export function orders(db,mode) {
     read:id=>first('SELECT * FROM orders WHERE id=? AND environment=?',id,mode),
     findRemote:(provider,remote)=>first('SELECT * FROM orders WHERE provider=? AND remote=? AND environment=?',provider,remote,mode),
     attach:(id,remote,url)=>query('UPDATE orders SET remote=?,redirect=? WHERE id=? AND environment=? AND (remote IS NULL OR remote=?)',remote,url,id,mode,remote).run(),
+    sdkPaid:(id,remote,payment,live)=>query("UPDATE orders SET status=?,remote=?,payment=?,paid_at=CURRENT_TIMESTAMP,data=json_set(data,'$.paypalUnverified',json('true')) WHERE id=? AND environment=? AND status='pending'",live?'paid':'test',remote,payment,id,mode).run(),
     paid:(id,payment,live)=> {
       if(live!==(mode==='live') || !payment)fail('Unexpected payment mode or reference.',409);
       return query("UPDATE orders SET status=?,payment=?,paid_at=CURRENT_TIMESTAMP WHERE id=? AND environment=? AND status='pending'",live?'paid':'test',payment,id,mode).run();
@@ -74,7 +75,7 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
   try {
     const p=url.pathname;
     // Shop info endpoint
-    if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE});
+    if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,paypalMode:cfg.paypalMode,paypalClientId:cfg.paypalClientId,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE});
     // POST only for checkout, order confirmation, and webhooks
     if(req.method!=='POST')return json(405,{error:'Use POST.'});
     
@@ -98,6 +99,12 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
       return json(200,{id:row.id,status:(await store.read(row.id)).status,items,total,subtotal,tax,shipping,provider:row.provider});
     }
     
+    // PayPal JS-button completion (SDK mode)
+    if(p==='/api/paypal-complete'){
+      const row=uuid.test(data.id)?await store.read(data.id):null;if(!row)fail('Order not found.',404);
+      await gateway.paypalSdkComplete(row,{paypalOrderId:data.paypalOrderId,captureId:data.captureId,status:data.status,amount:data.amount,currency:data.currency});
+      return json(200,{id:row.id,status:(await store.read(row.id)).status});
+    }
     // Checkout endpoint
     if(p!=='/api/checkout')return json(404,{error:'Not found.'});
     if(!['stripe','paypal'].includes(data.provider))fail('Unknown payment provider.');
@@ -105,13 +112,11 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
     const order=priceOrder(data,cfg,env.catalog);
     if(order.total!==data.total)fail('Prices changed. Review the cart.',409);
     
-    // Verify sellable variants (D1 table sellable_variants)
-    const available=await env.ORDERS.prepare('SELECT product_id,variant_index,sku FROM sellable_variants').all();
-    const keys=new Set(available.results.map(v=>JSON.stringify([v.product_id,v.variant_index,v.sku])));
-    if(order.items.some(v=>!keys.has(JSON.stringify([v.id,v.variant,v.sku]))))fail('This selection is not currently offered for sale.',409);
     
     const row=await store.begin(data.attempt,data.provider,order);
-    return json(200,{id:row.id,url:await gateway.start(row)});
+    const redirect=await gateway.start(row);
+    if(redirect===null)return json(200,{id:row.id,sdk:true,clientId:cfg.paypalClientId,order:{subtotal:order.subtotal,shipping:order.shipping,tax:order.tax,total:order.total,items:order.items,customer:order.customer}});
+    return json(200,{id:row.id,url:redirect});
   }catch(e){return json(Number.isInteger(e.status)&&e.status>=400&&e.status<600?e.status:502,{error:e.status?e.message:'Payment service unavailable. Please try again.'});}
 }
 

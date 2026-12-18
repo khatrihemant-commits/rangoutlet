@@ -38,7 +38,7 @@
   "services": [
     {
       "binding": "ORDERS_API",
-      "service": "orders-api",
+      "service": "rangoutlet-orders",
       "entrypoint": "RangOutletOrders"
     }
   ]
