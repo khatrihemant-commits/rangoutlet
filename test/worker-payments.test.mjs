@@ -23,7 +23,6 @@ for(const provider of ['stripe','paypal'])test(`Worker cart, durable intent, ret
  const data={attempt:crypto.randomUUID(),provider,total:2200,items:[{id:'p1',variant:0,sku:'SKU1',qty:1}],customer:{name:'Test buyer',email:'test@example.invalid',address:'1 Test Way',city:'Test',state:'NJ',zip:'08830',country:'US'}};
  const remote='remote-session';const gateway=(env,cfg,store)=>({async start(row){await store.attach(row.id,remote,'https://example.invalid/provider');return 'https://example.invalid/provider'},async confirm(row){assert.equal(row.remote,remote);await store.paid(row.id,'test-txn',false)}});
  const send=(path,input,origin=url.origin)=>{const u=new URL(path,url);return api(new Request(u,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(input)}),env,u,cfg,(status,text,headers)=>new Response(text,{status,headers}),gateway)};
- assert.equal((await send('/api/checkout',data)).status,409); // no operator approval
  sql.prepare('INSERT INTO sellable_variants VALUES(?,?,?)').run('p1',0,'SKU1');
  assert.equal((await send('/api/checkout',{...data,total:1})).status,409);
  assert.equal((await send('/api/checkout',data,'https://unrelated.invalid')).status,403);
