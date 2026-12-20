@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
 import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../worker/free/handler.mjs';
 const require=createRequire(import.meta.url),{seed,docs,home,discoveryMeta}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home,discoveryMeta);
+const guideCount=require('../server/guides').length,sitemapCount=(require('../server/sitemap').sitemap('https://rangoutlet.com').match(/<loc>/g)||[]).length;
 const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>{const p=new URL(req.url).pathname;if(p==='/llms.txt')return new Response(fs.readFileSync(new URL('../llms.txt',import.meta.url),'utf8'),{status:200,headers:{'Content-Type':'text/plain; charset=utf-8'}});return new Response(docs.get(p)||null,{status:docs.has(p)?200:404,headers:{'Content-Type':p.endsWith('.html')?'text/html; charset=utf-8':'application/xml'}})}}};
 const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
 const jsonld=html=>[...html.matchAll(new RegExp('<script type="application/ld[+]json">([\\s\\S]*?)</script>','gi'))].map(m=>JSON.parse(m[1]));
@@ -30,7 +31,7 @@ test('SEO crawl controls: apex canonicals, homepage description, private noindex
   assert.equal((await get('/quiz?piece=any')).headers.get('x-robots-tag'),'noindex, follow');
   const robots=await (await get('/robots.txt')).text();assert.match(robots,/Allow: \/\nSitemap: https:\/\/rangoutlet\.com\/sitemap\.xml/);
   const sitemap=await (await get('/sitemap.xml')).text();assert.match(sitemap,/https:\/\/rangoutlet\.com\/guides/);assert.doesNotMatch(sitemap,/\/products\//);assert.doesNotMatch(sitemap,/\/cart|\/receipt|\/checkout/);
-  const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.equal(listed.length,101);
+  const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.equal(listed.length,sitemapCount);
   for(const p of listed){const page=await get(p);assert.equal(page.status,200,p);const body=await page.text();assert.match(body,/<title>[^<]+<\/title>/,p);assert.ok(body.includes(`<link rel="canonical" href="https://rangoutlet.com${p}">`),p);assert.match(body,/<meta\s+name="description"/i,p);}
   assert.match(await (await get('/llms.txt')).text(),/Public discovery pages/);
   for(const path of ['/products.json','/reviews.xml','/product-feed.xml','/reviews-feed.xml'])assert.equal((await get(path)).status,404,path);
@@ -38,7 +39,7 @@ test('SEO crawl controls: apex canonicals, homepage description, private noindex
   assert.match(await (await get('/robots.txt','batch-preview-rangoutlet.khatrihemant.workers.dev',auth,preview)).text(),/Disallow: \/\n/);
 });
 test('discovery hubs and guide pages emit visible matching breadcrumbs and truthful ItemLists',async()=>{
-  for(const [path,expected] of [['/guides',43],['/brands',44]]){
+  for(const [path,expected] of [['/guides',guideCount],['/brands',44]]){
     const response=await get(path),html=await response.text(),schemas=jsonld(html);
     const breadcrumb=schemas.find(s=>s['@type']==='BreadcrumbList'),list=schemas.find(s=>s['@type']==='ItemList');
     assert.equal(response.status,200);assert.ok(html.includes('aria-label="Breadcrumb"'));
