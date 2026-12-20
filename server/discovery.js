@@ -104,15 +104,93 @@ function card(p, i) {
     price = chosen ? v.price : Math.min(...p.variants.map((v) => v.price));
   return `<a class="piece-card" href="/${chosen ? "?pick=" + encodeURIComponent(p.id + ":" + i) : ""}#${e(p.id)}">${photo(p)}<small>${e(p.vendor)} · ${p.status === "active" ? e(p.type) : "Archive"}</small><strong>${e(p.title)}</strong><span>${!chosen && p.variants.some((v) => v.price !== price) ? "From " : ""}${money(price)}${chosen ? " · " + e(v.options.filter(Boolean).join(" / ")) : ""}</span></a>`;
 }
-function shell(title, kicker, intro, content) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} · RangOutlet</title><meta name="description" content="${e(intro)}"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/info.css"><link rel="stylesheet" href="/assets/discovery.css"><script defer src="/assets/bag.js"></script></head><body id="page-start"><header><div class="head wrap">${brand}<a href="/">Shop the collection</a><a href="/cart">Bag (<b id="bag-count">0</b>)</a></div></header><main class="wrap discover"><nav class="discovery-bar" aria-label="Discover RangOutlet"><span>THE EDIT</span>${discoverLinks}</nav><div class="info-hero"><div class="eyebrow">${e(kicker)}</div><h1>${e(title)}</h1><p>${e(intro)}</p></div>${content}</main>${footer()}</body></html>`;
+function shell(title, kicker, intro, content, metadata = {}) {
+  const pageTitle = metadata.seoTitle || `${title} · RangOutlet`;
+  const description = metadata.metaDescription || intro;
+  const structured = metadata.faqSchema
+    ? `<script type="application/ld+json">${metadata.faqSchema}</script>`
+    : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(pageTitle)}</title><meta name="description" content="${e(description)}">${structured}<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/info.css"><link rel="stylesheet" href="/assets/discovery.css"><script defer src="/assets/bag.js"></script></head><body id="page-start"><header><div class="head wrap">${brand}<a href="/">Shop the collection</a><a href="/cart">Bag (<b id="bag-count">0</b>)</a></div></header><main class="wrap discover"><nav class="discovery-bar" aria-label="Discover RangOutlet"><span>THE EDIT</span>${discoverLinks}</nav><div class="info-hero"><div class="eyebrow">${e(kicker)}</div><h1>${e(title)}</h1><p>${e(intro)}</p></div>${content}</main>${footer()}</body></html>`;
 }
 function guideCard(g, i) {
   const covers = catalog.filter((p) => p.status === "active" && g.type(p.type));
   const p = covers[i % covers.length];
   return `<a class="guide-card" href="/guides/${g.slug}">${p ? photo(p) : ""}<div><small>FIELD GUIDE ${String(i + 1).padStart(2, "0")} · ${e(g.label)}</small><h2>${e(g.title)}</h2><p>${e(g.intro)}</p><b>Read guide →</b></div></a>`;
 }
+function markdownInline(source) {
+  const links = [];
+  let text = source.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_all, label, href) => {
+    const target = href.startsWith("/") && !href.startsWith("//") ? href : "#";
+    const token = `GUIDELINK${links.length}TOKEN`;
+    links.push(`<a href="${e(target)}">${e(label)}</a>`);
+    return token;
+  });
+  text = e(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return text.replace(/GUIDELINK(\d+)TOKEN/g, (_all, index) => links[Number(index)]);
+}
+
+function markdownTable(lines) {
+  const rows = lines.map((line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim()));
+  const header = rows[0] || [];
+  const body = rows.slice(2);
+  return `<div class="guide-table-wrap"><table><thead><tr>${header.map((cell) => `<th scope="col">${markdownInline(cell)}</th>`).join("")}</tr></thead><tbody>${body.map((row) => `<tr>${header.map((_cell, i) => `<td>${markdownInline(row[i] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderEditorialMarkdown(markdown) {
+  const source = markdown
+    .replace(/^## FAQ structured data draft\s*\n```json[\s\S]*?```\s*$/m, "")
+    .replace(/^#\s+.+\n*/m, "");
+  const lines = source.split(/\r?\n/);
+  const blocks = [];
+  let paragraph = [], table = [], list = [], currentSection = null;
+  const flushParagraph = () => {
+    if (paragraph.length) blocks.push(`<p>${markdownInline(paragraph.join(" "))}</p>`);
+    paragraph = [];
+  };
+  const flushTable = () => {
+    if (table.length > 1) blocks.push(markdownTable(table));
+    else if (table.length) blocks.push(`<p>${markdownInline(table.join(" "))}</p>`);
+    table = [];
+  };
+  const flushList = () => {
+    if (list.length) blocks.push(`<ol>${list.map((item) => `<li>${markdownInline(item)}</li>`).join("")}</ol>`);
+    list = [];
+  };
+  const flush = () => { flushParagraph(); flushTable(); flushList(); };
+  for (const line of lines) {
+    if (!line.trim()) { flush(); continue; }
+    const heading = line.match(/^(##|###)\s+(.+)$/);
+    if (heading) {
+      flush();
+      if (heading[1] === "##") {
+        if (currentSection !== null) blocks.push("</section>");
+        const id = `section-${blocks.filter((item) => item.startsWith('<section id="section-')).length + 1}`;
+        currentSection = { id, title: heading[2].trim() };
+        blocks.push(`<section id="${id}"><h2>${markdownInline(heading[2].trim())}</h2>`);
+      } else blocks.push(`<h3>${markdownInline(heading[2].trim())}</h3>`);
+      continue;
+    }
+    if (/^\|/.test(line)) { flushParagraph(); flushList(); table.push(line); continue; }
+    if (/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim())) { table.push(line); continue; }
+    const item = line.match(/^\d+\.\s+(.+)$/);
+    if (item) { flushParagraph(); flushTable(); list.push(item[1]); continue; }
+    flushTable(); flushList(); paragraph.push(line.trim());
+  }
+  flush();
+  if (currentSection !== null) blocks.push("</section>");
+  const html = blocks.join("");
+  const toc = [...html.matchAll(/<section id="(section-[0-9]+)"><h2>([\s\S]*?)<\/h2>/g)]
+    .map((row) => `<li><a href="#${row[1]}">${row[2]}</a></li>`).join("");
+  return { html, toc };
+}
+
 function guideArticle(g) {
+  if (g.contentMarkdown) {
+    const rendered = renderEditorialMarkdown(g.contentMarkdown);
+    const meta = `<p class="guide-byline">By ${e(g.byline)} · Last updated ${e(g.lastUpdated)}</p>`;
+    const toc = rendered.toc ? `<details class="guide-contents"><summary>In this guide</summary><ol>${rendered.toc}</ol></details>` : "";
+    return `${meta}<article class="guide-copy">${toc}${rendered.html}</article>`;
+  }
   const sections = g.sections
     .map(
       ([heading, text], i) =>
@@ -211,6 +289,7 @@ function discovery(path, params = new URLSearchParams()) {
         .slice(0, 4)
         .map((p) => card(p))
         .join("")}</div>`,
+      g.contentMarkdown ? {seoTitle:g.seoTitle,metaDescription:g.metaDescription,faqSchema:g.faqSchema} : {},
     );
   return null;
 }

@@ -14,9 +14,10 @@ export function compile(){
   for(const h of load('rangoutlet-historical-clothing-ownership.json').clothingHandles){const html=product(h.shopifyPath);add(h.shopifyPath,['product',document(html),document(html.replace('</h1>','</h1><p>The requested historical variant cannot be verified. No variant has been selected.</p>'))]);}
   for(const c of load('rangoutlet-historical-clothing-collections.json').collections){if(!collection(c.path))continue;add(c.path,['collection',document(collection(c.path))]);for(const m of c.members)add(m.path,['nested',collection.redirect(m.path)]);}
   const {groups,information,footer,discoverLinks}=load('server/information.js'),{discovery,brands}=load('server/discovery.js');
+  const guideRows=load('server/guides.js');
   const catalog=load('assets/catalog.json');
   const discoveryMeta={
-    guides:load('content/guides/index.json').map(({slug,title,match})=>({slug,title,match:Array.isArray(match)?match:[match]})),
+    guides:guideRows.map(({slug,title,match})=>({slug,title,match:Array.isArray(match)?match:[match]})),
     brands:[...brands].map(([slug,brand])=>({slug,name:brand.name,activeTypes:[...new Set(brand.products.filter(p=>p.status==='active').map(p=>p.type))]})),
     activeTypes:[...new Set(catalog.filter(p=>p.status==='active').map(p=>p.type))]
   };
@@ -25,6 +26,9 @@ export function compile(){
   for(const p of ['/','/index.html'])add(p,['doc',home]);for(const p of ['/cart','/shop.html'])add(p,['doc',cart]);
   for(const [p] of Object.values(groups).flat())add(p,['doc',document(information(p,{}))]);
   for(const {path:p,inSitemap} of load('rangoutlet-clothing-route-inventory.json').exactServerPaths){if(inSitemap&&!Object.hasOwn(shards[bucket(p)],p))add(p,['doc',document(discovery(p))]);}
+  // New published guides are content files, so route them without editing the
+  // migration inventory or changing any product, redirect, or commerce route.
+  for(const guide of guideRows){const p='/guides/'+guide.slug;if(!Object.hasOwn(shards[bucket(p)],p))add(p,['doc',document(discovery(p))]);}
   for(const piece of pieces)for(const palette of palettes)for(const budget of budgets){const q=new URLSearchParams({piece,palette,budget});add('/quiz?'+q,['doc',document(discovery('/quiz',q))]);}
   // Exact, collision-checked GSC aliases; never expand a brand, locale or product wildcard.
   for(const [p,row] of Object.entries(load('migration-review/gsc-nov/aliases.json')))add(p,row);
@@ -36,9 +40,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const {seed,docs,home,discoveryMeta}=compile();
   if(process.argv.includes('--hosted')){
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: this deploy does not have the staged route seed. For Cloudflare Git Builds use the build-only command node worker/free/build.mjs --hosted instead of npx wrangler deploy. Only the GitHub deploy workflow should publish.');
-    // A repo-root Workers Build uses wrangler.json, not the generated staging config.
-    // Never publish a build referencing routing shards that are not in the approved seed.
-    if(hex(JSON.stringify(seed))!=='d078d272132074009a2bd50611911be1e058231408f9e8e437b6654f99f4305f')throw Error('Hosted route seed changed; stage and verify new shards before release');
+    // Keep every non-guide route pinned while allowing a new editorial page to
+    // be added by content alone. The workflow still stages the complete immutable
+    // seed, records RANG_STAGED_SEED, and verifies its receipt before deployment.
+    const protectedSeed=seed.map(({value})=>{const routes=JSON.parse(value);for(const p of Object.keys(routes))if(p==='/guides'||p.startsWith('/guides/'))delete routes[p];return JSON.stringify(routes);});
+    if(hex(JSON.stringify(protectedSeed))!=='91549809028487cffb0695ee1990adec2d9ad9b46c6a0bba5812ad6e4f2a8345')throw Error('Non-guide route seed changed; review and stage through the guarded release workflow');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   // Preflight exercises the real publishing gates without modifying staged assets.
