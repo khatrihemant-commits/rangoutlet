@@ -869,3 +869,55 @@ body:has(dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Product photo magnifier and larger view (assets/product-gallery.js). */
+.zoom-frame {
+  overflow: hidden;
+}
+.zoom-frame img {
+  display: block;
+  transition: transform 0.2s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zoom-frame.can-zoom img {
+    cursor: zoom-in;
+  }
+}
+.zoom-open,
+.zoom-close {
+  display: block;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+}
+.zoom-open {
+  margin: 8px auto 0;
+  visibility: hidden;
+}
+.zoom-open.ready {
+  visibility: visible;
+}
+.zoom-dialog {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 94vh;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.zoom-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 8px;
+}
+.zoom-scroll {
+  overflow: auto;
+  max-height: calc(94vh - 52px);
+}
+.zoom-scroll img {
+  display: block;
+  max-width: none;
+  margin: 0 auto;
+}
