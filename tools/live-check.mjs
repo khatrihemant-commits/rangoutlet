@@ -193,6 +193,14 @@ if (flag('--browser')) {
         const r = await page.goto(origin + p, {waitUntil: 'load', timeout: 45000});
         lines.push(`${host(origin)} ${p} -> ${r.status()} ${page.url()} title=${JSON.stringify(await page.title())}`);
       }
+      // What a shopper is offered once the script has read /api/shop.
+      const controls = async () => {
+        await page.waitForLoadState('networkidle');
+        const visible = selector => page.locator(selector).isVisible();
+        const state = {add: await page.locator('[data-add]:not([disabled])').count(), buy: await visible('[data-buy]'), note: await visible('[data-checkout-note]')};
+        if (state.note) mismatches++;
+        return `Add to cart=${state.add} Buy now visible=${state.buy} "Checkout currently unavailable" visible=${state.note}`;
+      };
       if (published) {
         // Catalogue card, quick view, then the product page it links to, then a refresh.
         await page.goto(origin + '/', {waitUntil: 'load'});
@@ -204,7 +212,7 @@ if (flag('--browser')) {
         await page.waitForURL(u => u.pathname.startsWith('/products/'), {timeout: 30000});
         lines.push(`${host(origin)} catalogue card ${href} -> ${page.url()} h1=${JSON.stringify(await page.locator('h1').first().textContent())}`);
         const reloaded = await page.reload({waitUntil: 'load'});
-        lines.push(`${host(origin)} refresh -> ${reloaded.status()} buy controls=${await page.locator('[data-add]:not([disabled])').count()} price=${await page.locator('#product-price').textContent().catch(() => null)}`);
+        lines.push(`${host(origin)} refresh -> ${reloaded.status()} ${await controls()} price=${await page.locator('#product-price').textContent().catch(() => null)}`);
         for (const id of ['p411', 'p412', 'p6', 'p472']) {
           const r = await page.goto(origin + byId.get(id), {waitUntil: 'load'});
           await page.waitForTimeout(500);
@@ -222,7 +230,7 @@ if (flag('--browser')) {
             info.viewer = await page.locator('dialog.zoom-dialog[open]').count();
             await page.keyboard.press('Escape');
           }
-          lines.push(`${host(origin)} ${id} -> ${r.status()} image=${info.loaded} ${info.shown}px shown of ${info.natural}px; zoom offered=${info.zoom}${info.zoom ? ` hover=${hover} viewer opened=${info.viewer}` : ''}`);
+          lines.push(`${host(origin)} ${id} -> ${r.status()} ${await controls()} image=${info.loaded} ${info.shown}px shown of ${info.natural}px; zoom offered=${info.zoom}${info.zoom ? ` hover=${hover} viewer opened=${info.viewer}` : ''}`);
         }
       }
       lines.push(`${host(origin)} script errors: ${errors.length ? errors.slice(0, 8).join(' | ') : 'none'}`);
