@@ -210,6 +210,19 @@ test('without approval the reservations stay unreachable and unlisted', async t 
   assert.doesNotMatch(await (await get('/sitemap.xml')).text(), /\/products\//);
 }));
 
+// Holds in both states, so that withdrawing approval never blocks a deploy.
+test('the committed approval publishes exactly the reviewed pages, or none', () => {
+  const approval = require('../release/product-pages/approval.json');
+  assert.equal(typeof approval.publish, 'boolean');
+  if (approval.publish) assert.ok(approval.approvedBy && approval.approvedOn);
+  const value = process.env.PRODUCT_PAGES;
+  delete process.env.PRODUCT_PAGES;
+  try {
+    assert.equal(protectedDigest(compile().seed), approval.publish ? PINS.published : PINS.unpublished);
+    assert.equal(urls.productPath(active[0].id), approval.publish ? site.paths[active[0].id] : null);
+  } finally { if (value !== undefined) process.env.PRODUCT_PAGES = value; }
+});
+
 test('only the exact preview switch or a complete approval opens the pages', () => {
   const approval = require('../release/product-pages/approval.json');
   const saved = {...approval}, setting = process.env.PRODUCT_PAGES;

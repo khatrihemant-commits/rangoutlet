@@ -1,6 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
 import {compile} from '../worker/free/build.mjs';import {makeWorker} from '../worker/free/handler.mjs';
 const require=createRequire(import.meta.url),{seed,docs,home,discoveryMeta}=compile(),kv=new Map(seed.map(r=>[r.key,r.value])),api=makeWorker(seed.map(r=>r.key),home,discoveryMeta);
+const catalog=require('../assets/catalog.json'),byId=new Map(catalog.map(p=>[p.id,p])),{productId,publication}=require('../server/product-paths');
+// Product URLs answer only once their publication is approved. Both states are asserted.
+const {published}=publication();
+const ownPage=async(res,path)=>{assert.equal(res.status,200,path);assert.ok((await res.text()).includes(`<link rel="canonical" href="https://rangoutlet.com${path}">`),path);};
 const guideCount=require('../server/guides').length,sitemapCount=(require('../server/sitemap').sitemap('https://rangoutlet.com').match(/<loc>/g)||[]).length;
 const env={ROUTING_MODE:'production',ROUTES:{get:key=>kv.get(key)??null},ASSETS:{fetch:req=>{const p=new URL(req.url).pathname;if(p==='/llms.txt')return new Response(fs.readFileSync(new URL('../llms.txt',import.meta.url),'utf8'),{status:200,headers:{'Content-Type':'text/plain; charset=utf-8'}});return new Response(docs.get(p)||null,{status:docs.has(p)?200:404,headers:{'Content-Type':p.endsWith('.html')?'text/html; charset=utf-8':'application/xml'}})}}};
 const get=(path,host='rangoutlet.com',opts={},bindings=env)=>api.fetch(new Request('https://'+host+path,opts),bindings);
@@ -15,8 +19,14 @@ test('free Worker: entire batch and both authorities, valid tracking only',async
 test('free Worker clothing identities, redirects, exclusions and held API',async()=>{
   const ownership=require('../rangoutlet-historical-clothing-ownership.json');
   assert.equal(ownership.approvedRows,0);assert.equal(ownership.deployable,false);
-  for(const h of ownership.clothingHandles)assert.equal((await get(h.shopifyPath)).status,404);
-  for(const c of require('../rangoutlet-historical-clothing-collections.json').collections){assert.equal((await get(c.path)).status,404);for(const m of c.members){const on=c.restoration==='isolated_preview_same_path',q='?variant=unverified%2B1',res=await get(m.path+q);assert.equal(res.status,on?301:404);if(on){assert.equal(res.headers.get('Location'),'/products/'+m.handle+q);assert.equal((await get(res.headers.get('Location'))).status,404);}}}
+  // Published with owner approval: each recorded URL shows its own piece; archived ones stay unindexed.
+  for(const h of ownership.clothingHandles){
+    const res=await get(h.shopifyPath);if(!published){assert.equal(res.status,404,h.shopifyPath);continue;}
+    const html=await res.text();assert.equal(res.status,200,h.shopifyPath);
+    assert.ok(html.includes(`data-catalog-id="${h.catalogId}"`)&&html.includes(`<link rel="canonical" href="https://rangoutlet.com${h.shopifyPath}">`),h.shopifyPath);
+    assert.equal(res.headers.get('x-robots-tag'),byId.get(h.catalogId).status==='active'?null:'noindex, follow',h.shopifyPath);
+  }
+  for(const c of require('../rangoutlet-historical-clothing-collections.json').collections){assert.equal((await get(c.path)).status,404);for(const m of c.members){const on=c.restoration==='isolated_preview_same_path',q='?variant=unverified%2B1',res=await get(m.path+q);assert.equal(res.status,on?301:404);if(on){assert.equal(res.headers.get('Location'),'/products/'+m.handle+q);const end=await get(res.headers.get('Location'));if(published)await ownPage(end,'/products/'+m.handle);else assert.equal(end.status,404,m.path);}}}
   assert.deepEqual((await (await get('/api/shop')).json()).providers,{demo:false,stripe:false,paypal:false});assert.equal((await get('/api/checkout',undefined,{method:'POST'})).status,503);
   for(const p of ['/unknown','/collections','/collections/all','/_documents/hidden.html','/products/no-match'])assert.equal((await get(p)).status,404);
 });
@@ -30,7 +40,10 @@ test('SEO crawl controls: apex canonicals, homepage description, private noindex
   for(const p of ['/checkout','/receipt']){const r=await get(p);assert.equal(r.status,503);assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');}
   assert.equal((await get('/quiz?piece=any')).headers.get('x-robots-tag'),'noindex, follow');
   const robots=await (await get('/robots.txt')).text();assert.match(robots,/Allow: \/\nSitemap: https:\/\/rangoutlet\.com\/sitemap\.xml/);
-  const sitemap=await (await get('/sitemap.xml')).text();assert.match(sitemap,/https:\/\/rangoutlet\.com\/guides/);assert.doesNotMatch(sitemap,/\/products\//);assert.doesNotMatch(sitemap,/\/cart|\/receipt|\/checkout/);
+  const sitemap=await (await get('/sitemap.xml')).text();assert.match(sitemap,/https:\/\/rangoutlet\.com\/guides/);assert.doesNotMatch(sitemap,/\/cart|\/receipt|\/checkout/);
+  // Published: exactly the active pieces, once each; the loop below fetches every one. Otherwise none.
+  if(published)assert.deepEqual([...sitemap.matchAll(/<loc>https:\/\/rangoutlet\.com(\/products\/[^<]*)<\/loc>/g)].map(m=>productId(m[1])).sort(),catalog.filter(p=>p.status==='active').map(p=>p.id).sort());
+  else assert.doesNotMatch(sitemap,/\/products\//);
   const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.equal(listed.length,sitemapCount);
   for(const p of listed){const page=await get(p);assert.equal(page.status,200,p);const body=await page.text();assert.match(body,/<title>[^<]+<\/title>/,p);assert.ok(body.includes(`<link rel="canonical" href="https://rangoutlet.com${p}">`),p);assert.match(body,/<meta\s+name="description"/i,p);}
   assert.match(await (await get('/llms.txt')).text(),/Public discovery pages/);
@@ -53,7 +66,7 @@ test('discovery hubs and guide pages emit visible matching breadcrumbs and truth
     const html=await (await get(path)).text(),schemas=jsonld(html),crumb=schemas.find(s=>s['@type']==='BreadcrumbList'),list=schemas.find(s=>s['@type']==='ItemList');
     assert.ok(html.includes('aria-label="Breadcrumb"'));assert.ok(crumb);assert.ok(list);
     assert.equal(crumb.itemListElement.length,3);assert.equal(crumb.itemListElement.at(-1).item,'https://rangoutlet.com'+path);
-    assert.ok(list.itemListElement.length>0);assert.ok(list.itemListElement.every(x=>x.url.startsWith('https://rangoutlet.com/#p')));
+    assert.ok(list.itemListElement.length>0);assert.ok(list.itemListElement.every(x=>published?x.url.startsWith('https://rangoutlet.com/products/')&&byId.has(productId(new URL(x.url).pathname)):x.url.startsWith('https://rangoutlet.com/#p')));
     assert.doesNotMatch(JSON.stringify(schemas),/FAQPage|AggregateRating|Review|availability|"@type":"Product"/);
   }
   const routes=require('../rangoutlet-clothing-route-inventory.json');assert.deepEqual(routes.locales.localePrefixedPaths,[]);
@@ -146,12 +159,12 @@ test('GSC aliases are exact, keep local clothing queries and use reviewed destin
     if(kind==='perfume' && suffix.includes('variant')){assert.equal(res.status,404);continue;}
     assert.equal(res.status,301);assert.equal(res.headers.get('location'),to+(kind==='nested'?suffix:''));
    }
-   if(kind==='nested')assert.equal((await get(to,host)).status,404);
+   if(kind==='nested'){const end=await get(to,host);if(published)await ownPage(end,to);else assert.equal(end.status,404,to);}
   }
  }
  for(const p of ['/brand/calvin-klein','/shop/womens-perfume','/fr/products/bogart-cologne-by-jacques-bogart-eau-de-toilette-spray-tester','/products/calvin-klein-ck-be-by-calvin-klein-3-4-oz'])assert.equal((await get(p)).status,404);
  for(const p of ['/','/faq'])assert.equal((await get(p)).status,200);
- assert.equal((await get('/products/black-embroidered-voile-kurti')).status,404);
+ const kurti=await get('/products/black-embroidered-voile-kurti');assert.equal(kurti.status,published?200:404);if(published)assert.ok((await kurti.text()).includes('data-catalog-id="p418"'));
 });
 
 test('second GSC report: every row reconciled, exact identities only, holds never receive a new redirect',async()=>{

@@ -3,6 +3,16 @@ const assert = require("node:assert/strict");
 const { brands, discovery, recommend } = require("../server/discovery");
 const catalog = require("../assets/catalog.json");
 const guides = require("../server/guides");
+const { productId, productPath, publication } = require("../server/product-paths");
+// Cards link to a piece's own page once product pages are published, and to its
+// catalogue entry until then. The other form must not appear.
+const { published } = publication();
+const pieceLinks = (page, before = "") => {
+  const own = new RegExp(before + 'href="(/products/[a-z0-9-]+)"', "g");
+  const hash = new RegExp(before + 'href="/#(p\\d+)"', "g");
+  assert.doesNotMatch(page, published ? /href="\/#p\d+"/ : /href="\/products\//);
+  return [...page.matchAll(published ? own : hash)].map((m) => (published ? productId(m[1]) : m[1]));
+};
 test("brand directory links every vendor to exactly its own catalogue pieces", () => {
   const index = discovery("/brands");
   assert.equal(brands.size, new Set(catalog.map((p) => p.vendor)).size);
@@ -10,7 +20,7 @@ test("brand directory links every vendor to exactly its own catalogue pieces", (
     assert.ok(index.includes(`href="/brands/${slug}"`));
     const page = discovery("/brands/" + slug);
     assert.deepEqual(
-      [...page.matchAll(/href="\/#(p\d+)"/g)].map((m) => m[1]).sort(),
+      pieceLinks(page).sort(),
       b.products.map((p) => p.id).sort(),
     );
   }
@@ -21,8 +31,7 @@ test("all field guides link to relevant active catalogue pieces without stock cl
     assert.ok(discovery("/guides").includes(`/guides/${g.slug}`));
     const page = discovery("/guides/" + g.slug);
     assert.match(page, /<article/);
-    assert.match(page, /href="\/#p\d+"/);
-    const linkedIds = [...page.matchAll(/class="piece-card" href="\/#(p\d+)"/g)].map((m) => m[1]);
+    const linkedIds = pieceLinks(page, 'class="piece-card" ');
     assert.ok(linkedIds.length > 0 && linkedIds.length <= 4);
     for (const id of linkedIds) {
       const product = catalog.find((p) => p.id === id);
@@ -47,10 +56,13 @@ test("quiz uses active matching variants and respects category, palette and pric
       /red|pink|maroon|orange|gold|yellow|mustard|rust|peach/i,
     );
   }
-  assert.match(
-    discovery("/quiz", new URLSearchParams(answers)),
-    /\?pick=p\d+%3A\d+#p\d+/,
-  );
+  // Each shown match opens its piece with the matched option picked.
+  const results = discovery("/quiz", new URLSearchParams(answers));
+  for (const { p, i } of rows.slice(0, 12)) {
+    const pick = `?pick=${encodeURIComponent(p.id + ":" + i)}`;
+    const href = published ? productPath(p.id) + pick : `/${pick}#${p.id}`;
+    assert.ok(results.includes(`href="${href}"`), p.id);
+  }
   assert.doesNotMatch(
     discovery("/quiz", new URLSearchParams({ ...answers, budget: "-1" })),
     /id="matches"/,
