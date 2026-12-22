@@ -29,7 +29,12 @@ async function journey({ device, guide, id, detail, buy, variant = 0 }) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  // The optional product-video probe answers 404 (Worker) or 405 (Node) when a
+  // piece has no video.
+  page.on('response', r => {
+    const noVideo = new URL(r.url()).pathname === '/api/video' && [404, 405].includes(r.status());
+    if (r.status() >= 400 && !noVideo) errors.push(`${r.status()} ${r.url()}`);
+  });
   const p = products.find(item => item.id === id);
   const v = p.variants[variant];
   const options = v.options.filter(Boolean).join(' / ');
