@@ -38,3 +38,22 @@ test('standalone Worker build validates the pinned seed without publishing or re
   });
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
 });
+
+// Seed documents are content-addressed, so anything time-dependent in a page
+// changes the fingerprint. Run the pinned build as if it were later.
+const clock=now=>'data:text/javascript,'+encodeURIComponent(`const t=${Date.parse(now)},D=Date;globalThis.Date=class extends D{constructor(...a){super(...(a.length?a:[t]))}static now(){return t}};`);
+test('the pinned seed is identical when the build runs in 2026, 2027 or later',()=>{
+  const digests=new Set();
+  for(const now of ['2026-12-31T23:59:59Z','2027-01-01T00:00:00Z','2035-06-15T12:00:00Z']){
+    const env={...process.env};delete env.RANG_STAGED_SEED;
+    const run=args=>spawnSync(process.execPath,['--import',clock(now),...args],{cwd:root,env,encoding:'utf8',timeout:60000});
+    const check=run(['worker/free/build.mjs','--hosted','--check-only']);
+    assert.equal(check.status,0,now+': '+check.stderr);
+    const seed=run(['--input-type=module','-e',"import {createHash} from 'node:crypto';const {compile}=await import('./worker/free/build.mjs');console.log(new Date().getUTCFullYear(),createHash('sha256').update(JSON.stringify(compile().seed)).digest('hex'))"]);
+    assert.equal(seed.status,0,seed.stderr);
+    const [year,hash]=seed.stdout.trim().split(' ');
+    assert.equal(year,now.slice(0,4),'the simulated clock must be in effect');
+    digests.add(hash);
+  }
+  assert.equal(digests.size,1,'route seed changes with the build date');
+});

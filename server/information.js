@@ -37,6 +37,9 @@ function links(group, current) {
     )
     .join("");
 }
+// A fixed year keeps published documents, and so the pinned route-seed
+// fingerprint, identical on every build. Change it only with a reviewed re-stage.
+const COPYRIGHT_YEAR = 2026;
 function footer() {
   return `<footer class="site-foot"><div class="foot-grid wrap"><div>${brand}<p>Indian clothing, textiles & adornments.</p><nav aria-label="Discover">${discoverLinks}</nav></div>${Object.keys(
     groups,
@@ -47,7 +50,7 @@ function footer() {
     )
     .join(
       "",
-    )}</div><div class="foot-end wrap">© ${new Date().getUTCFullYear()} RangOutlet <a href="#page-start">Back to top ↑</a></div></footer>`;
+    )}</div><div class="foot-end wrap">© ${COPYRIGHT_YEAR} RangOutlet <a href="#page-start">Back to top ↑</a></div></footer>`;
 }
 function policyPages(env) {
   const supportEmail = env.STORE_SUPPORT_EMAIL?.trim() || "care@rangoutlet.com";
