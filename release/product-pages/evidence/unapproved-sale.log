@@ -1,0 +1,4 @@
+rows in sellable_variants: 0
+p6 active sku 100000060782 catalogue $18 client total 18 -> 200 {"id":"83cc3ef5-4f1e-4798-9cdb-5e99df04a642","url":"https://example.invalid/pay"}
+p514 active sku 100000060782 catalogue $55 client total 55 -> 200 {"id":"6ad2a64e-ead5-43e1-a819-cd9767ba16e6","url":"https://example.invalid/pay"}
+p6 active sku 100000060782 catalogue $18 client total 0.01 -> 409 {"error":"Prices changed. Review the cart."}

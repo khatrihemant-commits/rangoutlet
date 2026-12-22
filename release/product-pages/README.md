@@ -1,40 +1,37 @@
-# Clothing product pages: built, not published
+# Clothing product pages
 
-`approval.json` says `"publish": false`. While it does, no product page or product sitemap entry is served, and the built route table is identical to the one without product pages. Nobody has approved publication.
+Published. The repository owner approved publication on 22 December 2026; `approval.json` records the scope:
 
-## What publishing changes
+- **Approved:** product pages at `/products/<historical handle>` for 397 active products (indexable, can be bought) and 235 archived products (`noindex`, cannot be bought).
+- **Not approved:** redirects between different listings (`replacements.json`), merging or repricing listings, and any change to prices or checkout.
 
-| | While unpublished | Published |
+`rangoutlet-historical-clothing-ownership.json` still records `approvedRows: 0` and `deployable: false`, and earlier notes (`RANGOUTLET_CYCLE_1_46_LEDGER.md`, `docs/seo-cycle-47-handover.md` and `-48-`) say the paths are only reserved and that `active` is not inventory. The approval above supersedes the reservation. It says nothing about stock, and neither do the pages.
+
+## What publication changes
+
+| | Before | Published |
 |---|---|---|
-| 397 active products | URL reserved, returns 404 | indexable page, listed in the sitemap (115 → 512 URLs) |
-| 235 archived products | URL reserved, returns 404 | `noindex` page, cannot be bought, not in the sitemap |
-| 36 nested collection redirects and 3 search aliases that end on a product URL ([list](redirects.md)) | **301 to a 404** | 301 to a page |
+| 397 active products | 404 | indexable page, listed in the sitemap (115 → 512 URLs) |
+| 235 archived products | 404 | `noindex` page, cannot be bought, not in the sitemap |
+| 36 nested collection redirects and 3 search aliases that end on a product URL ([list](redirects.md)) | 301 to a 404 | 301 to a page |
 | Product cards on the home, brand, guide and quiz pages | open the catalogue quick view | link to the product page (a plain click on the home grid still opens the quick view) |
 
-## Why publishing needs an owner decision
+## Checking the live site
 
-The repository only reserves these URLs:
+GitHub → Actions → **Live site check (read-only)** → Run workflow. It sends only `GET` and `HEAD`, to `rangoutlet.com` and `www`, and compares every product URL, the 39 redirects and the main pages with what `main` builds, checks every product photo, and walks from a catalogue card to a product page in Chromium without clicking a purchase control. The report is in the run's annotations.
 
-- `rangoutlet-historical-clothing-ownership.json`: `approvedRows: 0`, `deployable: false`, every row `not_approved`, "reservations, not live routes", "Keep archived products reserved".
-- `RANGOUTLET_CYCLE_1_46_LEDGER.md`: "Do not promote historical/reserved product paths to public routes or sitemap entries".
-- `docs/seo-cycle-47-handover.md` and `-48-`: the catalogue has no stock or availability field, and `active` is not inventory.
+## Unpublishing, and changing the pages
 
-Approving publication overrides the first two, including for the 235 archived pages. `release/batch1/README.md` plans for all 632 product pages, but its own cutover is not authorized.
+- **Unpublish:** set `"publish": false` in `approval.json` and merge to `main`. The storefront deploy runs on that change and product URLs return 404 again. `npm test` passes in both states. The orders service is not involved.
+- **After a catalogue or page-template change** the build stops, because it compares a fingerprint of every non-guide route with `PINS.published` in `worker/free/build.mjs`. Review the change, then recompute the value:
+  `PRODUCT_PAGES=preview node -e "import('./worker/free/build.mjs').then(m=>console.log(m.protectedDigest(m.compile().seed)))"`
+- **Local review without approval:** `PRODUCT_PAGES=preview npm run demo`. Hosted or live-mode builds and production-configured servers (`NODE_ENV=production`, a `rangoutlet.com` origin or `--release-batch1`) refuse that setting.
 
-**Checkout has no approval or stock gate.** It accepts every `active` variant at its catalogue price. The operator-approval table `sellable_variants` is still created by `worker/free/orders.sql`, but nothing has read it since `d04b6ea` (2026-12-18). This is how `main` behaves today, with or without product pages; publishing makes those pieces easier to find. `worker/free/PAYMENTS.md` and `docs/seo-cycle-47-handover.md` still describe the old gate.
+## Checkout has no approval or stock gate
 
-## To publish
+It accepts every `active` variant at its catalogue price. The operator-approval table `sellable_variants` is still created by `worker/free/orders.sql`, but nothing has read it since `d04b6ea` (2026-12-18). This was so before product pages existed; they make the pieces easier to find. `worker/free/PAYMENTS.md` and `docs/seo-cycle-47-handover.md` still describe the old gate.
 
-0. **Confirm rangoutlet.com reaches this Worker below the home page.** Run `curl -sI https://rangoutlet.com/guides/choosing-a-saree` and expect `200`. The deploy smoke test got `301` for it on 2026-12-02 and has ended in `404` on every deploy from 2026-12-18 to 2026-12-20, although the Worker serves that page. If a Cloudflare redirect rule still catches it (see `docs/clothing-deployment-plan.md`, "Zone redirect inventory"), product URLs are likely caught too and publishing changes nothing on the live site.
-1. Settle the listing questions below.
-2. In `approval.json`, set `"publish": true` and fill in `approvedBy` and `approvedOn`. The build fails if either is missing.
-3. Run `npm test`, `npm run check:products` and `npm run build:worker`. The build compares a fingerprint of every non-guide route with `PINS.published` in `worker/free/build.mjs`. If the catalogue or a page template changed since, it stops. Review the change, then recompute the value:
-   `PRODUCT_PAGES=preview node -e "import('./worker/free/build.mjs').then(m=>console.log(m.protectedDigest(m.compile().seed)))"`
-4. Merge to `main`, then start `.github/workflows/deploy.yml` by hand (Actions → Run workflow). A change to `approval.json` alone is outside the workflow's path filter and deploys nothing.
-
-To undo, set `publish` back to `false`, merge, and start the workflow by hand again. Product URLs then return 404 as before.
-
-To review without approval, run `PRODUCT_PAGES=preview npm run demo`. Hosted or live-mode builds and production-configured servers (`NODE_ENV=production`, a `rangoutlet.com` origin or `--release-batch1`) refuse that setting.
+The orders service validates prices against the copy of `assets/catalog.json` built into it, and `deploy-orders.yml` does not list that file. **After a price change, run "Deploy RangOutlet orders service" by hand**, or checkout rejects the item with "Prices changed".
 
 ## Listings to decide
 
@@ -52,11 +49,11 @@ To review without approval, run `PRODUCT_PAGES=preview npm run demo`. Hosted or 
 | p553, p554 | each other: same title and vendor only | CPPD12MH58, CPPD12MH50 | both are `noindex` pages |
 | 226 others | none found | | `noindex` pages |
 
-`replacements.json` holds the three proposals with their evidence. Title, SKU, options and price match and the photos are re-encoded copies; vendor and type labels differ, and p472 has four more description lines than p11. None of that shows whether a pair is one stock item in one condition, so none redirects. To switch one on, set its `"apply"` to `true` and recompute the pin (step 3). The build stops if an applied pair stops matching.
+`replacements.json` holds the three proposals with their evidence. Title, SKU, options and price match and the photos are re-encoded copies; vendor and type labels differ, and p472 has four more description lines than p11. None of that shows whether a pair is one stock item in one condition, so none redirects. To switch one on, set its `"apply"` to `true` and recompute the pin as above. The build stops if an applied pair stops matching.
 
 ### Two active listings for the same SKU (7 pairs)
 
-Both listings of each pair have the same SKU, title, description, options and photos, and both are in today's catalogue. Both can be bought today, each at its own price. Published, each gets its own indexable page. Nothing is redirected or merged.
+Both listings of each pair have the same SKU, title, description and option values (p3/p482 and p9/p491 list them in a different slot order). Their photos match by perceptual hash, with two differences: p491 has an extra, different photo, and p514 has one of p6's two photos. Both listings can be bought, each at its own price, and each has its own indexable page. The pages do not link to each other. Nothing is redirected or merged.
 
 | Pair | SKU | Prices |
 |---|---|---|

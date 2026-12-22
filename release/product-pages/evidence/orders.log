@@ -1,0 +1,8 @@
+(node:87038) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+p412 option 2, Add to cart, Desktop Chrome: /products/green-tussar-silk-kurta-with-golden-motifs -> /checkout
+  stored: status=test sku=100000061697-XL options=XL / green qty=1 cents=7000 subtotal=7000 shipping=0 tax=0 total=7000 (screen $70.00)
+  stored order data is identical to the same purchase from main's quick view: yes
+p411 option 2, Buy now, Pixel 7: /products/red-linen-kurta -> /checkout
+  stored: status=test sku=100000061696-L options=L / red qty=1 cents=5200 subtotal=5200 shipping=0 tax=0 total=5200 (screen $52.00)
+  stored order data is identical to the same purchase from main's quick view: yes

@@ -1,0 +1,18 @@
+ok - desktop: hover magnifies inside the frame, follows the pointer, restores, never shifts layout
+ok - desktop: zoom resets on every image change and is offered only when the photo has the pixels
+ok - desktop: choosing an option that changes the photo resets the zoom
+ok - missing photo: no zoom, no larger view, no script errors
+ok - keyboard: "View larger image" opens, closes with Close, Escape or a backdrop click, and returns focus
+ok - touch (Pixel 7 emulation): no hover zoom; swipe scrolls, pinch zooms, larger view works by tap
+ok - touch (iPhone SE emulation): no hover zoom; swipe scrolls, pinch zooms, larger view works by tap
+ok - reduced motion: zoom applies without animation
+ok - catalogue quick view: same behaviour, one set of listeners per view, Escape and Back close in order
+ok - product video tile (stubbed, none is stored locally): sits below the photos and leaves the zoom alone
+ok - 320px wide: product page, quick view and larger view have no sideways page scroll
+ok - every product page (632), direct visit: zoom attached and offered exactly when the photo allows
+ok - every product page reached from its brand page (internal navigation)
+ok - every catalogue quick view (632): zoom attached and offered exactly when the photo allows
+{"pages":632,"zoomOnFirstPhoto":261,"hovered":261,"viaBrandPage":632,"quickViews":632,"quickViewZoom":576}
+ok - 320px wide: every product page (632) and quick view (632) has no sideways scroll
+15 browser checks passed.
+exit 0

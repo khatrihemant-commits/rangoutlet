@@ -1,0 +1,20 @@
+clock check: 2027-01-01T00:00:05.022Z
+
+== main (f75f272), unpatched
+hosted build check with clock at 2026-12-31 12:00:00 UTC: exit 0 
+hosted build check with clock at 2027-01-01 00:00:05 UTC: exit 1 Non-guide route seed changed
+npm test with clock at 2027-01-01 00:00:05 UTC: exit 1; # pass 95 # fail 3 
+not ok 51 - Cloudflare build is build-only and validates the pinned seed without a staging receipt
+not ok 52 - production deploy build rejects missing and stale staged-seed receipts
+not ok 53 - standalone Worker build validates the pinned seed without publishing or requiring a receipt
+
+== main plus only the new test (fail-before)
+node --test test/free-worker-release.test.mjs (real clock): exit 1; # pass 3 # fail 1 
+not ok 4 - the pinned seed is identical when the build runs in 2026, 2027 or later
+    2027-01-01T00:00:00Z: file:///tmp/apply/worker/free/build.mjs:47
+
+== main plus 0001-pin-footer-year.patch (pass-after)
+node --test test/free-worker-release.test.mjs (real clock): exit 0; # pass 4 # fail 0 
+hosted build check with clock at 2027-01-01 00:00:05 UTC: exit 0 
+hosted build check with clock at 2035-06-15 12:00:00 UTC: exit 0 
+npm test with clock at 2027-01-01 00:00:05 UTC: exit 0; # pass 99 # fail 0 
