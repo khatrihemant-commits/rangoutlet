@@ -1,0 +1,7 @@
+{
+  "publish": true,
+  "approvedBy": "Repository owner, release authorization in the Arena Agent Mode session for khatrihemant-commits/rangoutlet",
+  "approvedOn": "2026-12-22",
+  "scope": "Product pages at /products/<historical handle> for catalogue entries whose identity and route ownership rangoutlet-historical-clothing-ownership.json establishes: 397 active (indexable, purchasable) and 235 archived (noindex, not purchasable).",
+  "notApproved": "Redirects between different listings (replacements.json), merging or repricing listings, and any change to prices or checkout."
+}

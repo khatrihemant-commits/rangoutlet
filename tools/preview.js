@@ -12,8 +12,19 @@ if (release && (review || process.argv.includes('--combined-batch1') || process.
     process.env.DEMO_CHECKOUT !== '0')) throw Error('Batch 1 requires separate production-mode origin, private storage and demo off');
 const policy = release ? require('../release/batch1/policy') : null;
 const reviewCollection = review || release ? require("./review-collections") : null;
-const reviewProduct = review || release ? require('./review-products') : null;
+// Product pages are public only once approved (or with PRODUCT_PAGES=preview);
+// until then only the private review modes render the reservation pages.
+const productUrls = require("../server/product-paths");
+const published = productUrls.publication().published;
+const { productPage, productStatus } = published ? require("../server/products") : {};
+const reviewProduct = !published && (review || release) ? require('./review-products') : null;
+const productPathsJson = JSON.stringify(productUrls.linkPaths());
 const env = review?.env || process.env;
+// PRODUCT_PAGES=preview is for local review. A server configured for the live
+// store must not turn it into publication; only approval.json does that.
+if (productUrls.publication().preview && (release || env.NODE_ENV === 'production' ||
+    /(^|\.)rangoutlet\.com$/i.test(env.PUBLIC_ORIGIN ? new URL(env.PUBLIC_ORIGIN).hostname : '')))
+  throw Error('PRODUCT_PAGES=preview is for local review; a production server publishes only what release/product-pages/approval.json approves');
 const combined = process.argv.includes('--combined-batch1');
 if (combined && !review) throw Error('Combined batch requires authenticated isolated preview');
 const perfumeTarget = combined ? require('./review-perfume-batch')(env.PUBLIC_ORIGIN, process.env.PREVIEW_ARENA_ORIGIN) : null;
@@ -83,6 +94,12 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (pathname.startsWith("/api/")) return commerce(req, res, pathname);
+  // Generated, not stored: the catalogue page links each piece to its product page.
+  if (pathname === "/assets/product-paths.json") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(productPathsJson);
+    return;
+  }
   if (["/cart", "/checkout", "/receipt"].includes(pathname))
     pathname = "/shop.html";
   if (pathname === "/favicon.ico") pathname = "/assets/favicon.ico";
@@ -94,7 +111,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(301, { Location: perfume, 'Cache-Control': 'no-store' }).end();
     return;
   }
-  const target = reviewCollection?.redirect(exact);
+  const target = reviewCollection?.redirect(exact) ?? productUrls.redirectFor(exact);
   if (target) {
     res.writeHead(301, { Location: target + req.url.slice(exact.length) }).end();
     return;
@@ -102,6 +119,12 @@ const server = http.createServer((req, res) => {
   let product = reviewProduct?.(exact);
   if (release && product && url.searchParams.has('variant')) {
     product = product.replace('</h1>', '</h1><p role="note">The requested historical variant cannot be verified. No variant has been selected.</p>');
+  }
+  if (published) {
+    product = productPage(exact, { origin: publicOrigin, variantNote: url.searchParams.has("variant") });
+    // Same policy as the Worker: archived pieces stay reachable but unindexed.
+    if (product && productStatus(exact) === "archived" && !res.hasHeader("X-Robots-Tag"))
+      res.setHeader("X-Robots-Tag", "noindex, follow");
   }
   const page = pages.get(pathname) ?? discovery(pathname, url.searchParams) ??
     product ?? (!url.search && reviewCollection ? reviewCollection(exact) : null);

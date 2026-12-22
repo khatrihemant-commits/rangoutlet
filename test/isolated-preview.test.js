@@ -145,7 +145,10 @@ test(
       assert.equal(nested.headers.get('location'), target + query);
       const doc = await get(target + query);
       assert.equal(doc.status, 200);
-      assert.match(await doc.text(), /<link rel="canonical" href="\/products\/golden-silver-zari-clutch">/);
+      // The published page names the public origin; the review page, a relative URL.
+      const { published } = require("../server/product-paths").publication();
+      const canonical = (published ? "http://localhost" : "") + "/products/golden-silver-zari-clutch";
+      assert.ok((await doc.text()).includes(`<link rel="canonical" href="${canonical}">`));
       assert.equal((await get('/collections/unknown' + target)).status, 404);
 
       const catalog = await (await get("/assets/catalog.json")).json();

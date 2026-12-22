@@ -1,0 +1,50 @@
+commit 31651f7 plus documentation, 2026-12-22T21:13:49Z
+== npm test (approval published)
+exit 0
+# tests 110
+# pass 110
+# fail 0
+== check:products
+exit 0
+  "eligible": 397,
+  "productPages": 397,
+  "archivedPages": 235,
+  "sitemapProductUrls": 397,
+  "sitemapUrls": 512,
+  "internalDestinationsChecked": 4211,
+  "onSiteRedirectsChecked": 39,
+No problems found.
+== hosted build check, no environment switches
+exit 0
+== build:worker
+exit 0
+64 immutable KV entries (1022854 bytes); 4752 public assets; local-only config
+== build:orders-api
+exit 0
+bb1f2d434dc7fe2a
+f75f272 Merge pull request #49 from khatrihemant-commits/arena/ee305abd-rangoutlet
+bb1f2d434dc7fe2a
+== npm audit, production dependencies
+exit 0
+found 0 vulnerabilities
+== test:mobile (demo with approval only)
+exit 0
+PASS iPhone SE (320px): p14, Green / Free Size, $290.00
+PASS Pixel 7 (412px): p3, Free Size / pink, $18.00
+PASS iPhone SE (320px): p409, M / blue, $75.00
+PASS Desktop Chrome browsing: p409 and p410
+PASS Pixel 7 browsing: p59 and p62
+== test:zoom
+exit 0
+ok - desktop: hover magnifies inside the frame, follows the pointer, restores, never shifts layout
+ok - desktop: zoom resets on every image change and is offered only when the photo has the pixels
+ok - desktop: choosing an option that changes the photo resets the zoom
+ok - missing photo: no zoom, no larger view, no script errors
+ok - keyboard: "View larger image" opens, closes with Close, Escape or a backdrop click, and returns focus
+ok - touch (Pixel 7 emulation): no hover zoom; swipe scrolls, pinch zooms, larger view works by tap
+ok - touch (iPhone SE emulation): no hover zoom; swipe scrolls, pinch zooms, larger view works by tap
+ok - reduced motion: zoom applies without animation
+ok - catalogue quick view: same behaviour, one set of listeners per view, Escape and Back close in order
+ok - product video tile (stubbed, none is stored locally): sits below the photos and leaves the zoom alone
+ok - 320px wide: product page, quick view and larger view have no sideways page scroll
+11 browser checks passed.

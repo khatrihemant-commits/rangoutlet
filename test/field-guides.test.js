@@ -11,6 +11,8 @@ const publishedFiles = fs.readdirSync(guideDirectory).filter((file) => {
 });
 const { discovery } = require("../server/discovery");
 const { sitemap } = require("../server/sitemap");
+const catalog = require("../assets/catalog.json");
+const { productPath, publication } = require("../server/product-paths");
 const count = (s) =>
   (s.match(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu) || []).length;
 
@@ -79,7 +81,15 @@ test("sitemap includes each canonical guide URL exactly once and no private chec
   for (const g of guides)
     assert.ok(urls.includes("https://shop.example.com/guides/" + g.slug));
   assert.ok(
-    !urls.some((url) => /\?|#|\/(cart|checkout|receipt|api|products)(\/|$)/.test(url)),
+    !urls.some((url) => /\?|#|\/(cart|checkout|receipt|api)(\/|$)/.test(url)),
+  );
+  // Product URLs: once published, every active piece once and nothing else;
+  // until then, none at all.
+  assert.deepEqual(
+    urls.filter((url) => /\/products(\/|$)/.test(url)).sort(),
+    publication().published
+      ? catalog.filter((p) => p.status === "active").map((p) => "https://shop.example.com" + productPath(p.id)).sort()
+      : [],
   );
   assert.ok(urls.includes("https://shop.example.com/"));
   assert.ok(urls.includes("https://shop.example.com/brands"));

@@ -2,6 +2,7 @@
 const catalog = require("../assets/catalog.json");
 const guides = require("./guides");
 const { escape: e, brand, footer, discoverLinks } = require("./information");
+const { linkPath } = require("./product-paths");
 const slug = (name) =>
   name
     .normalize("NFKD")
@@ -92,17 +93,23 @@ const money = (n) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     n,
   );
+// Local copy of a catalogue photo, falling back to the original CDN URL.
+const photoUrl = (x) =>
+  x.local ? "/" + x.local.split("/").map(encodeURIComponent).join("/") : x.src;
 function photo(p) {
   const x = p.photos[0];
   return x
-    ? `<img loading="lazy" src="${e(x.local ? "/" + x.local.split("/").map(encodeURIComponent).join("/") : x.src)}" alt="${e(x.alt || p.title)}">`
+    ? `<img loading="lazy" src="${e(photoUrl(x))}" alt="${e(x.alt || p.title)}">`
     : "";
 }
 function card(p, i) {
   const chosen = Number.isInteger(i),
     v = p.variants[chosen ? i : 0],
-    price = chosen ? v.price : Math.min(...p.variants.map((v) => v.price));
-  return `<a class="piece-card" href="/${chosen ? "?pick=" + encodeURIComponent(p.id + ":" + i) : ""}#${e(p.id)}">${photo(p)}<small>${e(p.vendor)} · ${p.status === "active" ? e(p.type) : "Archive"}</small><strong>${e(p.title)}</strong><span>${!chosen && p.variants.some((v) => v.price !== price) ? "From " : ""}${money(price)}${chosen ? " · " + e(v.options.filter(Boolean).join(" / ")) : ""}</span></a>`;
+    price = chosen ? v.price : Math.min(...p.variants.map((v) => v.price)),
+    pick = chosen ? "?pick=" + encodeURIComponent(p.id + ":" + i) : "",
+    path = linkPath(p.id),
+    href = path ? path + pick : "/" + pick + "#" + p.id;
+  return `<a class="piece-card" href="${e(href)}">${photo(p)}<small>${e(p.vendor)} · ${p.status === "active" ? e(p.type) : "Archive"}</small><strong>${e(p.title)}</strong><span>${!chosen && p.variants.some((v) => v.price !== price) ? "From " : ""}${money(price)}${chosen ? " · " + e(v.options.filter(Boolean).join(" / ")) : ""}</span></a>`;
 }
 function shell(title, kicker, intro, content, metadata = {}) {
   const pageTitle = metadata.seoTitle || `${title} · RangOutlet`;
@@ -293,4 +300,4 @@ function discovery(path, params = new URLSearchParams()) {
     );
   return null;
 }
-module.exports = { discovery, brands, recommend, shell, photo };
+module.exports = { discovery, brands, recommend, shell, photo, photoUrl, card };

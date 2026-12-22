@@ -1,0 +1,27 @@
+baseline ok  test/free-worker-release.test.mjs
+baseline ok  test/product-pages.test.mjs
+baseline ok  test/deploy-safety.test.mjs
+baseline ok  test:mobile
+baseline ok  test:zoom
+caught       approval is ignored: pages open without it [server/product-paths.js] by test/product-pages.test.mjs: not ok 5 - without approval the reservations stay unreachable and unlisted
+caught       a push writes production secrets again [.github/workflows/deploy.yml] by test/deploy-safety.test.mjs: not ok 1 - a deploy writes secrets only when a manual run asks for it
+caught       orders trigger ignores a file the service bundles [.github/workflows/deploy-orders.yml] by test/deploy-safety.test.mjs: not ok 2 - files left out of the orders trigger are not part of the orders service
+caught       footer year follows the clock again [server/information.js] by test/free-worker-release.test.mjs: not ok 4 - the pinned seed is identical when the build runs in 2026, 2027 or later
+caught       any PRODUCT_PAGES value opens the pages [server/product-paths.js] by test/product-pages.test.mjs: not ok 7 - only the exact preview switch or a complete approval opens the pages
+caught       publish: "yes" counts as approval [server/product-paths.js] by test/product-pages.test.mjs: not ok 7 - only the exact preview switch or a complete approval opens the pages
+caught       production server accepts the preview switch [tools/preview.js] by test/product-pages.test.mjs: not ok 8 - production-configured servers and hosted or live-mode builds refuse the preview switch
+caught       live-mode build accepts the preview switch [worker/free/build.mjs] by test/product-pages.test.mjs: not ok 8 - production-configured servers and hosted or live-mode builds refuse the preview switch
+caught       proposed redirects apply without approval [server/product-paths.js] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       archived pages offer Add to cart [server/products.js] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       product page shows the wrong price [server/products.js] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       sitemap lists archived pieces [server/sitemap.js] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       Worker serves archived pages as indexable [worker/free/handler.mjs] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       cards link to the catalogue, not the product page [server/discovery.js] by test/product-pages.test.mjs: not ok 1 - every active product has one indexable page, listed once, with no broken links
+caught       bag line links back to the catalogue [assets/shop.js] by test:mobile: TimeoutError' }
+caught       product page ignores the chosen option [assets/product.js] by test:mobile: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: + actual - expected
+caught       Add to cart stays disabled [assets/product.js] by test:mobile: TimeoutError' }
+caught       zoom survives a photo change [assets/product-gallery.js] by test:zoom: TimeoutError' }
+caught       small photos are upscaled [assets/product-gallery.js] by test:zoom: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+caught       touch devices get hover zoom [assets/product-gallery.js] by test:zoom: AssertionError [ERR_ASSERTION]: the photo was hover-zoomed under a finger
+20 of 20 injected regressions caught.
+exit 0

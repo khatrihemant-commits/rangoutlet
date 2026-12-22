@@ -78,6 +78,7 @@ const money = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
 });
 let previews = {},
+  productPaths = {},
   products = [],
   mode = "all",
   category = "All pieces",
@@ -139,8 +140,10 @@ function choose(nextMode = "all", cat = "All pieces") {
   scrollCatalog();
 }
 function card(p) {
-  const isSaved = saved.has(p.id);
-  return `<article class="card"><a class="card-photo" href="#${p.id}" aria-label="View ${esc(p.title)}">${image(p.photos[0], "cover")}</a><button class="heart ${isSaved ? "saved" : ""}" data-save="${p.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Unsave" : "Save"} ${esc(p.title)}">${icon("heart")}</button><div class="card-meta"><span class="product-type">${esc(p.type)}</span>${p.status === "archived" ? '<span class="archived">Archive</span>' : ""}</div><h3><a href="#${p.id}">${esc(p.title)}</a></h3><span class="price">${p.range ? "From " : ""}${money.format(p.min)}</span></article>`;
+  const isSaved = saved.has(p.id),
+    // The product page is the canonical address; a plain click keeps the quick view.
+    link = productPaths[p.id] ? `href="${esc(productPaths[p.id])}" data-open="${p.id}"` : `href="#${p.id}"`;
+  return `<article class="card"><a class="card-photo" ${link} aria-label="View ${esc(p.title)}">${image(p.photos[0], "cover")}</a><button class="heart ${isSaved ? "saved" : ""}" data-save="${p.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Unsave" : "Save"} ${esc(p.title)}">${icon("heart")}</button><div class="card-meta"><span class="product-type">${esc(p.type)}</span>${p.status === "archived" ? '<span class="archived">Archive</span>' : ""}</div><h3><a ${link}>${esc(p.title)}</a></h3><span class="price">${p.range ? "From " : ""}${money.format(p.min)}</span></article>`;
 }
 function render() {
   $("#saved-count").textContent = saved.size;
@@ -192,7 +195,8 @@ function drawDetail() {
     v = p.variants[currentVariant],
     pic = p.photos[currentPhoto];
   $("#detail-body").innerHTML =
-    `<div class="gallery">${image(pic, "large", false)}<div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}${p.status === "active" ? `<div class="purchase"><button data-add class="primary">Add to cart</button>${checkoutAvailable ? '<button data-buy class="secondary">Buy now</button>' : '<span>Checkout currently unavailable</span>'}</div><div class="bag-notice" role="status"></div>` : '<p class="archived">Archived · Not available to purchase</p>'}<h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p><div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div><div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
+    `<div class="gallery"><div class="zoom-frame">${image(pic, "large", false)}</div><button type="button" class="zoom-open">View larger image</button><div class="thumbs" aria-label="Product photos">${p.photos.map((x, i) => `<button data-photo="${i}" class="${i === currentPhoto ? "active" : ""}" aria-label="Photo ${i + 1} of ${p.photos.length}" aria-pressed="${i === currentPhoto}">${image(x)}</button>`).join("")}</div><div class="photo-download">${photoDownload(pic, p.photos.length)}</div></div><div class="detail-copy"><div class="product-type">${esc(p.type)}</div><h2 id="product-title">${esc(p.title)}</h2><div class="spec">${esc(p.vendor)}${p.status === "archived" ? " · Archived product" : ""}</div><div class="price">${money.format(v.price)}</div>${p.variants.length > 1 ? `<label><b>Variant</b><br><select class="variant">${p.variants.map((o, i) => `<option value="${i}" ${i === currentVariant ? "selected" : ""}>${esc(o.options.filter(Boolean).join(" / ") || o.sku)}</option>`).join("")}</select></label>` : ""}${p.status === "active" ? `<div class="purchase"><button data-add class="primary">Add to cart</button>${checkoutAvailable ? '<button data-buy class="secondary">Buy now</button>' : '<span>Checkout currently unavailable</span>'}</div><div class="bag-notice" role="status"></div>` : '<p class="archived">Archived · Not available to purchase</p>'}<h3>Product details</h3><p class="desc">${esc(p.description || "No description provided.")}</p><div class="spec">${p.options.map((k, i) => (k && v.options[i] && k !== "Title" ? `<p>${esc(k)}: ${esc(v.options[i])}</p>` : "")).join("")}SKU: ${esc(v.sku || "Not specified")}</div>${productPaths[p.id] ? `<p><a class="text-link" href="${esc(productPaths[p.id])}">View full product page →</a></p>` : ""}<div class="detail-tools"><button class="save-detail ${saved.has(p.id) ? "saved" : ""}" data-detail-save>${icon("heart")} ${saved.has(p.id) ? "Saved to your pieces" : "Save this piece"}</button></div></div>`;
+  window.attachProductZoom?.($("#detail-body .zoom-frame"));
 }
 function route() {
   const id = location.hash.slice(1);
@@ -293,6 +297,11 @@ $("#detail-body").onchange = (e) => {
 };
 window.addEventListener("hashchange", route);
 $("#grid").onclick = (e) => {
+  const link = e.target.closest("a[data-open]");
+  if (link && !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+    e.preventDefault();
+    location.hash = link.dataset.open;
+  }
   const b = e.target.closest("[data-save]");
   if (b) {
     save(b.dataset.save);
@@ -397,9 +406,13 @@ Promise.all([
   fetch("assets/previews.json")
     .then((r) => r.json())
     .catch(() => ({})),
+  fetch("assets/product-paths.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({})),
 ])
-  .then(([data, thumbs]) => {
+  .then(([data, thumbs, paths]) => {
     previews = thumbs;
+    productPaths = paths;
     products = data;
     for (const p of products) {
       p.category = p.type === "Lehenga Choli" ? "Lehengas" : group(p.type);

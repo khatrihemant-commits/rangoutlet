@@ -286,6 +286,15 @@ async function handleEnqueue(request, env, url) {
   return adminJson({ ok: true, videoId: clipId, productId: id });
 }
 function cleanText(v) { return String(v || "").replace(/#?rangoutlet/gi, BRAND).replace(/[<>]/g, "").trim(); }
+// Link the piece's own product page once it is published; otherwise the catalogue.
+async function shopLink(env, productId, fallback) {
+  try {
+    const res = await env.ASSETS?.fetch(new Request(`${SITE_URL}/assets/product-paths.json`));
+    const paths = res?.ok ? await res.json() : {};
+    if (Object.hasOwn(paths, productId)) return `https://rangoutlet.com${paths[productId]}`;
+  } catch {}
+  return `${SITE_URL}/#${encodeURIComponent(fallback)}`;
+}
 async function publishYouTubeShort(env, id, clip, meta = {}) {
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) return { status: 503, error: "Configure YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN. Queue unchanged." };
   const privacy = env.YOUTUBE_PRIVACY_STATUS || "private";
@@ -297,7 +306,7 @@ async function publishYouTubeShort(env, id, clip, meta = {}) {
   const brandTag = brand.replace(/[^A-Za-z0-9]/g, "");
   const tags = [BRAND, "Shorts", "Fashion", ...(brandTag ? [brandTag] : [])];
   const title = [...cleanText(meta.title || `Authentic ${BRAND} Collection`)].slice(0, 100).join("") || `Authentic ${BRAND} Collection`;
-  const description = `Discover authentic ${brand ? brand + " " : ""}pieces at ${BRAND}.\nShop: ${SITE_URL}/#${encodeURIComponent(meta.slug || meta.productId || id)}\n\n${tags.map((t) => "#" + t.replace(/\s+/g, "")).join(" ")} ${SITE_HASHTAG}`;
+  const description = `Discover authentic ${brand ? brand + " " : ""}pieces at ${BRAND}.\nShop: ${await shopLink(env, meta.productId || meta.slug || id, meta.slug || meta.productId || id)}\n\n${tags.map((t) => "#" + t.replace(/\s+/g, "")).join(" ")} ${SITE_HASHTAG}`;
   const metadata = { snippet: { title, description, tags, categoryId: "26" }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false } };
   const boundary = `rangoutlet-${crypto.randomUUID()}`;
   const head = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: video/webm\r\n\r\n`;

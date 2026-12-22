@@ -220,7 +220,7 @@ async function generateProductVideo(){
     const blob=await renderVideoBlob(p,selectedVideoStyle(),false);
     const r=await fetch(`${MEDIA_API}/api/video?id=${encodeURIComponent(p.id)}`,{method:"POST",headers:authHeaders({"Content-Type":"video/webm","X-Video-Price-Free":"true"}),body:blob});
     if(!r.ok) throw new Error("Upload failed ("+r.status+")");
-    status.textContent="✅ Video attached to product page"; setTimeout(()=>window.open("/#"+encodeURIComponent(p.id),"_blank"),800);
+    status.textContent="✅ Video attached to product page"; const paths=await fetch("/assets/product-paths.json").then(r=>r.ok?r.json():{}).catch(()=>({})); setTimeout(()=>window.open(paths[p.id]||"/#"+encodeURIComponent(p.id),"_blank"),800);
   }catch(e){ $("videoStatus").textContent="❌ "+e.message; } finally{ btn.disabled=false; }
 }
 async function checkQueueStatus(){ try{ const r=await apiFetch(`${MEDIA_API}/api/shorts-queue`); const d=await r.json(); $("queueBadge").textContent=`Queue: ${d.queueCount??d.queue?.length??0} Videos Ready`; return d; }catch{ $("queueBadge").textContent="Queue: Error loading"; } }

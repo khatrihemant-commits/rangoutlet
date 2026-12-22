@@ -1,0 +1,127 @@
+.product-page {
+  padding-block: 22px 52px;
+}
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+}
+.product-gallery {
+  background: #f5f2ef;
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+}
+.product-gallery .zoom-frame img {
+  width: 100%;
+  height: min(70vh, 620px);
+  object-fit: contain;
+}
+.product-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: 12px 2px 2px;
+}
+.product-thumbs a {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 66px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.product-thumbs a[aria-current="true"] {
+  border: 2px solid var(--wine);
+}
+.product-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-video-slot {
+  margin-top: 10px;
+}
+.pd-video-tile {
+  padding: 8px 14px;
+  border: 1px solid #ded7d0;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.pd-video-slot video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  margin-top: 10px;
+}
+.product-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.product-copy h1 {
+  margin: 8px 0 10px;
+  font: 400 clamp(28px, 3vw, 40px) / 1.12 var(--serif);
+  letter-spacing: -0.8px;
+}
+.product-copy h2 {
+  margin: 24px 0 6px;
+  font-size: 13px;
+}
+.product-copy .price {
+  margin: 16px 0 10px;
+  font-size: 22px;
+}
+.product-option {
+  display: grid;
+  gap: 6px;
+  max-width: 320px;
+}
+.product-note {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #faf6f2;
+}
+.product-help {
+  font-size: 13px;
+  color: var(--muted);
+}
+.product-help a,
+.product-copy .spec a,
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.variant-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #6b655e;
+}
+.product-page .crumb {
+  overflow-wrap: anywhere;
+}
+.related {
+  margin-top: 52px;
+}
+.related h2 {
+  margin: 0 0 18px;
+  font: 400 30px/1.2 var(--serif);
+}
+@media (max-width: 760px) {
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-gallery {
+    padding: 10px;
+  }
+  .product-gallery .zoom-frame img {
+    height: auto;
+    aspect-ratio: 1;
+    max-height: 70vh;
+  }
+}
