@@ -36,9 +36,23 @@ An earlier packet warned that a zone redirect rule might sit in front of the Wor
 | The tests catch 20 of 20 injected regressions | [mutations.log](evidence/mutations.log), [script](evidence/mutations.mjs) |
 | Demo orders placed from product pages are stored identically to the same purchases on `main` | [orders.log](evidence/orders.log), [script](evidence/orders.mjs) |
 
-## Deploy and verify
+## Released
 
-Merging to `main` runs the storefront workflow: tests, upload of the new route keys, `wrangler deploy`, smoke test. The orders service, its database and all production secrets are left alone. Then run **Live site check (read-only)** from the Actions tab; it checks every product URL and photo against the merged build.
+[PR #50](https://github.com/khatrihemant-commits/rangoutlet/pull/50) merged on 22 December at 21:33 UTC (`3dd92c2`). The storefront workflow ran its tests, uploaded the new route keys and deployed. It wrote no secrets, and the orders service was not deployed.
+
+**Version that was live before, to roll back to: `4de8978d-b428-4ab9-9335-aa469f2dd734`.**
+
+Checked on production afterwards, from a GitHub runner:
+
+| Result | Evidence |
+|---|---|
+| 0 differences from what `main` builds | [live-after.txt](evidence/live-after.txt) |
+| All 632 product URLs on both hosts: 397 answer 200, 235 answer 200 with `noindex` | [live-after.txt](evidence/live-after.txt) |
+| All 3,253 product photos served; sitemap lists 512 URLs; the 39 old links end on a page | [live-after.txt](evidence/live-after.txt) |
+| Checkout settings are the same as before the release | [live-before.txt](evidence/live-before.txt), [live-after.txt](evidence/live-after.txt) |
+| Active pages offer Add to cart and Buy now; the archived page checked offers neither | [live-purchase-controls.txt](evidence/live-purchase-controls.txt) |
+
+To check again at any time: GitHub → Actions → **Live site check (read-only)** → Run workflow.
 
 ## Rollback
 
@@ -52,10 +66,11 @@ Physical phones, Safari, Firefox, screen readers, a real payment (no purchase co
 
 ## For the owner to decide
 
-1. **Seven pairs of listings share a SKU and both halves are on sale**, three at different prices: p6 $18 and p514 $55, p7 $18 and p484 $55, p9 $21 and p491 $18 ([table](README.md)).
-2. **Three redirects from archived duplicates** are proposed in `replacements.json` and off.
-3. **Checkout has no approval or stock gate.** Every active variant can be bought at its catalogue price ([log](evidence/unapproved-sale.log)).
-4. **A price change needs a manual orders deploy**, or checkout rejects the item. `deploy-orders.yml` does not list `assets/catalog.json`.
-5. **Four old branches still deploy to production when pushed:** `arena/24cd4791-`, `cb72cba2-`, `44a14881-` and `41f2d1e4-rangoutlet`. A push there would replace this release with old code. Deleting them closes that.
-6. **A development tool has an open advisory:** `ws` 8.21.0 through `wrangler` ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). It is not in either built bundle; `wrangler` 4.176.2 fixes it.
-7. **One SKU looks mistyped:** p424 size L is `1000000617200-L`; S and M start `100000061720`.
+1. **Turn off the Cloudflare Git build.** Workers Builds is connected to this repository and fails on branch pushes. It did not run on the merge. `worker/free/README.md` says GitHub Actions should be the only publisher: Cloudflare → `rangoutlet` → Settings → Builds.
+2. **Seven pairs of listings share a SKU and both halves are on sale**, three at different prices: p6 $18 and p514 $55, p7 $18 and p484 $55, p9 $21 and p491 $18 ([table](README.md)).
+3. **Three redirects from archived duplicates** are proposed in `replacements.json` and off.
+4. **Checkout has no approval or stock gate.** Every active variant can be bought at its catalogue price ([log](evidence/unapproved-sale.log)).
+5. **A price change needs a manual orders deploy**, or checkout rejects the item. `deploy-orders.yml` does not list `assets/catalog.json`.
+6. **Four old branches still deploy to production when pushed:** `arena/24cd4791-`, `cb72cba2-`, `44a14881-` and `41f2d1e4-rangoutlet`. Each still carries its 21 November workflow, so a push touching storefront files there would deploy that code over this release and overwrite the Worker's secrets. Deleting the branches closes that.
+7. **A development tool has an open advisory:** `ws` 8.21.0 through `wrangler` ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). It is not in either built bundle; `wrangler` 4.176.2 fixes it.
+8. **One SKU looks mistyped:** p424 size L is `1000000617200-L`; S and M start `100000061720`.
