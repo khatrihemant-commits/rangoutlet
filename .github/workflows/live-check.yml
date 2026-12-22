@@ -1,0 +1,34 @@
+name: Live site check (read-only)
+# GET and HEAD against rangoutlet.com and www, compared with what the build of
+# `ref` answers, plus a headless browser pass. No secrets and no writes. Run it
+# by hand after a deploy; on the release branch it also runs when it changes.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit the live site should be serving
+        default: main
+      strict:
+        description: Fail the run on any difference
+        type: boolean
+        default: true
+  push:
+    branches: ["arena/02248bf8-rangoutlet"]
+    paths: ["tools/live-check.mjs", ".github/workflows/live-check.yml"]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+          path: expected
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+        working-directory: expected
+      - run: node tools/live-check.mjs --build expected --browser ${{ inputs.strict && '--strict' || '' }}
