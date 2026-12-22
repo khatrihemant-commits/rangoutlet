@@ -1,0 +1,6 @@
+{
+  "publish": false,
+  "approvedBy": null,
+  "approvedOn": null,
+  "note": "Owner approval to publish product pages. See README.md in this folder. Setting publish to true needs approvedBy and approvedOn."
+}

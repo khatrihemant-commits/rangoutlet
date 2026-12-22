@@ -1,0 +1,23 @@
+[
+  {
+    "archived": "p472",
+    "replacement": "p11",
+    "apply": false,
+    "evidence": "Same title, SKU, options and price; the same two photographs re-encoded; same description text except one spelling (Stitched/Stiched) and four extra attribute lines on p472. Vendor and type labels differ.",
+    "unresolved": "Condition and stock are not recorded for either listing."
+  },
+  {
+    "archived": "p510",
+    "replacement": "p8",
+    "apply": false,
+    "evidence": "Same title, SKU, options, price and description; the same two photographs re-encoded. Vendor and type labels differ.",
+    "unresolved": "Condition and stock are not recorded for either listing."
+  },
+  {
+    "archived": "p516",
+    "replacement": "p1",
+    "apply": false,
+    "evidence": "Same title, SKU, options, price and description; the same photograph re-encoded. Vendor and type labels differ. Both descriptions end with 100000061427, the SKU of another listing (p515).",
+    "unresolved": "Condition and stock are not recorded for either listing."
+  }
+]

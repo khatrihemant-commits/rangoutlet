@@ -18,7 +18,8 @@ const query = new URLSearchParams(location.search),
   buy =
     query.get("buy") === "1" ||
     (query.has("cancelled") && sessionStorage.getItem("rang-mode") === "buy");
-let products, settings, lines;
+let products, settings, lines,
+  productPaths = {};
 async function json(url, opts) {
   const r = await fetch(url, opts);
   if (!(r.headers.get("content-type") || "").includes("application/json"))
@@ -83,6 +84,11 @@ function amounts(t, state) {
     `<div class="sum-line sum-total"><span>${state ? "Total" : "Estimated total"}</span><strong>${usd(t.total)}</strong></div>`
   );
 }
+// The bag keeps catalogue ids; link to the product page with the chosen option.
+function lineLink(i) {
+  const pick = "?pick=" + encodeURIComponent(i.id + ":" + i.variant);
+  return productPaths[i.id] ? productPaths[i.id] + pick : "/" + pick + "#" + i.id;
+}
 function cart() {
   lines = getLines();
   if (!lines.length) {
@@ -90,7 +96,7 @@ function cart() {
     return;
   }
   const valid = lines.every((l) => l.available);
-  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, photo, available, cents }, idx) => `<article class="shop-row">${photo ? `<img src="${esc(photo.local || photo.src)}" alt="">` : ""}<div class="info"><h3><a href="/?pick=${encodeURIComponent(i.id + ":" + i.variant)}#${esc(i.id)}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${Bag.canCheckout(settings) ? amounts(totals(""), "") : sum("Items subtotal", usd(lines.reduce((n,l) => n + l.i.qty*l.cents,0)))}${!Bag.canCheckout(settings) ? "<p>Checkout currently unavailable.</p>" : valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
+  content.innerHTML = `<div class="shop-layout"><section aria-label="Cart items">${lines.map(({ i, p, v, photo, available, cents }, idx) => `<article class="shop-row">${photo ? `<img src="${esc(photo.local || photo.src)}" alt="">` : ""}<div class="info"><h3><a href="${esc(lineLink(i))}">${esc(p?.title || "Unavailable product")}</a></h3><small>${esc(v?.options.filter(Boolean).join(" / "))}</small><p>${available ? usd(cents) + " each" : "No longer available"}</p><button class="remove" data-action="remove" data-index="${idx}">Remove</button></div><div class="stepper"><button aria-label="Decrease quantity" data-action="minus" data-index="${idx}" ${i.qty <= 1 ? "disabled" : ""}>−</button><span>${i.qty}</span><button aria-label="Increase quantity" data-action="plus" data-index="${idx}" ${i.qty >= 99 ? "disabled" : ""}>+</button></div><strong>${usd(cents * i.qty)}</strong></article>`).join("")}</section><aside class="order-box"><h2>Order summary</h2>${Bag.canCheckout(settings) ? amounts(totals(""), "") : sum("Items subtotal", usd(lines.reduce((n,l) => n + l.i.qty*l.cents,0)))}${!Bag.canCheckout(settings) ? "<p>Checkout currently unavailable.</p>" : valid ? '<a class="primary" href="/checkout">Continue to checkout →</a>' : "<p>Remove unavailable items to check out.</p>"}<p class="shop-hint">Prices in USD. Shipping within the United States.</p></aside></div>`;
   content.onclick = (e) => {
     const b = e.target.closest("[data-action]");
     if (!b) return;
@@ -295,8 +301,12 @@ document.addEventListener("click", (e) => {
   if (page === "/receipt") return receipt();
   // The bag is local. Render it before contacting the payment service: a slow,
   // disabled or failed gateway must not hide items or prevent quantity changes.
-  const data = await json("/assets/catalog.json");
+  const [data, paths] = await Promise.all([
+    json("/assets/catalog.json"),
+    json("/assets/product-paths.json").catch(() => ({})),
+  ]);
   products = new Map(data.map((p) => [p.id, p]));
+  productPaths = paths;
   if (page !== "/checkout") {
     cart();
     window.addEventListener("storage", cart);

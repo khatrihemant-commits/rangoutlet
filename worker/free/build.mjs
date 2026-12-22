@@ -3,6 +3,17 @@ import {bucket,buckets,pieces,palettes,budgets} from './shared.mjs';
 const require=createRequire(import.meta.url),root=fileURLToPath(new URL('../../',import.meta.url));
 const load=p=>require(path.join(root,p)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const hex=s=>createHash('sha256').update(s).digest('hex');
+// Reviewed fingerprints of every non-guide route. 'unpublished' is main's value;
+// 'published' applies once release/product-pages/approval.json approves product pages.
+export const PINS={
+  unpublished:'91549809028487cffb0695ee1990adec2d9ad9b46c6a0bba5812ad6e4f2a8345',
+  published:'1c003cca52acb5961eed6b9ec178be8216c91c59d5bf3f0f0dd9df1bc27f175b',
+};
+// Keep every non-guide route pinned while allowing a new editorial page to be
+// added by content alone.
+export function protectedDigest(seed){
+  return hex(JSON.stringify(seed.map(({value})=>{const routes=JSON.parse(value);for(const p of Object.keys(routes))if(p==='/guides'||p.startsWith('/guides/'))delete routes[p];return JSON.stringify(routes);})));
+}
 export function compile(){
   const shards=Array.from({length:buckets},()=>Object.create(null)),docs=new Map();
   function add(p,row){const shard=shards[bucket(p)];if(Object.hasOwn(shard,p))throw Error('Collision '+p);shard[p]=row;}
@@ -10,8 +21,26 @@ export function compile(){
   const lookup=load('release/batch1/map.js'); // checks upload hashes, collisions and exclusions
   const candidates=read('migration-review/batch1/candidate-routes.jsonl').trim().split('\n').map(JSON.parse);
   for(const r of candidates)add(r.sourcePath,['perfume',lookup(r.sourcePath)]);
-  const product=load('tools/review-products.js'),collection=load('tools/review-collections.js');
-  for(const h of load('rangoutlet-historical-clothing-ownership.json').clothingHandles){const html=product(h.shopifyPath);add(h.shopifyPath,['product',document(html),document(html.replace('</h1>','</h1><p>The requested historical variant cannot be verified. No variant has been selected.</p>'))]);}
+  const paths=load('server/product-paths.js'),published=paths.publication().published;
+  const collection=load('tools/review-collections.js');
+  if(!published){
+    // Reservations only: the Worker keeps 'product' rows unreachable.
+    const product=load('tools/review-products.js');
+    for(const h of load('rangoutlet-historical-clothing-ownership.json').clothingHandles){const html=product(h.shopifyPath);add(h.shopifyPath,['product',document(html),document(html.replace('</h1>','</h1><p>The requested historical variant cannot be verified. No variant has been selected.</p>'))]);}
+  }else{
+    // Active pieces are indexable documents, archived ones are served noindex, and
+    // reviewed duplicates redirect to the current listing of the same piece.
+    const {productPage}=load('server/products.js'),catalog=load('assets/catalog.json');
+    const unrouted=catalog.filter(p=>p.status==='active'&&!paths.productPath(p.id));
+    if(unrouted.length)throw Error('Active products without a product URL: '+unrouted.map(p=>p.id).join(', '));
+    for(const p of catalog){
+      const path=paths.productPath(p.id);if(!path)continue;
+      const to=paths.redirectFor(path);
+      add(path,to?['nested',to]:[p.status==='active'?'doc':'archive',document(productPage(path)),document(productPage(path,{variantNote:true}))]);
+    }
+  }
+  // The catalogue page's product links; empty while unpublished.
+  docs.set('/assets/product-paths.json',JSON.stringify(paths.linkPaths()));
   for(const c of load('rangoutlet-historical-clothing-collections.json').collections){if(!collection(c.path))continue;add(c.path,['collection',document(collection(c.path))]);for(const m of c.members)add(m.path,['nested',collection.redirect(m.path)]);}
   const {groups,information,footer,discoverLinks}=load('server/information.js'),{discovery,brands}=load('server/discovery.js');
   const guideRows=load('server/guides.js');
@@ -38,13 +67,14 @@ export function compile(){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const out=path.join(root,'.cache/free-worker'),pub=path.join(out,'public');
   const {seed,docs,home,discoveryMeta}=compile();
+  const {preview,published}=load('server/product-paths.js').publication();
+  // Neither a hosted build nor a live-mode config may come from the local review switch.
+  if(preview&&(process.argv.includes('--hosted')||process.env.RANGOUTLET_ORDERS_MODE==='live'))throw Error('PRODUCT_PAGES=preview is for local review; hosted and live-mode builds publish only what release/product-pages/approval.json approves');
   if(process.argv.includes('--hosted')){
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: this deploy does not have the staged route seed. For Cloudflare Git Builds use the build-only command node worker/free/build.mjs --hosted instead of npx wrangler deploy. Only the GitHub deploy workflow should publish.');
-    // Keep every non-guide route pinned while allowing a new editorial page to
-    // be added by content alone. The workflow still stages the complete immutable
-    // seed, records RANG_STAGED_SEED, and verifies its receipt before deployment.
-    const protectedSeed=seed.map(({value})=>{const routes=JSON.parse(value);for(const p of Object.keys(routes))if(p==='/guides'||p.startsWith('/guides/'))delete routes[p];return JSON.stringify(routes);});
-    if(hex(JSON.stringify(protectedSeed))!=='91549809028487cffb0695ee1990adec2d9ad9b46c6a0bba5812ad6e4f2a8345')throw Error('Non-guide route seed changed; review and stage through the guarded release workflow');
+    // The workflow still stages the complete immutable seed, records
+    // RANG_STAGED_SEED, and verifies its receipt before deployment.
+    if(protectedDigest(seed)!==PINS[published?'published':'unpublished'])throw Error('Non-guide route seed changed; review and stage through the guarded release workflow');
     if(process.env.RANGOUTLET_ORDERS_MODE && process.env.RANGOUTLET_ORDERS_MODE!=='live')throw Error('For checkout sandbox use the generated test config, not the live root config');
   }
   // Preflight exercises the real publishing gates without modifying staged assets.

@@ -115,14 +115,14 @@ export function makeWorker(keys,homeDocument,discoveryMeta) {
       if(p==='/robots.txt')return reply(200,preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: https://rangoutlet.com/sitemap.xml\n',{'Content-Type':'text/plain'});
       
       // Never forward request headers, secrets, cookies or queries to a destination or asset.
-      async function asset(internal,expected=false,indexable=false){
+      async function asset(internal,expected=false,indexable=false,noindex=false){
         const r=await env.ASSETS.fetch(new Request(new URL(internal,url.origin),{method:req.method}));
         if(r.status!==200)return reply(expected?503:404);
         const headers=new Headers(r.headers);headers.set('Referrer-Policy','no-referrer');
         const privatePage=['/cart','/shop.html','/checkout','/receipt'].includes(p);
         const queryPage=p==='/quiz'&&url.search.length>0;
         if(preview){headers.set('Cache-Control','private, no-store');headers.set('X-Robots-Tag','noindex, nofollow');}
-        else if(privatePage||queryPage)headers.set('X-Robots-Tag','noindex, follow');
+        else if(privatePage||queryPage||noindex)headers.set('X-Robots-Tag','noindex, follow');
         const htmlResponse=r.headers.get('Content-Type')?.includes('text/html');
         const replaceCheckoutNotice=cfg&&['/','/index.html','/cart','/shop.html','/checkout','/receipt'].includes(p);
         const decorateIndexable=!preview&&indexable&&!privatePage;
@@ -176,9 +176,10 @@ export function makeWorker(keys,homeDocument,discoveryMeta) {
         if(kind==='nested')return reply(301,'',{Location:to+(q===null?'':'?'+q)});
         // Historical product reservations are not approved public route inventory.
         // Keep their documents unreachable even if an older immutable KV seed contains them.
+        // Approved product pages arrive as 'doc' (active) or 'archive' (noindex) rows.
         if(kind==='product'||kind==='collection')return reply(404);
         
-        return await asset(variantDoc&&url.searchParams.has('variant')?variantDoc:to,true,kind==='doc');
+        return await asset(variantDoc&&url.searchParams.has('variant')?variantDoc:to,true,kind==='doc',kind==='archive');
       } catch {
         return reply(503,'Preview or route storage unavailable.');
       }
