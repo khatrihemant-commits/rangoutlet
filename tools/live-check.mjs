@@ -16,6 +16,11 @@ const origins = (arg('--origins') ?? 'https://rangoutlet.com,https://www.rangout
 const canonicalOrigin = 'https://rangoutlet.com';
 const UA = 'rangoutlet-live-check (+https://github.com/khatrihemant-commits/rangoutlet)';
 const load = createRequire(path.join(build, 'package.json'));
+// Logs are not reachable from every client, so a crash is reported as an annotation too.
+process.on('uncaughtException', e => {
+  console.log(`::error title=live-check crashed::${String(e.stack ?? e).replace(/%/g, '%25').replace(/\r?\n/g, '%0A')}`);
+  process.exit(1);
+});
 const sha = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 
 // The Worker exactly as this checkout builds it, with production settings.
@@ -82,7 +87,8 @@ async function visit(send, url, method) {
   return out;
 }
 
-const paths = load('./server/product-paths.js');
+// A build from before product pages existed has no registry, so nothing is published.
+const published = fs.existsSync(path.join(build, 'server/product-paths.js')) && load('./server/product-paths.js').publication().published;
 const handles = load('./rangoutlet-historical-clothing-ownership.json').clothingHandles;
 const byId = new Map(handles.map(h => [h.catalogId, h.shopifyPath]));
 const perfume = JSON.parse(fs.readFileSync(path.join(build, 'migration-review/batch1/candidate-routes.jsonl'), 'utf8').split('\n', 1)[0]).sourcePath;
@@ -148,7 +154,6 @@ if (flag('--browser')) {
   const {chromium} = load('playwright-core');
   const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {channel: 'chrome'});
   const lines = ['## browser (headless Chromium, desktop 1280x900, mouse; no purchase controls are clicked)'];
-  const published = paths.publication().published;
   try {
     for (const origin of origins) {
       const page = await browser.newPage({viewport: {width: 1280, height: 900}});
@@ -211,7 +216,7 @@ for (const origin of origins) {
 }
 report.push(shop.join('\n'));
 
-const summary = `live check ${started} to ${new Date().toISOString()} against build ${build}; product pages ${paths.publication().published ? 'published' : 'unpublished'} in that build; ${mismatches} differences`;
+const summary = `live check ${started} to ${new Date().toISOString()} against build ${build}; product pages ${published ? 'published' : 'unpublished'} in that build; ${mismatches} differences`;
 const text = [summary, ...report].join('\n\n');
 console.log(text);
 if (process.env.GITHUB_ACTIONS) {
