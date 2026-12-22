@@ -1,0 +1,24 @@
+Purchase controls on production: run 51176714755 of the Live site check, browser section.
+
+## browser (headless Chromium, desktop 1280x900, mouse; no purchase controls are clicked)
+rangoutlet.com / -> 200 https://rangoutlet.com/ title="The Collection · RangOutlet"
+rangoutlet.com /guides -> 200 https://rangoutlet.com/guides title="The field guides · RangOutlet"
+rangoutlet.com /guides/choosing-a-saree -> 200 https://rangoutlet.com/guides/choosing-a-saree title="Choosing a saree · RangOutlet"
+rangoutlet.com catalogue card /products/deep-pink-silk-saree -> https://rangoutlet.com/products/deep-pink-silk-saree h1="Deep Pink Silk Saree"
+rangoutlet.com refresh -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false price=$294.00
+rangoutlet.com p411 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1125px; zoom offered=true hover=scale(2.09108) viewer opened=1
+rangoutlet.com p412 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1125px; zoom offered=true hover=scale(2.09108) viewer opened=1
+rangoutlet.com p6 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1280px; zoom offered=true hover=scale(2.37918) viewer opened=1
+rangoutlet.com p472 -> 200 Add to cart=0 Buy now visible=false "Checkout currently unavailable" visible=false image=true 538px shown of 1000px; zoom offered=true hover=scale(1.85874) viewer opened=1
+rangoutlet.com script errors: only 404 answers to the optional product-video probe
+www.rangoutlet.com / -> 200 https://www.rangoutlet.com/ title="The Collection · RangOutlet"
+www.rangoutlet.com /guides -> 200 https://www.rangoutlet.com/guides title="The field guides · RangOutlet"
+www.rangoutlet.com /guides/choosing-a-saree -> 200 https://www.rangoutlet.com/guides/choosing-a-saree title="Choosing a saree · RangOutlet"
+www.rangoutlet.com catalogue card /products/deep-pink-silk-saree -> https://www.rangoutlet.com/products/deep-pink-silk-saree h1="Deep Pink Silk Saree"
+www.rangoutlet.com refresh -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false price=$294.00
+www.rangoutlet.com p411 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1125px; zoom offered=true hover=scale(2.09108) viewer opened=1
+www.rangoutlet.com p412 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1125px; zoom offered=true hover=scale(2.09108) viewer opened=1
+www.rangoutlet.com p6 -> 200 Add to cart=1 Buy now visible=true "Checkout currently unavailable" visible=false image=true 538px shown of 1280px; zoom offered=true hover=scale(2.37918) viewer opened=1
+www.rangoutlet.com p472 -> 200 Add to cart=0 Buy now visible=false "Checkout currently unavailable" visible=false image=true 538px shown of 1000px; zoom offered=true hover=scale(1.85874) viewer opened=1
+www.rangoutlet.com script errors: only 404 answers to the optional product-video probe
+
