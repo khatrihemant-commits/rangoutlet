@@ -12,6 +12,10 @@ on:
         description: Fail the run on any difference
         type: boolean
         default: true
+      all:
+        description: Check every product URL and photo, not a sample
+        type: boolean
+        default: true
   push:
     branches: ["arena/02248bf8-rangoutlet"]
     paths: ["tools/live-check.mjs", ".github/workflows/live-check.yml"]
@@ -31,4 +35,4 @@ jobs:
         with: { node-version: '22' }
       - run: npm ci --ignore-scripts
         working-directory: expected
-      - run: node tools/live-check.mjs --build expected --browser ${{ inputs.strict && '--strict' || '' }}
+      - run: node tools/live-check.mjs --build expected --browser ${{ inputs.all && '--all' || '' }} ${{ inputs.strict && '--strict' || '' }}

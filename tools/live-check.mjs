@@ -2,7 +2,9 @@
 // followed by hand so every hop is recorded. Each answer is compared with what
 // the Worker built from a checkout gives, so a difference means something stands
 // between the visitor and that build (another deployment, a zone rule, a cache).
-// Usage: node tools/live-check.mjs [--build <checkout>] [--origins a,b] [--browser] [--strict]
+// Usage: node tools/live-check.mjs [--build <checkout>] [--origins a,b] [--all] [--browser] [--strict]
+// --all also checks every product URL in the ownership record and every photo
+// (about 6,000 requests).
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -147,6 +149,33 @@ for (const [name, list] of Object.entries(groups)) {
     lines.push(`${bad.length ? 'DIFF' : 'same'} ${first.p} :: ${describe(first.live)}${bad.length ? '' : ` [${results.length} requests match]`}`);
     for (const r of bad) lines.push(`   ${host(r.origin)} ${r.method} differs in ${r.differs.join(',')}; live: ${describe(r.live)}; build: ${describe(r.want)}`);
   }
+  report.push(lines.join('\n'));
+}
+
+if (flag('--all')) {
+  const every = await pool(handles.map(h => h.shopifyPath), 6, check);
+  const bad = every.flat().filter(r => r.differs.length);
+  mismatches += bad.length;
+  const tally = {};
+  for (const [first] of every) {
+    const key = first.live.error ? 'error' : `${first.live.finalStatus}${first.live.robots ? ` with robots "${first.live.robots}"` : ''}`;
+    tally[key] = (tally[key] ?? 0) + 1;
+  }
+  const lines = [`## every product URL (${every.length}; GET and HEAD on each origin, ${every.flat().length} requests)`,
+    `first origin, GET: ${Object.entries(tally).map(([k, n]) => `${n} answered ${k}`).join(', ')}`,
+    `requests that differ from the build: ${bad.length}`,
+    ...bad.slice(0, 20).map(r => `   ${host(r.origin)} ${r.method} ${r.p} differs in ${r.differs.join(',')}; live: ${describe(r.live)}`)];
+  // The photos are the same files the catalogue uses, published or not.
+  const photos = [...new Set(load('./assets/catalog.json').flatMap(p => p.photos.filter(x => x.local)
+    .map(x => '/' + x.local.split('/').map(encodeURIComponent).join('/'))))];
+  const broken = (await pool(photos, 8, async p => {
+    try {
+      const r = await remote(origins[0] + p, 'HEAD');
+      return r.status === 200 && r.headers.get('content-type')?.startsWith('image/') ? null : `${p} -> ${r.status} ${r.headers.get('content-type')}`;
+    } catch (e) { return `${p} -> ${e.cause?.code ?? e.message}`; }
+  })).filter(Boolean);
+  mismatches += broken.length;
+  lines.push(`photos on ${host(origins[0])}: ${photos.length} checked, ${broken.length} not served as an image`, ...broken.slice(0, 10).map(x => '   ' + x));
   report.push(lines.join('\n'));
 }
 
