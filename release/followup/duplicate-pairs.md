@@ -21,15 +21,16 @@ from (`products_export_1.csv`) is not in the repository.
 
 The first listing of each pair has the vendor `rangoutlet.com`. Where the type
 differs, the first says "Salwar Kameez" and the second "Unstitched Salwar
-Kameez". The descriptions of p3, p6, p7, p9 and p10 say unstitched or
-semi-stitched, so the second listing is the accurate one there.
+Kameez". The descriptions of p3, p9 and p10 say unstitched, so the second
+listing's type fits them. Those of p6 and p7 say *semi*-stitched, so neither
+type states it exactly. p482's vendor is Adah Fashions, but its description
+(like p3's) names Moksh Fashions.
 
 **To decide:** for the three price differences, which price is right. Then, for
-each pair, whether to keep both (two pieces) or archive one. If one is archived,
-the second listing is the better one to keep on the evidence above; a redirect
-from the archived one can go in `release/product-pages/replacements.json`.
-Changing a price or status publishes both services (see
-`worker/free/README.md`).
+each pair, whether to keep both (two pieces) or archive one. Check the type, and
+p482's vendor, on whichever listing stays; a redirect from the archived one can
+go in `release/product-pages/replacements.json`. From PR #52 on, changing a price
+or status on `main` publishes both services (see `worker/free/README.md`).
 
 ## Also seen while comparing
 
