@@ -20,7 +20,7 @@ Choose georgette if you would like a little more coverage and texture, and chiff
 
 ## What the names describe
 
-Both are commonly plain-woven from highly twisted yarns. [Georgette is generally less sheer than chiffon](https://www.masterclass.com/articles/what-is-georgette-fabric) and has a more crinkled, grainy surface. Neither name tells you the fibre: each can be made from silk or synthetic yarn. Look for the fibre content separately.
+Both are commonly plain-woven from highly twisted yarns. Georgette is generally less sheer than chiffon and has a more crinkled, grainy surface. Neither name tells you the fibre: each can be made from silk or synthetic yarn. Look for the fibre content separately.
 
 ## Compare these before buying
 
