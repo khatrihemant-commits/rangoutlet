@@ -193,7 +193,9 @@ function renderEditorialMarkdown(markdown) {
 
 function guideArticle(g) {
   if (g.contentMarkdown) {
-    const rendered = renderEditorialMarkdown(g.contentMarkdown);
+    // The page header already shows the opening paragraph.
+    const body = g.contentMarkdown.replace(/^#\s+.+\n*/, "");
+    const rendered = renderEditorialMarkdown(body.startsWith(g.intro) ? body.slice(g.intro.length) : body);
     const meta = `<p class="guide-byline">By ${e(g.byline)} · Last updated ${e(g.lastUpdated)}</p>`;
     const toc = rendered.toc ? `<details class="guide-contents"><summary>In this guide</summary><ol>${rendered.toc}</ol></details>` : "";
     return `${meta}<article class="guide-copy">${toc}${rendered.html}</article>`;

@@ -52,6 +52,10 @@ test("editorial guide files render their SEO, article structure, links and match
     assert.ok(g.imageAltSuggestions.length >= 1, g.slug);
     const html = discovery("/guides/" + g.slug);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, g.slug);
+    const opening = html.match(/<div class="info-hero">[\s\S]*?(<p>[\s\S]*?<\/p>)<\/div>/)[1];
+    assert.equal(html.split(opening).length - 1, 1, "opening paragraph shown twice: " + g.slug);
+    // The renderer turns links that leave the site into dead "#" links.
+    assert.ok(!html.includes('href="#"'), "dead link: " + g.slug);
     assert.ok(html.includes(`<title>${g.seoTitle.replaceAll("'", "&#39;")}</title>`), g.slug);
     assert.ok(html.includes(g.metaDescription.replaceAll("'", "&#39;")), g.slug);
     assert.ok(html.includes(`By ${g.byline} · Last updated ${g.lastUpdated}`), g.slug);
