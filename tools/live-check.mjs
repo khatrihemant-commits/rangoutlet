@@ -3,8 +3,8 @@
 // the Worker built from a checkout gives, so a difference means something stands
 // between the visitor and that build (another deployment, a zone rule, a cache).
 // Usage: node tools/live-check.mjs [--build <checkout>] [--origins a,b] [--all] [--browser] [--strict]
-// --all also checks every product URL in the ownership record and every photo
-// (about 6,000 requests).
+// --all also checks every product URL in the ownership record, every guide page
+// and every photo (about 6,600 requests).
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -177,6 +177,15 @@ if (flag('--all')) {
   mismatches += broken.length;
   lines.push(`photos on ${host(origins[0])}: ${photos.length} checked, ${broken.length} not served as an image`, ...broken.slice(0, 10).map(x => '   ' + x));
   report.push(lines.join('\n'));
+
+  const guides = load('./server/guides.js').map(g => '/guides/' + g.slug);
+  const everyGuide = await pool(guides, 6, check);
+  const wrong = everyGuide.flat().filter(r => r.differs.length);
+  mismatches += wrong.length;
+  report.push([`## every guide page (${guides.length}; GET and HEAD on each origin, ${everyGuide.flat().length} requests)`,
+    `first origin, GET: ${everyGuide.filter(([first]) => first.live.finalStatus === 200).length} answered 200`,
+    `requests that differ from the build: ${wrong.length}`,
+    ...wrong.slice(0, 20).map(r => `   ${host(r.origin)} ${r.method} ${r.p} differs in ${r.differs.join(',')}; live: ${describe(r.live)}`)].join('\n'));
 }
 
 if (flag('--browser')) {
