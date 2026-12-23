@@ -33,11 +33,13 @@ function d1() {
   })})};
 }
 
-function store({ordersCatalog = embed(catalog)} = {}) {
+function store({ordersCatalog = embed(catalog), direct = false} = {}) {
   const db = d1();
   const bindings = {...production, ...secrets, RANG_ORDERS: db};
   const env = {ROUTING_MODE: 'production', CHECKOUT_MODE: 'live', ADMIN_PASSWORD: secrets.RANG_ORDERS_ADMIN_PASSWORD,
-    ORDERS_API: {fetch: req => handle(req, bindings, ordersCatalog)}};
+    ORDERS_API: {fetch: req => handle(req, bindings, ordersCatalog)},
+    // The admin's other path: its own binding to the orders database.
+    ...(direct && {RANG_ORDERS_DB: db, RANG_DIRECT_D1: '1'})};
   const worker = makeWorker([]);
   const call = async (path, {method = 'POST', body, origin = ORIGIN, headers = {}} = {}) => {
     const r = await worker.fetch(new Request(ORIGIN + path, {method, headers: {origin, 'content-type': 'application/json', ...headers},
@@ -104,6 +106,18 @@ test('a browser-reported PayPal capture never marks an order paid; the owner ver
   entry = await listed();
   assert.equal(entry.status, 'paid');
   assert.equal(entry.paypalUnverified, false);
+});
+
+test('the direct-database admin path shows and clears the same flag', async () => {
+  const s = store({direct: true}), order = cart();
+  const started = (await s.call('/api/checkout', {body: order})).body;
+  await s.call('/api/paypal-complete', {body: report(started.id, order.total)});
+  const listed = () => s.admin().then(r => r.body.orders.find(o => o.id === started.id));
+  assert.equal((await listed()).paypalUnverified, true);
+  await s.admin({orderId: started.id, status: 'review'});
+  assert.deepEqual((({status, paypalUnverified}) => [status, paypalUnverified])(await listed()), ['review', true]);
+  await s.admin({orderId: started.id, status: 'paid', paypalVerified: true});
+  assert.deepEqual((({status, paypalUnverified}) => [status, paypalUnverified])(await listed()), ['paid', false]);
 });
 
 test('a price changed in one deployment only is refused, never charged differently', async () => {
