@@ -61,10 +61,12 @@ This Worker and admin are RangOutlet-specific and share no state with PerfumeReg
 - Order storage uses RangOutlet's own D1, accessed by the named `RangOutletOrders` entrypoint. The admin bridge uses the D1 binding or the `ORDERS_API` service binding only; never configure a public upstream URL.
 - PerfumeRegistry retains its own default Worker, KV, payment integration, and scheduled handlers.
 
-## One-click production deploy (GitHub Actions)
-`.github/workflows/deploy.yml` (manual dispatch) tests, creates the `VIDEOS`
-KV namespace if the placeholder is still present, pushes the Worker secrets
-from GitHub repo secrets, and runs `wrangler deploy`. The Worker is attached
+## Production publish (GitHub Actions)
+`.github/workflows/publish-storefront.yml` runs on pushes to `main` and by hand,
+and publishes only the current `main`. It tests, creates the `VIDEOS` KV
+namespace if the placeholder is still present and runs `wrangler deploy`. It
+overwrites the Worker secrets from GitHub only on a manual run with
+`sync_secrets` ticked. The Worker is attached
 to `rangoutlet.com` and `www.rangoutlet.com` as custom domains in
 `wrangler.json`. Required repo secrets (Settings → Secrets and variables →
 Actions — set them in the GitHub UI, never in chat or code):

@@ -1,4 +1,7 @@
-name: Deploy RangOutlet orders service (Stripe + PayPal gateway)
+name: Publish orders service (Stripe + PayPal gateway)
+# The only production publisher for `rangoutlet-orders`. It replaced
+# deploy-orders.yml, which stays disabled in GitHub so old branches and old runs
+# cannot publish. Publishes only the current main (tools/publish-guard.mjs).
 on:
   workflow_dispatch:
     inputs:
@@ -8,24 +11,32 @@ on:
         default: false
   push:
     branches: [main]
-    # What goes into the orders service. The server files excluded here only render
-    # storefront pages; test/deploy-safety.test.mjs checks the bundle never imports
-    # them. This file is not listed, so editing it deploys nothing by itself.
-    paths: ["worker/orders-api/**", "server/**", "!server/discovery.js", "!server/information.js", "!server/product-paths.js", "!server/products.js", "!server/sitemap.js", "worker/free/commerce.mjs", "worker/free/orders.sql", "wrangler.orders.json"]
+    # What goes into the orders service, including the catalogue it prices from.
+    # The server files excluded here only render storefront pages;
+    # test/deploy-safety.test.mjs checks both. This file is not listed, so editing
+    # it publishes nothing by itself.
+    paths: ["worker/orders-api/**", "server/**", "!server/discovery.js", "!server/guides.js", "!server/information.js", "!server/product-paths.js", "!server/products.js", "!server/sitemap.js", "worker/free/commerce.mjs", "worker/free/orders-link.mjs", "worker/free/orders.sql", "assets/catalog.json", "wrangler.orders.json", "package.json", "package-lock.json"]
 permissions:
   contents: read
+concurrency:
+  group: publish-orders
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: production
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse anything but the current main
+        run: node tools/publish-guard.mjs .github/workflows/publish-orders.yml
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm ci --ignore-scripts
+      - run: npm test
       - run: node worker/orders-api/build.mjs
       - name: Create or reuse D1 database
         run: |
@@ -40,8 +51,15 @@ jobs:
           sed -i "s/REPLACE_D1_ID/$ID/" wrangler.orders.json
       - name: Apply schema
         run: npx wrangler d1 execute rangoutlet-orders --remote --config wrangler.orders.json --file worker/free/orders.sql
+      - name: Note the live version, to roll back to
+        # Annotations are public: version, time and source only, never the author.
+        run: |
+          NOW=$(npx wrangler deployments status --config wrangler.orders.json --json 2>/dev/null | jq -r '"\([.versions[] | "\(.version_id) at \(.percentage)%"] | join(", ")), deployed \(.created_on) from \(.source)"') || NOW=
+          if [ -n "$NOW" ]; then echo "::notice title=live version before this deploy::$NOW"; else echo "::warning::could not read the live version"; fi
       - name: Deploy orders service
         run: npx wrangler deploy --config wrangler.orders.json
+      - name: Confirm the store now charges from this price list
+        run: node tools/price-list-parity.mjs --wait 180
       - name: Set service secrets (manual run with sync_secrets only)
         # This overwrites production secrets, so it never happens on a push. An
         # empty GitHub secret is skipped, never written over the live value.

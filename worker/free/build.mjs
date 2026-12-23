@@ -71,6 +71,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   // Neither a hosted build nor a live-mode config may come from the local review switch.
   if(preview&&(process.argv.includes('--hosted')||process.env.RANGOUTLET_ORDERS_MODE==='live'))throw Error('PRODUCT_PAGES=preview is for local review; hosted and live-mode builds publish only what release/product-pages/approval.json approves');
   if(process.argv.includes('--hosted')){
+    // Cloudflare's dashboard Git build must never publish: it skips the KV staging
+    // the GitHub deploy workflow does. Workers Builds sets WORKERS_CI, and Wrangler
+    // names its command in WRANGLER_COMMAND when it runs this build, so only a
+    // dashboard `wrangler deploy` or `versions upload` is stopped here.
+    if(process.env.WORKERS_CI && ['deploy','versions upload'].includes(process.env.WRANGLER_COMMAND) && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: Cloudflare Git builds do not publish this Worker. Set the dashboard Deploy command to node worker/free/build.mjs --hosted, or disconnect the Git build. Only the GitHub deploy workflow publishes.');
     if(process.argv.includes('--require-staged') && process.env.RANG_STAGED_SEED!==hex(JSON.stringify(seed)))throw Error('Production publish blocked: this deploy does not have the staged route seed. For Cloudflare Git Builds use the build-only command node worker/free/build.mjs --hosted instead of npx wrangler deploy. Only the GitHub deploy workflow should publish.');
     // The workflow still stages the complete immutable seed, records
     // RANG_STAGED_SEED, and verifies its receipt before deployment.
