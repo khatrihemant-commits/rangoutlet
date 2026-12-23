@@ -37,6 +37,9 @@ async function open({ isMobile, ...options }, { allow = [] } = {}) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {
     // The optional product-video probe answers 4xx when a piece has no video.
+    // Firefox also reports a photo whose download a navigation cut off as "corrupt
+    // or truncated"; real damage is what the "every catalogue photo decodes" check finds.
+    if (engine === 'firefox' && /Image corrupt or truncated/.test(m.text())) return;
     if (m.type() === 'error' && !/\/api\/video/.test(m.location().url) && !allow.some(a => a.test(m.location().url)))
       errors.push(`${m.text()} ${m.location().url}`);
   });
@@ -411,6 +414,11 @@ if (process.argv.includes('--all')) {
     .map(p => [p.id, paths[p.id]]));
   const pages = [...new Set(visible.map(p => paths[p.id]))];
   const tally = { pages: 0, zoomOnFirstPhoto: 0, hovered: 0, viaBrandPage: 0, quickViews: 0, quickViewZoom: 0 };
+  const grid = async page => {
+    await page.goto('about:blank');
+    await page.goto('/');
+    await page.waitForSelector('#grid .card');
+  };
   // Wait for this piece's own redraw, not the frame left from the one before.
   const quickView = async (page, id) => {
     await page.evaluate(id => {
@@ -500,9 +508,9 @@ if (process.argv.includes('--all')) {
 
   await check(`every catalogue quick view (${products.length}): zoom attached and offered exactly when the photo allows`, async () => {
     const { context, page, errors } = await open(DESKTOP);
-    await page.goto('/');
-    await page.waitForSelector('#grid .card');
-    for (const p of products) {
+    for (const [i, p] of products.entries()) {
+      // WebKit ignores hash changes after about 200 in quick succession.
+      if (i % 150 === 0) await grid(page);
       await quickView(page, p.id);
       const s = await attached(page, QUICK, p.id);
       tally.quickViews++;
@@ -522,9 +530,8 @@ if (process.argv.includes('--all')) {
       assert.equal(response.status(), 200, path);
       if (await width() > 320) wide.push(path);
     }
-    await page.goto('/');
-    await page.waitForSelector('#grid .card');
-    for (const p of products) {
+    for (const [i, p] of products.entries()) {
+      if (i % 150 === 0) await grid(page);
       await quickView(page, p.id);
       // The thumbnail strip scrolls sideways on purpose.
       const outside = await page.evaluate(() => [...document.querySelectorAll('#detail-body .gallery *')]
