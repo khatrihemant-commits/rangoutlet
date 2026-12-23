@@ -1,0 +1,12 @@
+# Temporary: verifies what disabling a workflow blocks. Removed after the test.
+name: Probe disabled-workflow behaviour (temporary)
+on:
+  push:
+    branches: ["arena/39f07e89-rangoutlet"]
+    paths: [".github/workflows/zz-probe.yml", "release/followup/probe.txt"]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo probe
