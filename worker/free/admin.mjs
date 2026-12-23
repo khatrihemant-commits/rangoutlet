@@ -164,6 +164,7 @@ function rangOrderRow(row) {
   const c = d.customer || {};
   return {
     orderId: row.id, id: row.id, status: row.status, provider: row.provider,
+    paypalUnverified: !!d.paypalUnverified,
     date: row.created, orderDate: row.created, paidAt: row.paid_at || "",
     customerName: c.name || "", customerEmail: c.email || "", email: c.email || "", customerPhone: c.phone || "",
     customer: { name: c.name || "", email: c.email || "", phone: c.phone || "" },
@@ -194,7 +195,8 @@ async function handleRangOrdersDb(request, env, url, body) {
     let d = {}; try { d = JSON.parse(row.data); } catch {}
     for (const key of ["trackingNumber", "tracking", "carrier", "shippingCarrier", "shippedAt"]) if (parsed[key] !== undefined) d[key] = parsed[key];
     if (parsed.tracking && !parsed.trackingNumber) d.trackingNumber = parsed.tracking;
-    const status = ["pending", "paid", "shipped", "completed", "refunded", "cancelled", "test"].includes(String(parsed.status || "").toLowerCase()) ? String(parsed.status).toLowerCase() : row.status;
+    const status = ["pending", "review", "paid", "shipped", "completed", "refunded", "cancelled", "test"].includes(String(parsed.status || "").toLowerCase()) ? String(parsed.status).toLowerCase() : row.status;
+    if (parsed.paypalVerified === true && d.paypalUnverified) { d.paypalUnverified = false; d.paypalVerifiedAt = new Date().toISOString(); }
     await db.prepare("UPDATE orders SET status=?, data=? WHERE id=? AND environment=?").bind(status, JSON.stringify(d), id, "live").run();
     return adminJson({ ok: true, source: "rangoutlet" });
   } catch { return adminJson({ error: "RangOutlet orders database unavailable." }, 502); }

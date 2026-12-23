@@ -20,6 +20,7 @@
 
 import pricing from '../../server/order-pricing.js';
 import payment from '../../server/payments.js';
+import priceList from '../../server/price-list.js';
 const {config, states, priceOrder, fail}=pricing;
 
 // Hex digest helper (mirrors worker/free/commerce.mjs)
@@ -61,7 +62,9 @@ export function orders(db,mode) {
     read:id=>first('SELECT * FROM orders WHERE id=? AND environment=?',id,mode),
     findRemote:(provider,remote)=>first('SELECT * FROM orders WHERE provider=? AND remote=? AND environment=?',provider,remote,mode),
     attach:(id,remote,url)=>query('UPDATE orders SET remote=?,redirect=? WHERE id=? AND environment=? AND (remote IS NULL OR remote=?)',remote,url,id,mode,remote).run(),
-    sdkPaid:(id,remote,payment,live)=>query("UPDATE orders SET status=?,remote=?,payment=?,paid_at=CURRENT_TIMESTAMP,data=json_set(data,'$.paypalUnverified',json('true')) WHERE id=? AND environment=? AND status='pending'",live?'paid':'test',remote,payment,id,mode).run(),
+    // A PayPal capture reported by the buyer's browser is not proof of payment: a
+    // live order waits in 'review' until the owner finds it in PayPal.
+    sdkReported:(id,remote,payment,live)=>query("UPDATE orders SET status=?,remote=?,payment=?,data=json_set(data,'$.paypalUnverified',json('true')) WHERE id=? AND environment=? AND status='pending'",live?'review':'test',remote,payment,id,mode).run(),
     paid:(id,payment,live)=> {
       if(live!==(mode==='live') || !payment)fail('Unexpected payment mode or reference.',409);
       return query("UPDATE orders SET status=?,payment=?,paid_at=CURRENT_TIMESTAMP WHERE id=? AND environment=? AND status='pending'",live?'paid':'test',payment,id,mode).run();
@@ -75,7 +78,7 @@ export async function api(req,env,url,cfg,reply,createGateway=payment.payments) 
   try {
     const p=url.pathname;
     // Shop info endpoint
-    if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,paypalMode:cfg.paypalMode,paypalClientId:cfg.paypalClientId,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE});
+    if(p==='/api/shop'&&['HEAD','GET'].includes(req.method))return json(200,{providers:cfg.providers,paypalMode:cfg.paypalMode,paypalClientId:cfg.paypalClientId,taxes:cfg.taxes,shipping:cfg.shipping,states:[...states],mode:env.CHECKOUT_MODE,priceList:env.catalog&&await priceList.priceListHash(env.catalog)});
     // POST only for checkout, order confirmation, and webhooks
     if(req.method!=='POST')return json(405,{error:'Use POST.'});
     

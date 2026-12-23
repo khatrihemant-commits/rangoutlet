@@ -1,0 +1,38 @@
+name: Live versions (read-only)
+# Which version of each Worker is serving, to roll back to and to record after a
+# publish. It only reads deployment status. Annotations carry the version, time
+# and source, never the author.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/39f07e89-rangoutlet"]
+    paths: [".github/workflows/live-versions.yml"]
+permissions:
+  contents: read
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - name: Current deployment of each Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          failed=0
+          for config in wrangler.json wrangler.orders.json; do
+            name=$(jq -r .name "$config")
+            NOW=$(npx wrangler deployments status --config "$config" --json 2> err.log | jq -r '"\([.versions[] | "\(.version_id) at \(.percentage)%"] | join(", ")), deployed \(.created_on) from \(.source)"') || NOW=
+            if [ -n "$NOW" ]; then
+              echo "::notice title=$name::$NOW"
+            else
+              echo "::error title=$name::could not read the deployment: $(tail -n 3 err.log | tr '\n' ' ' | cut -c1-300)"
+              failed=1
+            fi
+          done
+          exit $failed

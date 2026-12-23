@@ -238,8 +238,8 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
       await store.paid(row.id, capture.id, env.PAYPAL_MODE === "live");
   }
   // SDK mode: the buyer approved and captured in the PayPal buttons. Without the
-  // REST secret the capture cannot be re-read, so it is recorded as paid but
-  // flagged unverified for reconciliation in the PayPal dashboard.
+  // REST secret the capture cannot be re-read and these fields come from the
+  // browser, so it is only recorded for the owner to check in the PayPal dashboard.
   async function paypalSdkComplete(row, info) {
     if (!row || row.provider !== "paypal" || cfg.paypalMode !== "sdk")
       fail("Not a PayPal checkout.", 409);
@@ -250,7 +250,7 @@ function payments(env, cfg, store, request = fetch, stripeClient) {
     if (info.status !== "COMPLETED" || info.amount !== dollars(o.total) || info.currency !== "USD")
       fail("Payment does not match the order.", 409);
     if (row.status !== "pending") return;
-    if (store.sdkPaid) await store.sdkPaid(row.id, info.paypalOrderId, info.captureId, env.PAYPAL_MODE === "live");
+    if (store.sdkReported) await store.sdkReported(row.id, info.paypalOrderId, info.captureId, env.PAYPAL_MODE === "live");
   }
   async function webhook(body, signature) {
     if (!stripe) fail("Stripe not configured.", 503);

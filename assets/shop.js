@@ -265,7 +265,9 @@ async function receipt() {
   const id = query.get("id");
   if (!id) throw Error("Missing order reference.");
   const o = await post("/api/order", { id });
-  const done = ["paid", "test"].includes(o.status);
+  // "review": PayPal reported the payment and the shop still has to confirm it.
+  // The bag is cleared then too, so the buyer is not invited to pay twice.
+  const done = ["paid", "test", "review"].includes(o.status);
   if (done) {
     const key = "rang-order-" + id,
       pending = JSON.parse(sessionStorage.getItem(key) || "null");
@@ -287,9 +289,11 @@ async function receipt() {
       ? "Thank you for your order"
       : o.status === "test"
         ? "Test order complete"
-        : "Payment not confirmed",
+        : o.status === "review"
+          ? "Order received"
+          : "Payment not confirmed",
   );
-  content.innerHTML = `<section class="status-panel"><div class="eyebrow">ORDER ${esc(o.id.slice(0, 8).toUpperCase())}</div><p>${o.status === "paid" ? "Payment received. Your order has been recorded for fulfillment." : o.status === "test" ? "Preview only. No payment was taken and nothing will ship." : "We have not confirmed payment. Check the status below before starting another order."}</p>${o.items.map((i) => sum(`${esc(i.name)} · ${esc(i.options)} × ${i.qty}`, usd(i.qty * i.cents))).join("")}${amounts(o, true)}${done ? '<a class="primary" href="/">Continue shopping</a>' : '<button class="secondary retry">Check payment status</button>'}</section>`;
+  content.innerHTML = `<section class="status-panel"><div class="eyebrow">ORDER ${esc(o.id.slice(0, 8).toUpperCase())}</div><p>${o.status === "paid" ? "Payment received. Your order has been recorded for fulfillment." : o.status === "test" ? "Preview only. No payment was taken and nothing will ship." : o.status === "review" ? "PayPal reported your payment. We check it in PayPal before shipping. Please do not pay again." : "We have not confirmed payment. Check the status below before starting another order."}</p>${o.items.map((i) => sum(`${esc(i.name)} · ${esc(i.options)} × ${i.qty}`, usd(i.qty * i.cents))).join("")}${amounts(o, true)}${done ? '<a class="primary" href="/">Continue shopping</a>' : '<button class="secondary retry">Check payment status</button>'}</section>`;
 }
 function error(err) {
   content.innerHTML = `<section class="status-panel"><h2>Something needs attention</h2><p>${esc(err.message)}</p><button class="secondary retry">Try again</button></section>`;

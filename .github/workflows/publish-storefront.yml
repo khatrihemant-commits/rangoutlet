@@ -1,8 +1,10 @@
-name: Deploy RangOutlet (Cloudflare Worker + Admin)
-# Production deploy for the existing `rangoutlet` Worker (wrangler.json on main).
-# Runs on a push that touches the paths below, or by hand. Required repo secrets:
-# CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSWORD
-# (Settings -> Secrets and variables -> Actions).
+name: Publish storefront (Cloudflare Worker + Admin)
+# The only production publisher for the `rangoutlet` Worker (wrangler.json). It
+# replaced deploy.yml, which stays disabled in GitHub so old branches and old
+# runs cannot publish. Publishes only the current main (tools/publish-guard.mjs),
+# on a push that touches what the build reads, or by hand.
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSWORD (in the
+# `production` environment once it is restricted to main, else repo secrets).
 on:
   workflow_dispatch:
     inputs:
@@ -11,16 +13,23 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main, "arena/24cd4791-rangoutlet", "arena/cb72cba2-rangoutlet", "arena/44a14881-rangoutlet", "arena/41f2d1e4-rangoutlet"]
-    paths: ["worker/**", "admin.html", "wrangler.json", "assets/**", "index.html", "release/product-pages/approval.json", "release/product-pages/replacements.json", ".github/workflows/deploy.yml"]
+    branches: [main]
+    # Everything the storefront build reads; test/deploy-safety.test.mjs checks it.
+    paths: ["worker/**", "server/**", "assets/**", "images/**", "content/**", "migration-review/**", "release/batch1/map.js", "release/product-pages/approval.json", "release/product-pages/replacements.json", "rangoutlet-*.json", "tools/review-collections.js", "tools/review-products.js", "index.html", "shop.html", "admin.html", "llms.txt", "wrangler.json", "package.json", "package-lock.json"]
 permissions:
   contents: read
+concurrency:
+  group: publish-storefront
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: production
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse anything but the current main
+        run: node tools/publish-guard.mjs .github/workflows/publish-storefront.yml
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm ci --ignore-scripts
@@ -98,6 +107,8 @@ jobs:
         run: |
           NOW=$(npx wrangler deployments status --json 2>/dev/null | jq -r '"\([.versions[] | "\(.version_id) at \(.percentage)%"] | join(", ")), deployed \(.created_on) from \(.source)"') || NOW=
           if [ -n "$NOW" ]; then echo "::notice title=live version before this deploy::$NOW"; else echo "::warning::could not read the live version"; fi
+      - name: Wait for the orders service to charge from the same price list
+        run: node tools/price-list-parity.mjs --wait 600
       - name: Deploy Worker (attaches rangoutlet.com + www custom domains)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

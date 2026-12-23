@@ -1,0 +1,63 @@
+{
+ "started": "2026-12-23T00:50:01.590Z",
+ "finished": "2026-12-23T00:50:18.462Z",
+ "build": "/home/runner/work/rangoutlet/rangoutlet/expected",
+ "origins": [
+  "https://rangoutlet.com",
+  "https://www.rangoutlet.com"
+ ],
+ "summary": {
+  "published": true,
+  "catalogue": {
+   "products": 632,
+   "active": 397,
+   "archived": 235,
+   "variants": 683,
+   "withUrl": 632,
+   "eligible": 397,
+   "redirectedDuplicates": 0
+  },
+  "sitemaps": [
+   {
+    "url": "https://rangoutlet.com/sitemap.xml",
+    "status": 200,
+    "index": false,
+    "entries": 512,
+    "unique": 512
+   },
+   {
+    "url": "https://www.rangoutlet.com/sitemap.xml",
+    "status": 200,
+    "index": false,
+    "entries": 512,
+    "unique": 512
+   }
+  ],
+  "sitemap": {
+   "entries": 512,
+   "unique": 512,
+   "productEntries": 397,
+   "eligibleListedOnce": 397,
+   "missing": 0,
+   "ineligible": 0,
+   "otherPages": 115,
+   "listedUrlsChecked": 1024,
+   "listedUrlsFailing": 0
+  },
+  "productPages": {
+   "checked": 632,
+   "identityOk": 632,
+   "activeIndexable": 397,
+   "archivedNoindex": 235,
+   "withoutUrl": 0
+  },
+  "redirects": {
+   "total": 39,
+   "ok": 39,
+   "toActive": 26,
+   "toArchived": 13
+  },
+  "requests": 1720
+ },
+ "problems": []
+}

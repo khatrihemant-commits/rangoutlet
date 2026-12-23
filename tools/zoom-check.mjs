@@ -2,11 +2,14 @@
 // Local demo only, with product pages on:
 //   PRODUCT_PAGES=preview npm run demo
 //   CHROMIUM_EXECUTABLE=/path/to/chromium npm run test:zoom [-- --all]
+// BROWSER=firefox or webkit uses Playwright's own build instead (install it with
+// `npx playwright-core install --with-deps firefox webkit`); listener counts,
+// swipe and pinch need Chromium's debugging protocol and are skipped there.
 // --all also visits every product page (direct and from its brand page) and
 // every catalogue quick view, then repeats both at 320px for sideways overflow.
-// Chromium device emulation, not real devices.
+// Device emulation, not real devices.
 import assert from 'node:assert/strict';
-import { chromium, devices } from 'playwright-core';
+import { chromium, firefox, webkit, devices } from 'playwright-core';
 
 const origin = 'http://localhost:3000';
 const json = path => fetch(origin + path, { redirect: 'error' }).then(r => r.json());
@@ -15,7 +18,9 @@ assert.deepEqual(cfg.providers, { stripe: false, paypal: false, demo: true }, 'S
 const products = await json('/assets/catalog.json');
 const paths = await json('/assets/product-paths.json');
 assert.ok(paths.p6, 'Start the demo with PRODUCT_PAGES=preview');
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+const engine = process.env.BROWSER || 'chromium';
+const isChromium = engine === 'chromium';
+const browser = await { chromium, firefox, webkit }[engine].launch(isChromium ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {});
 const DESKTOP = { viewport: { width: 1280, height: 800 } };
 const results = [];
 const check = async (name, fn) => {
@@ -24,13 +29,17 @@ const check = async (name, fn) => {
   console.log('ok -', name);
 };
 
-async function open(options, { allow = [] } = {}) {
-  const context = await browser.newContext({ baseURL: origin, ...options });
+async function open({ isMobile, ...options }, { allow = [] } = {}) {
+  // Firefox has no mobile-viewport emulation; it still gets the size and touch.
+  const context = await browser.newContext({ baseURL: origin, ...options, ...(isMobile && engine !== 'firefox' && { isMobile }) });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {
     // The optional product-video probe answers 4xx when a piece has no video.
+    // Firefox also reports a photo whose download a navigation cut off as "corrupt
+    // or truncated"; real damage is what the "every catalogue photo decodes" check finds.
+    if (engine === 'firefox' && /Image corrupt or truncated/.test(m.text())) return;
     if (m.type() === 'error' && !/\/api\/video/.test(m.location().url) && !allow.some(a => a.test(m.location().url)))
       errors.push(`${m.text()} ${m.location().url}`);
   });
@@ -73,6 +82,7 @@ async function hover(page, fx, fy, frame = '.zoom-frame') {
 }
 const settle = page => page.waitForTimeout(300); // past the 0.2s transition
 const listeners = async (context, page, frame) => {
+  if (!isChromium) return ONCE; // not readable without Chromium's protocol
   const cdp = await context.newCDPSession(page);
   const { result } = await cdp.send('Runtime.evaluate', { expression: `document.querySelector(${JSON.stringify(frame)})` });
   const { listeners } = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId });
@@ -234,7 +244,7 @@ await check('keyboard: "View larger image" opens, closes with Close, Escape or a
   await context.close();
 });
 
-for (const device of ['Pixel 7', 'iPhone SE']) await check(`touch (${device} emulation): no hover zoom; swipe scrolls, pinch zooms, larger view works by tap`, async () => {
+for (const device of ['Pixel 7', 'iPhone SE']) await check(`touch (${device} emulation): no hover zoom; ${isChromium ? 'swipe scrolls, pinch zooms, ' : ''}larger view works by tap`, async () => {
   const { context, page, errors } = await open(devices[device]);
   await page.goto(paths.p6);
   await ready(page);
@@ -250,27 +260,29 @@ for (const device of ['Pixel 7', 'iPhone SE']) await check(`touch (${device} emu
   await page.locator('#pdImage').tap();
   await settle(page);
   assert.equal((await state(page)).scale, 1);
-  const cdp = await context.newCDPSession(page);
-  const centre = () => page.locator('#pdImage').boundingBox().then(b => ({ x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2) }));
-  // Real touch events: headless Chromium ignores synthesized touch gestures, even
-  // on pages without this script.
-  const fingers = (type, points = []) => cdp.send('Input.dispatchTouchEvent',
-    { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
-  const top = await page.evaluate(() => scrollY);
-  let { x, y } = await centre();
-  await fingers('touchStart', [[x, y]]);
-  for (let step = 30; step <= 240; step += 30) await fingers('touchMove', [[x, y - step]]);
-  await fingers('touchEnd');
-  await page.waitForFunction(y => scrollY > y + 100, top);
-  assert.equal((await state(page)).scale, 1);
-  assert.equal(await page.evaluate(() => window.__zoomed), false, 'the photo was hover-zoomed under a finger');
-  await page.locator('#pdImage').scrollIntoViewIfNeeded();
-  ({ x, y } = await centre());
-  // Two fingers spreading apart over the photo: the browser's pinch zoom.
-  await fingers('touchStart', [[x - 30, y], [x + 30, y]]);
-  for (let d = 40; d <= 120; d += 10) await fingers('touchMove', [[x - d, y], [x + d, y]]);
-  await fingers('touchEnd');
-  await page.waitForFunction(() => visualViewport.scale > 1.3);
+  if (isChromium) {
+    const cdp = await context.newCDPSession(page);
+    const centre = () => page.locator('#pdImage').boundingBox().then(b => ({ x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2) }));
+    // Real touch events: headless Chromium ignores synthesized touch gestures, even
+    // on pages without this script.
+    const fingers = (type, points = []) => cdp.send('Input.dispatchTouchEvent',
+      { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+    const top = await page.evaluate(() => scrollY);
+    let { x, y } = await centre();
+    await fingers('touchStart', [[x, y]]);
+    for (let step = 30; step <= 240; step += 30) await fingers('touchMove', [[x, y - step]]);
+    await fingers('touchEnd');
+    await page.waitForFunction(y => scrollY > y + 100, top);
+    assert.equal((await state(page)).scale, 1);
+    assert.equal(await page.evaluate(() => window.__zoomed), false, 'the photo was hover-zoomed under a finger');
+    await page.locator('#pdImage').scrollIntoViewIfNeeded();
+    ({ x, y } = await centre());
+    // Two fingers spreading apart over the photo: the browser's pinch zoom.
+    await fingers('touchStart', [[x - 30, y], [x + 30, y]]);
+    for (let d = 40; d <= 120; d += 10) await fingers('touchMove', [[x - d, y], [x + d, y]]);
+    await fingers('touchEnd');
+    await page.waitForFunction(() => visualViewport.scale > 1.3);
+  }
   const tapped = await open(devices[device]); // a fresh tab, not the pinched one
   await tapped.page.goto(paths.p6);
   await ready(tapped.page);
@@ -402,15 +414,27 @@ if (process.argv.includes('--all')) {
     .map(p => [p.id, paths[p.id]]));
   const pages = [...new Set(visible.map(p => paths[p.id]))];
   const tally = { pages: 0, zoomOnFirstPhoto: 0, hovered: 0, viaBrandPage: 0, quickViews: 0, quickViewZoom: 0 };
+  const grid = async page => {
+    await page.goto('about:blank');
+    await page.goto('/');
+    await page.waitForSelector('#grid .card');
+  };
   // Wait for this piece's own redraw, not the frame left from the one before.
   const quickView = async (page, id) => {
     await page.evaluate(id => {
       document.querySelector('#detail-body .zoom-frame')?.setAttribute('data-stale', '');
       location.hash = id;
     }, id);
-    await page.waitForFunction(() => document.querySelector('#detail').open &&
-      document.querySelector('#detail-body .zoom-frame:not([data-stale])'));
-    await ready(page, QUICK);
+    try {
+      await page.waitForFunction(() => document.querySelector('#detail').open &&
+        document.querySelector('#detail-body .zoom-frame:not([data-stale])'));
+      await ready(page, QUICK);
+    } catch (e) {
+      const seen = await page.evaluate(() => ({ hash: location.hash, open: document.querySelector('#detail').open,
+        stale: !!document.querySelector('#detail-body .zoom-frame[data-stale]'), zoom: document.querySelector('#detail-body .zoom-frame')?.dataset.zoom,
+        complete: document.querySelector('#detail-body .zoom-frame img')?.complete }));
+      throw Error(`quick view ${id} did not redraw: ${JSON.stringify(seen)}; ${e.message.split('\n')[0]}`);
+    }
   };
   const attached = async (page, frame, label) => {
     await ready(page, frame);
@@ -465,11 +489,28 @@ if (process.argv.includes('--all')) {
     await context.close();
   });
 
+  const photos = [...new Set(products.flatMap(p => p.photos.map(x => x.local).filter(Boolean)))];
+  await check(`every catalogue photo (${photos.length}) decodes`, async () => {
+    const { context, page } = await open(DESKTOP);
+    await page.goto('/about');
+    const broken = await page.evaluate(async files => {
+      const broken = [];
+      for (let i = 0; i < files.length; i += 24) await Promise.all(files.slice(i, i + 24).map(file => {
+        const img = new Image();
+        img.src = '/' + file.split('/').map(encodeURIComponent).join('/');
+        return img.decode().then(() => { if (!img.naturalWidth) broken.push(file); }, () => broken.push(file));
+      }));
+      return broken.sort();
+    }, photos);
+    assert.deepEqual(broken, [], 'photos this browser cannot show');
+    await context.close();
+  });
+
   await check(`every catalogue quick view (${products.length}): zoom attached and offered exactly when the photo allows`, async () => {
     const { context, page, errors } = await open(DESKTOP);
-    await page.goto('/');
-    await page.waitForSelector('#grid .card');
-    for (const p of products) {
+    for (const [i, p] of products.entries()) {
+      // WebKit ignores hash changes after about 200 in quick succession.
+      if (i % 150 === 0) await grid(page);
       await quickView(page, p.id);
       const s = await attached(page, QUICK, p.id);
       tally.quickViews++;
@@ -489,9 +530,8 @@ if (process.argv.includes('--all')) {
       assert.equal(response.status(), 200, path);
       if (await width() > 320) wide.push(path);
     }
-    await page.goto('/');
-    await page.waitForSelector('#grid .card');
-    for (const p of products) {
+    for (const [i, p] of products.entries()) {
+      if (i % 150 === 0) await grid(page);
       await quickView(page, p.id);
       // The thumbnail strip scrolls sideways on purpose.
       const outside = await page.evaluate(() => [...document.querySelectorAll('#detail-body .gallery *')]
@@ -505,4 +545,4 @@ if (process.argv.includes('--all')) {
 }
 
 await browser.close();
-console.log(`${results.length} browser checks passed.`);
+console.log(`${results.length} browser checks passed in ${engine} ${browser.version()}.`);

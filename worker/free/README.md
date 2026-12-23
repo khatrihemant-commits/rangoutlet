@@ -43,13 +43,21 @@ Local tests exercised 14,964 Worker first hops (3,741 sources × two simulated p
 
 If `/` says `Route store unavailable.`, the running version could not find a route shard with the expected digest. In Cloudflare → Workers & Pages → **rangoutlet** → Deployments, roll back to the last version that served both public hosts correctly. Keep the immutable KV keys for rollback. Do not delete/reseed the namespace, change DNS, or enable a catch-all redirect. Verify HTTP 200 (without following redirects) on `/`, `/index.html` and a known clothing product on **both** hosts.
 
-Use the gated GitHub deployment workflow as the single production publisher; disable the independent Cloudflare dashboard Git build for this Worker. The root Wrangler build now requires a matching `RANG_STAGED_SEED` from the workflow after destination checks and KV staging. Do not set that variable in dashboard Builds to work around a failed publish. Local `node worker/free/build.mjs --hosted` remains a prepare-only build. The generated Worker serves only `/` and `/index.html` directly from its own immutable home asset after host/auth checks; KV-backed routes still return 503 on missing/corrupt shards rather than redirect incorrectly.
+Use the gated GitHub deployment workflow as the single production publisher; disable the independent Cloudflare dashboard Git build for this Worker. If it stays connected, the root build refuses to publish from it: inside Workers Builds (`WORKERS_CI` set), `wrangler deploy` and `wrangler versions upload` fail unless `RANG_STAGED_SEED` matches. Do not set that variable in dashboard Builds to work around a failed publish. A local `wrangler deploy` is not blocked and does not stage KV, so publish through the workflow. Local `node worker/free/build.mjs --hosted` remains a prepare-only build. The generated Worker serves only `/` and `/index.html` directly from its own immutable home asset after host/auth checks; KV-backed routes still return 503 on missing/corrupt shards rather than redirect incorrectly.
+
+### Publishing
+
+Two GitHub workflows publish, both only from `main`: **Publish storefront** (`publish-storefront.yml`, Worker `rangoutlet`) and **Publish orders service** (`publish-orders.yml`, `rangoutlet-orders`). Each runs when a push to `main` changes something it publishes (its `paths` list, checked against the builds by `test/deploy-safety.test.mjs`), or by hand. Each stops if `main` has since changed in those paths, so re-running an old run cannot roll the site back. To roll back, revert on `main`, or use Cloudflare → Deployments (each run notes the previous version ID).
+
+A price, SKU or status change in `assets/catalog.json` publishes both. The storefront run waits up to 10 minutes for the orders service to report the same price list (`tools/price-list-parity.mjs`); if it fails, fix the orders run, then run the storefront workflow again.
+
+`deploy.yml` and `deploy-orders.yml` were replaced by these. Keep them **disabled** in GitHub → Actions: old branches still contain them, and old runs of them can otherwise be re-run.
 
 ### Cloudflare Git build reports “Production publish blocked”
 
 This is the **publish** command being rejected, not a JavaScript compile error. Either disable the redundant Git integration, or keep it as a build check: under **rangoutlet → Settings → Builds**, edit the production **Deploy command** to `node worker/free/build.mjs --hosted` (equivalent to `npm run build:worker` after this change). Leave the optional Build command empty if it would run the same build twice. If non-production builds are enabled, use the same build-only command there instead of a version upload. Save and retry. Changing only the Build command while leaving `npx wrangler deploy` as the Deploy command will still invoke the guarded custom build. This build generates and validates local assets/seed; it does not change traffic, upload KV, or deploy a Worker.
 
-Use GitHub Actions → **Deploy RangOutlet (Cloudflare Worker + Admin)** to check the real deployment. A destination verification failure is separate; do not disable that check or copy `RANG_STAGED_SEED` into Cloudflare settings. The workflow records the per-URL check results for diagnosis.
+Use GitHub Actions → **Publish storefront (Cloudflare Worker + Admin)** to check the real deployment. A destination verification failure is separate; do not disable that check or copy `RANG_STAGED_SEED` into Cloudflare settings. The workflow records the per-URL check results for diagnosis.
 
 ## Historical setup: restore the cart before activating payments
 

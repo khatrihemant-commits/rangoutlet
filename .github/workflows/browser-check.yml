@@ -1,0 +1,45 @@
+name: Browser checks (photo zoom)
+# tools/zoom-check.mjs against the local demo store (fake checkout, nothing is
+# published) in Chromium, Firefox and WebKit. Emulation, not real devices.
+# No secrets. Results are written as annotations.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/39f07e89-rangoutlet"]
+    paths: ["tools/zoom-check.mjs", "assets/product-gallery.js", ".github/workflows/browser-check.yml"]
+permissions:
+  contents: read
+jobs:
+  zoom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - name: Run against the demo store
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          PRODUCT_PAGES=preview npm run demo > demo.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/api/shop > /dev/null && break; sleep 1; done
+          set -o pipefail
+          npm run test:zoom -- --all 2>&1 | tee result.log
+      - name: Publish the result
+        if: always()
+        env:
+          BROWSER: ${{ matrix.browser }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          escape() { sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}'; }
+          [ -f result.log ] || { echo "::error title=$BROWSER::the checks did not start"; exit 0; }
+          echo "::notice title=$BROWSER $OUTCOME::$(grep -E '^(ok|\{)|checks passed' result.log | escape)"
+          if [ "$OUTCOME" != success ]; then
+            echo "::error title=$BROWSER failure::$(grep -v '^ok -' result.log | grep -v '^$' | head -60 | cut -c1-300 | escape)"
+          fi

@@ -39,6 +39,22 @@ test('standalone Worker build validates the pinned seed without publishing or re
   assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
 });
 
+// Cloudflare's dashboard Git build runs Wrangler with WORKERS_CI set; it must never publish.
+test('a dashboard Git build cannot publish, while build-only and local commands still work',()=>{
+  const run=(vars)=>{
+    const env={...process.env,...vars};
+    for(const name of ['RANG_STAGED_SEED','WORKERS_CI','WRANGLER_COMMAND'])if(!(name in vars))delete env[name];
+    return spawnSync(process.execPath,['worker/free/build.mjs','--hosted','--check-only'],{cwd:root,env,encoding:'utf8',timeout:30000});
+  };
+  for(const command of ['deploy','versions upload']){
+    const blocked=run({WORKERS_CI:'1',WRANGLER_COMMAND:command});
+    assert.equal(blocked.status,1,command);assert.match(blocked.stderr,/Production publish blocked/);
+  }
+  for(const vars of [{WORKERS_CI:'1'},{WRANGLER_COMMAND:'deploy'},{WORKERS_CI:'1',WRANGLER_COMMAND:'dev'},{WORKERS_CI:'1',WRANGLER_COMMAND:'deploy',RANG_STAGED_SEED:digest}]){
+    const ok=run(vars);assert.equal(ok.status,0,JSON.stringify(vars)+' '+ok.stderr);
+  }
+});
+
 // Seed documents are content-addressed, so anything time-dependent in a page
 // changes the fingerprint. Run the pinned build as if it were later.
 const clock=now=>'data:text/javascript,'+encodeURIComponent(`const t=${Date.parse(now)},D=Date;globalThis.Date=class extends D{constructor(...a){super(...(a.length?a:[t]))}static now(){return t}};`);

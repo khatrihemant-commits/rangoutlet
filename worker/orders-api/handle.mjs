@@ -88,8 +88,10 @@ export async function handleAdmin(req, bindings, url, mode, reply) {
           if (body[key] !== undefined) d[key] = body[key];
         if (body.tracking && !body.trackingNumber) d.trackingNumber = body.tracking;
         
-        const status = ['pending', 'paid', 'shipped', 'completed', 'refunded', 'cancelled', 'test'].includes(String(body.status || '').toLowerCase()) 
+        const status = ['pending', 'review', 'paid', 'shipped', 'completed', 'refunded', 'cancelled', 'test'].includes(String(body.status || '').toLowerCase()) 
           ? String(body.status).toLowerCase() : row.status;
+        // Set only by the "Verified in PayPal" button, after the owner finds the payment.
+        if (body.paypalVerified === true && d.paypalUnverified) { d.paypalUnverified = false; d.paypalVerifiedAt = new Date().toISOString(); }
         
         await db.prepare('UPDATE orders SET status=?, data=? WHERE id=? AND (environment=? OR environment=\'test\')').bind(status, JSON.stringify(d), id, environment).run();
         return reply(200, '{"ok":true,"source":"rangoutlet"}');
