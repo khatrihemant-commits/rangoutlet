@@ -24,8 +24,16 @@ const covered = (paths, file) => paths.reduce((hit, p) => {
 
 test('only the two publish workflows can change production, only from main, behind the guard', () => {
   const files = fs.readdirSync(root + '.github/workflows');
-  // The file names every old branch and old run uses; they stay disabled in GitHub.
-  for (const retired of ['deploy.yml', 'deploy-orders.yml']) assert.ok(!files.includes(retired), retired);
+  // The file names every old branch and old run uses. Stubs keep them on main so
+  // they can stay disabled in GitHub; a stub must be unable to do anything.
+  for (const retired of ['deploy.yml', 'deploy-orders.yml']) {
+    if (!files.includes(retired)) continue;
+    const text = workflow(retired);
+    assert.match(text, /\non: workflow_dispatch\npermissions: \{\}\njobs:\n/, retired);
+    assert.doesNotMatch(text, /secrets\.|uses:|environment:|wrangler|curl|\n  push:/, retired);
+    assert.equal(text.match(/^\s*- run: .*$/gm).length, 1, retired);
+    assert.match(text, /- run: echo "Retired\. Publishing runs from publish-\w+\.yml on main\." && exit 1\n$/, retired);
+  }
   for (const file of files) {
     const text = workflow(file);
     const writes = /wrangler(@\S+)? (deploy(?!ments)|versions (upload|deploy)|secret (put|bulk|delete)|kv (bulk|key) put|d1 execute[^\n]*--remote)/.test(text);
