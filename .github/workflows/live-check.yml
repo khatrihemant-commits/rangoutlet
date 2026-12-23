@@ -17,8 +17,8 @@ on:
         type: boolean
         default: true
   push:
-    branches: ["arena/02248bf8-rangoutlet"]
-    paths: ["tools/live-check.mjs", ".github/workflows/live-check.yml"]
+    branches: ["arena/02248bf8-rangoutlet", "arena/39f07e89-rangoutlet"]
+    paths: ["tools/live-check.mjs", "tools/reconcile.mjs", ".github/workflows/live-check.yml"]
 permissions:
   contents: read
 jobs:
@@ -36,3 +36,12 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: expected
       - run: node tools/live-check.mjs --build expected --browser ${{ inputs.all && '--all' || '' }} ${{ inputs.strict && '--strict' || '' }}
+      - name: Reconcile catalogue, registry, redirects, sitemaps and product pages
+        if: ${{ !cancelled() }}
+        run: node tools/reconcile.mjs --build expected --out "$RUNNER_TEMP/reconcile" ${{ inputs.strict && '--strict' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: reconcile
+          path: ${{ runner.temp }}/reconcile
+          if-no-files-found: ignore
