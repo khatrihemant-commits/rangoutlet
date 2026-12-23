@@ -417,9 +417,16 @@ if (process.argv.includes('--all')) {
       document.querySelector('#detail-body .zoom-frame')?.setAttribute('data-stale', '');
       location.hash = id;
     }, id);
-    await page.waitForFunction(() => document.querySelector('#detail').open &&
-      document.querySelector('#detail-body .zoom-frame:not([data-stale])'));
-    await ready(page, QUICK);
+    try {
+      await page.waitForFunction(() => document.querySelector('#detail').open &&
+        document.querySelector('#detail-body .zoom-frame:not([data-stale])'));
+      await ready(page, QUICK);
+    } catch (e) {
+      const seen = await page.evaluate(() => ({ hash: location.hash, open: document.querySelector('#detail').open,
+        stale: !!document.querySelector('#detail-body .zoom-frame[data-stale]'), zoom: document.querySelector('#detail-body .zoom-frame')?.dataset.zoom,
+        complete: document.querySelector('#detail-body .zoom-frame img')?.complete }));
+      throw Error(`quick view ${id} did not redraw: ${JSON.stringify(seen)}; ${e.message.split('\n')[0]}`);
+    }
   };
   const attached = async (page, frame, label) => {
     await ready(page, frame);
@@ -471,6 +478,23 @@ if (process.argv.includes('--all')) {
     }
     assert.equal(seen.size, pages.length, 'every product page is linked from a brand page');
     assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  const photos = [...new Set(products.flatMap(p => p.photos.map(x => x.local).filter(Boolean)))];
+  await check(`every catalogue photo (${photos.length}) decodes`, async () => {
+    const { context, page } = await open(DESKTOP);
+    await page.goto('/about');
+    const broken = await page.evaluate(async files => {
+      const broken = [];
+      for (let i = 0; i < files.length; i += 24) await Promise.all(files.slice(i, i + 24).map(file => {
+        const img = new Image();
+        img.src = '/' + file.split('/').map(encodeURIComponent).join('/');
+        return img.decode().then(() => { if (!img.naturalWidth) broken.push(file); }, () => broken.push(file));
+      }));
+      return broken.sort();
+    }, photos);
+    assert.deepEqual(broken, [], 'photos this browser cannot show');
     await context.close();
   });
 
