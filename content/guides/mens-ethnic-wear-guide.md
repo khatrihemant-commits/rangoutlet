@@ -8,7 +8,7 @@ meta_description: A practical guide to men's kurta sets, sherwanis and Nehru jac
 primary_keyword: men's ethnic wear guide
 related_keywords: men's kurta, sherwani, Nehru jacket, men's Indian clothing, wedding guest outfit, Indian traditional dress, men's stole
 proposed_url: /guides/mens-ethnic-wear-guide
-last_updated: 2026-11-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Men's kurta with straight trousers shown from shoulder to hem
@@ -56,6 +56,8 @@ Keep the arrangement simple if you will be greeting people or dancing. A stole s
 ## Choose trousers and shoes together
 
 The trousers should suit the length and volume of the kurta or jacket. Check waist, rise, seat, leg opening and hem. A slim trouser can look neat but may restrict movement if it is too narrow. A relaxed bottom can make a long outfit comfortable but should not pool around the shoe. Try sitting and taking a full step before approving alterations.
+
+The kurta's own length guides what goes below it. A pyjama or churidar keeps a traditional line, loose or fitted; trousers read neat for office wear or smart events; and jeans stay casual, working best with a shorter kurta. The colours do not have to match, white pairs widely but shows marks, and a tailor can hem almost any bottom if the length is wrong. Let any dress request from the host settle the question when there is one.
 
 Choose footwear that fits the venue and the amount of walking. If shoes are removed at a ceremony, make sure socks and trouser length still look considered. For an outdoor lawn, avoid a sole or heel that sinks into soft ground. Break in formal shoes before the event rather than discovering a pressure point during a long celebration.
 

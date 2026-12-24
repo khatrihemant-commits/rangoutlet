@@ -8,7 +8,7 @@ meta_description: Protect sarees, lehengas and silk garments with careful cleani
 primary_keyword: how to care for sarees
 related_keywords: store silk saree, lehenga care, saree storage, embroidered clothing care, silk garment cleaning, Indian ethnic wear
 proposed_url: /guides/care-and-store-sarees-lehengas-silk
-last_updated: 2026-11-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Clean saree folded around a smooth support before storage
@@ -55,6 +55,8 @@ For lehengas, support the waistband and skirt so the weight is not hanging from 
 Use a clean, dry cupboard away from a bathroom, kitchen steam and direct sun. Leave enough space for air around a garment. A breathable cotton cover can protect from dust; a sealed plastic bag can trap moisture. Keep the clothing away from rough hooks, exposed fasteners and accessories that may snag it.
 
 If pests are a concern, use a method suitable for the textile and household. Do not place strongly scented materials directly against delicate fabric. Keep any product away from children and follow its label. Check stored clothes from time to time, especially after a humid season.
+
+Organise the shelf so it saves handling. Keep delicate and heavy pieces apart from everyday ones, and when stacking, put the heaviest at the bottom while keeping stacks low, because tight stacks crush work. A paper tag kept off the cloth can note colour, the matching blouse and the date of last cleaning; blouses are easier to find when they stay with the saree, separated by a layer of cloth. Keep scented wood and oils from direct contact with the cloth, skip vacuum bags for delicate sarees since they press creases and work into the fibre, and look through the shelf a few times a year.
 
 ## Handle embroidery, zari and mirrors gently
 

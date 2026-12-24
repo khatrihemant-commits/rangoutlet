@@ -41,8 +41,8 @@ const has = (result, pattern) => assert.ok(result.problems.some(p => pattern.tes
 test('catalogue, registry, redirects, sitemap and product pages reconcile', async () => {
   const {summary, problems, rows, redirects} = await run(local);
   assert.deepEqual(problems, []);
-  assert.equal(summary.redirects.total, 39);
-  assert.equal(summary.redirects.ok, 39);
+  assert.equal(summary.redirects.total, 61);
+  assert.equal(summary.redirects.ok, 61);
   assert.equal(summary.sitemap.eligibleListedOnce, summary.catalogue.eligible);
   assert.equal(summary.sitemap.productEntries, summary.catalogue.eligible);
   assert.equal(summary.productPages.identityOk, summary.catalogue.withUrl);
@@ -51,7 +51,7 @@ test('catalogue, registry, redirects, sitemap and product pages reconcile', asyn
   assert.equal(summary.sitemap.entries, summary.sitemap.unique);
   const files = csv(rows, redirects);
   assert.equal(files.products.trim().split('\n').length, summary.catalogue.products + 1);
-  assert.equal(files.redirects.trim().split('\n').length, 40);
+  assert.equal(files.redirects.trim().split('\n').length, 62);
 });
 
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/catalog.json'), 'utf8'));

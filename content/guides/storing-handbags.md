@@ -8,7 +8,7 @@ meta_description: Empty, air and support bags so they keep shape and stay clean.
 primary_keyword: storing handbags
 related_keywords: storing handbags, handbags, carry notes, indian ethnic wear, storing handbags
 proposed_url: /guides/storing-handbags
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to storing handbags
@@ -29,6 +29,10 @@ Fill softly with clean cloth.
 ## Place
 
 Use a breathable cover, upright or flat without pressure.
+
+## If the bag gets wet
+
+Get the contents out quickly. Press with a clean dry cloth to blot, without rubbing. Open the bag, support its shape and leave it in moving air, away from strong direct sun and away from heat: a hair dryer can warp or crack materials. Wipe metal parts dry and keep the piece away from pale cloth in case dye transfers. Watch for odour and check the lining, and ask a repairer about damage you are unsure of. Use the bag again only when it is fully dry inside.
 
 Related reading: [The finishing details](/guides/styling-accessories). You can also [browse the current collection](/#catalog).
 

@@ -1,9 +1,20 @@
-# Proposed merges for batch 1 — awaiting owner approval
+# Merges for batch 1 — owner decision applied
 
 **Date:** 24 December 2026. Builds on the five merges already recorded in
 `audit.csv`. Principle per owner direction: 900 words is not a target to pad
 to. If a topic cannot support that much useful detail on its own, or the
 stronger guide already answers it, merge instead of padding.
+
+**Owner decision (24 December): proposals 1–16 and 19 accepted and executed
+in batch 1 — all 22 merges (including the five from `audit.csv`) are live in
+this PR: each absorbed guide is deleted, its content folded into the parent,
+and a 301 added (covered by a new test in `test/free-worker.test.mjs`).**
+**Proposals 17 and 18 rejected; those two guides stay as rewrites.** Both can
+reach 900 words with real decision content — fold-crease removal by fabric and
+method (iron, steamer, hanging, when to hand it to a cleaner, what not to do),
+petticoat colour by visibility test, colour family and saree pairing — so
+neither needs padding. If either fails that test when it is rewritten, the
+merge is re-proposed instead of padded.
 
 Every proposal below was checked against the parent guide's actual text (the
 evidence line quotes what the parent already covers). Absorbing guides are

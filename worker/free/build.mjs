@@ -58,6 +58,33 @@ export function compile(){
   // New published guides are content files, so route them without editing the
   // migration inventory or changing any product, redirect, or commerce route.
   for(const guide of guideRows){const p='/guides/'+guide.slug;if(!Object.hasOwn(shards[bucket(p)],p))add(p,['doc',document(discovery(p))]);}
+  // Guide merges: the absorbed guide's URL keeps answering with a 301 to the
+  // guide that now carries its content. 'nested' preserves the query string.
+  const guideMerges={
+    '/guides/checking-loose-stones':'/guides/jewellery-arrival-checklist',
+    '/guides/petticoat-length-and-footwear':'/guides/footwear-for-wearing-a-saree',
+    '/guides/tangled-dupatta-tassels':'/guides/folding-and-storing-dupattas',
+    '/guides/lehenga-waist-and-height-check':'/guides/lehenga-buying-guide',
+    '/guides/venue-where-shoes-come-off':'/guides/what-to-wear-indian-wedding',
+    '/guides/sample-garment-for-your-tailor':'/guides/ethnic-wear-size-measurement-guide',
+    '/guides/kurti-for-a-desk-day':'/guides/kurta-sets-everyday-wear',
+    '/guides/mens-kurta-bottom-pairing':'/guides/mens-ethnic-wear-guide',
+    '/guides/organising-a-saree-shelf':'/guides/care-and-store-sarees-lehengas-silk',
+    '/guides/saree-loose-threads-reverse':'/guides/saree-arrival-checklist',
+    '/guides/saree-pallu-tassels':'/guides/saree-fall-and-edging',
+    '/guides/wet-bag-after-rain':'/guides/storing-handbags',
+    '/guides/chain-straps-and-delicate-fabric':'/guides/bag-hardware-checklist',
+    '/guides/dupatta-and-jewellery-snags':'/guides/pinning-a-dupatta',
+    '/guides/choosing-suit-sleeve-length':'/guides/choosing-a-suit-neckline',
+    '/guides/embroidery-placement-before-stitching':'/guides/inspecting-unstitched-fabric',
+    '/guides/lining-an-unstitched-suit':'/guides/inspecting-unstitched-fabric',
+    '/guides/finishing-a-suit-dupatta':'/guides/inspecting-unstitched-fabric',
+    '/guides/saree-length-and-width':'/guides/how-to-read-a-saree-listing',
+    '/guides/makeup-marks-on-occasion-wear':'/guides/food-spills-on-silk',
+    '/guides/perfume-and-deodorant-on-silk':'/guides/food-spills-on-silk',
+    '/guides/kurti-sheerness-check':'/guides/kurti-neckline-and-innerwear',
+  };
+  for(const [from,to] of Object.entries(guideMerges))add(from,['nested',to]);
   for(const piece of pieces)for(const palette of palettes)for(const budget of budgets){const q=new URLSearchParams({piece,palette,budget});add('/quiz?'+q,['doc',document(discovery('/quiz',q))]);}
   // Exact, collision-checked GSC aliases; never expand a brand, locale or product wildcard.
   for(const [p,row] of Object.entries(load('migration-review/gsc-nov/aliases.json')))add(p,row);

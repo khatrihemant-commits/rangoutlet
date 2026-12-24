@@ -8,7 +8,7 @@ meta_description: Find out whether your saree already has a fall and finished ed
 primary_keyword: saree fall and pico
 related_keywords: saree fall, saree pico, saree edging, saree finishing, saree tailor
 proposed_url: /guides/saree-fall-and-edging
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Saree lower edge turned over to show the fall stitched inside
@@ -29,6 +29,10 @@ Ask whether the fall suits the weight and colour of the cloth, whether it needs 
 ## Allow time
 
 Arrange this before your practice drape, so you can rehearse with the saree as you will wear it. Keep it separate from blouse cutting if you have not yet confirmed the cutting point.
+
+## Ask about tassels
+
+Tassels change how the pallu swings and how you care for the end. Hold a few against the cloth before adding any and check colour and weight, because heavy tassels can pull on fine cloth. Move your arm past bangles and bag hardware to see where they would catch. A finished edge is enough, so a saree does not need tassels. Loose ones can be secured or retied by a tailor, and when folding, keep the knots from tangling by laying the end flat and separate. Check whether washing affects the dye before the first clean.
 
 Related reading: [your first saree dress rehearsal](/guides/first-saree-rehearsal). You can also [browse the current collection](/#catalog).
 

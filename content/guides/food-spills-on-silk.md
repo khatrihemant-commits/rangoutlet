@@ -8,7 +8,7 @@ meta_description: Blot, avoid heat and home chemicals, and get a cleaner involve
 primary_keyword: food stain on silk saree
 related_keywords: food stain on silk saree, silk sarees, care notes, indian ethnic wear, food spills on silk
 proposed_url: /guides/food-spills-on-silk
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to food stain on silk saree
@@ -29,6 +29,10 @@ Skip rubbing, hot water, ironing and strong remedies.
 ## Hand over
 
 Tell the cleaner what spilled and when.
+
+## Makeup, sprays and skin products
+
+Put on perfume, deodorant and makeup before you dress, and give them time to dry. Underarms, the neckline and the shoulder pleats meet skin products most, so spray away from the cloth and never count on a mark fading on its own. If something spills or transfers, blot with a clean dry cloth: rubbing spreads colour and can rough up the surface, water can ring delicate cloth, and makeup remover leaves a larger oily mark than the one you started with. Lift loose excess without pressing it in, then leave delicate cloth alone. Take the piece to a cleaner promptly and tell them what the product was, so they can choose a method. Dressing with the neckline covered while applying makeup, and airing the blouse separately afterwards, keeps the worst of it from starting.
 
 Related reading: [What a silk label actually tells you](/guides/reading-silk-labels). You can also [browse the current collection](/#catalog).
 

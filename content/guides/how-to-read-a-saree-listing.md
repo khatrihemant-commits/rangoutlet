@@ -8,7 +8,7 @@ meta_description: Know which listing details to confirm before ordering a saree:
 primary_keyword: saree listing details
 related_keywords: saree listing details, sarees, fabric & drape, indian ethnic wear, how to read a saree listing
 proposed_url: /guides/how-to-read-a-saree-listing
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to saree listing details
@@ -29,6 +29,10 @@ Check the border, pallu and a close view. A styled photo may include a blouse or
 ## Ask one clear question
 
 Name the exact detail you need and wait for the answer before buying.
+
+## Length, blouse piece and width
+
+Two sarees can list similar lengths and still give different amounts of drape, so read the numbers as a set. Ask whether the stated length includes a blouse piece; if it does, less cloth remains once the blouse is cut. Width runs from waist to floor: taller wearers and anyone in high heels should check it closely, and if the width is short, tying the tuck lower or changing footwear can help. Fuller pleats and some regional drapes use more cloth, so rehearse the style you intend to wear. Spread the saree flat and use a long tape when you measure your own, and remember that added length is rarely invisible, so ask a tailor before counting on it.
 
 Related reading: [What a silk label actually tells you](/guides/reading-silk-labels). You can also [browse the current collection](/#catalog).
 
