@@ -13,6 +13,15 @@ overflow found by `check-320.mjs` (four pre-existing guides scrolled sideways
 because `.guide-table-wrap` had no styles; one `overflow-x: auto` rule fixes
 every guide table site-wide).
 
+**Owner review round 1 (24 December):** corrected the alteration-margin
+measuring method (flat width, side seam to side seam, 3 cm flat ≈ 1.5 cm of
+let-out per seam) and removed an unsupported return-rate claim from
+`saree-border-width`. A claim sweep of all five pilot guides then found and
+fixed eleven more issues of the same kind (frequency claims without data,
+speculative inference about shop returns, invented precision). The sweep
+patterns are in `audit.csv`'s `unsupported_claims` column. Further merges
+proposed for batch 1 in `merge-proposals.md` (19 more, awaiting approval).
+
 ## Data sources — and what is missing
 
 - **No Semrush or Search Console export was attached to this task.** The only

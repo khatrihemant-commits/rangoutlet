@@ -54,7 +54,7 @@ If the kurta will travel instead, fold it along its natural lines and keep it in
 
 ## Common mistakes to avoid
 
-The usual errors are using an iron that is too hot for a silk blend, which can leave shine marks on the face of the cloth; ignoring the collar until the marks have set; bleaching a coloured piece; and hanging a damp kurta by the shoulders, which strains them while the cloth is heavy. Storing a kurta while it is still damp is the mistake that causes the most trouble later, because moisture in a folded stack is exactly what stored textiles should not have to endure.
+Errors to avoid are using an iron that is too hot for a silk blend, which can leave shine marks on the face of the cloth; ignoring the collar until the marks have set; bleaching a coloured piece; and hanging a damp kurta by the shoulders, which strains them while the cloth is heavy. Storing a kurta while it is still damp invites trouble later, because moisture in a folded stack is exactly what stored textiles should not have to endure.
 
 ## What to check before your next wash
 
@@ -86,7 +86,7 @@ Only if the label says so. Heat and tumbling stress colour and can shrink some c
 
 ### Why has my kurta faded in patches?
 
-Sun, heat and detergent are the usual contributors, along with an uneven load that pressed one section against another. Separate colours, measure detergent, dry away from direct heat, and compare a faded piece against a new one under the same light before deciding what happened.
+Look at sun, heat and detergent first, along with an uneven load that pressed one section against another. Separate colours, measure detergent, dry away from direct heat, and compare a faded piece against a new one under the same light before deciding what happened.
 
 ## FAQ structured data draft
 ```json
@@ -131,7 +131,7 @@ Sun, heat and detergent are the usual contributors, along with an uneven load th
    "name": "Why has my kurta faded in patches?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sun, heat and detergent are the usual contributors, along with an uneven load that pressed one section against another. Separate colours, measure detergent, dry away from direct heat, and compare a faded piece against a new one under the same light before deciding what happened."
+    "text": "Look at sun, heat and detergent first, along with an uneven load that pressed one section against another. Separate colours, measure detergent, dry away from direct heat, and compare a faded piece against a new one under the same light before deciding what happened."
    }
   }
  ]

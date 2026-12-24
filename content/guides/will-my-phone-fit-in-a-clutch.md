@@ -24,11 +24,11 @@ Cut a piece of card to the listed length and height of the clutch. Lay your phon
 
 Then check thickness. A phone, folded cash and keys stacked together can be deeper than a shallow clutch is wide, and a clutch that will not close properly strains its clasp and marks whatever is inside. The card model takes two minutes and answers the question more honestly than a product name in a listing.
 
-If you are shopping in a shop rather than online, ask to see the clutch open and lay your phone inside before you decide. A polite request settles in thirty seconds what a paragraph of dimensions cannot, and a shop that will not let you try the piece is telling you something about the returns you can expect later.
+If you are shopping in a shop rather than online, ask to see the clutch open and lay your phone inside before you decide. A polite request settles in a moment what a paragraph of dimensions cannot.
 
 ## Measure what you actually carry
 
-List the real contents of an evening rather than the ideal ones. The phone in its case is the longest item for most people, and the case matters: it adds to all three sides and often more at the camera corner. Folded notes, a card, a key and a lipstick each add their own height to the stack.
+List the real contents of an evening rather than the ideal ones. Start with the phone in its case, because it is the longest item you need to fit, and the case matters: it adds to all three sides and more at the camera corner. Folded notes, a card, a key and a lipstick each add their own height to the stack.
 
 Work through a simple comparison. Suppose your phone in its case measures fifteen centimetres along its longest side and one centimetre thick. The clutch's inside length must clear fifteen centimetres with a little room to spare, so the phone can slide past the frame. The stack of everything else must be shallower than the inside depth, so the closure can meet without force. If either number fails, the answer is a larger bag rather than a tighter pack.
 
@@ -55,11 +55,11 @@ Write down what you genuinely need during the event and remove the rest. If the 
 
 If the list will not shrink enough, choose a larger bag. A clutch that holds only your phone and nothing else has defeated the purpose, and our guide to choosing between a clutch and a sling walks through that trade-off.
 
-There is a middle path worth testing first. Keep the phone flat against one long side, slide the cards behind it so their edges face the same way, and drop the keys into the remaining corner away from the screen. Arranged in layers rather than stacked, the same contents often sit several millimetres shallower, which can be the difference a shallow frame needs.
+There is a middle path worth testing first. Keep the phone flat against one long side, slide the cards behind it so their edges face the same way, and drop the keys into the remaining corner away from the screen. Arranged in layers rather than piled in one spot, the same contents reach a lower high point, which can be the difference a shallow frame needs.
 
 ## Common mistakes to avoid
 
-Reading the listed dimensions in the wrong order is the most common one. Confirm which figure is length, which is height and which is depth, and compare each with the phone measured the same way. The second mistake is assuming that two phones of similar size will fit the same clutch, because the case changes the answer.
+The easiest mistake is reading the listed dimensions in the wrong order. Confirm which figure is length, which is height and which is depth, and compare each with the phone measured the same way. The second is assuming that two phones of similar size will fit the same clutch, because the case changes the answer.
 
 The third is ignoring the camera bump and any accessory on the back of the phone. Both add depth at one corner, and that corner is usually where the frame or the lining is least forgiving. Hold the phone in the orientation it will travel in, flat against the card cutout, and see where the bump sits.
 
@@ -77,7 +77,7 @@ Related reading: [choosing between a clutch and a sling](/guides/clutch-or-sling
 
 ### Are listed clutch sizes inside measurements?
 
-Do not assume so. Ask whether the figures are inside or outside dimensions, because outside sizes include the frame and the lining, and the difference can be the width of your phone.
+Do not assume so. Ask whether the figures are inside or outside dimensions, because outside sizes include the frame and the lining, and those layers take centimetres out of the space your phone has.
 
 ### Should I measure my phone with its case on?
 
@@ -106,7 +106,7 @@ Only what you need for the event, in the order you will use it. Keep the phone f
    "name": "Are listed clutch sizes inside measurements?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Do not assume so. Ask whether the figures are inside or outside dimensions, because outside sizes include the frame and the lining, and the difference can be the width of your phone."
+    "text": "Do not assume so. Ask whether the figures are inside or outside dimensions, because outside sizes include the frame and the lining, and those layers take centimetres out of the space your phone has."
    }
   },
   {

@@ -1,10 +1,16 @@
 // 320px horizontal-overflow check for /guides and every published guide page.
-// Needs a browser, which is not in the repository:
-//   npm i --no-save @sparticuz/chromium puppeteer-core
-//   npm start &            (tools/preview.js, http://localhost:3000)
-//   node release/guide-cleanup/check-320.mjs
+// Needs a browser, which is not in the repository. Install it OUTSIDE the
+// checkout: an in-repo `npm install --no-save` rewrote node_modules and broke
+// the test suite once already. From a scratch directory:
+//   mkdir -p /tmp/browsercheck && cd /tmp/browsercheck
+//   npm init -y && npm i @sparticuz/chromium puppeteer-core
+//   cp <repo>/release/guide-cleanup/check-320.mjs .
+//   node -e "require('/tmp/browsercheck/node_modules/@sparticuz/chromium/build/lambdafs.js').inflate('/tmp/browsercheck/node_modules/@sparticuz/chromium/bin/al2023.tar.br')"   # once
+//   cd <repo> && npm start &    # tools/preview.js, http://localhost:3000
+//   LD_LIBRARY_PATH=/tmp/al2023/lib FONTCONFIG_PATH=/tmp/fonts \
+//     node /tmp/browsercheck/check-320.mjs
 // Exits non-zero if any page scrolls sideways at a 320px viewport or reports a
-// page-level horizontal overflow.
+// doubled opening paragraph.
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 

@@ -48,7 +48,7 @@ Use the table as a starting point rather than a rule. The same width reads diffe
 
 ## Border against blouse and jewellery
 
-A busy sleeve beside a heavy border competes, and the winner is usually whichever sits closer to the face. If the border is the star, choose a plainer blouse and let the neckline carry the jewellery. If the blouse carries the work, look for a saree whose border is a clean band of colour rather than a second set of motifs.
+A busy sleeve beside a heavy border competes with it for attention, so decide which of the two you want noticed first. If the border is the star, choose a plainer blouse and let the neckline carry the jewellery. If the blouse carries the work, look for a saree whose border is a clean band of colour rather than a second set of motifs.
 
 Colour matters here as well. A border in a contrast tone frames the saree strongly, so check how that tone relates to the blouse you already own. Compare colours inside the same listing photograph rather than across two screens, and keep any exact match plan cautious until the pieces are side by side in daylight.
 
@@ -60,7 +60,7 @@ Watch out for cropped photographs as well. A close view of embroidery says nothi
 
 ## Common mistakes and what to check before buying
 
-Choosing from a cropped photograph, assuming that wide automatically means more formal, and forgetting that a firm border changes how the pleats sit are the three mistakes that send sarees back most often. Formality comes from fabric, work and colour as much as from width, and a narrow border on fine silk can read every bit as dressed as a wide one on cotton.
+Choosing from a cropped photograph, assuming that wide automatically means more formal, and forgetting that a firm border changes how the pleats sit are three mistakes worth avoiding. Formality comes from fabric, work and colour as much as from width, and a narrow border on fine silk can read every bit as dressed as a wide one on cotton.
 
 Before you buy, confirm the border width or ask for it, check whether both edges match, preview the width with your blouse using the paper strip test, and note how the border is constructed. Keep the saree unaltered and unhemmed until you have draped it once with the petticoat and footwear you plan to wear.
 
@@ -82,7 +82,7 @@ Not always. Some sarees carry a wider band on the lower edge and a narrower one 
 
 ### Can a border be removed or changed?
 
-Ask a tailor first, because removal cuts into the body of the cloth and can disturb the weave or any work that crosses the seam. On most sarees the border is part of the structure, so treat it as permanent when you evaluate the piece.
+Ask a tailor first, because removal cuts into the body of the cloth and can disturb the weave or any work that crosses the seam. Unless a tailor confirms the band is attached separately, treat the border as part of the structure when you evaluate the piece.
 
 ### Will a stiff border affect how the pleats fall?
 
@@ -123,7 +123,7 @@ It can. A firm band holds a crease and sits as a firmer stack at the hip, while 
    "name": "Can a border be removed or changed?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ask a tailor first, because removal cuts into the body of the cloth and can disturb the weave or any work that crosses the seam. On most sarees the border is part of the structure, so treat it as permanent when you evaluate the piece."
+    "text": "Ask a tailor first, because removal cuts into the body of the cloth and can disturb the weave or any work that crosses the seam. Unless a tailor confirms the band is attached separately, treat the border as part of the structure when you evaluate the piece."
    }
   },
   {

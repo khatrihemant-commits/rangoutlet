@@ -30,13 +30,13 @@ Lined garments add a second layer to think about. The outer seam and the lining 
 
 Write down where the garment feels tight and how much room you would add, in ordinary words first. Chest that pulls when you sit, hips that need a little more room, sleeves that grip: each of those points sits at a different seam, and margin at one seam does not help another.
 
-Then compare with a garment that fits the way you want. Lay a comfortable kurta flat and measure its side seam from armpit to hem at the widest point, then measure the new one the same way. Suppose the comfortable kurta is three centimetres wider at the hip on each side. You need roughly three centimetres of margin at each side seam below the waist, plus a little extra for the new stitch line itself. If the tightness is at the shoulder instead, hip margin is irrelevant: the shoulder seam must have room, and it usually does not.
+Then compare with a garment that fits the way you want. Lay a comfortable kurta flat on a clean surface and measure its width from side seam to side seam at the hip, then measure the new one the same way. Suppose the comfortable kurta is three centimetres wider flat. That difference is shared between the two side seams, so each side seam needs about one and a half centimetres of let-out, and the cloth has to come from both the front and the back panel at that seam. If the tightness is at the shoulder instead, hip width is irrelevant: the shoulder seam must have room, and it usually does not.
 
 ## Check a finished garment in two minutes
 
 Turn the garment inside out and find a side seam. Press the seam open between your fingers. If you can see a folded edge of cloth beyond the stitching, measure from the stitch line to the cut edge with a tape, or use the width of your fingers as a rough gauge. Pinch and note whether the edge feels like a firm double layer or a thin single one.
 
-Repeat at the sleeve seam, because sleeves are often cut with less margin than the body, and at the shoulder. On a printed or embroidered piece, look for where the decoration crosses the seam. Work near a seam can sit right on the stitch line, which means opening that seam may disturb the design.
+Repeat at the sleeve seam, which may carry less margin than the body, and at the shoulder. On a printed or embroidered piece, look for where the decoration crosses the seam. Work near a seam can sit right on the stitch line, which means opening that seam may disturb the design.
 
 Do the same check on the garment you already own that fits well. It gives you a number to aim for instead of a guess. Comparing two seams side by side takes a minute, and it turns a vague hope that the piece can be adjusted into a figure you can discuss with a tailor before any money changes hands.
 
@@ -65,7 +65,7 @@ Common mistakes to avoid are buying the smallest size you can squeeze into on th
 4. Whether decoration crosses any seam you may need to open.
 5. A tailor's estimate for the work, taken before the return window closes.
 
-Keep the garment unaltered until you are sure you are keeping it. Cutting, hemming or opening a seam usually ends the return options.
+Keep the garment unaltered until you are sure you are keeping it, and read the seller's return conditions before any work begins. Cutting, hemming or opening a seam can put the piece outside those conditions, so settle the decision first.
 
 Related reading: [Finding a kurta that fits hips and shoulders](/guides/kurta-fit), [a guide to fit and stitching](/guides/fit-and-stitching), [measuring for ethnic wear](/guides/ethnic-wear-size-measurement-guide), and [before you shorten a kurti](/guides/shortening-a-kurti). You can also [browse the current collection](/#catalog).
 
@@ -73,7 +73,7 @@ Related reading: [Finding a kurta that fits hips and shoulders](/guides/kurta-fi
 
 ### How much alteration margin is enough?
 
-Enough for the change you actually plan, on each side you plan to change, plus a little cloth for the new stitch line. The reliable way to settle the number is to measure a garment that fits you well and compare it with the one you are considering.
+Enough for the change you actually plan, plus a little cloth for the new stitch line. Settle the number by measuring a garment that fits you well from side seam to side seam while it lies flat and comparing that with the one you are considering: a three centimetre difference flat means about one and a half centimetres of let-out at each side seam.
 
 ### Can a garment be taken in without margin?
 
@@ -102,7 +102,7 @@ A tailor who works with embellished pieces, because opening a decorated seam can
    "name": "How much alteration margin is enough?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Enough for the change you actually plan, on each side you plan to change, plus a little cloth for the new stitch line. The reliable way to settle the number is to measure a garment that fits you well and compare it with the one you are considering."
+    "text": "Enough for the change you actually plan, plus a little cloth for the new stitch line. Settle the number by measuring a garment that fits you well from side seam to side seam while it lies flat and comparing that with the one you are considering: a three centimetre difference flat means about one and a half centimetres of let-out at each side seam."
    }
   },
   {
