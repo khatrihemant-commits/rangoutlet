@@ -203,6 +203,12 @@
 .guide-copy section {
   scroll-margin-top: 20px;
 }
+/* Guide comparison tables keep their intrinsic width inside this box and
+   scroll horizontally instead of pushing the page sideways at 320px. */
+.guide-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
 .guide-source {
   background: #faf6f2;
   font-size: 14px;
