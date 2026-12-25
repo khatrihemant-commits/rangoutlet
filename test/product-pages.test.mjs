@@ -195,7 +195,11 @@ test('without approval the reservations stay unreachable and unlisted', async t 
     if (row[0] !== 'nested') continue;
     const first = await worker(from);
     assert.equal(first.status, 301, from);
-    assert.equal((await worker(first.headers.get('location'))).status, 404, from);
+    const dest = await worker(first.headers.get('location'));
+    // Guide merges land on editorial pages, which publish in every mode;
+    // product redirects stay unreachable until approval.
+    if (String(row[1]).startsWith('/guides/')) assert.equal(dest.status, 200, from);
+    else assert.equal(dest.status, 404, from);
   }
   for (const url of ['/brands/rangoutlet-com', '/guides/choosing-a-saree']) {
     const html = await (await worker(url)).text();

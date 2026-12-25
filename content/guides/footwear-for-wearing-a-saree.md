@@ -8,7 +8,7 @@ meta_description: Pick shoes by stability, ground surface and hem height, then d
 primary_keyword: footwear with saree
 related_keywords: footwear with saree, sarees, occasion notes, indian ethnic wear, footwear for wearing a saree
 proposed_url: /guides/footwear-for-wearing-a-saree
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to footwear with saree
@@ -29,6 +29,10 @@ Grass, stairs and polished floors behave differently.
 ## Snags
 
 Check buckles, studs and rough edges against the hem.
+
+## Set the petticoat with the shoes
+
+Put on the shoes you plan to wear before judging petticoat length. The petticoat should sit just above the saree hem, hidden but not dragging. Walk, turn and climb a step: if it catches at the foot, ask a tailor to shorten it or take a tuck, keeping future shoes in mind. If it shows below the hem, tie it higher or shorten it. Too short, and ankles or shoes may show through sheer cloth. Side slits can allow a longer stride, and the knot belongs wherever it feels smooth. A skirt worn instead of a petticoat has to hold the pleats in place, so test that before the event.
 
 Related reading: [An outfit for a celebration on grass](/guides/outdoor-celebration). You can also [browse the current collection](/#catalog).
 

@@ -8,7 +8,7 @@ meta_description: Check colour, flaws, blouse piece and finishing as soon as a s
 primary_keyword: saree inspection checklist
 related_keywords: saree inspection checklist, sarees, before you wear, indian ethnic wear, saree arrival checklist
 proposed_url: /guides/saree-arrival-checklist
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to saree inspection checklist
@@ -25,6 +25,10 @@ On a clean surface, move from one end to the other and look for holes, marks, pu
 ## Compare the listing
 
 Check type, colour, blouse piece and any stated size. Note whether a fall is attached.
+
+## Check the reverse
+
+Turn the saree over in good light and look at the back of the woven work. Long strands behind a motif are not automatically a defect: some weaving methods leave them, so compare with the description before deciding anything. Do not cut a thread on sight. A strand anchored at both ends belongs to the structure, and trimming can loosen the work. Ask the seller or a tailor whether the piece suits trimming or a backing net, which reduces catching but adds a layer and some weight. While you inspect, note where threads could snag, because rings, bangles and hooks pass over the reverse often. Remove rough bangles before you drape it, and photograph anything you are unsure about with the label in frame.
 
 ## Record problems
 

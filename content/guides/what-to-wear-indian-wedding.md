@@ -8,7 +8,7 @@ meta_description: Plan an Indian wedding guest outfit by function, role, venue, 
 primary_keyword: what to wear to an Indian wedding as a guest
 related_keywords: Indian wedding guest outfit, wedding guest outfit, saree for wedding, lehenga choli, salwar kameez, festive wear, Indian ethnic wear
 proposed_url: /guides/what-to-wear-indian-wedding
-last_updated: 2026-11-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Wedding guest in a light saree suitable for a daytime ceremony
@@ -46,7 +46,7 @@ Respectful dressing is not the same as wearing the most ornate outfit. A simple 
 
 ## Match clothing to the venue
 
-For an outdoor lawn, think about grass, gravel, heat and wind. A narrow heel can sink into soft ground, and a long hem can collect dirt. A saree pallu or dupatta may need a secure pin if it is breezy. In a place where shoes are removed, select footwear that is easy to slip off and retrieve. Follow the venue's instructions about head covering or bare shoulders rather than guessing.
+For an outdoor lawn, think about grass, gravel, heat and wind. A narrow heel can sink into soft ground, and a long hem can collect dirt. A saree pallu or dupatta may need a secure pin if it is breezy. In a place where shoes are removed, select footwear that is easy to slip off and retrieve. Ask the host what happens at the entrance before you fix a hem, because a length set for heels can drag once you are barefoot; choose a middle height or be ready to lift it. Slip-ons are easier than straps when you are carrying a queue of shoes, a bag for the shoes depends on the venue, and it is worth checking the floor conditions and bringing what the venue allows. Follow the venue's instructions about head covering or bare shoulders rather than guessing, and lift your pleats lightly when you walk so nothing is trodden on.
 
 For a hotel ballroom, air conditioning can make a light outfit feel cool after an hour. A removable shawl or dupatta can help, but it should not make the neckline or shoulder uncomfortable. If you will move between indoor and outdoor spaces, avoid a garment that is pleasant in only one temperature. Consider the travel time and where you can safely store an extra layer.
 

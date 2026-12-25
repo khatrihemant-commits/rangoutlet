@@ -8,7 +8,7 @@ meta_description: Spread the weight of a dupatta and protect fine cloth when pin
 primary_keyword: how to pin a dupatta
 related_keywords: how to pin a dupatta, dupattas, styling notes, indian ethnic wear, pinning a dupatta
 proposed_url: /guides/pinning-a-dupatta
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to how to pin a dupatta
@@ -29,6 +29,10 @@ Use clips that grip hair or a small anchor, and test comfort.
 ## Heavy work
 
 Two pins spread the load better than one.
+
+## Jewellery contact points
+
+Put on your jewellery first, drape the dupatta and move your arms in a mirror. Earrings, shoulder brooches and wrists are the common contact points, and hoop earrings can catch borders. If something snags, change one thing: swap the piece or move the drape, then check again. When a hook catches the cloth, hold the fabric near the point and free it gently instead of tugging. Open and fine weaves are the most exposed. Pinning can hold the edge away from jewellery, and a pulled thread should go to a mender rather than to scissors.
 
 Related reading: [How to Style a Dupatta: Eight Ways](/guides/how-to-style-a-dupatta-eight-ways). You can also [browse the current collection](/#catalog).
 

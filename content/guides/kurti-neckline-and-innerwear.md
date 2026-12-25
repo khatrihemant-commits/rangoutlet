@@ -8,7 +8,7 @@ meta_description: Match innerwear to the neckline depth, fabric sheerness and mo
 primary_keyword: kurti neckline
 related_keywords: kurti neckline, kurtis, fit notes, indian ethnic wear, kurti neckline and innerwear
 proposed_url: /guides/kurti-neckline-and-innerwear
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Close view relevant to kurti neckline
@@ -24,7 +24,7 @@ Check whether straps or edges show at the shoulder and front.
 
 ## Sheerness
 
-Stand with light behind you or ask someone you trust to look.
+Stand with light behind you or ask someone you trust to look. Indoor mirrors hide what daylight shows, so check by a window with the light behind the fabric, looking at the front, back and sides. Bend and stretch: movement can thin some weaves that look solid while you stand still. A white kurti is not automatically sheer, but check it anyway, and remember wear and washing can make cloth thinner over time. A slip or camisole in a close shade, or a smooth layer near your skin tone, helps where the cloth stays open; lining solves it only where the lining reaches, and a tailor can often add one.
 
 ## Small fixes
 

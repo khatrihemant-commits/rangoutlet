@@ -221,3 +221,37 @@ test('pattern aliases partition the original queue by exact source, expected SKU
   }
  }
 });
+test('merged guide URLs 301 to the guide that absorbed them, query preserved, out of the sitemap',async()=>{
+  const merges={
+    '/guides/checking-loose-stones':'/guides/jewellery-arrival-checklist',
+    '/guides/petticoat-length-and-footwear':'/guides/footwear-for-wearing-a-saree',
+    '/guides/tangled-dupatta-tassels':'/guides/folding-and-storing-dupattas',
+    '/guides/lehenga-waist-and-height-check':'/guides/lehenga-buying-guide',
+    '/guides/venue-where-shoes-come-off':'/guides/what-to-wear-indian-wedding',
+    '/guides/sample-garment-for-your-tailor':'/guides/ethnic-wear-size-measurement-guide',
+    '/guides/kurti-for-a-desk-day':'/guides/kurta-sets-everyday-wear',
+    '/guides/mens-kurta-bottom-pairing':'/guides/mens-ethnic-wear-guide',
+    '/guides/organising-a-saree-shelf':'/guides/care-and-store-sarees-lehengas-silk',
+    '/guides/saree-loose-threads-reverse':'/guides/saree-arrival-checklist',
+    '/guides/saree-pallu-tassels':'/guides/saree-fall-and-edging',
+    '/guides/wet-bag-after-rain':'/guides/storing-handbags',
+    '/guides/chain-straps-and-delicate-fabric':'/guides/bag-hardware-checklist',
+    '/guides/dupatta-and-jewellery-snags':'/guides/pinning-a-dupatta',
+    '/guides/choosing-suit-sleeve-length':'/guides/choosing-a-suit-neckline',
+    '/guides/embroidery-placement-before-stitching':'/guides/inspecting-unstitched-fabric',
+    '/guides/lining-an-unstitched-suit':'/guides/inspecting-unstitched-fabric',
+    '/guides/finishing-a-suit-dupatta':'/guides/inspecting-unstitched-fabric',
+    '/guides/saree-length-and-width':'/guides/how-to-read-a-saree-listing',
+    '/guides/makeup-marks-on-occasion-wear':'/guides/food-spills-on-silk',
+    '/guides/perfume-and-deodorant-on-silk':'/guides/food-spills-on-silk',
+    '/guides/kurti-sheerness-check':'/guides/kurti-neckline-and-innerwear',
+  };
+  const sitemap=await (await get('/sitemap.xml')).text();
+  for(const [from,to] of Object.entries(merges)){
+    const res=await get(from+'?utm_source=test');
+    assert.equal(res.status,301,from);
+    assert.equal(res.headers.get('Location'),to+'?utm_source=test',from);
+    assert.equal((await get(to)).status,200,to);
+    assert.ok(!sitemap.includes(`<loc>https://rangoutlet.com${from}</loc>`),from+' left the sitemap');
+  }
+});

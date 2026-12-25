@@ -8,7 +8,7 @@ meta_description: Measure kurtas, blouses, lehengas and unstitched fabric accura
 primary_keyword: ethnic wear size guide
 related_keywords: Indian clothing size guide, kurta measurements, saree blouse size, lehenga waist measurement, unstitched suit, buy ethnic wear online
 proposed_url: /guides/ethnic-wear-size-measurement-guide
-last_updated: 2026-11-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Measuring a kurta laid flat from shoulder seam to hem
@@ -29,6 +29,8 @@ An unstitched suit or blouse piece has no finished fit yet. The fabric dimension
 ## Measure a reference garment
 
 Choose a garment that fits in a similar way to the new item. Do not use a stretchy close fitting top as the reference for a loose woven kurta. Fasten it as you normally would and lay it flat on a clean surface without pulling. Record whether the measurement is taken flat or around.
+
+Bring the piece you actually enjoy wearing, not only the one that happens to fit, and point out what works about it. Say what to copy: length, shoulder, sleeve and neckline may not all deserve the same treatment, and the fabric of the sample sets limits on what transfers to the new cloth. Use the sample together with measurements rather than instead of them, keep a written list of the changes you agreed, and settle the collection date before you leave. A photograph shows style, not fit. If your size has changed since that garment was bought, get measured again, and ask what the tailor needs from the sample before you hand it over.
 
 For a kurta, measure shoulder seam to shoulder seam, chest width just below the armholes, sleeve length from its seam and overall length from the high shoulder point to the hem. If hip room matters, measure across the garment at a consistent distance below the shoulder. For a blouse, check bust, underbust if relevant, shoulder, sleeve opening and back closure. For a lehenga, check waistband, hip room, skirt length and opening method. Keep a small note with units and the position of each measurement.
 

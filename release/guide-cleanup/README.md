@@ -22,6 +22,17 @@ speculative inference about shop returns, invented precision). The sweep
 patterns are in `audit.csv`'s `unsupported_claims` column. Further merges
 proposed for batch 1 in `merge-proposals.md` (19 more, awaiting approval).
 
+**Batch 1 (24 December, after pilot approval):** all 22 approved merges
+executed — the five from `audit.csv` plus proposals 1–16 and 19. Each
+absorbed guide was deleted, its substance folded into the parent guide (new
+sections in the 13 small parents, extended sections in the 6 large ones), and
+a `301` added in `worker/free/build.mjs` (query preserved) with assertions in
+`test/free-worker.test.mjs` and `tools/reconcile.mjs`. `thin-baseline.csv`
+dropped from 95 to 73 rows; `reconcile.test.mjs` redirect counts updated
+39 → 61 to cover the new rows. Proposals 17 and 18 rejected by the owner and
+kept as rewrites. Pilot step 2 is merged to main and verified live: publish
+workflow green, strict live-site check green for all 157 guide pages.
+
 ## Data sources — and what is missing
 
 - **No Semrush or Search Console export was attached to this task.** The only

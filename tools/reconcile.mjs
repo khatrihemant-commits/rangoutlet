@@ -178,12 +178,17 @@ export async function reconcile({build, origins, get, concurrency = 8}) {
   });
 
   // Redirects onto product pages: one hop, the same piece, the query kept.
+  // Merged guides use the same hop but land on an editorial page, so the
+  // destination is checked for its own canonical instead of a catalogue piece.
   const byHandle = new Map(want.products.filter(p => p.path).map(p => [p.path, p]));
   const redirects = await pool(want.redirects, concurrency, async ({source, target}) => {
     const p = byHandle.get(target);
-    const row = {source, target, id: p?.id ?? null, status: p?.status ?? 'unknown', ok: true};
+    const guide = target.startsWith('/guides/');
+    const row = {source, target, id: p?.id ?? null, status: p?.status ?? (guide ? 'guide' : 'unknown'), ok: true};
     const fail = text => { row.ok = false; problem(`redirect ${text}`); };
-    if (!p) fail(`${source}: target ${target} is not a catalogue product`);
+    if (guide) {
+      if (!want.sitemap.includes(CANONICAL + target)) fail(`${source}: target ${target} is not a published guide`);
+    } else if (!p) fail(`${source}: target ${target} is not a catalogue product`);
     else if (source.split('/').filter(Boolean).at(-1) !== target.split('/').at(-1)) fail(`${source}: target ${target} is a different handle`);
     for (const origin of origins) for (const query of ['', '?utm_source=reconcile']) {
       const url = at(origin, source) + query;
@@ -192,7 +197,10 @@ export async function reconcile({build, origins, get, concurrency = 8}) {
       if (hop.status !== 301 || !to || to.pathname !== target || to.search !== query) { fail(`${url}: ${hop.status} -> ${hop.location}`); continue; }
       const dest = await page(to.href);
       const info = dest.status === 200 ? readPage(dest.body, dest.headers) : {};
-      if (dest.status !== 200 || info.catalogId !== p?.id || info.h1 !== p?.title.trim() || info.canonical !== CANONICAL + target)
+      if (guide) {
+        if (dest.status !== 200 || info.canonical !== CANONICAL + target)
+          fail(`${url}: destination ${dest.status} shows canonical ${info.canonical}`);
+      } else if (dest.status !== 200 || info.catalogId !== p?.id || info.h1 !== p?.title.trim() || info.canonical !== CANONICAL + target)
         fail(`${url}: destination ${dest.status} shows ${info.catalogId} "${info.h1}" canonical ${info.canonical}`);
       else if (info.noindex !== (p.status !== 'active')) fail(`${url}: destination index state does not match ${p.status}`);
     }

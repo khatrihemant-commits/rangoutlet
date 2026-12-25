@@ -8,7 +8,7 @@ meta_description: Choose a lehenga choli by event, skirt volume, fabric, blouse 
 primary_keyword: lehenga buying guide
 related_keywords: lehenga choli, wedding guest outfit, festive wear, lehenga fit, lehenga fabric, Indian ethnic wear, party wear
 proposed_url: /guides/lehenga-buying-guide
-last_updated: 2026-11-22
+last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Lehenga skirt and choli laid flat to show waist, hem and embroidery placement
@@ -31,6 +31,8 @@ For a short evening, a structured skirt with a defined hem may be manageable. Fo
 The phrase lehenga choli can refer to a skirt and blouse, but a dupatta may be sold separately. A photograph may also show jewelry, a belt, underskirt or extra blouse panels that are not included. Read the item description and selected variant carefully. Ask for a complete list of pieces, with measurements, before you place an order.
 
 Confirm whether the choli is stitched, partly stitched or unstitched. If it is unstitched, ask how much fabric is supplied and whether the embroidery limits where seams can go. Check if the lehenga has a finished waistband, drawstring, hooks, elastic or a tailor adjustment allowance. An outfit that requires significant work should be evaluated with a tailor before an event date is fixed.
+
+Decide where you will wear the waistband before judging length. It should stay put when you move without digging in, and you should have enough room to sit and eat comfortably. A loose drawstring can slip down under a heavy skirt. A skirt can sometimes be shortened from the waist, depending on the design, so ask about the lining, cancan and border before any cutting, fit the blouse in the same session, and leave time for another change if something needs adjusting.
 
 ## Choose skirt shape and volume
 
