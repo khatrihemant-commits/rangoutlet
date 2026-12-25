@@ -4,59 +4,113 @@ label: Before you wear
 match: Sarees
 slug: saree-arrival-checklist
 seo_title: New Saree Arrival: An Inspection Checklist
-meta_description: Check colour, flaws, blouse piece and finishing as soon as a saree arrives, before any alteration.
+meta_description: Check fibre, border, fall and blouse piece on a new saree in daylight before removing tags or washing it.
 primary_keyword: saree inspection checklist
 related_keywords: saree inspection checklist, sarees, before you wear, indian ethnic wear, saree arrival checklist
 proposed_url: /guides/saree-arrival-checklist
 last_updated: 2026-12-24
 byline: RangOutlet Editorial
 image_alt_suggestions:
-  1: Close view relevant to saree inspection checklist
+  1: Blue handloom cotton saree from the catalogue with its border visible
 category_links: /#catalog for the Sarees collection
 ---
 # New Saree Arrival: An Inspection Checklist
 
-Inspect the saree before washing, cutting or stitching, while your options are still open.
+Unfold the saree in daylight, check the border, the pallu, the fall and the blouse piece, and photograph everything before the tags come off. A saree is one long piece of cloth, and a fault anywhere in its length matters. Ten minutes on the day it arrives is the difference between an easy exchange and a saree you keep but never wear.
 
-## Open it fully
+## Check the fibre and the description
 
-On a clean surface, move from one end to the other and look for holes, marks, pulls and print breaks.
+Compare what arrived with the listing: the fibre, the colour, the length and width, and the blouse piece. If the listing claimed a specific weave or a handloom origin, look for any paperwork that came with the saree.
 
-## Compare the listing
+A small variation in length is normal; a saree that is noticeably shorter than described is a return rather than an alteration.
 
-Check type, colour, blouse piece and any stated size. Note whether a fall is attached.
+Weigh the parcel if the listing quoted a weight. A saree that arrives much lighter than described is often a different weave from the one photographed.
 
-## Check the reverse
+## Unfold fully and look along the length
 
-Turn the saree over in good light and look at the back of the woven work. Long strands behind a motif are not automatically a defect: some weaving methods leave them, so compare with the description before deciding anything. Do not cut a thread on sight. A strand anchored at both ends belongs to the structure, and trimming can loosen the work. Ask the seller or a tailor whether the piece suits trimming or a backing net, which reduces catching but adds a layer and some weight. While you inspect, note where threads could snag, because rings, bangles and hooks pass over the reverse often. Remove rough bangles before you drape it, and photograph anything you are unsure about with the label in frame.
+Spread the saree on a clean surface and look along its full length in daylight, from one end to the other. Faults such as a skipped thread, a thin patch, a stain or a dye patch show up in raking light and disappear under a bulb.
 
-## Record problems
+Turn it over and check the reverse, particularly where a border joins the body and where the pallu work begins.
 
-Photograph the issue and the label, then contact the seller promptly with your order details.
+Check the ends as carefully as the middle. A saree's ends are where a fall is stitched and where a border is finished, and a fault there is difficult to disguise.
 
-Related reading: [Saree fall and edging: what to ask before you wear it](/guides/saree-fall-and-edging). You can also [browse the current collection](/#catalog).
+## Check the border and the pallu
+
+Look at both sides of the border for unevenness, loose threads and any lifting of applied work. Check the pallu for pulled threads and for any motif that sits oddly against the rest.
+
+Run a finger along the inside of the pallu. Rough thread ends will catch on bangles all evening, and a small trim now prevents a run later.
+
+Look at the border from both sides in raking light. An applied border that has been stitched with a heavy hand can pucker the body along its whole length.
+
+A pallu with dense work should be checked for weight as well, since a heavy pallu changes how the drape sits on one shoulder.
+
+## Check the fall, pico and blouse piece
+
+If the fall and pico were included, check that they are stitched evenly and that the thread matches. An uneven fall makes the hem hang awkwardly, and it is a small job to have redone before the first wearing.
+
+Measure the blouse piece. If it is shorter than expected, decide whether it still supports the sleeve and neckline you want before the tailor is booked.
+
+Compare the fall thread with the saree under daylight. A thread that is a shade lighter shows along the hem in every photograph taken from below.
+
+Note whether the pico has been done at both ends. A saree pico'd at one end and raw at the other will fray the first time it is draped.
+
+## Colour in daylight
+
+Take the saree to a window and look at it without a filter. Compare it with the photographs in the listing, and with the outfit you plan to wear it with. Colour differences are the most common disappointment, and they are easiest to raise in the first week.
+
+If the shade is close but not what you expected, decide whether it works with your wardrobe rather than whether it matches the photograph exactly.
+
+Photograph the saree on a white sheet, which makes the colour easy to compare with the listing later and shows any patchiness in the dye.
+
+If the saree is for a specific function, compare it with that outfit rather than with a white sheet alone.
+
+## Then, and only then, wash
+
+Follow the care information for the exact saree. If washing is allowed, test a hidden corner first, then wash alone in cool water.
+
+If the label says dry clean, take it to a cleaner before the first wearing rather than after a spill. A first clean before you wear it also settles any finish or starch that changes the drape.
+
+Note how the saree hangs after its first clean. A drape that changes noticeably tells you the piece had a finish that washing removed.
+
+Keep the care note with the saree, since it is the one piece of information you will need again and the one most easily lost.
+
+## Worked example
+
+A shopper receives a blue handloom cotton saree and checks it the same evening. In daylight she finds the fall is stitched with a thread a shade lighter than the saree and that the blouse piece is ten centimetres shorter than the listing said. She photographs both, messages the seller, and receives a partial refund that covers having the fall redone and buying a blouse piece.
+
+She keeps the seller's reply with the order, which settles the refund without a second exchange.
+
+## Mistakes to avoid
+
+Removing tags before the daylight check. Washing a new saree before checking the border. Judging colour under a warm bulb. Cutting the blouse piece before measuring it. And assuming the fall is correctly stitched because it is present.
+
+## Checks before you buy
+
+Read the fibre, length, blouse piece and care details. Ask for a daylight photograph. Confirm whether the fall and pico are included and what thread is used. And check the return window against the date you need the saree.
+
+Related reading: [How to read a saree listing](/guides/how-to-read-a-saree-listing), [Check a saree colour in daylight](/guides/saree-colour-in-daylight) and [Check a saree blouse piece before cutting](/guides/saree-blouse-piece-before-cutting). You can also [browse the current collection](/#catalog).
 
 ## Frequently asked questions
 
-### Should I remove the tags?
+### What should I check first?
 
-Keep them until you have finished checking.
+The fibre and measurements against the listing, then the length in daylight.
 
-### Can I have a fall stitched first?
+### Should I check the reverse?
 
-Wait until you are sure you are keeping it.
+Yes, especially where the border joins the body.
 
-### Are small weave irregularities normal?
+### What if the fall is uneven?
 
-Some cloth has them, but compare with the description.
+Ask the seller to cover having it redone, or return it.
 
-### How long do I have to return it?
+### When should I wash it?
 
-Check the seller's stated terms.
+Only after the checks, and only if the care information allows.
 
-### Should I wash it to remove creases?
+### Is a slight length difference normal?
 
-No. Washing may affect a return.
+Small variations are normal. A large one is a return.
 
 ## FAQ structured data draft
 ```json
@@ -66,43 +120,28 @@ No. Washing may affect a return.
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Should I remove the tags?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Keep them until you have finished checking."
-   }
+   "name": "What should I check first?",
+   "acceptedAnswer": {"@type": "Answer", "text": "The fibre and measurements against the listing, then the length in daylight."}
   },
   {
    "@type": "Question",
-   "name": "Can I have a fall stitched first?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Wait until you are sure you are keeping it."
-   }
+   "name": "Should I check the reverse?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, especially where the border joins the body."}
   },
   {
    "@type": "Question",
-   "name": "Are small weave irregularities normal?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Some cloth has them, but compare with the description."
-   }
+   "name": "What if the fall is uneven?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Ask the seller to cover having it redone, or return it."}
   },
   {
    "@type": "Question",
-   "name": "How long do I have to return it?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Check the seller's stated terms."
-   }
+   "name": "When should I wash it?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Only after the checks, and only if the care information allows."}
   },
   {
    "@type": "Question",
-   "name": "Should I wash it to remove creases?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Washing may affect a return."
-   }
+   "name": "Is a slight length difference normal?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Small variations are normal. A large one is a return."}
   }
  ]
 }
