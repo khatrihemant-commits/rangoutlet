@@ -10,8 +10,9 @@
 // 8,000 tokens/min (TPM), 200,000 tokens/day (TPD). The TPM limit is the binding one:
 // a single request whose tokens exceed 8,000 is refused outright (HTTP 413), and
 // back-to-back requests share the same per-minute window (HTTP 429). So every
-// request below keeps estimated input + max_completion_tokens inside a 7,000-token
-// budget (1,000 headroom for estimator error), calls are serialised through a
+// request below keeps estimated input + max_completion_tokens inside a 7,600-token
+// budget (the estimator is pessimistic at 3.5 chars/token, and a 413 shrinks the
+// cap and retries once using Groq's own Requested count), calls are serialised through a
 // sliding-window token bucket with a minimum gap between calls, and 429s retry
 // after Groq's retry-after value. A day of 5 guides needs about 10 successful
 // calls (one to draft, one editor review per guide) at roughly 40-65k tokens,
@@ -43,7 +44,7 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 // two calls start less than MIN_GAP_MS apart. Reasoning is held to 'low' and
 // kept out of the reply because reasoning tokens also count against the request.
 const FREE_TPM = 8000;
-const TPM_BUDGET = 7000;
+const TPM_BUDGET = 7600;
 const MIN_GAP_MS = 15000;
 const MAX_RETRIES = 5;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -81,13 +82,16 @@ function retryAfterSeconds(res, bodyText) {
 
 async function ask(prompt, completionCap = 4096) {
   const estInput = estimateTokens(prompt);
-  const max_completion_tokens = Math.min(completionCap, TPM_BUDGET - estInput);
+  let max_completion_tokens = Math.min(completionCap, TPM_BUDGET - estInput);
   if (max_completion_tokens < 512) {
     const detail = `${MODEL}: prompt too large for the free tier (about ${estInput} input tokens, leaving ${Math.max(max_completion_tokens, 0)} of the ${TPM_BUDGET}-token per-minute budget for the reply)`;
     console.log(`::error::No Groq model answered: ${detail}`);
     throw new Error(`No Groq model answered (${detail}).`);
   }
-  const reserve = estInput + max_completion_tokens;
+  let reserve = estInput + max_completion_tokens;
+  let effectivePrompt = prompt;
+  let shrunkFor413 = false;
+  let compactRetry = false;
   const failures = [];
   for (let retry = 0; retry <= MAX_RETRIES; retry++) {
     await waitForSlot(reserve);
@@ -100,7 +104,7 @@ async function ask(prompt, completionCap = 4096) {
         headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
         body: JSON.stringify({
           model: MODEL,
-          messages: [{ role: 'user', content: prompt }],
+          messages: [{ role: 'user', content: effectivePrompt }],
           max_completion_tokens,
           response_format: { type: 'json_object' },
           reasoning_effort: 'low',
@@ -140,13 +144,43 @@ async function ask(prompt, completionCap = 4096) {
       }
     }
     const body = await res.text().catch(() => '');
-    const detail = `${MODEL}: ${res.status} ${body.replace(/\s+/g, ' ').slice(0, 300)}`;
+    let failedGenerationChars = 0;
+    try {
+      const failed = JSON.parse(body)?.error?.failed_generation;
+      if (typeof failed === 'string') failedGenerationChars = failed.length;
+    } catch { /* error bodies are not always JSON; the slice below still logs */ }
+    const detail = `${MODEL}: ${res.status} ${body.replace(/\s+/g, ' ').slice(0, 600)}${failedGenerationChars ? ` [failed_generation: ${failedGenerationChars} chars]` : ''}`;
     failures.push(detail);
     if (res.status === 413) {
-      // One request alone is over the per-minute token limit: resending the
-      // same request can never succeed, so fail the day visibly at once.
-      console.log(`::error::Groq refused this request as too large for the free ${FREE_TPM} tokens/min limit (estimated ${reserve}); see the daily-guide pacing notes in tools/daily-guide.mjs`);
-      throw new Error(`No Groq model answered (${detail}; estimated ${reserve} tokens exceeds the ${FREE_TPM} TPM single-request limit).`);
+      // One request alone is over the per-minute token limit. Resending it
+      // unchanged can never succeed, but Groq's message states how many
+      // tokens it counted (Requested), so shrink the completion cap by the
+      // overflow over a 7,000-token target and retry once on Groq's own count.
+      const requested = Number((body.match(/Requested (\d+)/i) || [])[1]) || reserve;
+      const overflow = requested - 7000;
+      if (!shrunkFor413 && retry < MAX_RETRIES && overflow > 0 && max_completion_tokens - overflow >= 1024) {
+        shrunkFor413 = true;
+        max_completion_tokens -= overflow;
+        reserve = estInput + max_completion_tokens;
+        console.log(`Groq 413: requested ${requested} tokens; retrying with max_completion_tokens=${max_completion_tokens}`);
+        continue;
+      }
+      console.log(`::error::Groq refused this request as too large for the free ${FREE_TPM} tokens/min limit (requested ${requested}, estimated ${reserve}); see the daily-guide pacing notes in tools/daily-guide.mjs`);
+      throw new Error(`No Groq model answered (${detail}; requested ${requested} tokens exceeds the ${FREE_TPM} TPM single-request limit).`);
+    }
+    if (res.status === 400 && /json_validate_failed|Failed to generate JSON/i.test(body)) {
+      // The reply was cut off mid-object (reasoning plus a long body can eat
+      // the completion cap) or otherwise failed JSON validation. Retry with
+      // a compactness instruction; a fresh roll usually finishes the object.
+      if (retry === MAX_RETRIES) break;
+      if (!compactRetry) {
+        compactRetry = true;
+        effectivePrompt = `${prompt}\nKeep the reply compact: aim for the shorter end of every length range so the JSON object completes.`;
+      }
+      const waitSeconds = Math.min(60, 5 * 2 ** retry);
+      console.log(`Groq 400 json_validate_failed (attempt ${retry + 1}, failed_generation ${failedGenerationChars} chars); waiting ${waitSeconds}s and retrying compactly`);
+      await sleep(waitSeconds * 1000 + 500);
+      continue;
     }
     if (res.status === 401 || res.status === 403) {
       console.log('::error::Groq rejected the API key. Check that the GROQ_API_KEY repository secret holds a current key from console.groq.com.');
@@ -243,20 +277,20 @@ function problems(g) {
 }
 
 const brief = () => `You write for RangOutlet, a shop for Indian clothing, textiles and accessories. Readers are in the US.
-Pick ONE buyer question that no existing guide answers, then write the guide. Plain, concrete, first-rate advice, 1100 to 1400 words.
+Pick ONE buyer question that no existing guide answers, then write the guide. Plain, concrete, first-rate advice, 1050 to 1250 words.
 ${TARGETS ? `Prefer a topic that answers one of these real search queries, if not already covered:\n${TARGETS}` : ''}
 Never invent experience, testing, cultural rules, prices, stock, health effects or product details, and never use frequency claims (most, usually, in most cases) unless the reader can verify them. Say what the reader should verify.
 Catalogue types: ${types.join(' | ')}
 Existing guides (slug: title):
 ${guides.map((g) => `${g.slug}: ${g.title}`).join('\n')}
 Return JSON only: {"slug","title","description","label","type","primaryKeyword","keywords":[6 to 9],"imageAlt",
-"body": markdown opening with a short direct answer, then 4 to 8 "## " sections including a common mistakes section, no H1, no links, 1100-1400 words,
+"body": markdown opening with a short direct answer, then 4 to 8 "## " sections including a common mistakes section, no H1, no links, 1050-1250 words,
 "faq":[{"q","a"} x5 or 6],"related":[3 to 5 existing slugs]}`;
 
 async function writeOne() {
   let guide, errors = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
-    guide = await ask(errors.length ? `${brief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : brief(), 4096);
+    guide = await ask(errors.length ? `${brief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : brief(), 6000);
     errors = problems(guide);
     if (!errors.length) {
       const review = await ask(`You are a strict editor. Fail this guide if any claim is likely false, unsafe or invented, if it carries frequency claims without evidence, if it is padded or generic, or if it mostly duplicates one of these titles: ${guides.map((g) => g.title).join('; ')}
@@ -265,7 +299,7 @@ GUIDE: ${JSON.stringify(guide)}`, 2048);
       if (review.pass === true) break;
       errors = [`editor: ${review.reason}`];
     }
-    console.log(`Attempt ${attempt} rejected: ${errors.join('; ')}`);
+    console.log(`::warning::Attempt ${attempt} rejected: ${errors.join('; ')}`);
   }
   if (errors.length) return false;
 
@@ -311,6 +345,7 @@ ${JSON.stringify(schema, null, 1)}
     fs.unlinkSync(file);
     const tail = String(e.stderr || '').split('\n').slice(-25).join('\n');
     console.log(`Removed /guides/${guide.slug}: repository tests failed\n${tail}`);
+    console.log(`::warning::Removed /guides/${guide.slug}: repository tests failed: ${tail.replace(/\s+/g, ' ').slice(0, 600)}`);
     return false;
   }
   slugs.add(guide.slug);
