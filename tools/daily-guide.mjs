@@ -42,7 +42,7 @@ async function discoveredModels() {
 }
 
 async function ask(prompt) {
-  let last;
+  const failures = [];
   const models = [...new Set([...MODELS, ...(await discoveredModels())])];
   for (const model of models) {
     let res;
@@ -53,22 +53,27 @@ async function ask(prompt) {
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
       });
     } catch (e) {
-      last = `${model}: ${e.message}`;
+      failures.push(`${model}: ${e.message}`);
       continue;
     }
-    if (!res.ok) { last = `${model}: ${res.status}`; continue; }
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      failures.push(`${model}: ${res.status} ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
+      continue;
+    }
     const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    if (!text) { last = `${model}: empty candidate`; continue; }
+    if (!text) { failures.push(`${model}: empty candidate`); continue; }
     try {
       return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
     } catch (e) {
-      last = `${model}: bad JSON (${e.message})`;
+      failures.push(`${model}: bad JSON (${e.message})`);
       continue;
     }
   }
-  console.log(`::error::No Gemini model answered: ${last}. Check GEMINI_API_KEY and the enabled Generative Language API models.`);
-  throw new Error(`No model answered (${last}).`);
+  const detail = failures.join(' | ') || 'no models to try';
+  console.log(`::error::No Gemini model answered: ${detail}`);
+  throw new Error(`No model answered (${detail}).`);
 }
 
 // Titles for the brief come from the loader so legacy registry guides (no H1 in
