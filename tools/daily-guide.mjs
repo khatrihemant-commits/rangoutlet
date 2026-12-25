@@ -13,10 +13,16 @@
 // request below keeps estimated input + max_completion_tokens inside a 7,600-token
 // budget (the estimator is pessimistic at 3.5 chars/token, and a 413 shrinks the
 // cap and retries once using Groq's own Requested count), calls are serialised through a
-// sliding-window token bucket with a minimum gap between calls, and 429s retry
-// after Groq's retry-after value. A day of 5 guides needs about 10 successful
-// calls (one to draft, one editor review per guide) at roughly 40-65k tokens,
-// well inside the 200k/day cap, which stays an upper bound on retries below.
+// sliding-window token bucket (windows run from each call's completion, which
+// is when Groq starts counting it) with a minimum gap between calls, and 429s
+// retry after Groq's retry-after value. Each guide is drafted in two calls —
+// a small metadata/FAQ JSON call and a body-only text call — plus the editor
+// review: 3 calls per guide. A single combined JSON draft was tried first and
+// mostly failed (body cut off mid-object by the completion cap, and bodies
+// landing near 700 words); splitting it keeps every call's reply short enough
+// to finish. A clean day is about 15 calls and 60-75k tokens, inside the
+// 200k/day cap; rejected attempts are the main extra spend, so the brief
+// states every measured limit explicitly.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -40,7 +46,10 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 // are sized and spaced to stay under TPM_BUDGET (8,000 minus headroom): the
 // estimator uses 3.5 chars/token (a little pessimistic for English prose), the
 // completion cap is trimmed so input estimate + cap fits the budget, successful
-// calls reserve their full request size in a sliding 60-second window, and no
+// calls reserve their full request size in a sliding 60-second window counted
+// from when the call completed (dry runs showed Groq's TPM window runs from
+// completion, not from request start), calls wait at least 65 seconds after
+// the previous call completed as well as MIN_GAP_MS after it started, and no
 // two calls start less than MIN_GAP_MS apart. Reasoning is held to 'low' and
 // kept out of the reply because reasoning tokens also count against the request.
 const FREE_TPM = 8000;
@@ -49,8 +58,9 @@ const MIN_GAP_MS = 15000;
 const MAX_RETRIES = 5;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const estimateTokens = (text) => Math.ceil(String(text).length / 3.5);
-const callWindow = []; // { at, reserve } for successful calls in the last minute
+const callWindow = []; // { at: completion time, reserve } for successful calls in the last minute
 let lastCallAt = 0;
+let lastCompletedAt = 0;
 
 async function waitForSlot(reserve) {
   for (;;) {
@@ -58,6 +68,7 @@ async function waitForSlot(reserve) {
     while (callWindow.length && now - callWindow[0].at >= 60000) callWindow.shift();
     let wait = 0;
     if (lastCallAt && now - lastCallAt < MIN_GAP_MS) wait = Math.max(wait, MIN_GAP_MS - (now - lastCallAt));
+    if (lastCompletedAt && now - lastCompletedAt < 65000) wait = Math.max(wait, 65000 - (now - lastCompletedAt));
     const used = callWindow.reduce((sum, c) => sum + c.reserve, 0);
     if (callWindow.length && used + reserve > TPM_BUDGET) {
       wait = Math.max(wait, 60000 - (now - callWindow[0].at) + 500);
@@ -80,7 +91,10 @@ function retryAfterSeconds(res, bodyText) {
   return match ? Number(match[1]) : null;
 }
 
-async function ask(prompt, completionCap = 4096) {
+// One Groq chat call with sizing, pacing and retries; returns the reply text.
+// With json:true the reply is requested as a JSON object and a validation
+// failure (usually a reply cut off by the completion cap) retries compactly.
+async function callGroq(prompt, { completionCap = 4096, json = true } = {}) {
   const estInput = estimateTokens(prompt);
   let max_completion_tokens = Math.min(completionCap, TPM_BUDGET - estInput);
   if (max_completion_tokens < 512) {
@@ -106,7 +120,7 @@ async function ask(prompt, completionCap = 4096) {
           model: MODEL,
           messages: [{ role: 'user', content: effectivePrompt }],
           max_completion_tokens,
-          response_format: { type: 'json_object' },
+          ...(json ? { response_format: { type: 'json_object' } } : {}),
           reasoning_effort: 'low',
           include_reasoning: false,
         }),
@@ -126,7 +140,8 @@ async function ask(prompt, completionCap = 4096) {
       console.log(`Groq quota: ${remainingTokens} tokens left this minute, ${remainingRequests} requests left today (this request reserved about ${reserve})`);
     }
     if (res.ok) {
-      callWindow.push({ at: startedAt, reserve });
+      lastCompletedAt = Date.now();
+      callWindow.push({ at: lastCompletedAt, reserve });
       let data;
       try {
         data = await res.json();
@@ -136,12 +151,7 @@ async function ask(prompt, completionCap = 4096) {
       }
       const text = data.choices?.[0]?.message?.content || '';
       if (!text) { failures.push(`${MODEL}: empty candidate (finish: ${data.choices?.[0]?.finish_reason || 'unknown'})`); break; }
-      try {
-        return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
-      } catch (e) {
-        failures.push(`${MODEL}: bad JSON (${e.message})`);
-        break;
-      }
+      return text;
     }
     const body = await res.text().catch(() => '');
     let failedGenerationChars = 0;
@@ -190,7 +200,7 @@ async function ask(prompt, completionCap = 4096) {
       if (retry === MAX_RETRIES) break;
       let waitSeconds = retryAfterSeconds(res, body);
       if (waitSeconds == null) waitSeconds = Math.min(60, 5 * 2 ** retry);
-      if (waitSeconds > 600) {
+      if (waitSeconds > 1200) {
         failures.push(`retry-after ${Math.round(waitSeconds)}s is too long to wait out in this run`);
         break;
       }
@@ -203,6 +213,19 @@ async function ask(prompt, completionCap = 4096) {
   const detail = failures.join(' | ') || 'no response';
   console.log(`::error::No Groq model answered: ${detail}`);
   throw new Error(`No Groq model answered (${detail}).`);
+}
+
+// JSON caller over callGroq: parses the reply object (code fences stripped if
+// the model added them despite json_object mode).
+async function ask(prompt, completionCap = 4096) {
+  const text = await callGroq(prompt, { completionCap, json: true });
+  try {
+    return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+  } catch (e) {
+    const detail = `${MODEL}: bad JSON (${e.message})`;
+    console.log(`::error::No Groq model answered: ${detail}`);
+    throw new Error(`No Groq model answered (${detail}).`);
+  }
 }
 
 // Titles for the brief come from the loader so legacy registry guides (no H1 in
@@ -283,23 +306,38 @@ function problems(g) {
   return out;
 }
 
-const brief = () => `You write for RangOutlet, a shop for Indian clothing, textiles and accessories. Readers are in the US.
-Pick ONE buyer question that no existing guide answers, then write the guide. Plain, concrete, first-rate advice, 1150 to 1350 words.
+const BANNED_WORDS = 'best, usually, most people, most buyers, most shoppers, most common, in most cases, most return, guarantee, cheapest, cure, hypoallergenic, sustainable, we tested, our testing, studies show, according to a survey, according to a study';
+
+// Call 1 of 2: everything except the long body. A small JSON reply finishes
+// comfortably inside the completion cap, and the outline it returns becomes
+// the section list for the body call.
+const metaBrief = () => `You plan a guide for RangOutlet, a shop for Indian clothing, textiles and accessories. Readers are in the US.
+Pick ONE buyer question that no existing guide answers, then return the guide's metadata, FAQs and section outline (another writer will draft the body from your outline). Plain, concrete topics; never invent experience, testing, cultural rules, prices, stock, health effects or product details.
 ${TARGETS ? `Prefer a topic that answers one of these real search queries, if not already covered:\n${TARGETS}` : ''}
-Never invent experience, testing, cultural rules, prices, stock, health effects or product details, and never use frequency claims (most, usually, in most cases) unless the reader can verify them. Say what the reader should verify.
-Never use these words or patterns anywhere in the JSON: best, usually, most people, most buyers, most shoppers, most common, in most cases, most return, guarantee, cheapest, cure, hypoallergenic, sustainable, we tested, our testing, studies show, according to a survey, according to a study. Never give prices, currency amounts, percentages or stock levels.
+Never use these words or patterns anywhere in the JSON: ${BANNED_WORDS}. Never give prices, currency amounts, percentages or stock levels.
 Catalogue types (copy ONE of these EXACTLY as written for the "type" field, character for character): ${types.join(' | ')}
 Existing guides (slug: title):
 ${guides.map((g) => `${g.slug}: ${g.title}`).join('\n')}
-Hard limits, all measured automatically: "slug" is new (not any slug above), lowercase words joined by hyphens; "title" at most 55 characters; "description" at most 150 characters; "body" 1150 to 1350 words counted carefully, opening with a short direct answer paragraph (no heading first), then 4 to 8 "## " sections including one headed with the word Mistakes or Avoid, no H1 and no links anywhere in body; "keywords" is an array of 6 to 9 short phrases; "faq" is an array of EXACTLY 5 objects, each {"q": "...", "a": "..."}; "related" is an array of 3 to 5 bare slugs copied EXACTLY from the Existing guides list above (for example fit-and-stitching), never URLs and never titles.
-Return JSON only: {"slug","title","description","label","type","primaryKeyword","keywords":[6 to 9 phrases],"imageAlt",
-"body": markdown as described above, 1150-1350 words,
-"faq":[{"q","a"} exactly 5],"related":[3 to 5 bare existing slugs]}`;
+Hard limits, all measured automatically: "slug" is new (not any slug above), lowercase words joined by hyphens; "title" at most 55 characters and not a near-copy of any title above; "description" at most 150 characters; "primaryKeyword" is one short buyer phrase not already used as another guide's keyword; "keywords" is an array of 6 to 9 short phrases; "faq" is an array of EXACTLY 5 objects, each {"q": "...", "a": "..."} (short answers, each under 45 words); "related" is an array of 3 to 5 bare slugs copied EXACTLY from the Existing guides list above (for example fit-and-stitching), never URLs and never titles; "outline" is an array of 5 to 7 short section headings (plain text, no "##"), one of them containing the word Mistakes or Avoid.
+Return JSON only: {"slug","title","description","label","type","primaryKeyword","keywords":[6 to 9 phrases],"imageAlt","faq":[{"q","a"} exactly 5],"related":[3 to 5 bare existing slugs],"outline":[5 to 7 headings]}`;
+
+// Call 2 of 2: the body alone, as plain markdown text (not JSON), so its
+// length is not squeezed by JSON structure or the other fields.
+const bodyBrief = (meta, outline, errors) => `You write the body of a RangOutlet guide for US readers. Plain, concrete, first-rate advice; never invent experience, testing, cultural rules, prices, stock, health effects or product details. Say what the reader should verify.
+Guide title: ${meta.title}
+Use these section headings EXACTLY, in this order, each written as "## " followed by the heading:${outline.length ? `\n${outline.map((h) => `- ${h}`).join('\n')}` : ' (none supplied; choose 6 headings yourself, one containing the word Mistakes or Avoid)'}
+Write 1250 to 1400 words in total (count carefully; under 1000 words is rejected). Open with a short direct answer paragraph before the first heading: no heading first, no H1, no links, no URLs, no code fences. Each section needs real substance, not padding.
+Never use these words or patterns anywhere: ${BANNED_WORDS}. Never give prices, currency amounts, percentages or stock levels.
+${errors.length ? `Your last draft was rejected: ${errors.join('; ')}. Fix this.\n` : ''}Return only the markdown body text.`;
 
 async function writeOne() {
   let guide, errors = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
-    guide = await ask(errors.length ? `${brief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : brief(), 6000);
+    const meta = await ask(errors.length ? `${metaBrief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : metaBrief(), 3072);
+    const outline = Array.isArray(meta.outline) ? meta.outline.map((h) => String(h).replace(/^#+\s*/, '').trim()).filter(Boolean) : [];
+    const bodyText = await callGroq(bodyBrief(meta, outline, errors), { completionCap: 6000, json: false });
+    const body = bodyText.trim().replace(/^```(?:markdown|md)?\s*/i, '').replace(/\s*```$/, '').trim();
+    guide = { slug: meta.slug, title: meta.title, description: meta.description, label: meta.label, type: meta.type, primaryKeyword: meta.primaryKeyword, keywords: meta.keywords, imageAlt: meta.imageAlt, body, faq: meta.faq, related: meta.related };
     errors = problems(guide);
     if (!errors.length) {
       const review = await ask(`You are a strict editor. Fail this guide if any claim is likely false, unsafe or invented, if it carries frequency claims without evidence, if it is padded or generic, or if it mostly duplicates one of these titles: ${guides.map((g) => g.title).join('; ')}
