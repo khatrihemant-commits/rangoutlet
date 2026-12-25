@@ -13,7 +13,10 @@ const TARGETS = fs.existsSync('tools/keyword-targets.txt') ? fs.readFileSync('to
 
 const DIR = 'content/guides';
 const KEY = process.env.GEMINI_API_KEY;
-if (!KEY) throw new Error('Add the GEMINI_API_KEY secret first.');
+if (!KEY) {
+  console.log('::error::GEMINI_API_KEY repository secret is missing or empty. Add it under Settings > Secrets and variables > Actions.');
+  throw new Error('Add the GEMINI_API_KEY secret first.');
+}
 const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.5-flash-lite'].filter(Boolean);
 
 // Model names drift; if every configured name 404s, ask the API which
@@ -57,8 +60,14 @@ async function ask(prompt) {
     const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
     if (!text) { last = `${model}: empty candidate`; continue; }
-    return JSON.parse(text);
+    try {
+      return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+    } catch (e) {
+      last = `${model}: bad JSON (${e.message})`;
+      continue;
+    }
   }
+  console.log(`::error::No Gemini model answered: ${last}. Check GEMINI_API_KEY and the enabled Generative Language API models.`);
   throw new Error(`No model answered (${last}).`);
 }
 
@@ -213,7 +222,14 @@ ${JSON.stringify(schema, null, 1)}
 let written = 0;
 for (let tries = 0; written < PER_DAY && tries < PER_DAY * 2; tries++) {
   try { if (await writeOne()) written++; }
-  catch (e) { console.log(`Skipped: ${e.message}`); if (/No model answered/.test(e.message)) break; }
+  catch (e) {
+    console.log(`Skipped: ${e.message}`);
+    console.log(`::warning::daily-guide skipped an attempt: ${e.message}`);
+    if (/No model answered/.test(e.message)) break;
+  }
 }
 console.log(`${written} of ${PER_DAY} guides passed today.`);
-if (!written && !process.env.ALLOW_EMPTY) process.exitCode = 1;
+if (!written && !process.env.ALLOW_EMPTY) {
+  console.log(`::error::Daily guide produced no guides today (${written}/${PER_DAY}). The run fails so the day is visible.`);
+  process.exitCode = 1;
+}
