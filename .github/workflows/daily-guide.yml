@@ -25,13 +25,25 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node tools/daily-guide.mjs
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           GUIDES_PER_DAY: ${{ vars.GUIDES_PER_DAY }}
       - run: npm test
       - name: Show the new guide
         if: always()
         run: git status --porcelain content/guides && for f in $(git ls-files --others --exclude-standard content/guides); do cat "$f"; done
+      - name: Save the new guides for review
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/daily-guides"
+          for f in $(git ls-files --others --exclude-standard content/guides); do cp "$f" "$RUNNER_TEMP/daily-guides/"; done
+          ls -la "$RUNNER_TEMP/daily-guides"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-guide-dry-run
+          path: ${{ runner.temp }}/daily-guides
+          if-no-files-found: ignore
       - name: Publish
         if: github.event_name == 'schedule' || inputs.dry_run == false
         env:

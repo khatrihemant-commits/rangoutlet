@@ -1,7 +1,21 @@
-// Writes up to GUIDES_PER_DAY (default 5) guides with the Gemini free tier. Each is kept only if every check and `npm test` pass.
+// Writes up to GUIDES_PER_DAY (default 5, hard cap 5) guides with the Groq free tier
+// (openai/gpt-oss-120b via the OpenAI-compatible API). Each is kept only if every check
+// and `npm test` pass.
 // Reviewed 2026-12-24 against the guide bar: 900-1,500 words, title <60, meta <155,
 // 4-8 sections, 5-6 FAQs matching schema, 3-5 related links, one catalogue image alt,
 // unique primary keyword, no prices/invented claims/frequency claims.
+//
+// Groq free-tier limits for openai/gpt-oss-120b checked 2026-12-25 against
+// https://console.groq.com/docs/rate-limits : 10 requests/min, 100 requests/day,
+// 8,000 tokens/min (TPM), 200,000 tokens/day (TPD). The TPM limit is the binding one:
+// a single request whose tokens exceed 8,000 is refused outright (HTTP 413), and
+// back-to-back requests share the same per-minute window (HTTP 429). So every
+// request below keeps estimated input + max_completion_tokens inside a 7,000-token
+// budget (1,000 headroom for estimator error), calls are serialised through a
+// sliding-window token bucket with a minimum gap between calls, and 429s retry
+// after Groq's retry-after value. A day of 5 guides needs about 10 successful
+// calls (one to draft, one editor review per guide) at roughly 40-65k tokens,
+// well inside the 200k/day cap, which stays an upper bound on retries below.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -12,68 +26,149 @@ const PER_DAY = Math.min(Number(process.env.GUIDES_PER_DAY) || 5, 5);
 const TARGETS = fs.existsSync('tools/keyword-targets.txt') ? fs.readFileSync('tools/keyword-targets.txt', 'utf8').trim() : '';
 
 const DIR = 'content/guides';
-const KEY = process.env.GEMINI_API_KEY;
+const KEY = process.env.GROQ_API_KEY;
 if (!KEY) {
-  console.log('::error::GEMINI_API_KEY repository secret is missing or empty. Add it under Settings > Secrets and variables > Actions.');
-  throw new Error('Add the GEMINI_API_KEY secret first.');
+  console.log('::error::GROQ_API_KEY repository secret is missing or empty. Add it under Settings > Secrets and variables > Actions.');
+  throw new Error('Add the GROQ_API_KEY secret first.');
 }
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.5-flash-lite'].filter(Boolean);
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-// Model names drift; if every configured name 404s, ask the API which
-// flash generateContent models it actually serves and try those too.
-let DISCOVERED = null;
-async function discoveredModels() {
-  if (DISCOVERED) return DISCOVERED;
-  try {
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
-      headers: { 'x-goog-api-key': KEY },
-    });
-    if (!res.ok) return (DISCOVERED = []);
-    const data = await res.json();
-    DISCOVERED = (data.models || [])
-      .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
-      .map((m) => String(m.name || '').replace(/^models\//, ''))
-      .filter((n) => n.includes('gemini') && n.includes('flash'))
-      .sort().reverse();
-  } catch {
-    DISCOVERED = [];
+// --- Groq free-tier pacing ---------------------------------------------------
+// FREE_TPM is Groq's published per-minute token ceiling for this model. Requests
+// are sized and spaced to stay under TPM_BUDGET (8,000 minus headroom): the
+// estimator uses 3.5 chars/token (a little pessimistic for English prose), the
+// completion cap is trimmed so input estimate + cap fits the budget, successful
+// calls reserve their full request size in a sliding 60-second window, and no
+// two calls start less than MIN_GAP_MS apart. Reasoning is held to 'low' and
+// kept out of the reply because reasoning tokens also count against the request.
+const FREE_TPM = 8000;
+const TPM_BUDGET = 7000;
+const MIN_GAP_MS = 15000;
+const MAX_RETRIES = 5;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const estimateTokens = (text) => Math.ceil(String(text).length / 3.5);
+const callWindow = []; // { at, reserve } for successful calls in the last minute
+let lastCallAt = 0;
+
+async function waitForSlot(reserve) {
+  for (;;) {
+    const now = Date.now();
+    while (callWindow.length && now - callWindow[0].at >= 60000) callWindow.shift();
+    let wait = 0;
+    if (lastCallAt && now - lastCallAt < MIN_GAP_MS) wait = Math.max(wait, MIN_GAP_MS - (now - lastCallAt));
+    const used = callWindow.reduce((sum, c) => sum + c.reserve, 0);
+    if (callWindow.length && used + reserve > TPM_BUDGET) {
+      wait = Math.max(wait, 60000 - (now - callWindow[0].at) + 500);
+    }
+    if (!wait) return;
+    console.log(`Groq pacing: waiting ${Math.ceil(wait / 1000)}s before the next call (window ${used} + this request ${reserve} tokens, budget ${TPM_BUDGET}/${FREE_TPM} per minute)`);
+    await sleep(wait);
   }
-  return DISCOVERED;
 }
 
-async function ask(prompt) {
+function retryAfterSeconds(res, bodyText) {
+  const header = res.headers?.get?.('retry-after');
+  if (header) {
+    const asNumber = Number(header);
+    if (Number.isFinite(asNumber)) return asNumber;
+    const asDate = Date.parse(header);
+    if (!Number.isNaN(asDate)) return Math.max(0, (asDate - Date.now()) / 1000);
+  }
+  const match = String(bodyText || '').match(/try again in ([\d.]+)\s*s/i);
+  return match ? Number(match[1]) : null;
+}
+
+async function ask(prompt, completionCap = 4096) {
+  const estInput = estimateTokens(prompt);
+  const max_completion_tokens = Math.min(completionCap, TPM_BUDGET - estInput);
+  if (max_completion_tokens < 512) {
+    const detail = `${MODEL}: prompt too large for the free tier (about ${estInput} input tokens, leaving ${Math.max(max_completion_tokens, 0)} of the ${TPM_BUDGET}-token per-minute budget for the reply)`;
+    console.log(`::error::No Groq model answered: ${detail}`);
+    throw new Error(`No Groq model answered (${detail}).`);
+  }
+  const reserve = estInput + max_completion_tokens;
   const failures = [];
-  const models = [...new Set([...MODELS, ...(await discoveredModels())])];
-  for (const model of models) {
+  for (let retry = 0; retry <= MAX_RETRIES; retry++) {
+    await waitForSlot(reserve);
+    const startedAt = Date.now();
+    lastCallAt = startedAt;
     let res;
     try {
-      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      res = await fetch(GROQ_URL, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
+        body: JSON.stringify({
+          model: MODEL,
+          messages: [{ role: 'user', content: prompt }],
+          max_completion_tokens,
+          response_format: { type: 'json_object' },
+          reasoning_effort: 'low',
+          include_reasoning: false,
+        }),
+        signal: AbortSignal.timeout(180000),
       });
     } catch (e) {
-      failures.push(`${model}: ${e.message}`);
+      failures.push(`network: ${e.message}`);
+      if (retry === MAX_RETRIES) break;
+      const waitMs = Math.min(60000, 5000 * 2 ** retry);
+      console.log(`Groq call failed (${e.message}); retrying in ${waitMs / 1000}s`);
+      await sleep(waitMs);
       continue;
     }
-    if (!res.ok) {
-      const body = await res.text().catch(() => '');
-      failures.push(`${model}: ${res.status} ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
+    const remainingTokens = res.headers?.get?.('x-ratelimit-remaining-tokens');
+    const remainingRequests = res.headers?.get?.('x-ratelimit-remaining-requests');
+    if (remainingTokens != null || remainingRequests != null) {
+      console.log(`Groq quota: ${remainingTokens} tokens left this minute, ${remainingRequests} requests left today (this request reserved about ${reserve})`);
+    }
+    if (res.ok) {
+      callWindow.push({ at: startedAt, reserve });
+      let data;
+      try {
+        data = await res.json();
+      } catch (e) {
+        failures.push(`${MODEL}: unreadable response (${e.message})`);
+        break;
+      }
+      const text = data.choices?.[0]?.message?.content || '';
+      if (!text) { failures.push(`${MODEL}: empty candidate (finish: ${data.choices?.[0]?.finish_reason || 'unknown'})`); break; }
+      try {
+        return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+      } catch (e) {
+        failures.push(`${MODEL}: bad JSON (${e.message})`);
+        break;
+      }
+    }
+    const body = await res.text().catch(() => '');
+    const detail = `${MODEL}: ${res.status} ${body.replace(/\s+/g, ' ').slice(0, 300)}`;
+    failures.push(detail);
+    if (res.status === 413) {
+      // One request alone is over the per-minute token limit: resending the
+      // same request can never succeed, so fail the day visibly at once.
+      console.log(`::error::Groq refused this request as too large for the free ${FREE_TPM} tokens/min limit (estimated ${reserve}); see the daily-guide pacing notes in tools/daily-guide.mjs`);
+      throw new Error(`No Groq model answered (${detail}; estimated ${reserve} tokens exceeds the ${FREE_TPM} TPM single-request limit).`);
+    }
+    if (res.status === 401 || res.status === 403) {
+      console.log('::error::Groq rejected the API key. Check that the GROQ_API_KEY repository secret holds a current key from console.groq.com.');
+      throw new Error(`No Groq model answered (${detail}).`);
+    }
+    if (res.status === 429 || res.status === 502 || res.status === 503) {
+      if (retry === MAX_RETRIES) break;
+      let waitSeconds = retryAfterSeconds(res, body);
+      if (waitSeconds == null) waitSeconds = Math.min(60, 5 * 2 ** retry);
+      if (waitSeconds > 600) {
+        failures.push(`retry-after ${Math.round(waitSeconds)}s is too long to wait out in this run`);
+        break;
+      }
+      console.log(`Groq ${res.status} (attempt ${retry + 1}); waiting ${Math.ceil(waitSeconds)}s before retrying`);
+      await sleep(Math.ceil(waitSeconds * 1000) + 500);
       continue;
     }
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    if (!text) { failures.push(`${model}: empty candidate`); continue; }
-    try {
-      return JSON.parse(text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
-    } catch (e) {
-      failures.push(`${model}: bad JSON (${e.message})`);
-      continue;
-    }
+    break;
   }
-  const detail = failures.join(' | ') || 'no models to try';
-  console.log(`::error::No Gemini model answered: ${detail}`);
-  throw new Error(`No model answered (${detail}).`);
+  const detail = failures.join(' | ') || 'no response';
+  console.log(`::error::No Groq model answered: ${detail}`);
+  throw new Error(`No Groq model answered (${detail}).`);
 }
 
 // Titles for the brief come from the loader so legacy registry guides (no H1 in
@@ -161,12 +256,12 @@ Return JSON only: {"slug","title","description","label","type","primaryKeyword",
 async function writeOne() {
   let guide, errors = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
-    guide = await ask(errors.length ? `${brief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : brief());
+    guide = await ask(errors.length ? `${brief()}\nYour last draft was rejected: ${errors.join('; ')}. Fix this.` : brief(), 4096);
     errors = problems(guide);
     if (!errors.length) {
       const review = await ask(`You are a strict editor. Fail this guide if any claim is likely false, unsafe or invented, if it carries frequency claims without evidence, if it is padded or generic, or if it mostly duplicates one of these titles: ${guides.map((g) => g.title).join('; ')}
 Return JSON only: {"pass":true|false,"reason":""}
-GUIDE: ${JSON.stringify(guide)}`);
+GUIDE: ${JSON.stringify(guide)}`, 2048);
       if (review.pass === true) break;
       errors = [`editor: ${review.reason}`];
     }
@@ -230,7 +325,7 @@ for (let tries = 0; written < PER_DAY && tries < PER_DAY * 2; tries++) {
   catch (e) {
     console.log(`Skipped: ${e.message}`);
     console.log(`::warning::daily-guide skipped an attempt: ${e.message}`);
-    if (/No model answered/.test(e.message)) break;
+    if (/No Groq model answered/.test(e.message)) break;
   }
 }
 console.log(`${written} of ${PER_DAY} guides passed today.`);
