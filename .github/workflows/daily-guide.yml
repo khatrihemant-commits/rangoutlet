@@ -1,0 +1,47 @@
+name: Daily guide
+on:
+  schedule:
+    - cron: "17 12 * * *"   # about 7:17 AM New York in winter
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Write and test a guide but do not publish it
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: daily-guide
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - run: node tools/daily-guide.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GUIDES_PER_DAY: ${{ vars.GUIDES_PER_DAY }}
+      - run: npm test
+      - name: Show the new guide
+        if: always()
+        run: git status --porcelain content/guides && for f in $(git ls-files --others --exclude-standard content/guides); do cat "$f"; done
+      - name: Publish
+        if: github.event_name == 'schedule' || inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain content/guides)" ] && exit 0
+          git config user.name "guide-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/guides
+          git commit -m "Daily guide $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run publish-storefront.yml --ref main
