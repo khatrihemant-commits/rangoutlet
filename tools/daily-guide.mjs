@@ -295,8 +295,13 @@ function problems(g) {
     out.push(`need 3 to 5 related slugs copied exactly from the existing guides list (got ${Array.isArray(g.related) ? JSON.stringify(g.related) : typeof g.related}${invalid.length ? `; not in the list: ${invalid.join(', ')}` : ''})`);
   }
   if (/https?:|\]\(/.test(body)) out.push('no links in the body');
-  const bannedMatch = (body.match(BANNED) || all.match(BANNED) || [])[0];
-  if (bannedMatch) out.push(`contains a price, frequency claim or unsupported claim (matched "${bannedMatch}")`);
+  const bannedHit = body.match(BANNED) || all.match(BANNED);
+  if (bannedHit) {
+    const source = body.includes(bannedHit[0]) ? body : all;
+    const at = source.indexOf(bannedHit[0]);
+    const context = source.slice(Math.max(0, at - 45), at + bannedHit[0].length + 45).replace(/\s+/g, ' ').trim();
+    out.push(`contains a price, frequency claim or unsupported claim (matched "${bannedHit[0]}" in "...${context}..."; remove or reword that phrase)`);
+  }
   const t = titleSet(g.title || '');
   const close = guides.find((x) => overlap(t, titleSet(x.title)) >= 0.45);
   if (close) out.push(`title too close to ${close.slug}`);
@@ -307,6 +312,11 @@ function problems(g) {
 }
 
 const BANNED_WORDS = 'best, usually, most people, most buyers, most shoppers, most common, in most cases, most return, guarantee, cheapest, cure, hypoallergenic, sustainable, we tested, our testing, studies show, according to a survey, according to a study';
+// The model reliably reaches for a few of these phrases ("the best way...",
+// "usually...") even when the list above is in the prompt, and a retry that
+// only names the matched word still failed on "best" in dry runs 51748418825
+// and 51763949838. Name the trap phrases with replacements instead.
+const BANNED_TRAPS = 'Trap phrases to avoid by rewriting them: "the best way" becomes "a good way"; "best for" becomes "good for"; "usually" is deleted or replaced with what to check; "most common" becomes "common" only if it names something the reader can verify, otherwise cut it; "guarantee" becomes "check whether" phrased as the reader\'s own check.';
 
 // Call 1 of 2: everything except the long body. A small JSON reply finishes
 // comfortably inside the completion cap, and the outline it returns becomes
@@ -314,7 +324,7 @@ const BANNED_WORDS = 'best, usually, most people, most buyers, most shoppers, mo
 const metaBrief = () => `You plan a guide for RangOutlet, a shop for Indian clothing, textiles and accessories. Readers are in the US.
 Pick ONE buyer question that no existing guide answers, then return the guide's metadata, FAQs and section outline (another writer will draft the body from your outline). Plain, concrete topics; never invent experience, testing, cultural rules, prices, stock, health effects or product details.
 ${TARGETS ? `Prefer a topic that answers one of these real search queries, if not already covered:\n${TARGETS}` : ''}
-Never use these words or patterns anywhere in the JSON: ${BANNED_WORDS}. Never give prices, currency amounts, percentages or stock levels.
+Never use these words or patterns anywhere in the JSON: ${BANNED_WORDS}. ${BANNED_TRAPS} Never give prices, currency amounts, percentages or stock levels.
 Catalogue types (copy ONE of these EXACTLY as written for the "type" field, character for character): ${types.join(' | ')}
 Existing guides (slug: title):
 ${guides.map((g) => `${g.slug}: ${g.title}`).join('\n')}
@@ -327,7 +337,7 @@ const bodyBrief = (meta, outline, errors) => `You write the body of a RangOutlet
 Guide title: ${meta.title}
 Use these section headings EXACTLY, in this order, each written as "## " followed by the heading:${outline.length ? `\n${outline.map((h) => `- ${h}`).join('\n')}` : ' (none supplied; choose 6 headings yourself, one containing the word Mistakes or Avoid)'}
 Write 1250 to 1400 words in total (count carefully; under 1000 words is rejected). Open with a short direct answer paragraph before the first heading: no heading first, no H1, no links, no URLs, no code fences. Each section needs real substance, not padding.
-Never use these words or patterns anywhere: ${BANNED_WORDS}. Never give prices, currency amounts, percentages or stock levels.
+Never use these words or patterns anywhere: ${BANNED_WORDS}. ${BANNED_TRAPS} Never give prices, currency amounts, percentages or stock levels.
 ${errors.length ? `Your last draft was rejected: ${errors.join('; ')}. Fix this.\n` : ''}Return only the markdown body text.`;
 
 async function writeOne() {
