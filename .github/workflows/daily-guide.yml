@@ -8,6 +8,10 @@ on:
         description: Write and test a guide but do not publish it
         type: boolean
         default: true
+      guides_per_day:
+        description: Guides to write this run (1 to 5; the engine caps at 5)
+        type: string
+        default: "5"
 permissions:
   contents: write
   actions: write
@@ -27,7 +31,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          GUIDES_PER_DAY: ${{ vars.GUIDES_PER_DAY }}
+          GUIDES_PER_DAY: ${{ inputs.guides_per_day || vars.GUIDES_PER_DAY }}
       - run: npm test
       - name: Show the new guide
         if: always()

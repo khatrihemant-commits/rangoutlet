@@ -162,7 +162,7 @@ async function ask(prompt, completionCap = 4096) {
         shrunkFor413 = true;
         max_completion_tokens -= overflow;
         reserve = estInput + max_completion_tokens;
-        console.log(`Groq 413: requested ${requested} tokens; retrying with max_completion_tokens=${max_completion_tokens}`);
+        console.log(`::warning::Groq 413: requested ${requested} tokens; retrying with max_completion_tokens=${max_completion_tokens}`);
         continue;
       }
       console.log(`::error::Groq refused this request as too large for the free ${FREE_TPM} tokens/min limit (requested ${requested}, estimated ${reserve}); see the daily-guide pacing notes in tools/daily-guide.mjs`);
@@ -178,7 +178,7 @@ async function ask(prompt, completionCap = 4096) {
         effectivePrompt = `${prompt}\nKeep the reply compact: aim for the shorter end of every length range so the JSON object completes.`;
       }
       const waitSeconds = Math.min(60, 5 * 2 ** retry);
-      console.log(`Groq 400 json_validate_failed (attempt ${retry + 1}, failed_generation ${failedGenerationChars} chars); waiting ${waitSeconds}s and retrying compactly`);
+      console.log(`::warning::Groq 400 json_validate_failed (attempt ${retry + 1}, failed_generation ${failedGenerationChars} chars); waiting ${waitSeconds}s and retrying compactly`);
       await sleep(waitSeconds * 1000 + 500);
       continue;
     }
@@ -246,27 +246,34 @@ function problems(g) {
   const out = [];
   const body = String(g.body || '');
   const all = JSON.stringify(g);
-  if (!/^[a-z0-9]+(-[a-z0-9]+){2,9}$/.test(g.slug || '') || slugs.has(g.slug) || mergedAway.has(g.slug)) out.push('slug is invalid, taken, or redirects away');
-  if (!g.title || g.title.length > 59) out.push('title must be under 60 characters');
+  // Messages name the offending value: the retry prompt quotes them back to
+  // the model, and a dry run's ::warning:: annotations are how a failed day
+  // is diagnosed. The thresholds themselves are unchanged.
+  if (!/^[a-z0-9]+(-[a-z0-9]+){2,9}$/.test(g.slug || '') || slugs.has(g.slug) || mergedAway.has(g.slug)) out.push(`slug "${g.slug}" is invalid, taken, or redirects away`);
+  if (!g.title || g.title.length > 59) out.push(`title must be under 60 characters (got ${String(g.title || '').length}: "${g.title}")`);
   const kw = String(g.primaryKeyword || '').trim().toLowerCase();
-  if (!kw || guides.some((x) => x.text.toLowerCase().includes(`primary_keyword: ${kw}\n`))) out.push('primary keyword is missing or already used');
-  if (!g.description || g.description.length > 154) out.push('description must be under 155 characters');
+  if (!kw || guides.some((x) => x.text.toLowerCase().includes(`primary_keyword: ${kw}\n`))) out.push(`primary keyword "${kw}" is missing or already used`);
+  if (!g.description || g.description.length > 154) out.push(`description must be under 155 characters (got ${String(g.description || '').length})`);
   if (!g.label || !String(g.label).trim()) out.push('label is required');
   if (!g.imageAlt || !String(g.imageAlt).trim()) out.push('imageAlt is required');
-  if (!types.includes(g.type)) out.push('type is not an active catalogue type');
-  if (!Array.isArray(g.keywords) || g.keywords.length < 6 || g.keywords.length > 9 || g.keywords.some((k) => !String(k).trim())) out.push('need 6 to 9 keywords');
+  if (!types.includes(g.type)) out.push(`type must be copied exactly from the catalogue types list (got "${g.type}")`);
+  if (!Array.isArray(g.keywords) || g.keywords.length < 6 || g.keywords.length > 9 || g.keywords.some((k) => !String(k).trim())) out.push(`need 6 to 9 keywords (got ${Array.isArray(g.keywords) ? g.keywords.length : typeof g.keywords})`);
   const n = words(body).length;
-  if (n < 1000) out.push('body is under 1000 words, add real substance');
-  if (n > 1500) out.push('body is over 1500 words, cut it down');
+  if (n < 1000) out.push(`body is under 1000 words (got ${n}), add real substance`);
+  if (n > 1500) out.push(`body is over 1500 words (got ${n}), cut it down`);
   const sections = (body.match(/^## /gm) || []).length;
-  if (sections < 4 || sections > 8) out.push('need 4 to 8 sections');
+  if (sections < 4 || sections > 8) out.push(`need 4 to 8 sections (got ${sections})`);
   if (/^# /m.test(body)) out.push('body must not repeat the H1');
   if (/^\s*## /.test(body)) out.push('body must open with the direct answer, not a heading');
   if (!/^## .*(mistake|avoid|error)/im.test(body)) out.push('need a common-mistakes section');
-  if (!Array.isArray(g.faq) || g.faq.length < 5 || g.faq.length > 6 || g.faq.some((f) => !f.q || !f.a)) out.push('need 5 or 6 FAQs');
-  if (!Array.isArray(g.related) || g.related.length < 3 || g.related.length > 5 || g.related.some((s) => !slugs.has(s))) out.push('need 3 to 5 related slugs from the list');
+  if (!Array.isArray(g.faq) || g.faq.length < 5 || g.faq.length > 6 || g.faq.some((f) => !f.q || !f.a)) out.push(`need 5 or 6 FAQs as {"q","a"} objects (got ${Array.isArray(g.faq) ? `${g.faq.length} entries, keys: ${g.faq.map((f) => Object.keys(f || {}).join('+')).join(', ')}` : typeof g.faq})`);
+  if (!Array.isArray(g.related) || g.related.length < 3 || g.related.length > 5 || g.related.some((s) => !slugs.has(s))) {
+    const invalid = Array.isArray(g.related) ? g.related.filter((s) => !slugs.has(s)) : [];
+    out.push(`need 3 to 5 related slugs copied exactly from the existing guides list (got ${Array.isArray(g.related) ? JSON.stringify(g.related) : typeof g.related}${invalid.length ? `; not in the list: ${invalid.join(', ')}` : ''})`);
+  }
   if (/https?:|\]\(/.test(body)) out.push('no links in the body');
-  if (BANNED.test(all)) out.push('contains a price, frequency claim or unsupported claim');
+  const bannedMatch = (body.match(BANNED) || all.match(BANNED) || [])[0];
+  if (bannedMatch) out.push(`contains a price, frequency claim or unsupported claim (matched "${bannedMatch}")`);
   const t = titleSet(g.title || '');
   const close = guides.find((x) => overlap(t, titleSet(x.title)) >= 0.45);
   if (close) out.push(`title too close to ${close.slug}`);
@@ -277,15 +284,17 @@ function problems(g) {
 }
 
 const brief = () => `You write for RangOutlet, a shop for Indian clothing, textiles and accessories. Readers are in the US.
-Pick ONE buyer question that no existing guide answers, then write the guide. Plain, concrete, first-rate advice, 1050 to 1250 words.
+Pick ONE buyer question that no existing guide answers, then write the guide. Plain, concrete, first-rate advice, 1150 to 1350 words.
 ${TARGETS ? `Prefer a topic that answers one of these real search queries, if not already covered:\n${TARGETS}` : ''}
 Never invent experience, testing, cultural rules, prices, stock, health effects or product details, and never use frequency claims (most, usually, in most cases) unless the reader can verify them. Say what the reader should verify.
-Catalogue types: ${types.join(' | ')}
+Never use these words or patterns anywhere in the JSON: best, usually, most people, most buyers, most shoppers, most common, in most cases, most return, guarantee, cheapest, cure, hypoallergenic, sustainable, we tested, our testing, studies show, according to a survey, according to a study. Never give prices, currency amounts, percentages or stock levels.
+Catalogue types (copy ONE of these EXACTLY as written for the "type" field, character for character): ${types.join(' | ')}
 Existing guides (slug: title):
 ${guides.map((g) => `${g.slug}: ${g.title}`).join('\n')}
-Return JSON only: {"slug","title","description","label","type","primaryKeyword","keywords":[6 to 9],"imageAlt",
-"body": markdown opening with a short direct answer, then 4 to 8 "## " sections including a common mistakes section, no H1, no links, 1050-1250 words,
-"faq":[{"q","a"} x5 or 6],"related":[3 to 5 existing slugs]}`;
+Hard limits, all measured automatically: "slug" is new (not any slug above), lowercase words joined by hyphens; "title" at most 55 characters; "description" at most 150 characters; "body" 1150 to 1350 words counted carefully, opening with a short direct answer paragraph (no heading first), then 4 to 8 "## " sections including one headed with the word Mistakes or Avoid, no H1 and no links anywhere in body; "keywords" is an array of 6 to 9 short phrases; "faq" is an array of EXACTLY 5 objects, each {"q": "...", "a": "..."}; "related" is an array of 3 to 5 bare slugs copied EXACTLY from the Existing guides list above (for example fit-and-stitching), never URLs and never titles.
+Return JSON only: {"slug","title","description","label","type","primaryKeyword","keywords":[6 to 9 phrases],"imageAlt",
+"body": markdown as described above, 1150-1350 words,
+"faq":[{"q","a"} exactly 5],"related":[3 to 5 bare existing slugs]}`;
 
 async function writeOne() {
   let guide, errors = [];
