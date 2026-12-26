@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Size notebook
 match: Sarees
 slug: blouse-sleeve-length-check

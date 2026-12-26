@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Border room
 match: Silk Sarees
 slug: banarasi-border-saree-check

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Suit room
 match: Salwar Kameez,Unstitched Salwar Kameez
 slug: anarkali-flare-check

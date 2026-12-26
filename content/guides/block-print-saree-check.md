@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Print room
 match: Georgette Sarees,Chiffon Sarees,Chanderi Sarees
 slug: block-print-saree-check
