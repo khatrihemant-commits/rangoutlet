@@ -72,6 +72,7 @@ export function compile(){
     '/guides/organising-a-saree-shelf':'/guides/care-and-store-sarees-lehengas-silk',
     '/guides/saree-loose-threads-reverse':'/guides/saree-arrival-checklist',
     '/guides/saree-pallu-tassels':'/guides/saree-fall-and-edging',
+    '/guides/net-saree-pallu-length-guide':'/guides/saree-pallu-design-check',
     '/guides/wet-bag-after-rain':'/guides/storing-handbags',
     '/guides/chain-straps-and-delicate-fabric':'/guides/bag-hardware-checklist',
     '/guides/dupatta-and-jewellery-snags':'/guides/pinning-a-dupatta',
