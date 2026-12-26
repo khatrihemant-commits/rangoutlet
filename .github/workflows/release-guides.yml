@@ -1,0 +1,51 @@
+name: Release queued guides
+on:
+  schedule:
+    - cron: "7 12 * * *"   # about 7:07 AM New York in winter
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: release-guides
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - name: Release up to 5 guides
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          queue=(content/guide-queue/*.md)
+          if [ ${#queue[@]} -eq 0 ]; then echo "::error::Guide queue is empty. Refill it."; exit 1; fi
+          n=0
+          for f in "${queue[@]}"; do
+            [ $n -ge 5 ] && break
+            dest="content/guides/$(basename "$f")"
+            if [ -e "$dest" ]; then echo "::warning::$f already exists, skipped"; continue; fi
+            cp "$f" /tmp/original.md
+            mv "$f" "$dest"
+            sed -i "s/^last_updated:.*/last_updated: $(date -u +%F)/; s/^status:.*/status: published/" "$dest"
+            if npm test > /tmp/test.log 2>&1; then
+              n=$((n+1))
+            else
+              rm "$dest"; cp /tmp/original.md "$f"
+              echo "::warning::$f failed tests and stays in the queue"
+            fi
+          done
+          if [ $n -eq 0 ]; then echo "::error::No queued guide passed the tests."; exit 1; fi
+          git config user.name "guide-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/guides content/guide-queue
+          git commit -m "Release $n queued guides $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run publish-storefront.yml --ref main
+          echo "Released $n guides. $(ls content/guide-queue/*.md 2>/dev/null | wc -l) left in queue."
