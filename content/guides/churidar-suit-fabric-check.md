@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Suit room
 match: Unstitched Salwar Kameez
 slug: churidar-suit-fabric-check
@@ -8,7 +8,7 @@ meta_description: Check fabric length, border placement and ankle fit for a chur
 primary_keyword: churidar suit fabric
 related_keywords: churidar suit fabric, churidar bottom length, unstitched churidar suit, churidar ankle fit, salwar fabric check
 proposed_url: /guides/churidar-suit-fabric-check
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Cream and blue printed cotton unstitched churidar suit fabric set

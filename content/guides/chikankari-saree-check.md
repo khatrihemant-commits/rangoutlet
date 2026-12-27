@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Work room
 match: Chiffon Sarees,Georgette Sarees
 slug: chikankari-saree-check
@@ -8,7 +8,7 @@ meta_description: Check stitch definition, shadow work depth and ground transpar
 primary_keyword: chikankari saree
 related_keywords: chikankari saree, chikankari embroidery check, shadow work saree, hand embroidered chiffon saree, chikankari georgette
 proposed_url: /guides/chikankari-saree-check
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Orange chiffon saree with white chikankari hand embroidery

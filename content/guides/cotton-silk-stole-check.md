@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Wrap room
 match: Dupattas - Wraps
 slug: cotton-silk-stole-check
@@ -8,7 +8,7 @@ meta_description: Check blend, dimensions and edge finish on a cotton silk stole
 primary_keyword: cotton silk stole
 related_keywords: cotton silk stole, cotton silk dupatta stole, silk dupion stole, mercerized cotton stole, stole size check
 proposed_url: /guides/cotton-silk-stole-check
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Beige cotton silk stole in silk dupion and mercerized cotton yarn

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Border room
 match: Silk Sarees
 slug: brocade-border-saree-check
@@ -8,7 +8,7 @@ meta_description: Check brocade border width, motif scale and stiffness on a sil
 primary_keyword: brocade saree border
 related_keywords: brocade saree border, brocade patch saree, banarasi brocade border, woven brocade silk saree, silk saree border check
 proposed_url: /guides/brocade-border-saree-check
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Blue tussar and muga silk saree with a brocade patch border

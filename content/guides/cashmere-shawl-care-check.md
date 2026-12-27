@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Care notebook
 match: Dupattas - Wraps
 slug: cashmere-shawl-care-check
@@ -8,7 +8,7 @@ meta_description: Check weave density, sequin work and edging on a cashmere shaw
 primary_keyword: cashmere shawl care
 related_keywords: cashmere shawl care, cashmere shawl buying, sequined shawl check, wool shawl storage, shawl wrap check
 proposed_url: /guides/cashmere-shawl-care-check
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Grey cashmere shawl with silver and black sequin embellishment
