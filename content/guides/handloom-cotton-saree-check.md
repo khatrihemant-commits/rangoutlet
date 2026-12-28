@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Cotton Sarees
 slug: handloom-cotton-saree-check
@@ -8,7 +8,7 @@ meta_description: Check weave evenness, border joining and slub character on a h
 primary_keyword: handloom cotton saree
 related_keywords: handloom cotton saree, handloom cotton weave check, cotton saree border, golden border cotton saree, handwoven cotton drape
 proposed_url: /guides/handloom-cotton-saree-check
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Blue handloom cotton saree with golden border and palla detailing

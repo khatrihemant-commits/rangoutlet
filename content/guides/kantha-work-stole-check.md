@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Work room
 match: Dupattas - Wraps
 slug: kantha-work-stole-check
@@ -8,7 +8,7 @@ meta_description: Check running stitch evenness, ground fabric and reversible pa
 primary_keyword: kantha work stole
 related_keywords: kantha work stole, kantha embroidery dupatta, kantha stitch check, reversible kantha stole, silk kantha wrap
 proposed_url: /guides/kantha-work-stole-check
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Blue silk stole with kantha running stitch embroidery pattern

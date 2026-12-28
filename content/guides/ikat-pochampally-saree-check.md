@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Silk Sarees,Cotton Sarees
 slug: ikat-pochampally-saree-check
@@ -8,7 +8,7 @@ meta_description: Check resist pattern sharpness, border alignment and dye depth
 primary_keyword: pochampally ikat saree
 related_keywords: pochampally ikat saree, ikat silk saree, handwoven ikat cotton saree, ikat resist pattern check, single ikat patola saree
 proposed_url: /guides/ikat-pochampally-saree-check
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Beige and green handwoven Pochampally silk saree with ikat pattern and broad border

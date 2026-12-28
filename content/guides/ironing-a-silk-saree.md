@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Care notebook
 match: Silk Sarees
 slug: ironing-a-silk-saree
@@ -8,7 +8,7 @@ meta_description: Press a silk saree safely at home with low heat, a cloth barri
 primary_keyword: ironing a silk saree
 related_keywords: ironing a silk saree, pressing silk saree safely, silk saree iron temperature, remove shine from silk, silk saree creases
 proposed_url: /guides/ironing-a-silk-saree
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Folded silk saree with zari border prepared for gentle pressing

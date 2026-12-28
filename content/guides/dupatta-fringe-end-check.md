@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Wrap room
 match: Dupattas - Wraps
 slug: dupatta-fringe-end-check
@@ -8,7 +8,7 @@ meta_description: Check fringe length, knot security and edge finish on a dupatt
 primary_keyword: dupatta fringe end
 related_keywords: dupatta fringe end, fringed dupatta check, dupatta tassel ends, woven fringe dupatta, dupatta edge finish
 proposed_url: /guides/dupatta-fringe-end-check
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: White and orange organza dupatta with woven fringe at the ends
