@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Silk Sarees
 slug: art-silk-jacquard-saree-check

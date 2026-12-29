@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Bags & accessories
 match: Clutch,Handbags,Sling Bags
 slug: afghani-bags-check

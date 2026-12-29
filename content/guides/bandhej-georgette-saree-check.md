@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Georgette Sarees
 slug: bandhej-georgette-saree-check

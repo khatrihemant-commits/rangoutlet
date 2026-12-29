@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Jewellery checks
 match: Earrings
 slug: bali-earrings-check

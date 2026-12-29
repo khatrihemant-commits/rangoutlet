@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Jewellery checks
 match: Necklaces
 slug: beaded-necklace-check
