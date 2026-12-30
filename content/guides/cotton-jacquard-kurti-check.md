@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Designer Kurtis
 slug: cotton-jacquard-kurti-check
@@ -8,7 +8,7 @@ meta_description: Check woven self pattern relief, resham yoke embroidery and si
 primary_keyword: cotton jacquard kurti
 related_keywords: cotton jacquard kurti, blue cotton jacquard self pattern check, resham embroidery yoke kurti, jacquard kurti sleeves check, cotton jacquard kurti size 38
 proposed_url: /guides/cotton-jacquard-kurti-check
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Blue cotton jacquard kurti with self pattern and contrast yoke embroidery

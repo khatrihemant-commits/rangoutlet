@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Chanderi Sarees
 slug: chanderi-cotton-silk-saree-check
@@ -8,7 +8,7 @@ meta_description: Check striped texture, zari motifs and woven borders on a Chan
 primary_keyword: chanderi cotton silk saree
 related_keywords: chanderi cotton silk saree, chanderi cotton silk texture check, zari bird motifs chanderi, chanderi saree blouse piece, handloom chanderi cotton saree
 proposed_url: /guides/chanderi-cotton-silk-saree-check
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Green handloom Chanderi cotton silk saree with zari bird motifs and pink border

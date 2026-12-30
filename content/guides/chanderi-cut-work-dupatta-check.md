@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Dupattas - Wraps
 slug: chanderi-cut-work-dupatta-check
@@ -8,7 +8,7 @@ meta_description: Check cut work edge neatness, Chanderi ground strength and sta
 primary_keyword: chanderi cut work dupatta
 related_keywords: chanderi cut work dupatta, cut work dupatta edge check, chanderi dupatta 108 inches, cutwork dupatta care, sheer cut work wrap
 proposed_url: /guides/chanderi-cut-work-dupatta-check
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Green Chanderi dupatta with cut work showing perforated border motifs

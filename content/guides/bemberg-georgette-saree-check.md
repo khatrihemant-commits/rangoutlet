@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Georgette Sarees
 slug: bemberg-georgette-saree-check
@@ -8,7 +8,7 @@ meta_description: Check the Bemberg fibre statement, surface smoothness and dye 
 primary_keyword: bemberg georgette saree
 related_keywords: bemberg georgette saree, 100% bemberg georgette, bemberg fabric saree check, smooth georgette saree, bemberg bandhani saree
 proposed_url: /guides/bemberg-georgette-saree-check
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Beige lotus block printed saree in 100% Bemberg georgette with fine smooth surface

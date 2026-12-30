@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Designer Kurtis
 slug: chanderi-kurti-check
@@ -8,7 +8,7 @@ meta_description: Check Chanderi striped weave, printed chest and hem panels, sl
 primary_keyword: chanderi kurti
 related_keywords: chanderi kurti, green chanderi kurti check, chanderi kurti printed panels, notched round neck kurti, chanderi kurti side slits fit
 proposed_url: /guides/chanderi-kurti-check
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Green woven Chanderi kurti with printed chest panel and contrast hem panels
