@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Jewellery checks
 match: Earrings
 slug: dangler-earrings-check
@@ -8,7 +8,7 @@ meta_description: Check dangler length, engraved drop design, articulation and p
 primary_keyword: dangler earrings
 related_keywords: dangler earrings, gold plated dangler earrings check, long drop earrings length, engraved drop earrings, dangler earring weight comfort
 proposed_url: /guides/dangler-earrings-check
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Gold plated dangler earrings with orange engraved drop

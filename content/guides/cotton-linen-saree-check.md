@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Cotton Sarees
 slug: cotton-linen-saree-check
@@ -8,7 +8,7 @@ meta_description: Check cotton linen blend texture, creasing, opacity and print 
 primary_keyword: cotton linen saree
 related_keywords: cotton linen saree, cotton linen blend saree texture check, linen cotton saree creasing, cotton linen saree opacity drape, blended cotton saree care
 proposed_url: /guides/cotton-linen-saree-check
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Red and white cotton linen saree showing woven slub texture and printed motifs

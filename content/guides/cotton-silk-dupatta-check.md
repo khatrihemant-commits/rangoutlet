@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Dupattas - Wraps
 slug: cotton-silk-dupatta-check
@@ -8,7 +8,7 @@ meta_description: Check block print registration, cotton silk texture and dimens
 primary_keyword: cotton silk dupatta
 related_keywords: cotton silk dupatta, block printed cotton silk dupatta check, cotton silk dupatta size, printed dupatta registration check, cotton silk wrap dupatta
 proposed_url: /guides/cotton-silk-dupatta-check
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Green and blue block printed cotton silk dupatta showing printed motifs

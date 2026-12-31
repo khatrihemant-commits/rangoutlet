@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Fabric & drape
 match: Georgette Sarees
 slug: dip-dyed-georgette-saree-check
@@ -8,7 +8,7 @@ meta_description: Check dip dye gradient placement, block print registration and
 primary_keyword: dip dyed georgette saree
 related_keywords: dip dyed georgette saree, dip dye gradient saree check, two tone georgette saree, dip dyed block print saree, shaded georgette saree
 proposed_url: /guides/dip-dyed-georgette-saree-check
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Yellow and white dip dyed georgette saree with blue block print motifs

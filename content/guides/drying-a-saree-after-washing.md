@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 label: Care & storage
 match: Silk Sarees,Cotton Sarees,Georgette Sarees
 slug: drying-a-saree-after-washing
@@ -8,7 +8,7 @@ meta_description: Dry a washed saree flat in shade without tide marks, fading or
 primary_keyword: drying a saree after washing
 related_keywords: drying a saree after washing, saree drying method no tide marks, shade drying saree steps, flat drying silk saree, saree drying mistakes
 proposed_url: /guides/drying-a-saree-after-washing
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 byline: RangOutlet Editorial
 image_alt_suggestions:
   1: Saree spread flat in shade on a clean surface after gentle washing
