@@ -36,12 +36,12 @@ jobs:
       - run: npm test
       - name: Show the new guide
         if: always()
-        run: git status --porcelain content/guides && for f in $(git ls-files --others --exclude-standard content/guides); do cat "$f"; done
+        run: git status --porcelain content/guide-queue && for f in $(git ls-files --others --exclude-standard content/guide-queue); do cat "$f"; done
       - name: Save the new guides for review
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/daily-guides"
-          for f in $(git ls-files --others --exclude-standard content/guides); do cp "$f" "$RUNNER_TEMP/daily-guides/"; done
+          for f in $(git ls-files --others --exclude-standard content/guide-queue); do cp "$f" "$RUNNER_TEMP/daily-guides/"; done
           ls -la "$RUNNER_TEMP/daily-guides"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -49,16 +49,13 @@ jobs:
           name: daily-guide-dry-run
           path: ${{ runner.temp }}/daily-guides
           if-no-files-found: ignore
-      - name: Publish
-        if: inputs.dry_run == false
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Queue generated guides
+        if: github.event_name == 'schedule' || inputs.dry_run == false
         run: |
-          [ -z "$(git status --porcelain content/guides)" ] && exit 0
+          [ -z "$(git status --porcelain content/guide-queue)" ] && exit 0
           git config user.name "guide-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/guides
-          git commit -m "Daily guide $(date -u +%F)"
+          git add content/guide-queue
+          git commit -m "Queue generated guides $(date -u +%F)"
           git pull --rebase origin main
           git push origin HEAD:main
-          gh workflow run publish-storefront.yml --ref main

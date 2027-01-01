@@ -1,4 +1,6 @@
-// Writes up to GUIDES_PER_DAY (default 5, hard cap 5) guides with the Groq free tier
+// Writes up to GUIDES_PER_DAY (default 5, hard cap 5) draft guides into
+// content/guide-queue with the Groq free tier; the release workflow publishes
+// queued guides after tests pass.
 // (openai/gpt-oss-120b via the OpenAI-compatible API). Each is kept only if every check
 // and `npm test` pass.
 // Reviewed 2026-12-24 against the guide bar: 900-1,500 words, title <60, meta <155,
@@ -33,6 +35,7 @@ const PER_DAY = Math.min(Number(process.env.GUIDES_PER_DAY) || 5, 5);
 const TARGETS = fs.existsSync('tools/keyword-targets.txt') ? fs.readFileSync('tools/keyword-targets.txt', 'utf8').trim() : '';
 
 const DIR = 'content/guides';
+const QUEUE_DIR = 'content/guide-queue';
 const KEY = process.env.GROQ_API_KEY;
 if (!KEY) {
   console.log('::error::GROQ_API_KEY repository secret is missing or empty. Add it under Settings > Secrets and variables > Actions.');
@@ -247,7 +250,15 @@ const guides = fs.readdirSync(DIR).filter((f) => f.endsWith('.md')).map((f) => {
   const text = fs.readFileSync(`${DIR}/${f}`, 'utf8');
   return { slug: f.slice(0, -3), text, body: bodyOf(text), title: titles.get(f.slice(0, -3)) || (text.match(/^# (.+)$/m) || [])[1] || f.slice(0, -3).replace(/-/g, ' ') };
 });
+const queueGuides = fs.existsSync(QUEUE_DIR)
+  ? fs.readdirSync(QUEUE_DIR).filter((f) => f.endsWith('.md')).map((f) => {
+      const text = fs.readFileSync(`${QUEUE_DIR}/${f}`, 'utf8');
+      return { slug: f.slice(0, -3), text, body: bodyOf(text), title: (text.match(/^# (.+)$/m) || [])[1] || f.slice(0, -3).replace(/-/g, ' ') };
+    })
+  : [];
+const allGuides = [...guides, ...queueGuides];
 const slugs = new Set(guides.map((g) => g.slug));
+const allSlugs = new Set(allGuides.map((g) => g.slug));
 // Slugs that already 301 elsewhere: a new guide with the same name would
 // collide in the Worker build.
 const mergedAway = new Set([...fs.readFileSync('worker/free/build.mjs', 'utf8').matchAll(/'(\/guides\/[a-z0-9-]+)':/g)].map((m) => m[1].slice('/guides/'.length)));
@@ -272,10 +283,10 @@ function problems(g) {
   // Messages name the offending value: the retry prompt quotes them back to
   // the model, and a dry run's ::warning:: annotations are how a failed day
   // is diagnosed. The thresholds themselves are unchanged.
-  if (!/^[a-z0-9]+(-[a-z0-9]+){2,9}$/.test(g.slug || '') || slugs.has(g.slug) || mergedAway.has(g.slug)) out.push(`slug "${g.slug}" is invalid, taken, or redirects away`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+){2,9}$/.test(g.slug || '') || allSlugs.has(g.slug) || mergedAway.has(g.slug)) out.push(`slug "${g.slug}" is invalid, taken, or redirects away`);
   if (!g.title || g.title.length > 59) out.push(`title must be under 60 characters (got ${String(g.title || '').length}: "${g.title}")`);
   const kw = String(g.primaryKeyword || '').trim().toLowerCase();
-  if (!kw || guides.some((x) => x.text.toLowerCase().includes(`primary_keyword: ${kw}\n`))) out.push(`primary keyword "${kw}" is missing or already used`);
+  if (!kw || allGuides.some((x) => x.text.toLowerCase().includes(`primary_keyword: ${kw}\n`))) out.push(`primary keyword "${kw}" is missing or already used`);
   if (!g.description || g.description.length > 154) out.push(`description must be under 155 characters (got ${String(g.description || '').length})`);
   if (!g.label || !String(g.label).trim()) out.push('label is required');
   if (!g.imageAlt || !String(g.imageAlt).trim()) out.push('imageAlt is required');
@@ -303,10 +314,10 @@ function problems(g) {
     out.push(`contains a price, frequency claim or unsupported claim (matched "${bannedHit[0]}" in "...${context}..."; remove or reword that phrase)`);
   }
   const t = titleSet(g.title || '');
-  const close = guides.find((x) => overlap(t, titleSet(x.title)) >= 0.45);
+  const close = allGuides.find((x) => overlap(t, titleSet(x.title)) >= 0.45);
   if (close) out.push(`title too close to ${close.slug}`);
   const s = shingles(body);
-  const copy = guides.find((x) => overlap(s, shingles(x.body)) >= 0.12);
+  const copy = allGuides.find((x) => overlap(s, shingles(x.body)) >= 0.12);
   if (copy) out.push(`body repeats ${copy.slug}`);
   return out;
 }
@@ -364,9 +375,9 @@ GUIDE: ${JSON.stringify(guide)}`, 2048);
   const faq = guide.faq.map((f) => ({ q: one(f.q), a: one(f.a) }));
   const links = guide.related.map((s) => `[${titles.get(s)}](/guides/${s})`).join(', ');
   const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const file = `${DIR}/${guide.slug}.md`;
+  const file = `${QUEUE_DIR}/${guide.slug}.md`;
   fs.writeFileSync(file, `---
-status: published
+status: draft
 label: ${one(guide.label)}
 match: ${guide.type}
 slug: ${guide.slug}
@@ -405,9 +416,10 @@ ${JSON.stringify(schema, null, 1)}
     console.log(`::warning::Removed /guides/${guide.slug}: repository tests failed: ${tail.replace(/\s+/g, ' ').slice(0, 600)}`);
     return false;
   }
-  slugs.add(guide.slug);
-  guides.push({ slug: guide.slug, title: guide.title, text: fs.readFileSync(file, 'utf8'), body: bodyOf(fs.readFileSync(file, 'utf8')) });
-  console.log(`Wrote /guides/${guide.slug}`);
+  allSlugs.add(guide.slug);
+  const added = { slug: guide.slug, title: guide.title, text: fs.readFileSync(file, 'utf8'), body: bodyOf(fs.readFileSync(file, 'utf8')) };
+  allGuides.push(added);
+  console.log(`Queued /guides/${guide.slug}`);
   return true;
 }
 
