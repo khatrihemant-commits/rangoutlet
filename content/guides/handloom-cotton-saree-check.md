@@ -55,7 +55,7 @@ Checks formed by crossing stripes need a squareness check. Woven checks that ske
 
 Cotton handloom sarees are often worn by buyers who want washable everyday elegance, which makes first wash behaviour important. Follow the care information supplied with the saree. Many handloom cottons are prewashed by the maker, some are not, and the guidance that arrives with the piece governs your first steps. Test wash water behaviour on a small hidden corner or the blouse piece edge first if guidance is unclear.
 
-Expect the cloth to soften with washing. New handloom cotton can feel slightly crisp from sizing and finishing, and a gentle first wash following supplier guidance usually settles the hand. Dry flat or draped over a line in shade where possible, since cotton colours fade unevenly in strong sun, particularly between folded and exposed sections.
+Expect the cloth to soften with washing. New handloom cotton can feel slightly crisp from sizing and finishing, and a gentle first wash following supplier guidance can settle the hand. Dry flat or draped over a line in shade where possible, since cotton colours fade unevenly in strong sun, particularly between folded and exposed sections.
 
 Ironing scores cotton sarees easily because the ground is matte and forgiving. Press with the cloth slightly damp on a medium setting appropriate for cotton, following the supplier guidance where it differs. Fold on alternating lines between wears so hip creases do not set into permanent bands across the pleat zone.
 
@@ -89,11 +89,11 @@ Edge straightness, consistent width and the join line to the cotton ground. A wa
 
 ### Does a handloom cotton saree soften after washing?
 
-New pieces can feel crisp from finishing. Following the supplied first wash guidance usually settles the hand of the cloth.
+New pieces can feel crisp from finishing. Following the supplied first wash guidance can settle the hand of the cloth.
 
 ### How does the palla pattern affect draping?
 
-Striped or checked palla panels show best with an open fall. Tight pleating chops woven stripes into fragments.
+Striped or checked palla panels show well with an open fall. Tight pleating chops woven stripes into fragments.
 
 ## FAQ structured data draft
 ```json
@@ -119,12 +119,12 @@ Striped or checked palla panels show best with an open fall. Tight pleating chop
   {
    "@type": "Question",
    "name": "Does a handloom cotton saree soften after washing?",
-   "acceptedAnswer": {"@type": "Answer", "text": "New pieces can feel crisp from finishing. Following the supplied first wash guidance usually settles the hand of the cloth."}
+   "acceptedAnswer": {"@type": "Answer", "text": "New pieces can feel crisp from finishing. Following the supplied first wash guidance can settle the hand of the cloth."}
   },
   {
    "@type": "Question",
    "name": "How does the palla pattern affect draping?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Striped or checked palla panels show best with an open fall. Tight pleating chops woven stripes into fragments."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Striped or checked palla panels show well with an open fall. Tight pleating chops woven stripes into fragments."}
   }
  ]
 }

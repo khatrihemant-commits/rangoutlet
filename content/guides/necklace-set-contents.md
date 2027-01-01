@@ -18,7 +18,7 @@ category_links: /#catalog for the Necklaces collection
 
 Count the pieces in the description and photograph before you order, because a set can mean a necklace with earrings, or a necklace with earrings, a maang tikka, a ring and a bracelet. The word set does not promise a number. Ask for a list, and check that each piece matches the others in tone, size and finish rather than assuming the manufacturer made them together. Write the seller's list on your order record so you can compare it with the parcel when it arrives.
 
-## What a set usually contains
+## What a set can contain
 
 Most sets are a necklace and a pair of earrings. Bridal sets often add a tikka, a passa, a nose ring or a hand accessory, and some add a ring and a bracelet. Sellers sometimes describe a necklace and earrings as a two piece set and a fuller group as a full set, but the words are not standard.
 
@@ -40,7 +40,7 @@ Ask for the earring weight and fastening. A set balanced for a photograph can be
 
 If the set includes earrings with a hook, check whether the necklace will catch on them when you turn your head. A large necklace with dangling earrings can tangle at the shoulder.
 
-If the earrings are heavy, check that the set's necklace is not also heavy. Two heavy pieces on the same day is tiring, and the earrings are usually the first to be removed.
+If the earrings are heavy, check that the set's necklace is not also heavy. Two heavy pieces on the same day is tiring, and the earrings can be the first to be removed.
 
 ## Supporting pieces and how they attach
 
@@ -86,7 +86,7 @@ Ask whether single pieces from the set can be replaced later, since earrings are
 
 ### Does a set always include earrings?
 
-Usually, but confirm the list rather than the word set.
+Yes, but confirm the list rather than the word set.
 
 ### Is a tikka included in a bridal set?
 
@@ -113,7 +113,7 @@ Separately, in the box or rolls it came with.
   {
    "@type": "Question",
    "name": "Does a set always include earrings?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually, but confirm the list rather than the word set."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, but confirm the list rather than the word set."}
   },
   {
    "@type": "Question",

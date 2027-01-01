@@ -49,7 +49,7 @@ Pochampally work appears on both silk and cotton grounds, and the fibre changes 
 
 Price and care expectations follow the fibre, so confirm which ground a listing describes before comparing two similar looking pieces. Descriptions that state handwoven Pochampally silk indicate the silk ground directly. Cotton pieces will say cotton, and their matte surface in photographs differs noticeably from silk lustre under the same light.
 
-Blended or art silk grounds exist in the wider market and photograph close to silk at a glance. The honest check remains the listing fibre statement plus handling guidance. If a seller cannot state the ground fibre plainly, treat pattern claims cautiously as well, because vagueness in one field usually travels with vagueness in others.
+Blended or art silk grounds exist in the wider market and photograph close to silk at a glance. The honest check remains the listing fibre statement plus handling guidance. If a seller cannot state the ground fibre plainly, treat pattern claims cautiously as well, because vagueness in one field can travel with vagueness in others.
 
 ## Wearing, pleating and first outings
 

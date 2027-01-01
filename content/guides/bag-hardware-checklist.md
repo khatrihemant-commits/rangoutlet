@@ -56,7 +56,7 @@ Carry the loaded bag on your shoulder for a few minutes at home. Note whether th
 
 ## Mistakes to avoid
 
-Buying because the hardware looks heavy: weight alone says nothing about whether a clasp aligns. Skipping the load test, which is when handles reveal weak joins. Ignoring a stiff zip that just needs breaking in, which usually means a bent tooth. Deciding after the event, once the return window has closed, that the strap was always going to slip. And assuming that a high price means the interior was finished as carefully as the outside.
+Buying because the hardware looks heavy: weight alone says nothing about whether a clasp aligns. Skipping the load test, which is when handles reveal weak joins. Ignoring a stiff zip that just needs breaking in: a bent tooth can cause that stiffness. Deciding after the event, once the return window has closed, that the strap was always going to slip. And assuming that a high price means the interior was finished as carefully as the outside.
 
 ## Checks before you buy
 

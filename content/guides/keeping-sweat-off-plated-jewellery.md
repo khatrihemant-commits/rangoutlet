@@ -42,7 +42,7 @@ Turn earrings so the posts point up while they dry. Water trapped in a hollow ba
 
 ## Store sealed, and separately
 
-A small zip pouch or a compartment box that closes limits the air and moisture reaching the piece. Anti tarnish strips help in a closed box, though they work best when the box is reasonably airtight.
+A small zip pouch or a compartment box that closes limits the air and moisture reaching the piece. Anti tarnish strips help in a closed box, though they work well when the box is reasonably airtight.
 
 Keep each piece separate. A pile of chains in one tin scratches the plating on all of them, and the scratches show as pale lines that cannot be polished out. Fasten clasps before storing to keep chains from tangling.
 

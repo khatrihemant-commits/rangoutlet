@@ -1,4 +1,4 @@
-Side by side in the mirror, two individually lovely outfits can suddenly look like uniforms. Or they can look as if you are leaving for different events. The sweet spot usually comes from sharing one decision and leaving the rest to the people wearing the clothes.
+Side by side in the mirror, two individually lovely outfits can suddenly look like uniforms. Or they can look as if you are leaving for different events. The sweet spot comes from sharing one decision and leaving the rest to the people wearing the clothes.
 
 ## Agree on the occasion before the colour
 
@@ -28,6 +28,6 @@ For a long weekend, choose one gathering for intentional coordination and give y
 
 ## Spend on the detail with a life of its own
 
-Look for the smallest addition that completes an outfit even when the other person is absent. A plain stole that works with several kurtas, or a blouse that also goes with a saree already at home, is usually a safer buy than a special item made useful by only one photograph. Borrow a likely accessory and try the effect before ordering a new one. If one partner has a tight budget, use the pieces they already own as the fixed point and make any optional purchases on the other side of the comparison.
+Look for the smallest addition that completes an outfit even when the other person is absent. A plain stole that works with several kurtas, or a blouse that also goes with a saree already at home, is a safer buy than a special item made useful by only one photograph. Borrow a likely accessory and try the effect before ordering a new one. If one partner has a tight budget, use the pieces they already own as the fixed point and make any optional purchases on the other side of the comparison.
 
 Once both people are happy, take one photograph together and one of each complete outfit separately. That gives you a packing record and reminds you what worked when another invitation arrives for only one of you. Do not let the last shopping trip undo a settled plan because a shop display offers an entire matching collection. The ideal result looks good when you arrive through the same door but does not require you to stand next to each other all evening to explain the clothes. A shared idea should be visible in the pair and comfortable in each part.

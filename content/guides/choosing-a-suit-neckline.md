@@ -16,7 +16,7 @@ category_links: /#catalog for the Salwar collection
 ---
 # Choosing a Neckline for a Stitched Suit
 
-The fabric often decides for you: a printed or embroidered neck motif marks where the opening should sit, and cutting across it wastes the best part of the piece. Where the cloth gives you freedom, choose the neckline by three practical tests. Can your head pass through it comfortably, does it work with the innerwear you own, and does it leave room for the jewellery you want to wear?
+The fabric often decides for you: a printed or embroidered neck motif marks where the opening should sit, and cutting across it wastes the strongest part of the piece. Where the cloth gives you freedom, choose the neckline by three practical tests. Can your head pass through it comfortably, does it work with the innerwear you own, and does it leave room for the jewellery you want to wear?
 
 ## Read the fabric's motif before anything is chalked
 
@@ -38,7 +38,7 @@ Bring the bra or camisole you plan to wear. Straps should not need constant hidi
 
 Sheer or very light fabric means the neckline also reveals what lies beneath it, so a lining or a covered inner layer may be part of the same decision. Ask whether the tailor will line the front panel only or the whole bodice, since a half lined front reaches differently under a low neck. A neckline that is too wide at the shoulder also slips off under the weight of a dupatta, so check the shoulder point with the dupatta draped as you will wear it.
 
-A plain open area gives a long necklace room to sit. A high neck with embroidery suits earrings and a bracelet rather than a necklace, since the two compete. A sweetheart or square neck frames a pendant neatly, while a keyhole detail is best left alone with a short necklace.
+A plain open area gives a long necklace room to sit. A high neck with embroidery suits earrings and a bracelet rather than a necklace, since the two compete. A sweetheart or square neck frames a pendant neatly, while a keyhole detail is better left alone with a short necklace.
 
 If a particular necklace must be worn, for family reasons or sentiment, choose the neckline around it instead and bring the jewellery to the fitting. Photographing the neckline with the necklace in place is the quickest way to see whether the two agree.
 
@@ -72,7 +72,7 @@ A plain, open area gives it room.
 
 ### Do high necks need an opening?
 
-Usually, so the head passes through comfortably.
+Check that the head passes through comfortably.
 
 ### How deep should it be?
 
@@ -101,7 +101,7 @@ Yes, with notes on what you want changed.
   {
    "@type": "Question",
    "name": "Do high necks need an opening?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually, so the head passes through comfortably."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Check that the head passes through comfortably."}
   },
   {
    "@type": "Question",

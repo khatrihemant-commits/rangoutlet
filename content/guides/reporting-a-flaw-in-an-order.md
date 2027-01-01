@@ -48,7 +48,7 @@ Use the order page, the seller's contact address or the marketplace's dispute ro
 
 Include the order number, the date received, the description and the photographs, and say what you would like: a replacement, a repair paid for by the seller, a partial refund, or a return.
 
-Keep your tone factual. A clear, calm message with evidence usually gets a faster answer than a long one describing how you feel.
+Keep your tone factual. A clear, calm message with evidence can get a faster answer than a long one describing how you feel.
 
 ## What a reasonable timeline looks like
 
@@ -88,7 +88,7 @@ Choose sellers who list a contact method and a return window in the product page
 
 ### Should I wash it before reporting?
 
-No. Washing usually closes the return option.
+No. Washing can close the return option.
 
 ### What photos should I send?
 
@@ -115,7 +115,7 @@ Yes, and explain exactly what you did, following the care instructions.
   {
    "@type": "Question",
    "name": "Should I wash it before reporting?",
-   "acceptedAnswer": {"@type": "Answer", "text": "No. Washing usually closes the return option."}
+   "acceptedAnswer": {"@type": "Answer", "text": "No. Washing can close the return option."}
   },
   {
    "@type": "Question",

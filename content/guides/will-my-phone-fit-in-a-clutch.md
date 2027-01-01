@@ -61,7 +61,7 @@ There is a middle path worth testing first. Keep the phone flat against one long
 
 The easiest mistake is reading the listed dimensions in the wrong order. Confirm which figure is length, which is height and which is depth, and compare each with the phone measured the same way. The second is assuming that two phones of similar size will fit the same clutch, because the case changes the answer.
 
-The third is ignoring the camera bump and any accessory on the back of the phone. Both add depth at one corner, and that corner is usually where the frame or the lining is least forgiving. Hold the phone in the orientation it will travel in, flat against the card cutout, and see where the bump sits.
+The third is ignoring the camera bump and any accessory on the back of the phone. Both add depth at one corner, and that corner is where the frame or the lining is least forgiving. Hold the phone in the orientation it will travel in, flat against the card cutout, and see where the bump sits.
 
 ## What to check before you buy
 

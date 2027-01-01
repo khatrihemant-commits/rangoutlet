@@ -28,7 +28,7 @@ Wear gloves if the piece is plated. Fingerprints are harmless but the oils in sk
 
 Look at each stone under a lamp and tilt the piece slowly. A loose stone moves independently of its neighbours, and you will see a sliver of gap under the edge of the setting. Press gently with a fingertip, never a fingernail, and see whether anything shifts or clicks.
 
-Check the prongs for symmetry. One bent prong is a small repair; two on the same stone usually mean the setting was not finished well. On kundan and polki style work, look at the gold foil around each stone, since lifting foil indicates a setting that will loosen.
+Check the prongs for symmetry. One bent prong is a small repair; two on the same stone can mean the setting was not finished well. On kundan and polki style work, look at the gold foil around each stone, since lifting foil indicates a setting that will loosen.
 
 Count the stones against the description while you are at it. A set that is missing one small stone on the reverse of a pendant is easy to overlook and hard to prove later, whereas a count done on arrival settles the question.
 
@@ -42,7 +42,7 @@ For a necklace with a spring ring, listen as well as look. A spring that has gon
 
 ## Check the string, the thread and the finish
 
-A necklace on a thread should be checked for even tension and for knots that sit close to the beads. Roll it gently on a soft cloth and listen: a creak usually means the thread is dry or the beads are grinding.
+A necklace on a thread should be checked for even tension and for knots that sit close to the beads. Roll it gently on a soft cloth and listen: a creak can mean the thread is dry or the beads are grinding.
 
 Look at the plating along the edges, where it wears first. A patch that is already paler than the rest suggests the plating is thin, and it will show within a few wearings.
 
@@ -54,7 +54,7 @@ Compare what arrived with the listing: the length, the width, the number of ston
 
 Check the colour in daylight rather than under a bulb. Gold plating can read warmer indoors and greener in daylight, and a stone's colour changes with the light it is viewed in.
 
-Weighing is optional, but a kitchen scale is accurate enough to catch a clear shortfall. If the listing quoted ten grams and the piece arrives at six, the difference is usually plating thickness or hollow work, and both affect how the piece will age.
+Weighing is optional, but a kitchen scale is accurate enough to catch a clear shortfall. If the listing quoted ten grams and the piece arrives at six, the difference can be plating thickness or hollow work, and both affect how the piece will age.
 
 ## Store it correctly from day one
 

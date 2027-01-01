@@ -12,7 +12,7 @@ A dark surface can make a small bright detail stand out. An outfit that looks bu
 
 ## Have a version that works if you run late
 
-Put the most effective change at the top of the bag. If you have only one minute, what would you do first? Choose the earrings, wrap or bag that gives the clearest difference with the least effort. Leave anything that needs a full redrape for a day when you have proper time. Tell the person you are travelling with whether a change is essential or optional. That prevents a small clothing plan from turning into a stressful delay. The goal is not to convince other guests that you own two completely different wardrobes. It is to feel appropriately dressed and ready to enjoy two parts of the day without spending the best moments looking for a mirror.
+Put the most effective change at the top of the bag. If you have only one minute, what would you do first? Choose the earrings, wrap or bag that gives the clearest difference with the least effort. Leave anything that needs a full redrape for a day when you have proper time. Tell the person you are travelling with whether a change is essential or optional. That prevents a small clothing plan from turning into a stressful delay. The goal is not to convince other guests that you own two completely different wardrobes. It is to feel appropriately dressed and ready to enjoy two parts of the day without spending the precious moments looking for a mirror.
 
 ## Put the change in the order you will use it
 

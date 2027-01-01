@@ -24,7 +24,7 @@ Lay the necklaces you want to wear side by side on a table and measure each one 
 
 A short chain at the collarbone, a medium one an inch or two lower and a long one at the sternum is the arrangement that works most reliably, because each layer has its own space to move in.
 
-Layering is easier with a necklace that has an adjustable chain, because you can shift one layer a centimetre without buying anything. If none of your pieces adjust, a set of small extenders is the cheapest thing you will buy for jewellery this year.
+Layering is easier with a necklace that has an adjustable chain, because you can shift one layer a centimetre without buying anything. If none of your pieces adjust, a set of small extenders is a low-cost addition to a jewellery kit.
 
 ## Order by weight
 
@@ -38,7 +38,7 @@ Heavy pieces also swing further when you turn, so give them the shortest swing y
 
 Two clasps that sit in the same place rotate together and tangle at the back. Move one clasp a few centimetres along its chain by using a different link, or clasp one necklace slightly off centre at the back if its design allows.
 
-A tiny extender chain is the cheapest fix and the most useful: it changes the length and the clasp point at the same time, which solves both problems at once.
+A tiny extender chain is a low-cost fix and a useful one: it changes the length and the clasp point at the same time, which solves both problems at once.
 
 Different clasp points also make the set quicker to put on, because you are not hunting for the same inch of chain twice. After a few wearings your hands learn the order.
 

@@ -28,7 +28,7 @@ When the item arrives, test the action over a clean towel on a table. That gives
 
 ## Try the look with your hair in place
 
-If you usually decide your hair at the last minute, try just two arrangements before choosing accessories. Pull it away from one ear, then let it fall as it normally does. Watch what becomes visible and what gets caught. A small bright earring can read more clearly against skin than a much larger one under loose hair. A longer drop may be lovely beside a low bun but knock against a raised collar every time you turn.
+If you decide your hair at the last minute, try just two arrangements before choosing accessories. Pull it away from one ear, then let it fall as it normally does. Watch what becomes visible and what gets caught. A small bright earring can read more clearly against skin than a much larger one under loose hair. A longer drop may be lovely beside a low bun but knock against a raised collar every time you turn.
 
 There is no need to finish a salon style for this test. A clip is enough to show where the bulk will sit. Add your glasses if you wear them, and consider anything that must go on or off over your head during the day. Take the earrings out before pulling a close sweater over them. If the look you love is awkward for the journey, carry the jewelry in a small case and put it on at the venue. Decide in advance where that case goes afterwards. At the end of an evening, being able to take a heavy pair off and put it somewhere secure is a much better plan than hoping there will be a spare pocket.
 

@@ -40,7 +40,7 @@ Rub a damp white cloth on a hidden corner of each colour and see whether anythin
 
 Check whether the fabric has a stiff finish. Starch or a sizing agent makes the cloth feel crisp in the shop and much softer after washing, so a piece that looks like it will hold a shape may drape loosely once made up.
 
-Smell the fabric as well. A strong chemical smell often means a finish that has not fully cured, and it can transfer to skin on a warm day. Airing the piece for a day usually settles it; if it does not, the fabric is not worth cutting.
+Smell the fabric as well. A strong chemical smell often means a finish that has not fully cured, and it can transfer to skin on a warm day. Airing the piece for a day can settle it; if it does not, the fabric is not worth cutting.
 
 ## Shrinkage and pre washing
 

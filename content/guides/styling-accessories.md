@@ -1,4 +1,4 @@
-Sometimes the best finishing touch is the piece you take off. Before buying a necklace, a bag and a wrap for the same outfit, decide which one has a real job. That makes room for the detail you actually want people to notice.
+Sometimes a good finishing touch is the piece you take off. Before buying a necklace, a bag and a wrap for the same outfit, decide which one has a real job. That makes room for the detail you actually want people to notice.
 
 ## Start with the empty spaces
 
@@ -16,13 +16,13 @@ Consider how much of each object is seen. A stole on a hanger shows almost all i
 
 Measure a reference accessory in the way you use it. For a necklace, note the chain length and the drop of any pendant separately. For earrings, start at the piercing and measure to the lowest visible point. For a bag, find the clear opening and usable depth rather than relying on the outside length. A frame with rounded corners can stop a phone going in even when the bag is technically longer than the phone. Put the phone in its normal case for this comparison. An outfit should work without requiring you to dismantle an everyday essential at the door.
 
-The Golden and Silver Zari Clutch in the catalogue is described with a magnetic closure, a chain and outside dimensions. Those details suggest questions worth asking, not a guarantee of capacity. How much space remains with the chain inside? Can the opening clear your phone with room for your fingers? Could the chain rub against a finely woven shoulder? If you are deciding between that sort of bag and a soft sling, rehearse the busiest moment of your event with a similar object. Holding a plate, opening a door or finding a key quickly often settles the choice better than a colour comparison alone.
+The Golden and Silver Zari Clutch in the catalogue is described with a magnetic closure, a chain and outside dimensions. Those details suggest questions worth asking, not proof of capacity. How much space remains with the chain inside? Can the opening clear your phone with room for your fingers? Could the chain rub against a finely woven shoulder? If you are deciding between that sort of bag and a soft sling, rehearse the busiest moment of your event with a similar object. Holding a plate, opening a door or finding a key quickly often settles the choice better than a colour comparison alone.
 
 ## Check materials where they touch you and the garment
 
 Read the description of an earring post, a necklace clasp or a bracelet lining if you have a known material sensitivity. A colour name such as silver does not necessarily identify the metal in contact with your skin. Likewise, a handbag with an embroidered exterior can have an entirely different texture on the underside of its strap. Inspect those contact points before wearing the items with fine cloth. A rough fitting that looks small on a table can repeatedly catch the same area of a saree as you walk.
 
-Do not experiment with harsh polish or an improvised coating to make an unfamiliar finish behave like something it is not. Follow the care information for the specific piece and ask when the material is unclear. Keep each necklace or earring pair separate from pins and sharp bag fittings when you put everything away. Give a soft wrap a place where tassels are not trapped under a heavy object. The finishing touches you will reach for most often are usually the ones you can take out ready to wear without detangling, polishing or hunting for a missing back.
+Do not experiment with harsh polish or an improvised coating to make an unfamiliar finish behave like something it is not. Follow the care information for the specific piece and ask when the material is unclear. Keep each necklace or earring pair separate from pins and sharp bag fittings when you put everything away. Give a soft wrap a place where tassels are not trapped under a heavy object. The finishing touches you will reach for most often are the ones you can take out ready to wear without detangling, polishing or hunting for a missing back.
 
 Borrow a piece of string to sketch a prospective necklace length before you order. Mark the stated chain length on the string, bring its ends together loosely and use a paper shape to represent the pendant. The result is not a model of the weight, but it will quickly show whether the pendant disappears inside the neckline.
 

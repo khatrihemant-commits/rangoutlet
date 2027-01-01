@@ -17,7 +17,7 @@ category_links: /#catalog for the Silk Sarees collection
 ---
 # Brocade Border Saree: Check the Woven Patch
 
-Brocade is a woven pattern in which a supplementary thread, often metallic, builds raised motifs into the cloth itself. On sarees the brocade usually appears as a border band or as patches woven into a tussar or muga silk ground, sometimes combining both. Because the motifs are woven in rather than printed or stitched on, the decorated areas are firmer and heavier than the plain ground beside them. That difference in hand decides how the saree pleats, how the pallu hangs, and where pins need to go. Checking the brocade areas on their own terms, before admiring the overall colour, tells you whether the saree will drape the way you want.
+Brocade is a woven pattern in which a supplementary thread, often metallic, builds raised motifs into the cloth itself. On sarees the brocade can appear as a border band or as patches woven into a tussar or muga silk ground, sometimes combining both. Because the motifs are woven in rather than printed or stitched on, the decorated areas are firmer and heavier than the plain ground beside them. That difference in hand decides how the saree pleats, how the pallu hangs, and where pins need to go. Checking the brocade areas on their own terms, before admiring the overall colour, tells you whether the saree will drape the way you want.
 
 ## Where the brocade sits on the saree
 
@@ -85,7 +85,7 @@ Brocade motifs are woven into the cloth with supplementary thread, so they have 
 
 ### How does brocade affect pleats?
 
-Brocade areas are firmer than the plain ground, so pleats crossing the boundary need firmer pressing and usually extra pinning.
+Brocade areas are firmer than the plain ground, so pleats crossing the boundary need firmer pressing and extra pinning.
 
 ### Where can brocade patches appear on a saree?
 
@@ -113,7 +113,7 @@ A plain blouse in the ground tone or a solid colour from the saree keeps the wov
   {
    "@type": "Question",
    "name": "How does brocade affect pleats?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Brocade areas are firmer than the plain ground, so pleats crossing the boundary need firmer pressing and usually extra pinning."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Brocade areas are firmer than the plain ground, so pleats crossing the boundary need firmer pressing and extra pinning."}
   },
   {
    "@type": "Question",

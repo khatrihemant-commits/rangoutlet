@@ -22,13 +22,13 @@ Start with one question: will you dress alone? If you fasten everything yourself
 
 Hooks down the front are the easiest to reach and the easiest to adjust, because you can see every fastening while you work it. They suit deep or busy necklines poorly, since the placket interrupts the pattern, and they can gape if the spacing is wide across a full bust.
 
-Ask about the hook count and the gap between them. Closely spaced hooks hold a firm line; a blouse with four hooks spread far apart will pull open between them no matter how careful the stitching. A hook and eye set is usually stronger than a single hook, but the two parts must be sewn exactly opposite each other or the placket buckles.
+Ask about the hook count and the gap between them. Closely spaced hooks hold a firm line; a blouse with four hooks spread far apart will pull open between them no matter how careful the stitching. A hook and eye set can be stronger than a single hook, but the two parts must be sewn exactly opposite each other or the placket buckles.
 
 Front openings also let you loosen or tighten a blouse during a long day, which matters if you expect a heavy meal or a warm room.
 
 ## Back hooks and back zips
 
-A back closure leaves the front uninterrupted, which is why embroidered and bridal fronts usually choose it. The cost is reach: fastening a back zip alone takes practice, and hooks take longer. A back zip is faster once it is running, but it needs the garment to fit precisely, because a zip has no give where a hook band can be let out slightly.
+A back closure leaves the front uninterrupted, which is why embroidered and bridal fronts often choose it. The cost is reach: fastening a back zip alone takes practice, and hooks take longer. A back zip is faster once it is running, but it needs the garment to fit precisely, because a zip has no give where a hook band can be let out slightly.
 
 If you live alone or travel for events, try the closure in the shop with the same innerwear you plan to wear. Count how long it takes and whether your shoulders tire. A long back opening that reaches the waist is easier to manage alone than a short one that stops mid back.
 
@@ -36,7 +36,7 @@ Zips with a hook at the top spread the strain, because the hook takes the pull w
 
 ## Side zips
 
-A side zip sits under the arm and stays out of sight in most poses. It is often the best compromise: reachable on your own, invisible from the front, and easier to open than a back hook row. Check that it ends far enough from the armhole to avoid digging when you raise your arm, and that the lining does not catch in the teeth.
+A side zip sits under the arm and stays out of sight in most poses. It is often a good compromise: reachable on your own, invisible from the front, and easier to open than a back hook row. Check that it ends far enough from the armhole to avoid digging when you raise your arm, and that the lining does not catch in the teeth.
 
 The side zip also keeps the back panel whole, which matters if the saree pallu falls across the back and you want a smooth surface underneath it. On a very fitted blouse, a side zip placed too high will show a small ridge under the arm in photographs, so ask the tailor to keep the top of the zip below the armhole seam. Cotton blouses take a side zip well because the cloth does not slip as the zip closes.
 
@@ -44,7 +44,7 @@ The side zip also keeps the back panel whole, which matters if the saree pallu f
 
 Ties at the back or shoulder adjust gracefully for weight changes and add a decorative line. They loosen with movement, so most well-made blouses pair them with hidden hooks or a snap. Knots can press against a chair back during long sittings, which matters at a function with a fixed seat plan.
 
-Test by fastening the ties, sitting against a chair and standing again. If the bow migrates or the band shifts, ask for hooks to back it up. Ties cut from the same silk as the blouse look best but fray quickly at the ends unless they are finished with a fine roll or a tassel.
+Test by fastening the ties, sitting against a chair and standing again. If the bow migrates or the band shifts, ask for hooks to back it up. Ties cut from the same silk as the blouse look good but fray quickly at the ends unless they are finished with a fine roll or a tassel.
 
 ## Worked example
 

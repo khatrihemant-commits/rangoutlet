@@ -22,7 +22,7 @@ A plain suit is an open invitation: the dupatta can disappear into the same tone
 
 Daylight shows true tone; warm indoor bulbs push everything yellow. Take the suit and the dupatta options to a window and look at them together, then look again from a few paces away. Distance matters because the outfit is seen whole, not at arm's length.
 
-If the event is in the evening, repeat the comparison under a warm lamp. Pale creams and off whites that look identical by day can separate visibly by night. Photographing the pairing is the cheapest way to check, since a phone camera exaggerates exactly the shifts that a busy room will also exaggerate.
+If the event is in the evening, repeat the comparison under a warm lamp. Pale creams and off whites that look identical by day can separate visibly by night. Photographing the pairing is a simple way to check, since a phone camera exaggerates exactly the shifts that a busy room will also exaggerate.
 
 ## Tonal pairing
 
@@ -32,7 +32,7 @@ Be careful with near misses. Two whites, one warm and one cool, side by side can
 
 ## Deliberate contrast
 
-A clear second colour draws the eye and makes a plain suit look designed. Contrast works best when it is decisive: a deep colour against a pale suit, or a bright against a neutral. Half contrast, where two shades are close enough to seem accidental, is the one pairing to avoid.
+A clear second colour draws the eye and makes a plain suit look designed. Contrast works well when it is decisive: a deep colour against a pale suit, or a bright against a neutral. Half contrast, where two shades are close enough to seem accidental, is the one pairing to avoid.
 
 If you are unsure whether a pairing is decisive enough, squint at it from across the room. A true contrast survives the squint as two clear blocks of colour, while a near miss blurs into one muddy area, which is exactly how it will read in a crowded hall.
 

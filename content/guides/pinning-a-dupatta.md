@@ -20,7 +20,7 @@ Pin into a seam or a fold, spread the weight over two or three points, and take 
 
 ## Choose the right pin
 
-A safety pin holds best on smooth fabric, and a small one leaves a smaller hole. On fine silk or chiffon, use a pin with a fine gauge rather than a large one, and check that the head is smooth so it does not catch hair or jewellery.
+A safety pin holds well on smooth fabric, and a small one leaves a smaller hole. On fine silk or chiffon, use a pin with a fine gauge rather than a large one, and check that the head is smooth so it does not catch hair or jewellery.
 
 Avoid straight pins for anything worn on the body. They open, they disappear into the fabric, and they find skin.
 
@@ -28,7 +28,7 @@ Keep pins in a small case rather than loose in a bag, where they open against th
 
 ## Pin into a seam, not into the middle
 
-The best place to pin is a seam, a hem or a fold, where a hole is invisible and the fabric is already doubled. On a blouse, pin into the shoulder seam; on a kurta, into the neckline seam; on a dupatta, into a fold you have made deliberately.
+A good place to pin is a seam, a hem or a fold, where a hole is invisible and the fabric is already doubled. On a blouse, pin into the shoulder seam; on a kurta, into the neckline seam; on a dupatta, into a fold you have made deliberately.
 
 Pinning through a single layer in the middle of the chest will leave a visible hole, and on a printed fabric it will pull the print out of line around the pin.
 

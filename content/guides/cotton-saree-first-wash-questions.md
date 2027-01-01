@@ -16,7 +16,7 @@ category_links: /#catalog for the Cotton Sarees collection
 ---
 # Cotton saree first wash: questions to ask before water touches it
 
-Do not assume that cotton means washable at home. The care information for the exact saree decides that, and where it is missing the seller should be asked before any water touches the cloth. A cotton saree may carry a starch finish, a dyed border, tassels, mirror work or a zari edge, and any one of those can rule out the wash you were planning. Start with the label, then the seller, then the test. Skipping straight to the basin is how most first wash regrets begin, and the repair, if it is possible at all, usually costs more than the saree did.
+Do not assume that cotton means washable at home. The care information for the exact saree decides that, and where it is missing the seller should be asked before any water touches the cloth. A cotton saree may carry a starch finish, a dyed border, tassels, mirror work or a zari edge, and any one of those can rule out the wash you were planning. Start with the label, then the seller, then the test. Skipping straight to the basin is how most first wash regrets begin, and the repair, if it is possible at all, can cost more than the saree did.
 
 Read the label that came with the saree and follow it, even if it contradicts habit. A label that says dry clean only is not a suggestion. If there is no label, ask the seller in writing what they recommend, because that answer is your record if something goes wrong.
 
@@ -24,7 +24,7 @@ The same question applies to the blouse piece. Loose blouse fabric and the saree
 
 ## Ask about colour bleed
 
-Dark and contrasting colours are the ones to watch. Where the care information permits washing, test a hidden corner first: dampen a white cloth and press it against an inside fold or the inner edge of the border, then look for colour on the white cloth. A clean result does not guarantee the whole saree is safe, but colour on the cloth tells you home washing is a risk.
+Dark and contrasting colours are the ones to watch. Where the care information permits washing, test a hidden corner first: dampen a white cloth and press it against an inside fold or the inner edge of the border, then look for colour on the white cloth. A clean result does not prove the whole saree is safe, but colour on the cloth tells you home washing is a risk.
 
 Pay attention to borders, pallu work and any contrast piping, since these are often dyed differently from the body. Reds and deep blues are the shades most likely to release dye, and a saree that has been stored folded for months may release more on the first wash than on later ones.
 

@@ -86,7 +86,7 @@ Check the care label and the decoration type. Ask whether the print is a foil or
 
 Related reading: [What to wear below a kurti](/guides/bottoms-to-wear-with-a-kurti), [Preventing colour transfer in kurtis](/guides/preventing-kurti-colour-transfer) and [Earrings and hairstyle](/guides/earrings-and-hairstyle). You can also [browse the current collection](/#catalog).
 
-Ask whether the embroidery is machine or hand worked. Hand work usually sits higher and needs more care under an iron than flat machine work.
+Ask whether the embroidery is machine or hand worked. Hand work can sit higher and needs more care under an iron than flat machine work.
 
 ## Frequently asked questions
 

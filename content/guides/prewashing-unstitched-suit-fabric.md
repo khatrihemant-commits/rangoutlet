@@ -62,7 +62,7 @@ Ask the tailor to cut the kameez with a little extra length at the hem, since a 
 
 ## The blouse piece and the lining
 
-Treat the blouse piece the same way as the main fabric, since it usually comes from the same bolt and will shrink in the same way. If the set includes a separate lining, wash it with the main piece so both shrink together.
+Treat the blouse piece the same way as the main fabric, since it can come from the same bolt and will shrink in the same way. If the set includes a separate lining, wash it with the main piece so both shrink together.
 
 Cutting a washed body with an unwashed lining is how a suit ends up with a lining that hangs below the hem after the first clean.
 

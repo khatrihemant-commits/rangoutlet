@@ -22,7 +22,7 @@ Embroidery changes more than the look of an outfit. It can add weight, stiffness
 
 ## Zari: a metallic looking thread or detail
 
-Zari is a decorative thread or woven detail with a metallic appearance. The term covers a range of materials and methods, so it does not guarantee that a piece contains precious metal. Zari can appear in a border, motif or all over pattern. A broad border may add noticeable weight to a saree, while fine lines can create shine without making the whole fabric stiff.
+Zari is a decorative thread or woven detail with a metallic appearance. The term covers a range of materials and methods, so it does not prove that a piece contains precious metal. Zari can appear in a border, motif or all over pattern. A broad border may add noticeable weight to a saree, while fine lines can create shine without making the whole fabric stiff.
 
 Inspect the front and reverse if photographs are available. Look at whether the thread catches light evenly and whether the edge is finished. Ask about fibre composition and care instead of assuming the metallic look tells you how the thread was made. For a garment that will be worn often, consider how the zari may crease and whether it needs professional cleaning.
 
@@ -60,7 +60,7 @@ Try it with the jewelry and bag you intend to carry. Reflective pieces may catch
 | Chikankari | Fine stitched texture | Base fabric, transparency and stitch density | Is gentle washing required? |
 | Mirror work | Reflective detail | Secure setting and sharp edges | How should the garment be stored and cleaned? |
 
-These terms describe broad techniques, not a guaranteed quality grade. Workmanship and materials vary from garment to garment.
+These terms describe broad techniques, not a quality grade. Workmanship and materials vary from garment to garment.
 
 ## Choose the right placement
 

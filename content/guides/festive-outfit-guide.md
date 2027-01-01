@@ -18,7 +18,7 @@ category_links: /#catalog for sarees, salwar suits and kurtis
 ---
 # Festive Outfit Guide: Diwali, Eid, Navratri and Karwa Chauth
 
-The best festive outfit suits the way you will celebrate. Think about whether you are hosting, visiting, praying, dancing or travelling between homes. Then choose a saree, kurta set or salwar suit with fabric, coverage and movement that work for those plans. Traditions differ between families, so ask your hosts rather than assuming one outfit rule fits everyone.
+A good festive outfit suits the way you will celebrate. Think about whether you are hosting, visiting, praying, dancing or travelling between homes. Then choose a saree, kurta set or salwar suit with fabric, coverage and movement that work for those plans. Traditions differ between families, so ask your hosts rather than assuming one outfit rule fits everyone.
 
 ## Plan for the actual celebration
 

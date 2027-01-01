@@ -16,7 +16,7 @@ category_links: /#catalog for the Necklaces collection
 ---
 # What to Do if a Necklace Scratches
 
-Find the exact spot that scratches before you change anything: run a fingertip slowly along the chain, then the clasp, then the back of each setting. Most scratchy necklaces have a single cause, and it is usually a rough edge on the clasp, a burr on a link or an exposed base metal where plating has worn. Once you know which, the fix is a small repair, a different length or a decision to stop wearing the piece.
+Find the exact spot that scratches before you change anything: run a fingertip slowly along the chain, then the clasp, then the back of each setting. A scratchy necklace can have a single cause: check for a rough edge on the clasp, a burr on a link or an exposed base metal where plating has worn. Once you know which, the fix is a small repair, a different length or a decision to stop wearing the piece.
 
 ## Trace the scratch to its source
 
@@ -38,7 +38,7 @@ A small piece of soft cloth wrapped around a tag is a stopgap for an event, thou
 
 A chain that has kinked can develop a sharp point where two links have bent against each other. Run the chain through your fingers and look for a link that sits at an angle rather than flat.
 
-Small burrs can be smoothed. A badly kinked link usually needs replacing, and a jeweller can do that with a matching link if the chain type is available.
+Small burrs can be smoothed. A badly kinked link may need replacing, and a jeweller can do that with a matching link if the chain type is available.
 
 Store the chain hanging rather than coiled if it has kinked before. A coiled chain keeps the bend it was given, and the same link will catch again every time it is worn.
 
@@ -60,7 +60,7 @@ If the necklace is an heirloom you want to keep wearing, ask a jeweller about a 
 
 ## Settlement and the fix decision
 
-Decide between four options: smooth the edge, replace the clasp, change the length, or retire the piece. Smoothing and clasp replacement are cheap and usually solve it. Changing the length is a small jeweller's job and changes the look. Retiring the piece is the honest answer when the plating has gone.
+Decide between four options: smooth the edge, replace the clasp, change the length, or retire the piece. Smoothing and clasp replacement are cheap and can solve it. Changing the length is a small jeweller's job and changes the look. Retiring the piece is the honest answer when the plating has gone.
 
 Write down what was changed and when. If the same necklace scratches again in six months, the note tells you whether a different part of the piece has begun to wear.
 
@@ -84,7 +84,7 @@ Run a fingertip along the chain and clasp after wearing it over a light top.
 
 ### Can a rough clasp be fixed?
 
-Usually with a fine file and polish at a jeweller.
+With a fine file and polish at a jeweller.
 
 ### Why does a necklace scratch more when tight?
 
@@ -112,7 +112,7 @@ If a reaction persists, yes, and speak to a clinician.
   {
    "@type": "Question",
    "name": "Can a rough clasp be fixed?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually with a fine file and polish at a jeweller."}
+   "acceptedAnswer": {"@type": "Answer", "text": "With a fine file and polish at a jeweller."}
   },
   {
    "@type": "Question",

@@ -39,7 +39,7 @@ Hand feel translates through drape photographs. Cotton silk dupattas with sound 
 
 Printed dupattas may carry woven or printed border bands, plain selvedges, or fully patterned fields to the edges. How straight the border runs end to end decides how cleanly the shoulder frames. Follow both edges in photographs to confirm the width holds steady to both ends. Wandering borders twist inside security pins and show as spiralling lines across the chest during wear.
 
-Motif placement near ends needs the same completeness check applied to larger cloths. Motifs clipped awkwardly at terminal edges read as errors wherever the ends fall visible, usually at the waist tie zone and shoulder point. Clean terminals, where repeats resolve whole before the edge, signal planning discipline matching the print registration quality.
+Motif placement near ends needs the same completeness check applied to larger cloths. Motifs clipped awkwardly at terminal edges read as errors wherever the ends fall visible, so check the ends at the waist tie zone and shoulder point. Clean terminals, where repeats resolve whole before the edge, signal planning discipline matching the print registration quality.
 
 End finishing treatments vary from simple hems to tassels and woven bands. Each behaves differently under pinning and washing. Cotton silk ends pinned repeatedly at one point fray fastest, so end construction strength deserves a close view where imagery is silent. Ask the seller for terminal details and confirm before ordering for frequent wear programmes.
 
@@ -53,7 +53,7 @@ Weight at cotton silk counts stays portable for long functions, an advantage ove
 
 ## Pairing printed cotton silk with outfits
 
-Block printed dupattas pair best with plain or lightly textured kurtas that let the print lead at the torso. Solid cotton kurtas in a ground tone from the dupatta palette keep the frame calm. Heavily printed kurtas beneath printed dupattas create pattern competition at the shoulder crossing where both cloths meet, a junction photographs forgive and conversation does not.
+Block printed dupattas pair well with plain or lightly textured kurtas that let the print lead at the torso. Solid cotton kurtas in a ground tone from the dupatta palette keep the frame calm. Heavily printed kurtas beneath printed dupattas create pattern competition at the shoulder crossing where both cloths meet, a junction photographs forgive and conversation does not.
 
 Colour extraction follows border and motif tones rather than the dominant ground alone. Indigo prints over white kurtas read graphic and crisp. Green and blue prints over deep green outfits read tonal and composed. Multicoloured prints demand disciplined solid partners chosen from one accent hue. Trial candidate pairings in daylight with the dupatta pinned as worn, since print colours shift between shop light and window light.
 

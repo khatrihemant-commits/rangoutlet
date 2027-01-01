@@ -88,7 +88,7 @@ Only with extra fabric, which ready made kurtis rarely have.
 
 ### Why do sleeves feel tight?
 
-Usually the upper arm is too narrow, not the wrist.
+Check the upper arm first; the wrist is less likely to be the problem.
 
 ### Do bell sleeves cause problems?
 
@@ -117,7 +117,7 @@ Yes. A heavy sleeve in summer is uncomfortable indoors.
   {
    "@type": "Question",
    "name": "Why do sleeves feel tight?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually the upper arm is too narrow, not the wrist."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Check the upper arm first; the wrist is less likely to be the problem."}
   },
   {
    "@type": "Question",

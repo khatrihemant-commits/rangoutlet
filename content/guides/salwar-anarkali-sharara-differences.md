@@ -58,7 +58,7 @@ For weddings, ask about the guest role and venue rather than assuming each funct
 
 Use a garment you already own as a measuring reference. Compare shoulder, chest, waist, hip, sleeve and length, while confirming whether the seller's chart measures body or garment dimensions. Sit, reach and take several steps in a similar outfit. Pay attention to whether the tunic lifts, the armhole pulls or the trouser seam twists.
 
-If the set is unstitched, ask how much fabric is supplied and whether the decorative motifs can be placed as desired. Take the actual fabric to a tailor and agree on the finished shape before cutting. A ready to wear image cannot guarantee the result from a loose fabric length. For stitched garments, inspect the seam allowance before planning changes.
+If the set is unstitched, ask how much fabric is supplied and whether the decorative motifs can be placed as desired. Take the actual fabric to a tailor and agree on the finished shape before cutting. A ready to wear image cannot promise the result from a loose fabric length. For stitched garments, inspect the seam allowance before planning changes.
 
 ## Fabric and care
 
@@ -68,7 +68,7 @@ Check the label before washing or storing. Keep embellished garments dry and sup
 
 ## A quick choice guide
 
-Choose salwar kameez when you want a coordinated tunic and trouser outfit with familiar everyday movement. Choose an anarkali when you want the visual sweep of a flared tunic and have enough room to manage its hem. Choose a sharara when you like wide trousers and want leg movement under a shorter or fitted tunic. The best choice is the one that fits and suits your actual day.
+Choose salwar kameez when you want a coordinated tunic and trouser outfit with familiar everyday movement. Choose an anarkali when you want the visual sweep of a flared tunic and have enough room to manage its hem. Choose a sharara when you like wide trousers and want leg movement under a shorter or fitted tunic. The right choice is the one that fits and suits your actual day.
 
 Browse [salwar suits and kurtis in the collection](/#catalog). For fabric and outfit context, see the [complete guide to Indian ethnic wear](/guides/complete-guide-indian-ethnic-wear) and the [kurta set guide](/guides/kurta-sets-everyday-wear). Those related guide URLs are proposed drafts, not live pages yet.
 

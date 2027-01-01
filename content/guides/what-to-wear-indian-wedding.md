@@ -24,7 +24,7 @@ For an Indian wedding, read the invitation and ask the hosts what suits each fun
 
 A wedding can include several gatherings with different settings. Look at the time, venue and wording for each invitation rather than choosing one outfit for the entire celebration. Ask whether there is a requested palette, level of formality, dress expectation for a place of worship or practical instruction about footwear. If you are close to the couple, check whether your role requires anything specific. Family traditions differ, and a custom that matters at one wedding may not apply at another.
 
-A useful question is specific: Will the ceremony take place outdoors, and should guests cover their shoulders? Or, is a bright kurta appropriate for the lunch? This helps the host answer without turning them into a general fashion guide. Avoid treating internet colour charts as universal rules. The couple and family are the best source for their own celebration.
+A useful question is specific: Will the ceremony take place outdoors, and should guests cover their shoulders? Or, is a bright kurta appropriate for the lunch? This helps the host answer without turning them into a general fashion guide. Avoid treating internet colour charts as universal rules. The couple and family are the right source for their own celebration.
 
 ## Choose by function
 
@@ -92,7 +92,7 @@ Choose comfortable clothing that can tolerate a possible stain, and ask the host
 ### Should wedding guests avoid red?
 There is no single rule for every wedding. Follow any request from the couple or hosts and ask if you are uncertain.
 
-### What shoes are best for an outdoor Indian wedding?
+### What shoes suit an outdoor Indian wedding?
 Choose stable footwear that suits the ground. A narrow heel can sink into grass, so test shoes on a similar surface.
 
 ### How early should I order a wedding outfit?
@@ -107,7 +107,7 @@ Allow time for delivery, stitching and a fitting. Confirm timing with the seller
     {"@type":"Question","name":"Can I wear a kurta to an Indian wedding?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it fits the event's formality and guest guidance. Check venue expectations."}},
     {"@type":"Question","name":"What should I wear to a haldi as a guest?","acceptedAnswer":{"@type":"Answer","text":"Choose comfortable clothing that can tolerate a possible stain and ask the host about the event plan."}},
     {"@type":"Question","name":"Should wedding guests avoid red?","acceptedAnswer":{"@type":"Answer","text":"There is no single rule for every wedding. Follow requests from the couple or hosts."}},
-    {"@type":"Question","name":"What shoes are best for an outdoor Indian wedding?","acceptedAnswer":{"@type":"Answer","text":"Choose stable footwear suited to the ground. A narrow heel can sink into grass."}},
+    {"@type":"Question","name":"What shoes suit an outdoor Indian wedding?","acceptedAnswer":{"@type":"Answer","text":"Choose stable footwear suited to the ground. A narrow heel can sink into grass."}},
     {"@type":"Question","name":"How early should I order a wedding outfit?","acceptedAnswer":{"@type":"Answer","text":"Allow time for delivery, stitching and a fitting, and confirm timing with the seller."}}
   ]
 }

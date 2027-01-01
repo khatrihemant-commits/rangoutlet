@@ -20,7 +20,7 @@ Look at the pallu before you plan the drape, because the decorative end determin
 
 ## Where the pallu sits, and why direction matters
 
-The pallu is one end of the saree. When you drape, the decorative end usually falls over the left shoulder, and the design therefore reads from that side. If the motif has a clear top and bottom, check it against the direction it will hang.
+The pallu is one end of the saree. When you drape, the decorative end falls over the left shoulder, and the design therefore reads from that side. If the motif has a clear top and bottom, check it against the direction it will hang.
 
 Some sarees are designed with a border that runs along one edge only, which decides which shoulder it can fall from without the border twisting.
 
@@ -64,7 +64,7 @@ Pins placed in the plain band between border and body are less likely to show, a
 
 ## Folding, photography and the second look
 
-A pallu often looks best in a photograph when it is allowed to fall in a soft fold rather than stretched flat. Practise once at home, take a photograph, and adjust the fold rather than repinning repeatedly.
+A pallu often looks good in a photograph when it is allowed to fall in a soft fold rather than stretched flat. Practise once at home, take a photograph, and adjust the fold rather than repinning repeatedly.
 
 If the event includes a second function with a different drape, check whether the pallu design supports it. A border along one edge will not work the same way when the pallu is taken over the other shoulder.
 
@@ -88,7 +88,7 @@ Related reading: [Where to pin a saree](/guides/saree-pinning-points), [What to 
 
 ### Which shoulder does the pallu fall from?
 
-Usually the left, and a directional design should be checked for it.
+The left, and a directional design should be checked for it.
 
 ### How wide should a pallu be?
 
@@ -100,7 +100,7 @@ No. Pin into the plain area or the blouse seam.
 
 ### Does a heavy pallu need more pins?
 
-Yes, usually two points rather than one.
+Yes, two points rather than one.
 
 ### Can I wear the pallu on either shoulder?
 
@@ -115,7 +115,7 @@ The border's direction may not allow it.
   {
    "@type": "Question",
    "name": "Which shoulder does the pallu fall from?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually the left, and a directional design should be checked for it."}
+   "acceptedAnswer": {"@type": "Answer", "text": "The left, and a directional design should be checked for it."}
   },
   {
    "@type": "Question",
@@ -130,7 +130,7 @@ The border's direction may not allow it.
   {
    "@type": "Question",
    "name": "Does a heavy pallu need more pins?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Yes, usually two points rather than one."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, two points rather than one."}
   },
   {
    "@type": "Question",

@@ -16,11 +16,11 @@ category_links: /#catalog for the Sarees collection
 ---
 # Wearing a Saree on a Rainy Day
 
-Shorten the drape, choose a saree that tolerates water, and plan the hem and the shoes for a wet floor. Rain is a problem for silk and zari far more than for cotton, and the damage usually starts at the hem, which is the part closest to the ground. A few practical decisions before you leave the house prevent most of it.
+Shorten the drape, choose a saree that tolerates water, and plan the hem and the shoes for a wet floor. Rain is a problem for silk and zari far more than for cotton, and the damage can start at the hem, which is the part closest to the ground. A few practical decisions before you leave the house prevent most of it.
 
 ## Choose the fabric with water in mind
 
-Cotton handles damp better than silk, and a cotton saree that gets splashed at the hem can usually be washed. Silk marks when water sits on it, and a zari border can tarnish where it stays wet.
+Cotton handles damp better than silk, and a cotton saree that gets splashed at the hem can be washed. Silk marks when water sits on it, and a zari border can tarnish where it stays wet.
 
 Synthetic georgette and chiffon dry quickly, though they show water marks less evenly than cotton. If the function is indoors and the only risk is the walk from the car, a cotton saree is the safer choice.
 
@@ -90,9 +90,9 @@ Related reading: [Choosing a saree for hot weather](/guides/saree-in-hot-weather
 
 ## Frequently asked questions
 
-### Is cotton best for rain?
+### Is cotton good for rain?
 
-Yes, it tolerates damp and can usually be washed.
+Yes, it tolerates damp and can be washed.
 
 ### Can a silk saree get wet?
 
@@ -118,8 +118,8 @@ Blot, dry flat in shade, and take silk to a cleaner.
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Is cotton best for rain?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Yes, it tolerates damp and can usually be washed."}
+   "name": "Is cotton good for rain?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, it tolerates damp and can be washed."}
   },
   {
    "@type": "Question",

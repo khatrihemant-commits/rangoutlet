@@ -16,7 +16,7 @@ category_links: /#catalog for the Chanderi Sarees collection
 ---
 # Printed or Woven Saree Motifs: How to Look
 
-Turn the saree over and look at the reverse. A woven motif shows as threads crossing, with the pattern visible in the structure and often a slightly raised surface. A printed motif sits on top of the cloth, so the reverse is usually paler, flatter, or shows the pattern faintly through. That single check answers most of the question, and it changes how the saree ages, cleans and prices.
+Turn the saree over and look at the reverse. A woven motif shows as threads crossing, with the pattern visible in the structure and often a slightly raised surface. A printed motif sits on top of the cloth, so the reverse can be paler, flatter, or show the pattern faintly through. That single check answers most of the question, and it changes how the saree ages, cleans and prices.
 
 ## The reverse is the evidence
 
@@ -38,7 +38,7 @@ A print that repeats correctly on the body can still fail at the border, where t
 
 ## Colour depth and how it sits
 
-Woven colour is in the yarn, so it usually looks consistent through the thickness of the cloth. Printed colour often lightens towards the reverse and can appear slightly different in raking light.
+Woven colour is in the yarn, so it can look consistent through the thickness of the cloth. Printed colour often lightens towards the reverse and can appear slightly different in raking light.
 
 Some prints are pigment prints, which sit higher on the surface and feel slightly stiffer where the ink is heaviest. A woven motif feels like the fabric itself, because it is.
 
@@ -54,11 +54,11 @@ For a printed saree, fold along different lines each time. A print fades first w
 
 ## Price, work and the claim
 
-Woven work usually takes longer to produce, and the price tends to reflect that. Printing can also be skilled and expensive, so price alone does not prove either, but a very low price for a heavily patterned saree is worth questioning.
+Woven work takes longer to produce, and the price tends to reflect that. Printing can also be skilled and expensive, so price alone does not prove either, but a very low price for a heavily patterned saree is worth questioning.
 
 If a listing claims handwoven, ask what supports it. A photograph of the reverse, in daylight, is the simplest evidence a seller can provide.
 
-A seller who answers the question about weave directly is usually the one worth buying from, regardless of what the answer turns out to be.
+A seller who answers the question about weave directly is worth buying from, regardless of what the answer turns out to be.
 
 ## Motifs that mix both
 

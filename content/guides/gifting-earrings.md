@@ -38,9 +38,9 @@ Weight is also a question of balance. A pair whose weight sits close to the lobe
 
 Earrings touch skin for hours, so the post and the back matter as much as the front. Ask what they are made of. Plating describes the surface only, and a recipient with sensitive ears may react to the metal underneath it.
 
-If you know they react to certain metals, choose a pair with a post in a metal they already wear. If you do not know, avoid the cheapest plated posts and keep the receipt, because a reaction shows up quickly.
+If you know they react to certain metals, choose a pair with a post in a metal they already wear. If you do not know, avoid the lowest priced plated posts and keep the receipt, because a reaction shows up quickly.
 
-A reaction is not usually instant, which is why the first wearing should be short. Wear new earrings for an hour at home before an event, then for a longer stretch, and stop at the first sign of itching rather than pushing through a function.
+A reaction may not be instant, which is why the first wearing should be short. Wear new earrings for an hour at home before an event, then for a longer stretch, and stop at the first sign of itching rather than pushing through a function.
 
 ## Match the pair to what they already wear
 

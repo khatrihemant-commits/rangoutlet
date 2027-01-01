@@ -16,7 +16,7 @@ category_links: /#catalog for the Lehenga collection
 ---
 # New Lehenga: What to Check on Delivery
 
-Try the lehenga on with the shoes you plan to wear, then check the waist, the length and the blouse before anything is altered. A lehenga is a set of three pieces that must agree with each other, and the fault is usually in the agreement rather than in any one piece. Unpack in daylight, keep the packaging, and give yourself a week before the event to fix whatever turns up.
+Try the lehenga on with the shoes you plan to wear, then check the waist, the length and the blouse before anything is altered. A lehenga is a set of three pieces that must agree with each other, and the fault can be in the agreement rather than in any one piece. Unpack in daylight, keep the packaging, and give yourself a week before the event to fix whatever turns up.
 
 ## Unpack and inspect in daylight
 
@@ -92,7 +92,7 @@ Rarely without a visible join. Shortening is straightforward.
 
 The set is cut for a higher waist, or the drawstring needs adjustment.
 
-### Which piece usually needs altering?
+### Which piece needs altering?
 
 The blouse, most often at the armhole or the bust.
 
@@ -123,7 +123,7 @@ The day it arrives, so alterations fit the calendar.
   },
   {
    "@type": "Question",
-   "name": "Which piece usually needs altering?",
+   "name": "Which piece needs altering?",
    "acceptedAnswer": {"@type": "Answer", "text": "The blouse, most often at the armhole or the bust."}
   },
   {

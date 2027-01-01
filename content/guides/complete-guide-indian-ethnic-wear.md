@@ -32,7 +32,7 @@ Names can be used differently by sellers. Read the exact description and parcel 
 
 ## Choose fabric by weather and movement
 
-Cotton usually feels breathable and has a more relaxed hand, but its body and weight vary by weave. It can crease, which is part of its character and not automatically a sign of poor quality. A crisp cotton saree may hold pleats more readily than a very soft one. For hot weather, check whether the fabric is lined and whether embroidery sits on a large area that could feel warm against the skin.
+Cotton can feel breathable and has a more relaxed hand, but its body and weight vary by weave. It can crease, which is part of its character and not automatically a sign of poor quality. A crisp cotton saree may hold pleats more readily than a very soft one. For hot weather, check whether the fabric is lined and whether embroidery sits on a large area that could feel warm against the skin.
 
 Use climate as a practical guide rather than a strict rule. In humidity, layers and heavy lining can become uncomfortable. In a cool hall, a light stole or shawl may be useful. For travel between warm outdoors and strong air conditioning, choose a base you can wear comfortably in both places and add a removable layer.
 
@@ -89,7 +89,7 @@ A ready stitched kurta set or salwar kameez is often straightforward because it 
 ### What should I wear to an Indian wedding as a guest?
 Follow the invitation and ask the host about formality or venue guidance. Choose an outfit that feels celebratory, lets you move and does not compete with the couple's role.
 
-### Which fabric is best for warm weather?
+### Which fabric suits warm weather?
 Light cotton or an unlined, breathable fabric may feel more comfortable in heat, but the actual weave, lining and decoration matter. Check the item's specific composition and care notes.
 
 ### Can I buy ethnic wear online if I am between sizes?
@@ -108,7 +108,7 @@ Confirm dimensions, blouse or lining contents, selected option, care instruction
     {"@type":"Question","name":"What is the difference between Indian ethnic wear and traditional dress?","acceptedAnswer":{"@type":"Answer","text":"Indian ethnic wear is a broad term for clothing associated with South Asian traditions, including sarees, lehengas, salwar kameez and kurta sets. Usage varies by person and context."}},
     {"@type":"Question","name":"Which Indian outfit is easiest for a first time wearer?","acceptedAnswer":{"@type":"Answer","text":"A ready stitched kurta set or salwar kameez is often straightforward because it does not require draping. Check fit, set contents and comfort before choosing."}},
     {"@type":"Question","name":"What should I wear to an Indian wedding as a guest?","acceptedAnswer":{"@type":"Answer","text":"Follow the invitation and ask the host about formality or venue guidance. Choose an outfit that feels celebratory and lets you move."}},
-    {"@type":"Question","name":"Which fabric is best for warm weather?","acceptedAnswer":{"@type":"Answer","text":"Light cotton or an unlined breathable fabric may feel more comfortable in heat, but check the item's actual weave, lining and decoration."}},
+    {"@type":"Question","name":"Which fabric suits warm weather?","acceptedAnswer":{"@type":"Answer","text":"Light cotton or an unlined breathable fabric may feel more comfortable in heat, but check the item's actual weave, lining and decoration."}},
     {"@type":"Question","name":"Can I buy ethnic wear online if I am between sizes?","acceptedAnswer":{"@type":"Answer","text":"Compare garment measurements with clothing you own and ask whether the chart measures the body or finished garment."}},
     {"@type":"Question","name":"What should I check before ordering a saree or lehenga?","acceptedAnswer":{"@type":"Answer","text":"Confirm dimensions, included pieces, selected option, care instructions, delivery timing and return conditions."}}
   ]

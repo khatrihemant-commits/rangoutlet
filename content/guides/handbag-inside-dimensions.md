@@ -28,7 +28,7 @@ Take the measurements to the shop or keep them in a note on your phone. Comparin
 
 ## Understand how dimensions are quoted
 
-Exterior length, height and depth usually describe the outer shell. Interior numbers, where given, are smaller. A bag with a structured base loses height at the bottom; a bag with a curved flap loses depth at the top, which is exactly where a phone sits.
+Exterior length, height and depth describe the outer shell. Interior numbers, where given, are smaller. A bag with a structured base loses height at the bottom; a bag with a curved flap loses depth at the top, which is exactly where a phone sits.
 
 If the seller gives only one set of numbers, assume they are exterior and subtract a margin. Ask for the interior width across the widest point, and for the opening width, since a narrow mouth makes a large interior useless.
 
@@ -54,7 +54,7 @@ Ask whether the pockets are flat or gusseted. A flat card slot holds two cards; 
 
 An evening clutch needs to hold a phone, a card and a key. A work bag needs a bottle and possibly a laptop. A wedding bag needs pins, tissues and a phone, and should be light enough to hold for hours.
 
-Buying one bag to cover both an office commute and a formal evening usually produces a compromise that does neither well.
+Buying one bag to cover both an office commute and a formal evening can produce a compromise that does neither well.
 
 Keep one small pouch for the items that move between bags: cards, keys, a fold of cash, a spare pin. Moving a pouch is faster and less error-prone than moving five loose items at the last minute before a function.
 
@@ -78,7 +78,7 @@ Related reading: [How to choose a handbag as a gift](/guides/gifting-a-handbag),
 
 ### Are listed sizes inside or outside?
 
-Usually outside. Ask for interior measurements.
+They describe the outside. Ask for interior measurements.
 
 ### What is the most overlooked dimension?
 
@@ -105,7 +105,7 @@ Measure your own kit and compare it with the interior numbers.
   {
    "@type": "Question",
    "name": "Are listed sizes inside or outside?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually outside. Ask for interior measurements."}
+   "acceptedAnswer": {"@type": "Answer", "text": "They describe the outside. Ask for interior measurements."}
   },
   {
    "@type": "Question",

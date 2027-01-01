@@ -63,7 +63,7 @@ Also check how the sleeve behaves when the pallu is repositioned during the day.
 
 Bring the arm measurements, the fabric or blouse piece, and the saree itself if possible. Ask how much ease the chosen cloth needs, whether the sleeve will be lined, and where the cuff finish will sit. Confirm the opening width at the hand if the sleeve is long, and the arm circumference if the sleeve is short.
 
-Request a trial or at least a basted fitting before final seams are closed, with special attention to raising both arms, bending the elbows, and simulating the pallu position. Sleeve problems are cheapest to fix at trial stage, when the seam allowances still allow the length and width to move.
+Request a trial or at least a basted fitting before final seams are closed, with special attention to raising both arms, bending the elbows, and simulating the pallu position. Sleeve problems cost least to fix at trial stage, when the seam allowances still allow the length and width to move.
 
 Write the agreed length and opening measurements on the order slip. Memory in a busy shop fades, and a written figure protects both you and the tailor if the finished sleeve differs from the plan.
 

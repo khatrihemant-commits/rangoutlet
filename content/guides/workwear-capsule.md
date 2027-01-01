@@ -4,7 +4,7 @@ A work wardrobe should reflect the number of days you actually go to work in tho
 
 Look at the last full working week and write down what you wore. Mark the days with a long commute, an important meeting or a room that was much colder than expected. Which garment did you reach for as soon as it was clean? Which one looked right but stayed on the hanger because it needed a different bottom or a garment underneath? This record tells you more about your own needs than a list of compulsory wardrobe staples.
 
-Choose one kurti and one bottom that have already earned their place. Use those as your reference for length, sleeve opening, colour and ease. You are not trying to buy identical copies. You are identifying the features that make a garment easy to choose on a busy morning. If the best feature is that the sleeves stay out of the way at a keyboard, make that a buying criterion. If it is that the garment works beneath a jacket, take the jacket along to a fitting.
+Choose one kurti and one bottom that have already earned their place. Use those as your reference for length, sleeve opening, colour and ease. You are not trying to buy identical copies. You are identifying the features that make a garment easy to choose on a busy morning. If the feature that matters most is that the sleeves stay out of the way at a keyboard, make that a buying criterion. If it is that the garment works beneath a jacket, take the jacket along to a fitting.
 
 ## Build pairs rather than a row of pretty tops
 

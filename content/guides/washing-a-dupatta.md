@@ -16,7 +16,7 @@ category_links: /#catalog for the Dupattas collection
 ---
 # How to Wash a Dupatta Safely
 
-Follow the care label first, test a hidden corner for dye release, and wash a decorated dupatta by hand in cool water without wringing it. A dupatta is small enough to wash at home, and it is also the piece most likely to be ruined at home, because it carries the trims, the dye and the delicate edges that a machine treats badly. The cautious route costs twenty minutes and usually saves the piece.
+Follow the care label first, test a hidden corner for dye release, and wash a decorated dupatta by hand in cool water without wringing it. A dupatta is small enough to wash at home, and it is also the piece most likely to be ruined at home, because it carries the trims, the dye and the delicate edges that a machine treats badly. The cautious route costs twenty minutes and can save the piece.
 
 ## Read the label before anything else
 
@@ -24,7 +24,7 @@ Check the fibre and any care instruction. If the label says dry clean only, or n
 
 If the label has been cut out, assume the gentlest method: cool water, mild detergent, no wringing, shade drying.
 
-If the dupatta came as part of a suit, check the care instruction for the whole set, since the pieces are usually meant to be cleaned the same way.
+If the dupatta came as part of a suit, check the care instruction for the whole set, since the pieces are meant to be cleaned the same way.
 
 ## Test for dye release
 

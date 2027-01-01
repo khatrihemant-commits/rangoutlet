@@ -1,4 +1,4 @@
-It is Wednesday evening and the invitation is for Saturday. The first thing to eliminate is not a colour. It is any outfit that cannot be ready by the time you leave home. Once you can see the remaining choices, they are usually better than they first appeared.
+It is Wednesday evening and the invitation is for Saturday. The first thing to eliminate is not a colour. It is any outfit that cannot be ready by the time you leave home. Once you can see the remaining choices, they can look better than they first appeared.
 
 ## Work backward from the door
 
@@ -16,9 +16,9 @@ Pick the smallest change that would make this base feel right for the occasion. 
 
 An item available to order might be unstitched material, a partly sewn suit or a finished garment. Read the words under the picture. If you need an appointment, ask the tailor about availability before placing an order, including a chance to try the work afterward. A promise to finish something quickly is not useful when it depends on material arriving after the appointment. Do not cut or commission changes while you are still deciding whether to keep the purchase. Finishing work may affect return eligibility even if it fails to solve the original problem.
 
-For a finished piece, compare its measurements with the corresponding garment you already wear. Check the selected variant rather than accepting the first size shown in a listing. Ask whether the matching bottom and layer are included or simply used for styling. With several weeks to plan, a missing companion can be an enjoyable search. With one afternoon left, it can make the entire item unusable. Buying one ready companion for your confirmed outfit is usually a smaller risk than buying a complete new ensemble whose fit, contents and delivery all remain untested.
+For a finished piece, compare its measurements with the corresponding garment you already wear. Check the selected variant rather than accepting the first size shown in a listing. Ask whether the matching bottom and layer are included or simply used for styling. With several weeks to plan, a missing companion can be an enjoyable search. With one afternoon left, it can make the entire item unusable. Buying one ready companion for your confirmed outfit is a smaller risk than buying a complete new ensemble whose fit, contents and delivery all remain untested.
 
-## Use delivery estimates without turning them into guarantees
+## Treat delivery estimates as estimates, not promises
 
 Separate order handling from carrier transit. If a shop describes two business days for handling and several more for delivery, treating the transit time as the entire wait will give you the wrong answer. Weekends, holidays, order cutoffs and the destination can matter. Read the actual policy and contact the shop with your date if uncertain. Do not count a tracking label as proof that the parcel is already on its way. When the published timing extends beyond your last fitting opportunity, remove that item from the urgent plan, however much you like the photograph.
 

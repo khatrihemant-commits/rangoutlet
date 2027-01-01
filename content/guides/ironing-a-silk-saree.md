@@ -37,11 +37,11 @@ Test conditions on a hidden corner of the saree, ideally the reverse of a hem al
 
 ## Pressing plain ground sections
 
-Begin with the plainest, most creased area, usually the body length that sat folded longest. Lay the pressing cloth over the section, mist lightly if the iron is a dry iron, and press with the iron moving slowly rather than parked in one place. Lift, reposition the barrier, and repeat in overlapping passes. The aim is relaxed cloth, not flattened cloth; stop as soon as creases release visibly under the barrier.
+Begin with the plainest, most creased area, for example the body length that sat folded longest. Lay the pressing cloth over the section, mist lightly if the iron is a dry iron, and press with the iron moving slowly rather than parked in one place. Lift, reposition the barrier, and repeat in overlapping passes. The aim is relaxed cloth, not flattened cloth; stop as soon as creases release visibly under the barrier.
 
 Work along the grain of the weave. Pressing against the grain on a soft silk can skew the cloth slightly, and repeated skewed passes accumulate into a saree that hangs off square. Keep strokes parallel to the selvedges and check that border lines stay straight after each section cools.
 
-Where creases are stubborn, a second light mist and a longer dwell at the same safe heat usually succeeds where raising the temperature fails. Patience is the technique. Silk creases release gradually under sustained gentle heat, while aggressive heat trades the crease for shine that no later pressing removes.
+Where creases are stubborn, try a second light mist and a longer dwell at the same safe heat before raising the temperature. Patience is the technique. Silk creases release gradually under sustained gentle heat, while aggressive heat trades the crease for shine that no later pressing removes.
 
 ## Borders, zari and the pallu panel
 
@@ -53,7 +53,7 @@ After pressing, hang the saree over a padded hanger or a towel draped rail for a
 
 ## When to skip the iron at home
 
-Skip home pressing where the saree carries sequins, glued embellishment, delicate printed panels, or care guidance that directs professional handling. Those sections hand smooth well after airing and look better unpressed than flattened. A saree with heavy embroidery usually needs only its plain sections pressed, with decorated areas eased flat by hand.
+Skip home pressing where the saree carries sequins, glued embellishment, delicate printed panels, or care guidance that directs professional handling. Those sections hand smooth well after airing and look better unpressed than flattened. A saree with heavy embroidery needs only its plain sections pressed, with decorated areas eased flat by hand.
 
 Also skip the iron on any area showing existing shine marks, water spots or worn sheen until you understand the cause. Heat can set some marks permanently. Photograph the affected area in daylight and follow the care guidance supplied, or seek specialist advice, before applying more heat to an already compromised patch.
 

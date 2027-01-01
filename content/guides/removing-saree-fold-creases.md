@@ -42,7 +42,7 @@ Hanging the saree in a bathroom after a hot shower relaxes most light creases wi
 
 A hand steamer works faster and can be held a few centimetres from the cloth. Keep it moving, and avoid directing steam at embroidery or zari, which can dull or loosen.
 
-Steam works best on a hanging saree with some weight at the hem, so the fabric is gently pulled straight while the moisture relaxes it.
+Steam works well on a hanging saree with some weight at the hem, so the fabric is gently pulled straight while the moisture relaxes it.
 
 ## Pressing, if the care information allows
 
@@ -88,7 +88,7 @@ Related reading: [Pressing georgette and chiffon](/guides/pressing-georgette-and
 
 ### Will creases fall out on their own?
 
-Light ones often do. Sharp storage folds usually need steam.
+Light ones often do. Sharp storage folds need steam.
 
 ### Can I spray water on the crease?
 
@@ -115,7 +115,7 @@ Several days before you need it, so air can do the work.
   {
    "@type": "Question",
    "name": "Will creases fall out on their own?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Light ones often do. Sharp storage folds usually need steam."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Light ones often do. Sharp storage folds need steam."}
   },
   {
    "@type": "Question",

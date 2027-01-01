@@ -20,7 +20,7 @@ Try the jacket over the kurta you will actually wear, not over a shirt. A Nehru 
 
 ## Wear the right base layer
 
-A kurta is usually looser than a shirt, and it bunches under a jacket that fits closely at the chest. Bring the kurta to the fitting, or measure the chest of the kurta flat and compare it with the jacket's own measurement.
+A kurta is looser than a shirt, and it bunches under a jacket that fits closely at the chest. Bring the kurta to the fitting, or measure the chest of the kurta flat and compare it with the jacket's own measurement.
 
 If you plan to wear the jacket over a shirt for a formal event, try that combination too. The same jacket can look correct over one and tight over the other.
 
@@ -46,7 +46,7 @@ A jacket with a hidden placket looks cleaner but is harder to adjust, since the 
 
 ## Length and the kurta hem
 
-The jacket should end above the kurta hem, usually around the hip, so that both layers are visible. A jacket that is longer than the kurta hides the kurta entirely and reads as a coat.
+The jacket should end above the kurta hem, around the hip, so that both layers are visible. A jacket that is longer than the kurta hides the kurta entirely and reads as a coat.
 
 At the back, the jacket should cover the waistband without sitting on it. If it rides up when you sit, it is too short for the way you will use it.
 
@@ -64,7 +64,7 @@ Ask for the fabric weight in grams if the seller has it, or ask whether the jack
 
 Sit down, cross your arms and reach forward. A jacket that creases badly across the back when you reach will look tired by the end of a function, and no amount of pressing during the event will fix it.
 
-If you will be standing for photographs and sitting for a meal, choose a jacket that does both without strain. The compromise is usually a slightly roomier chest and a slightly shorter length.
+If you will be standing for photographs and sitting for a meal, choose a jacket that does both without strain. The compromise is a slightly roomier chest and a slightly shorter length.
 
 If the jacket is for photographs only, a closer fit is fine. If it is for a whole day, choose comfort at the armhole and accept a slightly looser chest.
 

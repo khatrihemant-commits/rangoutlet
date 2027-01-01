@@ -4,7 +4,7 @@ The hall will be warm. The platform, parking lot and ten minutes waiting outside
 
 Write down how you will get from your door to your seat. A car journey with a short covered entrance calls for a different plan from a train ride followed by a walk on wet pavement. Check the forecast close to the date and ask about outdoor photographs or a ceremony in an unheated space. If you need to leave shoes or outerwear at an entrance, find out where and for how long. Knowing that a coat can be hung safely is more useful than guessing how warm an unfamiliar venue might feel after everyone arrives.
 
-Identify which part of your body usually gets cold first and what you can adjust once indoors. A removable coat is simple; a thick layer trapped under a carefully arranged saree is not. If you tend to overheat during dinner, choose a base you can tolerate inside and let outer layers carry more of the journey. If you expect to sit still for a long time, think about comfortable coverage at the back, arms and legs as well as a pretty wrap at the shoulders. A border with winter colours is not a substitute for insulation.
+Identify which part of your body gets cold first and what you can adjust once indoors. A removable coat is simple; a thick layer trapped under a carefully arranged saree is not. If you tend to overheat during dinner, choose a base you can tolerate inside and let outer layers carry more of the journey. If you expect to sit still for a long time, think about comfortable coverage at the back, arms and legs as well as a pretty wrap at the shoulders. A border with winter colours is not a substitute for insulation.
 
 ## Try the foundation with the drape in place
 

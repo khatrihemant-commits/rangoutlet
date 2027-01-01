@@ -44,7 +44,7 @@ If you must stack, put soft bags on top and structured ones below, and place a c
 
 Leave a hand's width between bags on the shelf, so a handle can be lifted out without dragging the bag next to it.
 
-A shelf in a wardrobe that does not get direct sun is the best place, since sun fades coated fabrics and dries leather.
+A shelf in a wardrobe that does not get direct sun is a good place, since sun fades coated fabrics and dries leather.
 
 ## Straps, chains and hardware
 

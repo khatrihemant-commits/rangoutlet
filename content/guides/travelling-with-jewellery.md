@@ -108,7 +108,7 @@ Carry spares. Matching an unusual post abroad is hard.
 
 ### Is a jewellery box better than a folder?
 
-A folder is lighter and usually protects better for travel.
+A folder is lighter and can protect better for travel.
 
 ### Should I photograph the pieces?
 
@@ -138,7 +138,7 @@ Yes, on arrival, in case something goes missing.
   {
    "@type": "Question",
    "name": "Is a jewellery box better than a folder?",
-   "acceptedAnswer": {"@type": "Answer", "text": "A folder is lighter and usually protects better for travel."}
+   "acceptedAnswer": {"@type": "Answer", "text": "A folder is lighter and can protect better for travel."}
   },
   {
    "@type": "Question",

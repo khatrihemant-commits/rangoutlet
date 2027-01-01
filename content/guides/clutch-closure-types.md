@@ -32,7 +32,7 @@ Test the alignment by closing the empty clutch slowly and watching whether the t
 
 ## Zips
 
-A working zip encloses contents most completely and is the best choice for travel days, outdoor events and anything with small loose items. The trade off is speed and the risk of catching the lining or the edge of a dupatta in the teeth.
+A working zip encloses contents fully and works well for travel days, outdoor events and anything with small loose items. The trade off is speed and the risk of catching the lining or the edge of a dupatta in the teeth.
 
 Run the zip end to end several times before buying. Look for lining that sits proud of the teeth, which is what snags. A zip with a fabric guard or a recessed pull is easier to use one handed than a bare metal pull on a soft bag. Zip pulls that end in a small leather tab are easier to grip in a hurry, and quieter when the clutch is on your lap.
 

@@ -16,7 +16,7 @@ category_links: /#catalog for the Lehenga collection
 ---
 # How to Manage a Lehenga Dupatta
 
-Decide before the function where the dupatta will sit, then pin it at the points that take the weight. A lehenga dupatta is usually long, often heavy and always in the way of at least one hand, so it needs a plan rather than a hope. The difference between a dupatta that behaves and one that does not is almost always four pins placed deliberately instead of two placed in a hurry.
+Decide before the function where the dupatta will sit, then pin it at the points that take the weight. A lehenga dupatta can be long, often heavy and always in the way of at least one hand, so it needs a plan rather than a hope. The difference between a dupatta that behaves and one that does not is almost always four pins placed deliberately instead of two placed in a hurry.
 
 ## Choose the drape before the pins
 
@@ -48,11 +48,11 @@ For a function where you will eat, dance or hold a child, the practical approach
 
 If the lehenga has a belt, use it. A belt takes the weight off the blouse and keeps the dupatta from sliding, which is the single most useful piece of hardware for a heavy dupatta.
 
-Tucking at the waist works best with a belt or a slightly stiff waistband. On a soft skirt the tuck will slide down within the hour, so plan for a pin.
+Tucking at the waist works well with a belt or a slightly stiff waistband. On a soft skirt the tuck will slide down within the hour, so plan for a pin.
 
 ## Floors, doors and stairs
 
-Check the length by walking, climbing a step and turning quickly. A dupatta that trails is beautiful in a photograph and a hazard on a staircase, and the moment it catches underfoot is usually when the pins fail.
+Check the length by walking, climbing a step and turning quickly. A dupatta that trails is beautiful in a photograph and a hazard on a staircase, and the moment it catches underfoot can be when the pins fail.
 
 If it drags, take a pleat at the shoulder rather than cutting or hemming, which keeps the option of a longer drape for photographs.
 
@@ -80,7 +80,7 @@ Related reading: [New lehenga: what to check on delivery](/guides/lehenga-delive
 
 ### How many pins does a dupatta need?
 
-Usually four: two at each shoulder, or two at one shoulder and one at the waist for a single drape.
+Four: two at each shoulder, or two at one shoulder and one at the waist for a single drape.
 
 ### Where should pins go?
 
@@ -107,7 +107,7 @@ No. Pins keep your options open for photographs.
   {
    "@type": "Question",
    "name": "How many pins does a dupatta need?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually four: two at each shoulder, or two at one shoulder and one at the waist for a single drape."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Four: two at each shoulder, or two at one shoulder and one at the waist for a single drape."}
   },
   {
    "@type": "Question",

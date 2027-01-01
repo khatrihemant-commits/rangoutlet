@@ -74,7 +74,7 @@ Never store a saree with pins in it. A pin left in for months can rust and leave
 
 Lay the saree flat for a few minutes after the pins come out, so the fabric relaxes before it is folded away.
 
-If a pin has left a small mark, hang the saree rather than folding it, and the mark usually relaxes overnight.
+If a pin has left a small mark, hang the saree rather than folding it, and the mark can relax overnight.
 
 A guest drapes a cotton saree with four pins: one through the pleats, one holding the pleated group to the petticoat, and two at the pallu's shoulder seam. She checks by walking and sitting, adjusts one pin, and keeps two spares in her bag. After the function she removes all four and stores the saree folded, with no marks along the pleats.
 
@@ -94,7 +94,7 @@ Related reading: [Check the pallu design before you drape](/guides/saree-pallu-d
 
 ### How many pins does a saree need?
 
-Usually four: the pleats, the waist and two at the pallu.
+Four: the pleats, the waist and two at the pallu.
 
 ### Where should the pallu pin go?
 
@@ -121,7 +121,7 @@ A smooth headed safety pin, fine gauge for fine fabric.
   {
    "@type": "Question",
    "name": "How many pins does a saree need?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually four: the pleats, the waist and two at the pallu."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Four: the pleats, the waist and two at the pallu."}
   },
   {
    "@type": "Question",

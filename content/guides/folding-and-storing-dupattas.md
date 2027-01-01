@@ -32,7 +32,7 @@ Keep one piece in a bag you carry. A folded dupatta in a cloth pouch travels bet
 
 ## Folding without setting a crease
 
-Fold along a line that is not the one you used last time. Repeating identical folds deepens the same crease until it becomes a permanent line, especially in silk and starched cotton. Width wise folds are usually less visible than a fold down the length, because the length fold runs down the front where it shows.
+Fold along a line that is not the one you used last time. Repeating identical folds deepens the same crease until it becomes a permanent line, especially in silk and starched cotton. Check where the fold shows: width wise folds are less visible than a fold down the length, because the length fold runs down the front.
 
 For a decorated border, fold so the work faces inward and sits inside the parcel, with plain fabric on the outside. Loose tassels should be laid straight rather than trapped under a fold, since a bent tassel stays bent, and a fine silk fringe mat on the crease.
 

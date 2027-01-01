@@ -41,7 +41,7 @@ There is a difference between echoing a shade and repeating a shade. One bag in 
 
 ## Metallics are a neutral, not a default
 
-Gold, silver and bronze behave like colours: they need a reason. Compare a gold bag against zari or beadwork in the garment and check whether the tones agree in warm light, where yellow metal usually deepens. Silver reads cooler and often suits white, grey and blue cloth better than it suits rust and maroon.
+Gold, silver and bronze behave like colours: they need a reason. Compare a gold bag against zari or beadwork in the garment and check whether the tones agree in warm light, where yellow metal can deepen. Silver reads cooler and often suits white, grey and blue cloth better than it suits rust and maroon.
 
 A metallic with a matte or antique finish hides fingerprints and pairs with less shine overall. A high-shine bag is a light source of its own; it works when the rest of the outfit is restrained. Bronze and copper sit between gold and leather tones and are forgiving with earth colours.
 
@@ -67,7 +67,7 @@ Related reading: [Picking a bag for a wedding guest outfit](/guides/clutch-or-sl
 
 ### Should bag and shoes match exactly?
 
-No. A shared tone is enough; exact matching usually looks dated.
+No. A shared tone is enough; exact matching can look dated.
 
 ### Is gold safe with every outfit?
 
@@ -94,7 +94,7 @@ It comes first: the bag has to carry what you need.
   {
    "@type": "Question",
    "name": "Should bag and shoes match exactly?",
-   "acceptedAnswer": {"@type": "Answer", "text": "No. A shared tone is enough; exact matching usually looks dated."}
+   "acceptedAnswer": {"@type": "Answer", "text": "No. A shared tone is enough; exact matching can look dated."}
   },
   {
    "@type": "Question",

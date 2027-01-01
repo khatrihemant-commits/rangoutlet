@@ -78,9 +78,9 @@ Check them in daylight while bending before deciding.
 
 ### What suits an office day?
 
-Straight woven trousers hold their line best.
+Straight woven trousers hold their line well.
 
-### What is best in hot weather?
+### Which trousers suit hot weather?
 
 Loose, breathable cloth in a light colour.
 
@@ -107,11 +107,11 @@ Yes, if the proportions and the waistband please you.
   {
    "@type": "Question",
    "name": "What suits an office day?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Straight woven trousers hold their line best."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Straight woven trousers hold their line well."}
   },
   {
    "@type": "Question",
-   "name": "What is best in hot weather?",
+   "name": "Which trousers suit hot weather?",
    "acceptedAnswer": {"@type": "Answer", "text": "Loose, breathable cloth in a light colour."}
   },
   {

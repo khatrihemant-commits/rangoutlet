@@ -22,9 +22,9 @@ Test a new kurti before you wear it against anything pale, wash it alone the fir
 
 Turn the kurti inside out and find an inside seam or a hem facing. Dampen a white cloth and press it against the fabric for half a minute, then look at the cloth. Any colour on it means the dye is mobile.
 
-A clean result is reassuring but not a guarantee. Some dyes release only with heat or with sweat, which is why the first wearing should be with a bottom that does not matter.
+A clean result is reassuring but it is not proof. Some dyes release only with heat or with sweat, which is why the first wearing should be with a bottom that does not matter.
 
-Test the blouse piece too if the kurti came as a set. Pieces from the same bolt usually behave alike, but a separately dyed blouse can release colour differently.
+Test the blouse piece too if the kurti came as a set. Pieces from the same bolt can behave alike, but a separately dyed blouse can release colour differently.
 
 ## Wash it alone the first time
 

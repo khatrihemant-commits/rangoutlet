@@ -17,7 +17,7 @@ category_links: /#catalog for the Sarees collection
 ---
 # Chikankari Saree: Check the Hand Embroidery
 
-Chikankari is hand embroidery worked in fine thread on a light ground, traditionally associated with Lucknow. The stitches are small and numerous, building floral sprigs, vines and borders that often read as white on white or tone on tone. On a saree the embroidery may cover the border and pallu densely, scatter small motifs across the field, or combine both. Because the work is done by hand, stitch quality varies piece to piece, and because the ground is usually sheer georgette or chiffon, the transparency of the cloth is part of the design. Checking stitch definition and ground together is the skill this guide covers.
+Chikankari is hand embroidery worked in fine thread on a light ground, traditionally associated with Lucknow. The stitches are small and numerous, building floral sprigs, vines and borders that often read as white on white or tone on tone. On a saree the embroidery may cover the border and pallu densely, scatter small motifs across the field, or combine both. Because the work is done by hand, stitch quality varies piece to piece, and because the ground can be sheer georgette or chiffon, the transparency of the cloth is part of the design. Checking stitch definition and ground together is the skill this guide covers.
 
 ## Reading stitch definition at close range
 

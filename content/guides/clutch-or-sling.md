@@ -1,4 +1,4 @@
-The wrong evening bag usually announces itself at an inconvenient moment. You need both hands to greet someone, your phone will not pass through the opening, or a strap catches on embroidery. Decide which inconvenience you most want to avoid before choosing between a clutch and a sling.
+The wrong evening bag can announce itself at an inconvenient moment. You need both hands to greet someone, your phone will not pass through the opening, or a strap catches on embroidery. Decide which inconvenience you most want to avoid before choosing between a clutch and a sling.
 
 ## Begin with the busiest five minutes
 

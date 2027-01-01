@@ -48,7 +48,7 @@ A 45 centimetre chain on a slender neck falls lower than the same chain on a ful
 
 Height changes where the eye reads the length, and posture changes it again. Test standing, then sitting, since a necklace can swing forward over a plate at a table.
 
-A necklace worn with hair down also reads shorter, since the hair covers the area between the clasp and the shoulder. If you usually wear hair loose, test the length that way.
+A necklace worn with hair down also reads shorter, since the hair covers the area between the clasp and the shoulder. If you wear hair loose, test the length that way.
 
 ## Pendants, layering and adjustment
 

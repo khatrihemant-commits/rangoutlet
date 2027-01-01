@@ -41,7 +41,7 @@ Fringe interacts with border design in ways worth checking. A dupatta with a wov
 
 Colour continuity is part of the same check. Fringe should continue the end colours of the dupatta. Multicoloured ends produce multicoloured fringe that matches naturally. Single colour cloth with a contrasting fringe is a deliberate accent that must match something else in the outfit to look intentional. Decide whether you are buying an accent or a continuation before choosing a bold fringe colour.
 
-Sheer grounds complicate fringe slightly. On an organza or fine cotton dupatta, the fringe threads are usually the ground yarns themselves, so they share the transparency and handling of the cloth. On a heavier cotton silk ground the fringe is more substantial and tolerates washing better. Match your washing intentions to the ground weight, not just to the fringe style.
+Sheer grounds complicate fringe slightly. On an organza or fine cotton dupatta, the fringe threads can be the ground yarns themselves, so they share the transparency and handling of the cloth. On a heavier cotton silk ground the fringe is more substantial and tolerates washing better. Match your washing intentions to the ground weight, not just to the fringe style.
 
 ## Washing and drying fringed ends
 

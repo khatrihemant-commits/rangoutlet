@@ -16,7 +16,7 @@ category_links: /#catalog for the Salwar collection
 ---
 # Trying On a Ready Salwar Suit at Home
 
-Try the suit within the return window, with the innerwear and shoes you will wear, and keep the tags on until you have sat down in it. A ready salwar suit is three pieces that must work together, and the fault is usually in the pairing rather than in any single piece. Twenty minutes at home decides whether it stays, and everything you need to know is visible in the first sitting.
+Try the suit within the return window, with the innerwear and shoes you will wear, and keep the tags on until you have sat down in it. A ready salwar suit is three pieces that must work together, and the fault can be in the pairing rather than in any single piece. Twenty minutes at home decides whether it stays, and everything you need to know is visible in the first sitting.
 
 ## Set up the try on properly
 
@@ -24,7 +24,7 @@ Wear the innerwear you plan to use, and put on the shoes you will wear with the 
 
 Keep the tags on and the packaging aside. A suit returned in its original state is easier to settle than one that has been worn around the house for an afternoon.
 
-Keep a note of the date the parcel arrived. Return windows usually run from delivery, not from the day you open it, and a date written down prevents a rushed decision.
+Keep a note of the date the parcel arrived. Return windows run from delivery, not from the day you open it, and a date written down prevents a rushed decision.
 
 ## Check the kameez first
 

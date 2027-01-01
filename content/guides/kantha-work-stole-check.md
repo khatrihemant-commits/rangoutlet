@@ -39,7 +39,7 @@ Transparency follows the ground. Silk kantha stoles worn over the shoulders are 
 
 True kantha stitching passes thread through the cloth, so pattern appears on the reverse as a slightly softer mirror of the face. Many wearers enjoy the reversibility, flipping the stole to change the emphasis between quieter and stronger faces. Ask for a reverse photograph of a patterned section to confirm the construction if reversibility matters to your buying decision.
 
-Where the two faces differ strongly, one face is usually the intended display face and the other a calmer backing. That is not a fault. The fault to watch for is a reverse that shows tangled floats, knots at random intervals, or thread tails left long. A neat reverse means the maker finished the work with the same care as the face, and it predicts durability at the fold lines where both faces show in drape.
+Where the two faces differ strongly, check which face is meant for display and which is the calmer backing. That is not a fault. The fault to watch for is a reverse that shows tangled floats, knots at random intervals, or thread tails left long. A neat reverse means the maker finished the work with the same care as the face, and it predicts durability at the fold lines where both faces show in drape.
 
 Brocade style kantha borders, where stitching outlines a woven border motif, need the join checked between stitched outline and woven pattern. Stitches should follow the motif contours cleanly without wandering across motif boundaries. A wander across a border line shows as untidiness exactly where the eye rests during wear.
 
@@ -49,7 +49,7 @@ Dense running stitch rows stiffen a ground slightly and add the loft of a thin q
 
 Warmth follows density and ground together. A silk ground with dense kantha makes a surprisingly warm evening layer despite its light weight, because the stitched rows trap still air in a quilted structure. Sparse kantha contributes texture rather than warmth. Buy for texture or buy for warmth deliberately; the two jobs need different constructions sharing one name.
 
-Slip behaviour depends on texture. Kantha surface texture grips cotton and silk outfits helpfully and keeps the stole in place through a seated event. Over smooth synthetics the same stole may migrate. A loop drape at the neck solves migration for either construction and shows the stitch pattern at the chest where it reads best.
+Slip behaviour depends on texture. Kantha surface texture grips cotton and silk outfits helpfully and keeps the stole in place through a seated event. Over smooth synthetics the same stole may migrate. A loop drape at the neck solves migration for either construction and shows the stitch pattern at the chest where it shows clearly.
 
 ## Colour, pattern scale and outfit pairing
 

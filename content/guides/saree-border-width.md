@@ -32,7 +32,7 @@ Then repeat the test with the blouse you intend to wear. A border that looks ele
 
 ## Stiffness matters as much as width
 
-Two sarees with the same border width can behave differently because of how the border is made. A densely woven or embroidered band usually holds its shape more than the body of the saree, especially where pleats stack, and it can feel firmer at the shoulder. A printed border follows the cloth and falls back into curves more readily.
+Two sarees with the same border width can behave differently because of how the border is made. A densely woven or embroidered band can hold its shape more than the body of the saree, especially where pleats stack, and it can feel firmer at the shoulder. A printed border follows the cloth and falls back into curves more readily.
 
 Ask the listing how the border is made, and whether it is the same construction on both edges. If the answer is unclear, request a short video of the pleats being formed. A border that holds a crease will pleat differently from one that does not, and that difference shows up the moment you move.
 

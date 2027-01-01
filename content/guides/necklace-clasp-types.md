@@ -30,13 +30,13 @@ If you fasten a necklace behind your head rather than at the nape, a lobster cla
 
 A box clasp pushes into a square housing and clicks, and its strength comes from the fit of the two halves rather than from a spring. A barrel clasp screws two halves together and is very secure, at the cost of time.
 
-Box clasps fail when the tongue inside wears or bends, which usually shows as a click that feels soft. Barrel clasps fail when the thread is crossed, and a cross threaded barrel is hard to open without damaging it.
+Box clasps fail when the tongue inside wears or bends, which may show as a click that feels soft. Barrel clasps fail when the thread is crossed, and a cross threaded barrel is hard to open without damaging it.
 
 A box clasp with a safety catch is the most secure arrangement for a heavy piece, since the catch holds even if the tongue releases. Ask for one if the necklace is valuable or heirloom.
 
 ## Hooks, S hooks and toggle clasps
 
-A hook needs a ring big enough to sit in the curve and heavy enough not to slip out. An S hook has no closure at all, so it depends on gravity and tension, and it is best on a necklace that hangs with some weight.
+A hook needs a ring big enough to sit in the curve and heavy enough not to slip out. An S hook has no closure at all, so it depends on gravity and tension, and it works well on a necklace that hangs with some weight.
 
 A toggle clasp, with a bar through a ring, is decorative and easy to fasten. It can also work loose if the bar is short for the ring, so check the fit rather than the look.
 
@@ -88,7 +88,7 @@ A box or barrel clasp, provided it is well made.
 
 ### Can a clasp be replaced?
 
-Usually, though the length may change slightly.
+Yes, though the length may change slightly.
 
 ### Why did my necklace fall off?
 
@@ -117,7 +117,7 @@ Yes, which is why they suit heavy traditional pieces.
   {
    "@type": "Question",
    "name": "Can a clasp be replaced?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually, though the length may change slightly."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, though the length may change slightly."}
   },
   {
    "@type": "Question",

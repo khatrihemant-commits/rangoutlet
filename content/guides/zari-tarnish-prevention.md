@@ -22,11 +22,11 @@ Keep the saree dry, store it in cotton rather than plastic, and avoid pressing t
 
 Zari is a metal thread wrapped around a core, sometimes real silver and sometimes a metallised film on a synthetic core. Both tarnish: the metal reacts with moisture and sulphur in the air, and the film dulls as it ages.
 
-Real zari can be revived by a professional; the lighter plated kind usually cannot, so prevention matters more on an affordable saree than on an heirloom.
+Real zari can be revived by a professional; the lighter plated kind may not recover, so prevention matters more on an affordable saree than on an heirloom.
 
 On a plated saree, the film is thin, and once it has dulled there is nothing underneath to restore, which is why the storage routine matters most on the pieces you wear often.
 
-Cleaning a border professionally once is cheaper than replacing a saree, and a cleaner can usually tell you what the thread is before any work.
+Cleaning a border professionally once is cheaper than replacing a saree, and you can ask the cleaner what the thread is before any work.
 
 ## Dry it before storage
 

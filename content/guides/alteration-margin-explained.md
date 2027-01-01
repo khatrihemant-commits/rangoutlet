@@ -24,13 +24,13 @@ Margin, sometimes called seam allowance, is the fabric between the stitch line a
 
 The amount is different on every garment and every maker, which is why you check rather than assume. A kurta can feel loose overall and still have almost no margin at the side seam, because the looseness comes from a generous cut rather than from spare cloth at the edge. Margin answers one question only: how much width can this seam gain?
 
-Lined garments add a second layer to think about. The outer seam and the lining are usually finished separately, and letting the outer cloth out means the lining has to gain the same width or it will pull. When you pinch the seam, check whether you are feeling one layer or two, and mention the lining when you ask a tailor for an estimate.
+Lined garments add a second layer to think about. Check whether the outer seam and the lining are finished separately, and letting the outer cloth out means the lining has to gain the same width or it will pull. When you pinch the seam, check whether you are feeling one layer or two, and mention the lining when you ask a tailor for an estimate.
 
 ## Start with the change you actually need
 
 Write down where the garment feels tight and how much room you would add, in ordinary words first. Chest that pulls when you sit, hips that need a little more room, sleeves that grip: each of those points sits at a different seam, and margin at one seam does not help another.
 
-Then compare with a garment that fits the way you want. Lay a comfortable kurta flat on a clean surface and measure its width from side seam to side seam at the hip, then measure the new one the same way. Suppose the comfortable kurta is three centimetres wider flat. That difference is shared between the two side seams, so each side seam needs about one and a half centimetres of let-out, and the cloth has to come from both the front and the back panel at that seam. If the tightness is at the shoulder instead, hip width is irrelevant: the shoulder seam must have room, and it usually does not.
+Then compare with a garment that fits the way you want. Lay a comfortable kurta flat on a clean surface and measure its width from side seam to side seam at the hip, then measure the new one the same way. Suppose the comfortable kurta is three centimetres wider flat. That difference is shared between the two side seams, so each side seam needs about one and a half centimetres of let-out, and the cloth has to come from both the front and the back panel at that seam. If the tightness is at the shoulder instead, hip width is irrelevant: the shoulder seam must have room, and check whether the seam allowance leaves any.
 
 ## Check a finished garment in two minutes
 
@@ -77,7 +77,7 @@ Enough for the change you actually plan, plus a little cloth for the new stitch 
 
 ### Can a garment be taken in without margin?
 
-Usually, yes. Taking in removes width, so it needs cloth to take away rather than spare cloth to let out. That is why letting out is the harder alteration and taking in is often straightforward, as long as the seam is not trapped under decoration.
+Yes, if the seam has cloth to remove. Taking in removes width, so it needs cloth to take away rather than spare cloth to let out. That is why letting out is the harder alteration and taking in is often straightforward, as long as the seam is not trapped under decoration.
 
 ### Will the old stitch line show afterwards?
 
@@ -110,7 +110,7 @@ A tailor who works with embellished pieces, because opening a decorated seam can
    "name": "Can a garment be taken in without margin?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Usually, yes. Taking in removes width, so it needs cloth to take away rather than spare cloth to let out. That is why letting out is the harder alteration and taking in is often straightforward, as long as the seam is not trapped under decoration."
+    "text": "Yes, if the seam has cloth to remove. Taking in removes width, so it needs cloth to take away rather than spare cloth to let out. That is why letting out is the harder alteration and taking in is often straightforward, as long as the seam is not trapped under decoration."
    }
   },
   {

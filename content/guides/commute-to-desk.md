@@ -4,7 +4,7 @@ The difficult part of dressing for work is often the journey rather than the off
 
 Put on the bag you use most days and look at where its strap lands. A rough underside can rub a delicate shoulder panel. A heavy bag can pull a loose wrap toward one side until it needs constant attention. A backpack covers the back detail you might be paying extra for and can flatten an elaborate shoulder. None of that means decorative kurtas are unsuitable for commuting. It means you should know which decorative areas will actually be visible and which will bear weight.
 
-Walk up a few ordinary steps with the bag loaded as it usually is. Can you reach the handrail? Does one side of the hem keep moving beneath your shoe? Sit down and stand again without putting the bag on a clean surface. Notice whether the side openings let you take a normal stride and whether your usual trousers show in a way you like. Try the same route with the shoes you will wear on the journey, even if a different pair lives under your desk.
+Walk up a few ordinary steps with the bag loaded as it will be on the commute. Can you reach the handrail? Does one side of the hem keep moving beneath your shoe? Sit down and stand again without putting the bag on a clean surface. Notice whether the side openings let you take a normal stride and whether your usual trousers show in a way you like. Try the same route with the shoes you will wear on the journey, even if a different pair lives under your desk.
 
 ## Plan for the temperature change
 
@@ -18,7 +18,7 @@ At the end of a trial day, look at the areas that met the bag, chair and desk. C
 
 Someone who spends the morning at a reception counter needs different reach from someone who works mostly at a keyboard. Choose two ordinary tasks from your actual day. For the counter, try extending an arm to pass a folder and turning to reach a shelf. For desk work, sit close enough to type and see where the cuff rests. Check whether you can do those tasks without rolling a sleeve up over dense embroidery or pushing a scarf out of your way every few minutes.
 
-Then look at the garment from the distance a colleague usually sees it. Details near the knee may be hidden behind a desk. A distinctive collar may provide plenty of interest without any extra jewelry. If you wear an identification badge, clip or hang it as usual and see whether it pulls on a delicate front panel. There is no reason to make an outfit compete with an object you must wear for work. Put the decoration elsewhere if necessary. This is not about making work clothes dull. It is about choosing the details that remain enjoyable after the hundredth time you reach for a file, use a mouse or put your bag over your shoulder to leave.
+Then look at the garment from the distance a colleague sees it across a desk. Details near the knee may be hidden behind a desk. A distinctive collar may provide plenty of interest without any extra jewelry. If you wear an identification badge, clip or hang it as usual and see whether it pulls on a delicate front panel. There is no reason to make an outfit compete with an object you must wear for work. Put the decoration elsewhere if necessary. This is not about making work clothes dull. It is about choosing the details that remain enjoyable after the hundredth time you reach for a file, use a mouse or put your bag over your shoulder to leave.
 
 ## Choose a hem for the journey shoes
 

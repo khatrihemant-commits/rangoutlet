@@ -20,7 +20,7 @@ A matching set need not share one cramped bag to stay together. Give the skirt a
 
 ## Choose a location you can inspect
 
-A dry interior shelf away from direct light is usually easier to monitor than a high ledge above a bathroom door. Think about leaks, changes in temperature and whether you can reach the box without dragging it down at an angle. Do not seal moisture into packaging. Let a garment dry fully after appropriate cleaning before putting it away. If the only available shelf is close to a damp wall, solve the moisture issue or find another location rather than hoping a scented sachet will make the cupboard suitable.
+A dry interior shelf away from direct light is easier to monitor than a high ledge above a bathroom door. Think about leaks, changes in temperature and whether you can reach the box without dragging it down at an angle. Do not seal moisture into packaging. Let a garment dry fully after appropriate cleaning before putting it away. If the only available shelf is close to a damp wall, solve the moisture issue or find another location rather than hoping a scented sachet will make the cupboard suitable.
 
 Skip strongly scented products pressed against fabric and avoid casual use of pest chemicals around clothing. An orderly shelf allows you to notice a problem earlier. Look for new holes, debris, stains or changes at folds during ordinary wardrobe changes. If you see signs of pests or mould, separate the affected item and seek appropriate local professional advice before placing other pieces beside it. A calendar reminder when you change seasonal clothes is often more useful than an ambitious weekly routine you will abandon after a month. The aim is inspection, not constant handling.
 

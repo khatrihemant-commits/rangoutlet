@@ -41,7 +41,7 @@ Titles in this family often announce heavy zari woven borders and matching palla
 
 Zari density checks follow border logic. Packed metallic motifs with little ground showing create rigid bands. Scattered zari sprigs on visible ground stay closer in hand to the body cloth. In close views, metallic threads should lie flat and parallel with no loops standing proud to snag on jewellery and bag edges during wear. Fuzzy halos along motif edges predict unraveling points at exactly the flex lines of pleats.
 
-Palla construction decides shoulder display. A heavy figured palla end hangs best open or in a soft fold that shows the woven panel intact. Tight pleating at the shoulder crushes dense zari bands into segments and strains pins through metallic work. Choose the drape method by reading the end panel density first, then secure plain ground sections beside the motifs rather than piercing the zari itself.
+Palla construction decides shoulder display. Check the palla end: a heavy figured palla hangs open or in a soft fold that shows the woven panel intact. Tight pleating at the shoulder crushes dense zari bands into segments and strains pins through metallic work. Choose the drape method by reading the end panel density first, then secure plain ground sections beside the motifs rather than piercing the zari itself.
 
 ## Drape character of art silk jacquard
 

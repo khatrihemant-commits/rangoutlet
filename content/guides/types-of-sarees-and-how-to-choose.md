@@ -18,7 +18,7 @@ category_links: /#catalog for Sarees, then choose the relevant fabric category
 ---
 # Types of Sarees and How to Choose One
 
-The right saree depends on how it falls, how long you will wear it and what preparation it needs. Cotton often has more body, while chiffon and georgette usually move in softer folds. Silk and Chanderi cover a wide range of weights. Read the exact fibre, dimensions, blouse details and care notes before choosing by name alone.
+The right saree depends on how it falls, how long you will wear it and what preparation it needs. Cotton often has more body, while chiffon and georgette move in softer folds. Silk and Chanderi cover a wide range of weights. Read the exact fibre, dimensions, blouse details and care notes before choosing by name alone.
 
 ## Compare fabric, season and occasion
 
@@ -30,7 +30,7 @@ The right saree depends on how it falls, how long you will wear it and what prep
 | Chiffon | Light and airy in many constructions | Warm evenings and layered looks | Snags, transparency, border finish and care |
 | Chanderi | Often light with a delicate sheen | Day events and festive dressing | Actual fibre blend, transparency and surface work |
 
-These are useful tendencies, not guarantees. A product title may describe a style, weave or blend. Ask for fibre composition and care instructions when those details matter to you.
+These are useful tendencies, not promises. A product title may describe a style, weave or blend. Ask for fibre composition and care instructions when those details matter to you.
 
 ## Decide how much structure you want
 

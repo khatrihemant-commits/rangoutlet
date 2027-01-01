@@ -58,7 +58,7 @@ Warm shades can drain some complexions and brighten others, and the same is true
 
 Look at the saree against your face in daylight and again under a warm lamp. If it works in both, it will work at the event.
 
-A saree you love on the hanger and not against your face is usually best worn with the pallu arranged so less of it sits directly under the chin.
+If you love a saree on the hanger but not against your face, wear it with the pallu arranged so less of it sits directly under the chin.
 
 ## Photographs of the listing versus the cloth
 

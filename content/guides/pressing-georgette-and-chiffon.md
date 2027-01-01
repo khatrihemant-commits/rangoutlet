@@ -44,7 +44,7 @@ If the saree has a stitched fall, press the fall separately with a cloth and ver
 
 ## Handle the border and the pallu separately
 
-A zari border is usually metallic and can tarnish or flatten under heat. Press the body of the saree first, then deal with the border by steaming it from a distance, or by placing a cloth over it and using the iron briefly.
+A zari border can be metallic and can tarnish or flatten under heat. Press the body of the saree first, then deal with the border by steaming it from a distance, or by placing a cloth over it and using the iron briefly.
 
 A printed pallu is the other risk: heat can shift some print inks, and a wet cloth over a print can bleed colour. Keep the print face down against the cotton and press from the reverse only.
 
@@ -52,9 +52,9 @@ Lay the border along the edge of the board rather than across it, so the heavy p
 
 ## Creases, folds and the pleat line
 
-Old fold lines in georgette and chiffon are best relaxed with steam rather than heat. Hang the saree in a bathroom after a hot shower, or pass steam along the fold from a few centimetres away, then let it hang.
+Relax old fold lines in georgette and chiffon with steam rather than heat. Hang the saree in a bathroom after a hot shower, or pass steam along the fold from a few centimetres away, then let it hang.
 
-If a crease will not go, do not press harder. A second pass with steam on the following day usually succeeds where force does not.
+If a crease will not go, do not press harder. A second pass with steam on the following day can succeed where force does not.
 
 Hang the saree on a padded hanger rather than a wire one, which leaves a ridge where the cloth bends over the bar. The ridge is harder to press out than the fold you started with.
 

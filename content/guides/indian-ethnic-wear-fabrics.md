@@ -84,8 +84,8 @@ Related reading: [Georgette or Chiffon Saree: How to Choose](/guides/georgette-o
 
 ## Frequently asked questions
 
-### Which fabric is best for Indian summer?
-The best choice depends on weave, lining, weight and activity. A light cotton may work well, but a lined or heavily decorated cotton can still feel warm.
+### Which fabric suits Indian summer?
+The right choice depends on weave, lining, weight and activity. A light cotton may work well, but a lined or heavily decorated cotton can still feel warm.
 
 ### Is silk always heavy?
 No. Silk fabrics vary from light and fluid to substantial and crisp. Check the specific garment's weight and construction.
@@ -107,7 +107,7 @@ Follow the label, keep the garment clean and dry, support heavy sections and avo
 ```json
 {
   "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"Which fabric is best for Indian summer?","acceptedAnswer":{"@type":"Answer","text":"It depends on weave, lining, weight and activity. A light cotton may work, but a lined or decorated fabric can feel warm."}},
+    {"@type":"Question","name":"Which fabric suits Indian summer?","acceptedAnswer":{"@type":"Answer","text":"It depends on weave, lining, weight and activity. A light cotton may work, but a lined or decorated fabric can feel warm."}},
     {"@type":"Question","name":"Is silk always heavy?","acceptedAnswer":{"@type":"Answer","text":"No. Silk varies from light and fluid to substantial and crisp. Check the specific garment."}},
     {"@type":"Question","name":"Is georgette see through?","acceptedAnswer":{"@type":"Answer","text":"It can be, but opacity varies. Ask about lining and inspect in strong light."}},
     {"@type":"Question","name":"What is the difference between chiffon and georgette?","acceptedAnswer":{"@type":"Answer","text":"They are different constructions, but product names do not determine fibre, weight or transparency."}},

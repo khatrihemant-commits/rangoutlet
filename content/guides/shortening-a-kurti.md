@@ -22,7 +22,7 @@ Measure how much has to come off, then check what is at the hem: a border, a pri
 
 Pin the hem at the length you think you want, using the bottom and shoes you will wear it with, and look at the mirror from a few paces. Hem lengths look different at a distance, and a kurti that seems right in the mirror can look short from across a room.
 
-Ask someone to photograph you and look at the picture. It is the cheapest way to avoid a hem you regret.
+Ask someone to photograph you and look at the picture. It is a simple way to avoid a hem you regret.
 
 Wear the shoes you plan and stand on a hard floor rather than a carpet, since a carpet hides the half centimetre that changes a hem line.
 
@@ -96,7 +96,7 @@ It moves up or is removed. Decide which before cutting.
 
 ### Does the lining need shortening too?
 
-Yes, and it usually has to be reattached at the hem.
+Yes, and it has to be reattached at the hem.
 
 ### Will shortening change the slit?
 
@@ -125,7 +125,7 @@ Ask. It is useful for later repairs.
   {
    "@type": "Question",
    "name": "Does the lining need shortening too?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it usually has to be reattached at the hem."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it has to be reattached at the hem."}
   },
   {
    "@type": "Question",

@@ -22,7 +22,7 @@ A gap between buttons is information: it tells you whether the kurti is too smal
 
 Breathe in fully, reach both arms forward and sit down. Note every place the placket separates and what you were doing when it happened. Gaps at the bust that appear when you inhale point to insufficient room. Gaps at the stomach when sitting point to a cut that assumes a flat front. Gaps that open on one side only often mean the placket was stitched slightly off grain.
 
-Mark the gaps with a pin, or photograph yourself in a mirror, so you can describe the problem accurately to a tailor or a seller. Note whether the gap appears where two buttons sit level or where the placket crosses the bust curve, because the second case usually needs a dart rather than another button.
+Mark the gaps with a pin, or photograph yourself in a mirror, so you can describe the problem accurately to a tailor or a seller. Note whether the gap appears where two buttons sit level or where the placket crosses the bust curve, because the second case may need a dart rather than another button.
 
 ## Strain across the bust
 
@@ -56,7 +56,7 @@ A shopper finds that her new printed kurti opens between the second and third bu
 
 ## Mistakes to avoid
 
-Sizing up to fix a single gap, which usually trades one problem for a loose waist. Stitching the placket shut without checking the head still passes through comfortably. Using pins on a placket that will be worn against bare skin. Buying online in a light fabric without checking the button spacing in the product images. And pressing a gaping placket flat with a hot iron, which can set a wave into the cloth.
+Sizing up to fix a single gap, which can trade one problem for a loose waist. Stitching the placket shut without checking the head still passes through comfortably. Using pins on a placket that will be worn against bare skin. Buying online in a light fabric without checking the button spacing in the product images. And pressing a gaping placket flat with a hot iron, which can set a wave into the cloth.
 
 ## Checks before you buy
 
@@ -84,7 +84,7 @@ No, but washing can change the cloth around them.
 
 ### Who can add a snap or button?
 
-A tailor, usually in a few minutes.
+A tailor can close it in a few minutes.
 
 ## FAQ structured data draft
 ```json
@@ -115,7 +115,7 @@ A tailor, usually in a few minutes.
   {
    "@type": "Question",
    "name": "Who can add a snap or button?",
-   "acceptedAnswer": {"@type": "Answer", "text": "A tailor, usually in a few minutes."}
+   "acceptedAnswer": {"@type": "Answer", "text": "A tailor can close it in a few minutes."}
   }
  ]
 }

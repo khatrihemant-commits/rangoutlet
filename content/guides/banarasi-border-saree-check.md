@@ -33,7 +33,7 @@ Dense zari work makes the border area stiffer than the body of the saree. Bend y
 
 Look at the motifs themselves in a close photograph. Packed brocade motifs with little ground showing between them weigh more and catch more light than scattered motifs on a visible ground. Scattered work suits a softer drape; packed work suits an open pallu that hangs mostly flat and shows the pattern as a panel.
 
-Check the reverse of the border if a photograph is offered. Woven zari usually shows a structured reverse with the pattern carried through, while surface work sits proud of the ground cloth. On the body the difference matters at the shoulder, where the reverse of the pallu may show for a moment as you move.
+Check the reverse of the border if a photograph is offered. Check the reverse: woven zari shows a structured reverse with the pattern carried through, while surface work sits proud of the ground cloth. On the body the difference matters at the shoulder, where the reverse of the pallu may show for a moment as you move.
 
 ## The pallu end and motif direction
 
@@ -85,7 +85,7 @@ Width is relative to your height and drape. Judge it from a scale photograph aga
 
 ### Should the pallu be pleated or open with this border?
 
-A panel pallu with motif rows shows best hanging open or in a soft fold. Pleating chops the rows into segments.
+A panel pallu with motif rows shows well hanging open or in a soft fold. Pleating chops the rows into segments.
 
 ### Can I pin through the zari border?
 
@@ -113,7 +113,7 @@ A plain blouse in the body colour or the border colour keeps focus on the saree 
   {
    "@type": "Question",
    "name": "Should the pallu be pleated or open with this border?",
-   "acceptedAnswer": {"@type": "Answer", "text": "A panel pallu with motif rows shows best hanging open or in a soft fold. Pleating chops the rows into segments."}
+   "acceptedAnswer": {"@type": "Answer", "text": "A panel pallu with motif rows shows well hanging open or in a soft fold. Pleating chops the rows into segments."}
   },
   {
    "@type": "Question",

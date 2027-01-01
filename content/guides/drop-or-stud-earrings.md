@@ -32,7 +32,7 @@ A large design on a small back can tip forward, which looks careless and presses
 
 ## Snag risk and the fabric nearby
 
-Drops catch. Net, sequins, embroidered dupatta edges, loosely woven shawls and hair all present something to catch on, and the moment it happens is usually when you turn your head. If your outfit has any of those near the shoulders, choose studs or a smooth drop with no open loops.
+Drops catch. Net, sequins, embroidered dupatta edges, loosely woven shawls and hair all present something to catch on, and the moment it happens can be when you turn your head. If your outfit has any of those near the shoulders, choose studs or a smooth drop with no open loops.
 
 Studs sit close and are the safer choice for a day that involves hugging, dancing, travel in a crowded car or holding a child. A drop with a solid body and no openwork catches far less than a filigree design of the same size, so the construction matters as much as the silhouette. Rings and bangles are the other snag risk on the same side of the body, so if you plan both, keep the earring narrow enough to pass a raised hand without catching.
 
@@ -40,11 +40,11 @@ One practical compromise is a stud with a short articulated drop, which shows mo
 
 ## Necklines, hairstyles and balance
 
-A high neckline with heavy embroidery wants a quieter ear. A plain neck with a deep opening can carry a long drop without competition. If you wear a necklace, decide which piece leads: a statement necklace and a large chandelier together usually fight.
+A high neckline with heavy embroidery wants a quieter ear. A plain neck with a deep opening can carry a long drop without competition. If you wear a necklace, decide which piece leads: a statement necklace and a large chandelier together can fight.
 
 Hair matters too. With hair worn down and loose, drops can disappear and become a tangle risk. With hair up, the earring is fully visible, so the shape does more work. If you plan a hair ornament, let it be the loudest thing near the head and keep the earring simple. A drop that matches the neckline's shape is easier to wear than one that fights it: an angular geometric drop beside a soft sweetheart neck can look unresolved, while a rounded drop echoes it.
 
-Cut a paper shape to the listed measurements of a drop and hold it beside your ear in a mirror. This gives a fair idea of length without buying. For weight, a pair you already own and find comfortable is the best benchmark: compare item weights if the listing gives them, or ask the seller.
+Cut a paper shape to the listed measurements of a drop and hold it beside your ear in a mirror. This gives a fair idea of length without buying. For weight, a pair you already own and find comfortable is a useful benchmark: compare item weights if the listing gives them, or ask the seller.
 
 Check the return terms before ordering, especially for pierced jewellery, so you know whether trying at home is possible. A pair bought for one event can be resold or gifted if it fails, but only if the tags are intact.
 

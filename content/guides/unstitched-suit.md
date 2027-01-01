@@ -12,7 +12,7 @@ Semi stitched can mean that some shaping or decoration is already in place while
 
 ## Set the collection date before cutting
 
-Work back from the day you need the outfit, allowing time for delivery, a first fitting and a possible adjustment. An order arriving before the event does not guarantee a finished garment by that date. Ask the tailor for the total cost, including closures, lining and any work needed to finish edges. Keep the receipt and put a note with the leftover material describing what was made. If a cuff or facing needs attention later, that small matching piece can be far more useful than a large collection of unidentified scraps. Most importantly, inspect the delivered fabric before anyone cuts it. A discrepancy is much easier to resolve while all the pieces remain in their original state.
+Work back from the day you need the outfit, allowing time for delivery, a first fitting and a possible adjustment. An order arriving before the event may still need time for a fitting and adjustment before it is ready. Ask the tailor for the total cost, including closures, lining and any work needed to finish edges. Keep the receipt and put a note with the leftover material describing what was made. If a cuff or facing needs attention later, that small matching piece can be far more useful than a large collection of unidentified scraps. Most importantly, inspect the delivered fabric before anyone cuts it. A discrepancy is much easier to resolve while all the pieces remain in their original state.
 
 ## Take the layout to the appointment
 

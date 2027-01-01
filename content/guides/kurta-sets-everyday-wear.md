@@ -22,13 +22,13 @@ For everyday wear, choose a kurta set that fits your shoulders, feels comfortabl
 
 ## Decide whether you need a set or separates
 
-A kurta is a tunic. A kurta set usually pairs it with trousers, leggings or another bottom, but sellers do not use the term identically. Read the item contents before assuming the pictured trousers are included. A co ord set means pieces designed to work together; it does not necessarily mean the same fabric or that every styled accessory comes in the parcel.
+A kurta is a tunic. A kurta set pairs it with trousers, leggings or another bottom, but sellers do not use the term identically. Read the item contents before assuming the pictured trousers are included. A co ord set means pieces designed to work together; it does not necessarily mean the same fabric or that every styled accessory comes in the parcel.
 
 A matching set is useful when you want an outfit ready with little thought. Separates are useful when you already own trousers that fit well or want more combinations. If you work in an office, a plain kurta may pair with trousers you already wear. For errands or travel, a softer set with pockets or room to move may be more practical. Consider how often you will wear each piece by itself. A set with two useful pieces can offer more value than an elaborate outfit that only works as one look.
 
 ## Choose fabric for your routine
 
-Cotton and cotton blends often suit regular wear because they can feel breathable, though the weave and thickness vary. A light fabric may be comfortable during a warm commute, while a heavier or lined kurta can feel warm in humidity. Georgette and chiffon usually have more drape and may need a lining or a specific underlayer. Silk and decorative blends can be appropriate for a festive day, but may need more careful cleaning than you want for daily use.
+Cotton and cotton blends often suit regular wear because they can feel breathable, though the weave and thickness vary. A light fabric may be comfortable during a warm commute, while a heavier or lined kurta can feel warm in humidity. Georgette and chiffon have more drape and may need a lining or a specific underlayer. Silk and decorative blends can be appropriate for a festive day, but may need more careful cleaning than you want for daily use.
 
 Touch is only one part of comfort. A fabric can feel soft but cling when damp. A crisp cotton can crease and still feel excellent through a long day. Look at seams, the inside finish and the way the garment falls at the hip. If you cannot handle the item, ask the seller about weight, lining and care instead of assuming from the name.
 

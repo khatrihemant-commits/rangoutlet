@@ -86,7 +86,7 @@ A plunge style innerwear or a tone matched camisole.
 
 ### Will straps show under a boat neck?
 
-Usually, unless the innerwear is strapless or multiway.
+Yes, unless the innerwear is strapless or multiway.
 
 ### Does light fabric need a different layer?
 
@@ -114,7 +114,7 @@ Buy it with the kurti, so the two are matched before the first wearing.
   {
    "@type": "Question",
    "name": "Will straps show under a boat neck?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually, unless the innerwear is strapless or multiway."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, unless the innerwear is strapless or multiway."}
   },
   {
    "@type": "Question",

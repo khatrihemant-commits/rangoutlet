@@ -12,7 +12,7 @@ Turn as if you were reaching back for a chair. An area covered by a double layer
 
 ## Keep the texture from becoming crowded
 
-An embroidered edge, a shiny blouse, an ornate necklace and a sparkling bag can each be beautiful. Put all four together before assuming they are the best companions for a delicate surface. Remove one and look again. A plain bag or small earrings can let the embroidery be what people remember. When ordering, check the care instructions and whether a blouse piece is included or merely pictured. A styled gallery is not an inventory of what arrives in the parcel. If coverage is essential for a particular occasion and the listing cannot answer your question, choose an item you can try with the correct base well before you need to leave.
+An embroidered edge, a shiny blouse, an ornate necklace and a sparkling bag can each be beautiful. Put all four together before assuming they are good companions for a delicate surface. Remove one and look again. A plain bag or small earrings can let the embroidery be what people remember. When ordering, check the care instructions and whether a blouse piece is included or merely pictured. A styled gallery is not an inventory of what arrives in the parcel. If coverage is essential for a particular occasion and the listing cannot answer your question, choose an item you can try with the correct base well before you need to leave.
 
 ## Make a simple layer map
 
@@ -24,7 +24,7 @@ If one spot feels too exposed, change that spot before changing the whole look. 
 
 Hang the saree near a lamp without letting the fabric touch it. Look from the side as well as from directly in front. Sequins, metallic threads or a glossy finish may light up most strongly when seen at an angle. That means a restrained panel in the mirror can be quite bright while you are walking past someone. Decide whether you enjoy the movement of the light before adding another reflective element on the blouse.
 
-Ask for a photograph without filters if a listing has a strong colour cast. Compare the colour of familiar objects in the scene, such as a white wall, but do not treat that as a precise calibration. Rooms painted cream and cameras set for evening light can both make a cool fabric look warmer. What you need from the seller is a description of the ground colour, the border and the visible lining, not an assurance that every screen shows the same shade. If there is no time to inspect the piece before the occasion, consider how forgiving your planned combination is. A plain blouse in a deliberate contrast will usually leave you with more options than a blouse that must match an elusive pearly undertone exactly.
+Ask for a photograph without filters if a listing has a strong colour cast. Compare the colour of familiar objects in the scene, such as a white wall, but do not treat that as a precise calibration. Rooms painted cream and cameras set for evening light can both make a cool fabric look warmer. What you need from the seller is a description of the ground colour, the border and the visible lining, not an assurance that every screen shows the same shade. If there is no time to inspect the piece before the occasion, consider how forgiving your planned combination is. A plain blouse in a deliberate contrast can leave you with more options than a blouse that must match an elusive pearly undertone exactly.
 
 ## Prepare a private fitting kit
 

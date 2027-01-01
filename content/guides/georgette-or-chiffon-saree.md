@@ -16,7 +16,7 @@ category_links: /#catalog for the Georgette Sarees collection
 ---
 # Georgette or Chiffon Saree: How to Choose
 
-Choose georgette when you want the drape to hold a pleat and the cloth to carry embroidery; choose chiffon when you want lightness, movement and a soft fall that photographs like air. Both are sheer, both are usually made from synthetic fibre today, and both are often described loosely by sellers. The differences that matter are weight, texture and how each behaves at the pleats.
+Choose georgette when you want the drape to hold a pleat and the cloth to carry embroidery; choose chiffon when you want lightness, movement and a soft fall that photographs like air. Both are sheer, both can be made from synthetic fibre today, and both are often described loosely by sellers. The differences that matter are weight, texture and how each behaves at the pleats.
 
 ## How the two cloths differ
 
@@ -38,17 +38,17 @@ Chiffon with heavy embroidery tends to pull and pucker at the stitch points, so 
 
 ## Sheer, and what to wear beneath
 
-Both are sheer. Georgette is usually less transparent than chiffon, though a light georgette in a pale shade can still show the underlayer clearly. Chiffon almost always shows it, especially in daylight and in flash photography.
+Both are sheer. Georgette can be less transparent than chiffon, though a light georgette in a pale shade can still show the underlayer clearly. Chiffon almost always shows it, especially in daylight and in flash photography.
 
 Plan the petticoat and blouse together with the saree. A matching petticoat looks intentional; a contrast one becomes a design decision; a mismatched one looks like a mistake. Test the combination in daylight with the saree folded into pleat depth, not spread flat.
 
 ## Care and daily practicality
 
-Both are usually dry clean or gentle hand wash, and both crease. Georgette creases less than chiffon and recovers better from being folded in a bag. Chiffon takes a crease readily and needs careful pressing at low heat, with a cloth between the iron and the fabric.
+Check the care label: both can be dry clean or gentle hand wash, and both crease. Georgette creases less than chiffon and recovers better from being folded in a bag. Chiffon takes a crease readily and needs careful pressing at low heat, with a cloth between the iron and the fabric.
 
 Neither tolerates a rough washing machine cycle, and both can snag on jewellery, Velcro or a rough handbag zip. For travel, georgette is the safer choice because it comes out of a suitcase looking closer to how it went in.
 
-The blouse matters too. A chiffon saree looks best with a fitted blouse in a smooth fabric, since the sheer cloth shows every bump and seam beneath it. Georgette hides a little more and can carry a lightly embroidered blouse without competing. Whichever you choose, ask the tailor to keep the blouse's own texture quiet, so the saree remains the piece people look at.
+The blouse matters too. A chiffon saree looks good with a fitted blouse in a smooth fabric, since the sheer cloth shows every bump and seam beneath it. Georgette hides a little more and can carry a lightly embroidered blouse without competing. Whichever you choose, ask the tailor to keep the blouse's own texture quiet, so the saree remains the piece people look at.
 
 Finally, consider the fall and pico. Both cloths need a stitched fall to hold the shape at the hem, and a chiffon benefits from a slightly wider hem finish, since the fine weave frays more readily. Ask whether those are done before the first wearing, because a saree that needs them later must be unpicked, and a sheer cloth shows every needle mark. Match the fall thread to the saree rather than to the blouse, since the hem moves against dark floors and a lighter thread will show along the edge in every photograph taken from below.
 

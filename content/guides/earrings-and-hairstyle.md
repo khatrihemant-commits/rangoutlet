@@ -78,7 +78,7 @@ Yes, after hair products and setting spray.
 
 ### Are studs easier with loose hair?
 
-Usually, because they sit close and snag less.
+Yes, because they sit close and snag less.
 
 ### What about a hair ornament?
 
@@ -108,7 +108,7 @@ Let one piece lead rather than two.
   {
    "@type": "Question",
    "name": "Are studs easier with loose hair?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually, because they sit close and snag less."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, because they sit close and snag less."}
   },
   {
    "@type": "Question",

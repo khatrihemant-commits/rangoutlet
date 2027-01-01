@@ -20,7 +20,7 @@ A finished blouse on a model does not establish that a stitched blouse is includ
 
 ## Look at the gallery in a useful order
 
-Begin with a full length view and decide where the strongest line runs. Next find the picture of the decorative end and imagine it narrowed to the width you usually wear at the shoulder. Finally inspect the border and any close view of the surface. That order matters. It is easy to fall in love with a tiny embroidered flower and then discover that the flower sits on the section usually folded behind you. If there is no clear picture of the part that matters, send the product reference and ask for that view.
+Begin with a full length view and decide where the strongest line runs. Next find the picture of the decorative end and imagine it narrowed to the width you wear at the shoulder. Finally inspect the border and any close view of the surface. That order matters. It is easy to fall in love with a tiny embroidered flower and then discover that the flower sits on the section folded behind you. If there is no clear picture of the part that matters, send the product reference and ask for that view.
 
 Colours on screens are approximate. Rather than trying to detect the perfect shade on two different phones, compare how the colours inside the same image relate. Is the border markedly darker than the ground? Does the colour you want to echo occupy an entire panel or just a fine line? A plan that depends on an exact match with a blouse at home deserves more caution than a deliberate contrast. Ask about any difference between the dominant colour named in the title and the selected variant. Record the specific option before moving to the next product page.
 

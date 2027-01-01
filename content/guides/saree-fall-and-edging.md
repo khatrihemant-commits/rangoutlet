@@ -20,7 +20,7 @@ Ask for a fall along the pleated end and a pico along both raw edges, and confir
 
 ## What a fall does, and where it goes
 
-The fall is stitched to the reverse of one end, usually the end that will be pleated at the waist. It gives the fine saree fabric something firm to hold, so the pleats do not pull apart and the hem does not sag under the weight.
+The fall is stitched to the reverse of one end, the end that will be pleated at the waist. It gives the fine saree fabric something firm to hold, so the pleats do not pull apart and the hem does not sag under the weight.
 
 For a saree worn the other way, or with the decorative end at the waist, ask the tailor which end the fall should sit on before any stitching.
 
@@ -32,7 +32,7 @@ A pico is a very narrow hem: the raw edge is turned twice, stitched close, and t
 
 Without a pico, a fine saree frays along the ends within a wearing or two, and the fraying travels into the border.
 
-Ask for the pico to be done on the selvedge only if the saree has been cut down. A full length saree is usually finished at the two ends, and a pico along the selvedge adds a line that shows when the pallu falls open.
+Ask for the pico to be done on the selvedge only if the saree has been cut down. A full length saree is finished at the two ends, and a pico along the selvedge adds a line that shows when the pallu falls open.
 
 ## Thread shade and stitch quality
 

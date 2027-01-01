@@ -21,7 +21,7 @@ Block printing stamps a carved block onto cloth in repeated impressions, buildin
 
 ## How a block print repeat is built
 
-One block carries one motif, or sometimes a motif with its surrounding dots. The printer inks the block, presses it, lifts it, and steps along the cloth, overlapping impressions until a full row exists. Rows then stack until the saree field is covered. A border usually comes from a longer border block pressed along the edge.
+One block carries one motif, or sometimes a motif with its surrounding dots. The printer inks the block, presses it, lifts it, and steps along the cloth, overlapping impressions until a full row exists. Rows then stack until the saree field is covered. A border can come from a longer border block pressed along the edge.
 
 Because the pattern is assembled impression by impression, spacing errors accumulate gradually rather than all at once. A row may drift a fraction over several repeats and arrive at the far selvedge noticeably out of line. In a flat listing photograph this drift is easy to miss, but once the cloth is pleated the drift reads as a pattern that leans.
 

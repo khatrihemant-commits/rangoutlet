@@ -42,7 +42,7 @@ Consider your height and the footwear you plan to wear. The hem should not drag 
 
 ## Compare fabrics without relying on names alone
 
-| Fabric description | Possible behavior | Best questions to ask |
+| Fabric description | Possible behavior | Questions to ask |
 | --- | --- | --- |
 | Silk or silk blend | Can be crisp, fluid or substantial | What is the fibre content and total weight? |
 | Georgette | Often soft and flowing | Is it lined, and does decoration add weight? |

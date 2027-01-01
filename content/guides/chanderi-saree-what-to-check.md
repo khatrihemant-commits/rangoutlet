@@ -20,7 +20,7 @@ Check the fibre content, how much light passes through, the border and whether a
 
 ## What the name covers, and how to read the fibre
 
-Chanderi is a weaving town in Madhya Pradesh, and sarees sold under the name usually describe cloth of a particular character: light, slightly crisp, often with a fine glossy finish and a decorative border. The fibre mix varies. Silk and cotton appear in different proportions, and the ratio changes the drape, the sheen and the care needed.
+Chanderi is a weaving town in Madhya Pradesh, and sarees sold under the name can describe cloth of a particular character: light, slightly crisp, often with a fine glossy finish and a decorative border. The fibre mix varies. Silk and cotton appear in different proportions, and the ratio changes the drape, the sheen and the care needed.
 
 A cotton leaning Chanderi tends to be matte, breathable and easier to look after. A silk leaning one has more shine and often more stiffness, which holds pleats sharply but can feel warm. Blends sit between and behave predictably enough for daily wear. Ask for the breakdown in writing rather than a single word, and treat a listing that gives only the name as an unknown.
 
@@ -30,7 +30,7 @@ Do not treat price as proof of fibre, and do not accept a photograph as evidence
 
 Hold the piece against light, or ask for a photograph of it against a window. Chanderi is often fairly sheer, which is part of its appeal and also the reason the petticoat colour matters. A darker underlayer will show through pale cloth.
 
-The cloth is usually crisp rather than fluid, so pleats hold but may stand away from the body instead of falling. Drape it once before the event: a crisp fabric needs more pins and a firmer tie at the waist to sit flat. Crispness also means the saree creases along fold lines and keeps them, so storage matters more than it does for a fluid silk.
+Check whether the cloth is crisp rather than fluid: pleats hold but may stand away from the body instead of falling. Drape it once before the event: a crisp fabric needs more pins and a firmer tie at the waist to sit flat. Crispness also means the saree creases along fold lines and keeps them, so storage matters more than it does for a fluid silk.
 
 Weight is a useful signal. A very light saree with heavy zari may pull at the shoulder, while a heavier one may sit better for a long event. If you plan to wear it for several hours standing, lighter is not automatically better. Nor is a very light saree easy to pin: the cloth gives under a pin and the pleats drift, so carry a second pin to the event.
 

@@ -16,7 +16,7 @@ category_links: /#catalog for the Sarees collection
 ---
 # How to Read an Online Saree Listing
 
-Read the fibre line before the photograph, the measurements before the price and the care note before the wishlist. A listing that answers those three questions in writing is usually a listing from a seller who knows the product. Where any of them is missing, ask, and treat the answer as part of the product.
+Read the fibre line before the photograph, the measurements before the price and the care note before the wishlist. A listing that answers those three questions in writing shows a seller who knows the product. Where any of them is missing, ask, and treat the answer as part of the product. Keep the listing open beside the parcel when it arrives so you can compare each detail line by line.
 
 ## Fibre and construction
 
@@ -24,7 +24,7 @@ Look for a specific statement: silk, silk cotton, cotton, viscose, georgette. Wo
 
 Also look for the weave name and whether it is described as handwoven or powerloom. Neither is automatically better, but the difference affects the price, the texture and how the saree behaves in the pleats. If a handloom claim appears, ask what supports it.
 
-Watch for blended descriptions that list one fibre prominently and another in passing. A saree that is mostly polyester with a little silk will be priced and cared for very differently from one that is mostly silk, and the order of the words usually reflects the order of the content.
+Watch for blended descriptions that list one fibre prominently and another in passing. A saree that is mostly polyester with a little silk will be priced and cared for very differently from one that is mostly silk, and the order of the words can reflect the order of the content.
 
 ## Measurements that decide the drape
 
@@ -60,7 +60,7 @@ Check how the saree will be packed. A folded silk posted in a thin bag arrives c
 
 ## Worked example
 
-A shopper reads a listing for a blue bandhej saree that names georgette, gives a five and a half metre length with a matching blouse piece, states that fall and pico are done, and shows the pallu, border and reverse. She asks one question about daylight colour and receives an unfiltered photograph. She orders, and the saree arrives without the mismatch that usually comes from a thin listing.
+A shopper reads a listing for a blue bandhej saree that names georgette, gives a five and a half metre length with a matching blouse piece, states that fall and pico are done, and shows the pallu, border and reverse. She asks one question about daylight colour and receives an unfiltered photograph. She orders, and the saree arrives without the mismatch that can come from a thin listing.
 
 She keeps the listing page and the seller's answers, which is useful when the parcel arrives and the first thing she does is compare what she measured with what was written.
 

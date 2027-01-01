@@ -1,4 +1,4 @@
-The pallu is the decorative end of the saree. Spread over the shoulder it can show a design like a panel of art. Gathered into folds it can become a narrow ribbon of colour. The best choice is as much about what your hands will be doing as what the border looks like.
+The pallu is the decorative end of the saree. Spread over the shoulder it can show a design like a panel of art. Gathered into folds it can become a narrow ribbon of colour. A good choice is as much about what your hands will be doing as what the border looks like.
 
 ## Read the design as a picture
 

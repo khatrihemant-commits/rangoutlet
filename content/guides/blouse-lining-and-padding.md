@@ -58,7 +58,7 @@ Adding padding to a loose blouse, which only fills space instead of fixing fit. 
 
 ## Checks before you buy
 
-Confirm both layers' care instructions in writing. Ask what padding option the pattern allows and whether cups can be removed later. Check the lining colour in daylight against the outer piece. Test the closure with the chosen support. Settle the total cost, since lining and cups are usually priced as additions. And if you are ordering by post, ask for the lining swatch to be photographed beside the outer fabric.
+Confirm both layers' care instructions in writing. Ask what padding option the pattern allows and whether cups can be removed later. Check the lining colour in daylight against the outer piece. Test the closure with the chosen support. Settle the total cost, since lining and cups may be priced as additions. And if you are ordering by post, ask for the lining swatch to be photographed beside the outer fabric.
 
 Related reading: [Blouse closures: hooks, zips or ties](/guides/blouse-hooks-zips-and-ties), [Blouse measurements to bring to a tailor](/guides/blouse-measurements-for-tailor) and [Check a saree blouse piece before anyone cuts it](/guides/saree-blouse-piece-before-cutting). You can also [browse the current collection](/#catalog).
 
@@ -74,7 +74,7 @@ Some styles allow it. Ask before the blouse is stitched.
 
 ### Which lining feels cooler?
 
-Cotton is usually the most comfortable in heat.
+Cotton can be a comfortable choice in heat.
 
 ### Will the lining shrink?
 
@@ -103,7 +103,7 @@ It can, so measure with the chosen support in place.
   {
    "@type": "Question",
    "name": "Which lining feels cooler?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Cotton is usually the most comfortable in heat."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Cotton can be a comfortable choice in heat."}
   },
   {
    "@type": "Question",

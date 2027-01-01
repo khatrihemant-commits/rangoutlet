@@ -24,7 +24,7 @@ Go into the trial room and put the garment on the way you will on the day: corre
 
 Bring a friend if you can. An extra pair of eyes catches a hem that lifts at one side, which is almost impossible to see on your own body in a shop mirror that is bolted to a wall.
 
-Sit down for a full minute, reach across a table, raise both arms and walk a few paces. Fit problems that never appear while standing usually appear within the first minute of sitting. If the tailor's mirror is in poor light, step to the doorway for a moment so you see the real colour and the real folds. Ask for a chair rather than a stool for the sitting test, since a low seat changes how a waistband behaves. If the shop is crowded and you feel rushed, say so: most tailors would rather spend ten extra minutes at collection than see the garment again in a week.
+Sit down for a full minute, reach across a table, raise both arms and walk a few paces. Fit problems that never appear while standing can appear within the first minute of sitting. If the tailor's mirror is in poor light, step to the doorway for a moment so you see the real colour and the real folds. Ask for a chair rather than a stool for the sitting test, since a low seat changes how a waistband behaves. If the shop is crowded and you feel rushed, say so: most tailors would rather spend ten extra minutes at collection than see the garment again in a week.
 
 Look at the inside of the garment as well as the outside. Seam allowances should be neat and not fraying, and the stitching should run evenly without skipped sections. Check the armhole and neckline for puckering, and the hem for a straight line, using the floor or a table edge as a reference.
 

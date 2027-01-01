@@ -46,7 +46,7 @@ A classic cotton saree may be worn for family events and daytime gatherings. A h
 
 ## Compare fabric and care costs
 
-A fabric that needs special cleaning may cost more over time. A delicate embroidery can require careful storage. A hand wash garment still takes time and suitable space to dry. Compare care instructions before choosing between two similar looking items. A more affordable price may not be the best deal if the care cost or effort is beyond what you want.
+A fabric that needs special cleaning may cost more over time. A delicate embroidery can require careful storage. A hand wash garment still takes time and suitable space to dry. Compare care instructions before choosing between two similar looking items. A more affordable price may not be a good deal if the care cost or effort is beyond what you want.
 
 Check what the product description actually promises. A title that mentions silk blend is not the same as a specific fibre percentage. A photograph showing a full outfit does not establish which pieces are included. Ask for measurements, contents and care details. Record the answer and compare it with your budget.
 

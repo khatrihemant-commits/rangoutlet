@@ -16,7 +16,7 @@ category_links: /#catalog for the Silk Sarees collection
 ---
 # Food Spill on a Silk Saree: What to Do
 
-Blot, do not rub, and stop before the stain spreads. Silk marks quickly, but the damage usually comes from what people do in the first minute rather than from the food itself. Lift the excess with a dry cloth, keep the area dry, and decide within the hour whether the piece needs a professional. Most food stains on silk are recoverable if they are not rubbed in or soaked with water at the table.
+Blot, do not rub, and stop before the stain spreads. Silk marks quickly, but the damage can come from what people do in the first minute rather than from the food itself. Lift the excess with a dry cloth, keep the area dry, and decide within the hour whether the piece needs a professional. Most food stains on silk are recoverable if they are not rubbed in or soaked with water at the table.
 
 ## The first two minutes
 
@@ -26,7 +26,7 @@ Do not use a wet napkin, a hand wipe or sparkling water. Water carries the pigme
 
 ## What kind of food it is matters
 
-Clear liquids such as water, soda or light fruit juice usually dry without a mark if blotted promptly. Tea, coffee and wine contain tannins and pigments that set quickly in silk. Oily curries, ghee and cream leave a darker patch and a ring at the edge, which needs a degreasing step that is risky to attempt at home.
+Clear liquids such as water, soda or light fruit juice can dry without a mark if blotted promptly. Tea, coffee and wine contain tannins and pigments that set quickly in silk. Oily curries, ghee and cream leave a darker patch and a ring at the edge, which needs a degreasing step that is risky to attempt at home.
 
 Turmeric and saffron are the hardest, because the colour binds to protein fibre. Haldi stains also spread with moisture, so adding water at the table is the worst single action available to you.
 
@@ -70,7 +70,7 @@ Related reading: [Making room for occasion wear at home](/guides/storing-occasio
 
 ### Does water help a fresh stain?
 
-On silk, water usually spreads the pigment and can leave a tide mark.
+On silk, water can spread the pigment and leave a tide mark.
 
 ### Can I use a stain pen?
 
@@ -97,7 +97,7 @@ No. Heat sets the mark permanently.
   {
    "@type": "Question",
    "name": "Does water help a fresh stain?",
-   "acceptedAnswer": {"@type": "Answer", "text": "On silk, water usually spreads the pigment and can leave a tide mark."}
+   "acceptedAnswer": {"@type": "Answer", "text": "On silk, water can spread the pigment and leave a tide mark."}
   },
   {
    "@type": "Question",

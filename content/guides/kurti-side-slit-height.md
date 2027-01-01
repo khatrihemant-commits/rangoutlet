@@ -92,7 +92,7 @@ Yes, by stitching it partway, if the seam has allowance.
 
 ### Can a slit be raised?
 
-Rarely, and usually only with extra fabric.
+Rarely, and only with extra fabric.
 
 ### Does shortening change the slit?
 
@@ -121,7 +121,7 @@ A full legging or trouser, since it becomes visible.
   {
    "@type": "Question",
    "name": "Can a slit be raised?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Rarely, and usually only with extra fabric."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Rarely, and only with extra fabric."}
   },
   {
    "@type": "Question",

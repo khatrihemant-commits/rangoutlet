@@ -20,7 +20,7 @@ Choose the bottom before anything is cut, because each style uses a different le
 
 ## Shapes and what they do
 
-A salwar is wide at the top, gathered at the waist and tapered to a narrow ankle, often with a cuff. It moves freely and suits long kurtis. A churidar is close through the thigh and lower leg, with extra length that bunches in rings at the ankle. Palazzos are two wide legs from the waist down, usually without gathers. Straight pants keep an even line and read closest to tailored workwear.
+A salwar is wide at the top, gathered at the waist and tapered to a narrow ankle, often with a cuff. It moves freely and suits long kurtis. A churidar is close through the thigh and lower leg, with extra length that bunches in rings at the ankle. Palazzos are two wide legs from the waist down, often without gathers. Straight pants keep an even line and read closest to tailored workwear.
 
 Each shape changes where the fabric falls and how the outfit reads. A flowing salwar under a short kurti looks relaxed; a churidar under the same kurti looks sharper. Cuffs and ankle details matter more than people expect: a decorated cuff on a churidar is visible for the whole evening, while a plain leg under a long salwar is rarely seen.
 
@@ -34,7 +34,7 @@ Matching the print across two legs is another consideration. A border print need
 
 ## Movement and the day ahead
 
-Stairs, floor seating, bicycles and long commutes all favour a shape that does not restrict the knee. A churidar is close, so it works best when the fabric has some stretch or when the leg is not carrying much cloth. Wide palazzos catch air and can trail over steps, which makes the hem length important.
+Stairs, floor seating, bicycles and long commutes all favour a shape that does not restrict the knee. A churidar is close, so check whether the fabric has some stretch or the leg is not carrying much cloth. Wide palazzos catch air and can trail over steps, which makes the hem length important.
 
 Think about temperature as well: a gathered salwar in a dense fabric keeps air around the leg, which can feel cooler in heat and warmer in humidity than a close cut. If the function includes sitting on the floor, a wide leg bunches under you and creases, while a straight leg can be arranged neatly at the side.
 
@@ -68,7 +68,7 @@ Related reading: [A guide to fit & stitching](/guides/fit-and-stitching), [Ethni
 
 ### Which style needs the most cloth?
 
-Gathered salwars and wide flares usually need the most.
+Gathered salwars and wide flares need the most room at the waist.
 
 ### Can the set's bottom fabric make any style?
 
@@ -82,7 +82,7 @@ Set the hem against the heel you will wear.
 
 Ask before the pieces are cut.
 
-### Which waist finish is best?
+### Which waist finish needs the most ease?
 
 A flat band suits formal wear; elastic and drawstring adjust more.
 
@@ -95,7 +95,7 @@ A flat band suits formal wear; elastic and drawstring adjust more.
   {
    "@type": "Question",
    "name": "Which style needs the most cloth?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Gathered salwars and wide flares usually need the most."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Gathered salwars and wide flares need the most room at the waist."}
   },
   {
    "@type": "Question",
@@ -114,7 +114,7 @@ A flat band suits formal wear; elastic and drawstring adjust more.
   },
   {
    "@type": "Question",
-   "name": "Which waist finish is best?",
+   "name": "Which waist finish needs the most ease?",
    "acceptedAnswer": {"@type": "Answer", "text": "A flat band suits formal wear; elastic and drawstring adjust more."}
   }
  ]

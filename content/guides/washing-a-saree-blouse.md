@@ -38,7 +38,7 @@ Use a white cloth rather than a coloured one, so a dye from the cloth does not t
 
 ## When a full wash is needed
 
-Follow the care label. Cotton blouses can often be hand washed in cool water; silk, lined and padded blouses usually need a professional clean.
+Follow the care label. Cotton blouses can often be hand washed in cool water; silk, lined and padded blouses need a professional clean.
 
 If you hand wash, use cool water and mild detergent, soak briefly, and rinse until clear. Do not wring. Press the water out in a towel and dry flat in shade, shaped to its own measurements.
 

@@ -26,7 +26,7 @@ Conflict comes from length above as much as length below. A long wire hook that 
 
 ## Shapes that cooperate
 
-Studs are the simplest match because everything stays on the lobe, below the line of the arm. Short hoops and small huggies that sit close to the ear usually clear the arm as well, provided the top of the hoop does not climb above the lobe.
+Studs are the simplest match because everything stays on the lobe, below the line of the arm. Short hoops and small huggies that sit close to the ear can clear the arm as well, provided the top of the hoop does not climb above the lobe.
 
 Drops work when their tallest point is the attachment, not a decorative top that adds height. Look at where the design begins: a drop hung from a plain hook has a good chance, while a piece with a fan of metal above the lobe often meets the frame. Rimless and thin metal frames leave more visible room around the ear, so detail in the earring shows without crowding, while thicker acetate rims occupy more of that space.
 
@@ -68,7 +68,7 @@ Related reading: [choosing between a drop and a stud](/guides/drop-or-stud-earri
 
 ### Are stud earrings the easiest option with glasses?
 
-Usually, because the whole piece stays below the line of the frame arm. The exception is a stud with a tall setting or a large back, so still check the space behind the ear with your glasses on before you commit.
+They sit below the line of the frame arm. The exception is a stud with a tall setting or a large back, so still check the space behind the ear with your glasses on before you commit.
 
 ### Can hoop earrings work with glasses?
 
@@ -80,7 +80,7 @@ Not for comfort reasons. Clearance decides whether the pair works, not colour ag
 
 ### Why do my earrings click against the frame?
 
-The pieces are meeting as you move, which usually means the earring is tall above the lobe or the drop swings wide. A shorter top, a slimmer hook or a design that hangs closer to the jaw usually resolves it.
+The pieces are meeting as you move, which can mean the earring is tall above the lobe or the drop swings wide. A shorter top, a slimmer hook or a design that hangs closer to the jaw can resolve it.
 
 ### Are clip-on earrings a safe choice with glasses?
 
@@ -97,7 +97,7 @@ They can be, but the clip and the frame arm both sit behind the ear, so pressure
    "name": "Are stud earrings the easiest option with glasses?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Usually, because the whole piece stays below the line of the frame arm. The exception is a stud with a tall setting or a large back, so still check the space behind the ear with your glasses on before you commit."
+    "text": "They sit below the line of the frame arm. The exception is a stud with a tall setting or a large back, so still check the space behind the ear with your glasses on before you commit."
    }
   },
   {
@@ -121,7 +121,7 @@ They can be, but the clip and the frame arm both sit behind the ear, so pressure
    "name": "Why do my earrings click against the frame?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The pieces are meeting as you move, which usually means the earring is tall above the lobe or the drop swings wide. A shorter top, a slimmer hook or a design that hangs closer to the jaw usually resolves it."
+    "text": "The pieces are meeting as you move, which can mean the earring is tall above the lobe or the drop swings wide. A shorter top, a slimmer hook or a design that hangs closer to the jaw can resolve it."
    }
   },
   {

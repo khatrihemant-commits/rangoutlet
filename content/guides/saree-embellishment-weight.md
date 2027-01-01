@@ -16,7 +16,7 @@ category_links: /#catalog for the Chanderi Sarees collection
 ---
 # Embellished Sarees: Check the Weight First
 
-Ask for the weight in grams before you buy a heavily worked saree, then think about where that weight will sit: on one shoulder, in the pleats at the waist, and against the back of the neck. Heavily embellished sarees are beautiful and tiring, and the difference between a piece you wear twice and one you wear for years is usually a few hundred grams and a well placed border.
+Ask for the weight in grams before you buy a heavily worked saree, then think about where that weight will sit: on one shoulder, in the pleats at the waist, and against the back of the neck. Heavily embellished sarees are beautiful and tiring, and the difference between a piece you wear twice and one you wear for years can be a few hundred grams and a well placed border.
 
 ## Why weight matters more than work
 
@@ -28,7 +28,7 @@ Weight also affects how the saree sits in the pleats. A heavy cloth needs fewer,
 
 ## Ask for the number
 
-Ask the seller for the saree's weight, ideally in grams. A number tells you more than a photograph, and a seller who has weighed the piece usually knows the product well.
+Ask the seller for the saree's weight, ideally in grams. A number tells you more than a photograph, and a seller who has weighed the piece knows the product well.
 
 If no number is available, compare it with a saree you own. A heavy silk you have worn comfortably is a useful reference, and the difference between the two tells you what to expect.
 

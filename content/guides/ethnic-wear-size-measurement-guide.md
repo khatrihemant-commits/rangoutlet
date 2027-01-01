@@ -54,7 +54,7 @@ The table is a checklist, not a substitute for the product chart or a tailor's a
 
 ## Account for fabric and construction
 
-Woven fabric usually has less stretch than knit clothing. A lined garment may have less give than its outer fabric. Embroidery near an armhole or waist seam can limit alterations. A bias cut can fall differently from a straight cut, and a heavy border can pull a hem down. If you need a close fit, a few inches in the wrong place can matter more than the letter on the label.
+Check how much stretch the weave has: woven fabric has less than knit clothing. A lined garment may have less give than its outer fabric. Embroidery near an armhole or waist seam can limit alterations. A bias cut can fall differently from a straight cut, and a heavy border can pull a hem down. If you need a close fit, a few inches in the wrong place can matter more than the letter on the label.
 
 Ask whether the stated measurement is before or after stitching. Check if the garment is ready stitched, partly stitched or unstitched. For a ready made piece, ask how much seam allowance remains if you may need an adjustment. For an unstitched suit, show the tailor the fabric, your reference garment and a picture of the desired finished style before cutting.
 

@@ -20,7 +20,7 @@ Treat an embroidered bag as you would a piece of beadwork, not as leather with d
 
 ## Understand what the embroidery is made of
 
-Look closely at the surface before you plan any cleaning. Thread work, sequins, beads, mirrors and zari do not respond to the same treatment. Thread can be dabbed and lifted; sequins can be crushed or curl at the edges with heat; mirrors are usually held by stitched frames that loosen if the cloth beneath shrinks; zari can tarnish when it meets moisture.
+Look closely at the surface before you plan any cleaning. Thread work, sequins, beads, mirrors and zari do not respond to the same treatment. Thread can be dabbed and lifted; sequins can be crushed or curl at the edges with heat; mirrors can be held by stitched frames that loosen if the cloth beneath shrinks; zari can tarnish when it meets moisture.
 
 Ask the seller what the base cloth is, because the cloth decides most of the care. Embroidered cotton can tolerate a little more than silk or velvet, and velvet is the least forgiving of all, since brushing wet velvet marks the pile permanently.
 

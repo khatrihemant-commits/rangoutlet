@@ -16,9 +16,9 @@ category_links: /#catalog for the Sarees collection
 ---
 # Blouse Measurements to Bring to a Tailor
 
-Wear the innerwear you plan to use with the blouse and bring a well fitting reference blouse if you own one; a fitted garment communicates more than a number on paper. A tailor will usually take bust, underbust, waist at the hem, shoulder, armhole, upper arm, sleeve length and neck depths, then check them against the design you chose. Your job is to arrive ready for movement tests, not just to stand still.
+Wear the innerwear you plan to use with the blouse and bring a well fitting reference blouse if you own one; a fitted garment communicates more than a number on paper. Ask the tailor to record bust, underbust, waist at the hem, shoulder, armhole, upper arm, sleeve length and neck depths, then check them against the design you chose. Your job is to arrive ready for movement tests, not just to stand still.
 
-## What is usually measured
+## What to measure
 
 Bust is taken around the fullest point with the tape level and comfortably close. Underbust sits directly beneath it and guides how firmly the band holds. Waist at the blouse hem tells the tailor where the bottom edge sits and how much grip it needs. Shoulder measures from the neck point to the shoulder edge on both sides, because the two often differ.
 

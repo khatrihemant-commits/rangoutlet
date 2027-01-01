@@ -26,7 +26,7 @@ A pocket set too low forces you to reach down, which drags the side seam and mak
 
 ## Depth and what it is meant to hold
 
-Measure the pocket from the mouth to its base. A shallow pocket holds a tissue and nothing else; a phone needs a depth that keeps it secure when you sit, which is usually more than most ready made kurtis provide.
+Measure the pocket from the mouth to its base. A shallow pocket holds a tissue and nothing else; a phone needs a depth that keeps it secure when you sit, which can exceed what ready made kurtis provide.
 
 If you plan to carry a phone, check the pocket's width too. A pocket cut for a folded handkerchief will let a phone lean out at the top and drop the moment you bend forward.
 
@@ -44,7 +44,7 @@ Check the pocket bag fabric as well. A bag cut from a lighter cloth than the kur
 
 A pale, thin kurti shows the pocket lining as a square patch in daylight. Hold the kurti up to a window and look at the hip: if the lining is visible, the pocket will read as a shadow all day.
 
-A printed kurti hides a pocket well, and a heavily embroidered panel usually hides it better than a plain one. Hold the cloth up to the window and look from the outside as well as the inside before deciding.
+A printed kurti hides a pocket well, and a heavily embroidered panel hides it better than a plain one. Hold the cloth up to the window and look from the outside as well as the inside before deciding.
 
 A pocket lining in a contrasting colour is not always a fault: some makers use a darker tone deliberately so the pocket is easy to find inside. Look at it from the outside before deciding it is a problem.
 
@@ -58,7 +58,7 @@ If you carry a phone daily, consider a kurti with two pockets so the weight is b
 
 ## When to add a pocket instead of buying one
 
-A tailor can add a pocket to a kurti with a side seam and enough allowance, usually in matching fabric from an inside facing or a scrap. It is a small job, and it is often better than choosing a kurti you like less just because it has a pocket.
+A tailor can add a pocket to a kurti with a side seam and enough allowance, for example in matching fabric from an inside facing or a scrap. It is a small job, and it is often better than choosing a kurti you like less just because it has a pocket.
 
 Ask for the pocket to be set into the seam rather than on top of it, and ask for the mouth to be reinforced at both ends.
 

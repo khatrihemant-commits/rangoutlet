@@ -41,7 +41,7 @@ Cut work borders concentrate perforations where dupattas frame outfits, making b
 
 Border width proportion against sheer ground decides formality. Wide cut work borders read festive and architectural over plain kurtas. Narrow borders keep the dupatta whisper light for daytime programmes. Judge width from full length views relative to total cloth width, since close ups inflate every border measurement emotionally. Stated overall width near thirty three inches provides the denominator for honest proportion arithmetic.
 
-End sections carrying denser cut work reward display planning. Terminal motif panels show best hanging open over one shoulder where perforation patterns catch light through openings against outfit grounds beneath. Tight folding compresses hole edges together and hides pattern geometry simultaneously. Decide shoulder method from terminal design density during buying, not from habits formed on solid dupattas.
+End sections carrying denser cut work reward display planning. Terminal motif panels show well hanging open over one shoulder where perforation patterns catch light through openings against outfit grounds beneath. Tight folding compresses hole edges together and hides pattern geometry simultaneously. Decide shoulder method from terminal design density during buying, not from habits formed on solid dupattas.
 
 ## Size translation and drape methods
 

@@ -45,7 +45,7 @@ The waistband deserves equal attention. A firm waistband with a drawstring or el
 
 ## Matching the bottom to the kameez length
 
-Churidar suits are usually worn with a kameez ending around the thigh or knee. The top length and the bottom gathers read together. A very long kameez hides part of the gathering effect, while a short top shows the folds fully and needs the ankle fit to be neat. Decide the kameez length before finalising bottom length, because the two proportions work as a pair.
+Check the kameez length: churidar suits are cut with a top ending around the thigh or knee. The top length and the bottom gathers read together. A very long kameez hides part of the gathering effect, while a short top shows the folds fully and needs the ankle fit to be neat. Decide the kameez length before finalising bottom length, because the two proportions work as a pair.
 
 Print scale across the set matters too. An all over small print bottom under a plain kameez keeps the leg quiet. A large print bottom under a busy top can look disjointed. If the set pairs a printed bottom with a bordered kameez hem, check that the border styles belong to the same family, since both frame the outfit at knee and ankle.
 

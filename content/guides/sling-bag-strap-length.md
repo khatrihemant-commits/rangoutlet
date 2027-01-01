@@ -46,7 +46,7 @@ Check where the bag rests when you sit down. A bag at the hip has to move to the
 
 A wide strap spreads weight and is comfortable for a full bag. A narrow or chain strap digs in once the bag holds anything heavier than a phone.
 
-Check the strap's attachment points. A strap that clips onto small rings concentrates weight at the ring, which is where a sling bag usually fails first.
+Check the strap's attachment points. A strap that clips onto small rings concentrates weight at the ring, which is where a sling bag can fail first.
 
 A padded section on the shoulder makes a difference on a long day, and some straps have one that slides rather than being fixed in place.
 

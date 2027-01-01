@@ -30,7 +30,7 @@ A missing back, not a broken earring, can end an evening early, and the fix is a
 
 A large or long design needs more support than a push back on a thin post can give. If the earring tips forward, the front is heavier than the fastening can hold. Ask for the weight and dimensions before buying, and look at whether the post is thick enough for the design.
 
-For heavy pieces, a screw back or a hook with a stopper is usually more reliable than a friction back. A pair that swings forward when you tilt your head is telling you the post is too thin for the front, and no amount of tightening will fix the balance. A well sized disc behind the lobe also helps spread the pressure, which matters by the third hour of a function.
+For heavy pieces, a screw back or a hook with a stopper can be more reliable than a friction back. A pair that swings forward when you tilt your head is telling you the post is too thin for the front, and no amount of tightening will fix the balance. A well sized disc behind the lobe also helps spread the pressure, which matters by the third hour of a function.
 
 ## Materials, plating and sensitive ears
 

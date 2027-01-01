@@ -16,7 +16,7 @@ category_links: /#catalog for the Silk Sarees collection
 ---
 # Saree Blouse Piece: Check Before Cutting
 
-Measure the blouse piece before anyone cuts it, compare its shade with the saree in daylight, and agree the design before the scissors arrive. A blouse piece is usually between sixty and ninety centimetres long, and that range decides whether you can have long sleeves, a high back or a covered neck. Once cut, the options shrink to whatever the first pattern allowed.
+Measure the blouse piece before anyone cuts it, compare its shade with the saree in daylight, and agree the design before the scissors arrive. Check the length: a blouse piece runs between sixty and ninety centimetres, and that range decides whether you can have long sleeves, a high back or a covered neck. Once cut, the options shrink to whatever the first pattern allowed.
 
 ## Measure it, and measure it again
 
@@ -62,7 +62,7 @@ If the blouse piece has a border, decide whether the border should sit at the sl
 
 Check that the pattern will sit symmetrically across the front. Two motifs that mirror each other look deliberate; two that are offset look like a mistake, and the fix is a different layout rather than a different cut.
 
-If the piece has a broad border, decide whether the sleeve will carry it or the hem. Both is usually not possible with a standard length.
+If the piece has a broad border, decide whether the sleeve will carry it or the hem. Both is rarely possible with a standard length.
 
 A piece with no border is more flexible, since the layout can rotate to use the fabric most efficiently.
 
@@ -94,7 +94,7 @@ Related reading: [Blouse measurements to bring to a tailor](/guides/blouse-measu
 
 ### How long is a blouse piece?
 
-Usually between sixty and ninety centimetres, and the length decides the design.
+Between sixty and ninety centimetres, and the length decides the design.
 
 ### What if the shade differs from the saree?
 
@@ -121,7 +121,7 @@ Enough for one adjustment, if the design allows.
   {
    "@type": "Question",
    "name": "How long is a blouse piece?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually between sixty and ninety centimetres, and the length decides the design."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Between sixty and ninety centimetres, and the length decides the design."}
   },
   {
    "@type": "Question",

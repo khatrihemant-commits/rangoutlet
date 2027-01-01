@@ -58,7 +58,7 @@ If something has changed, raise it kindly and early. A stain treated within a fe
 
 If something needs attention, decide together who will handle it and by when. A clear next step keeps the conversation practical rather than personal.
 
-Fold it back the way you store it, so the piece does not sit in the shape it travelled in, which is usually a tight bundle with the border creased.
+Fold it back the way you store it, so the piece does not sit in the shape it travelled in, which can be a tight bundle with the border creased.
 
 ## When to say no
 
