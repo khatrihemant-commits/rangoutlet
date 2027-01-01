@@ -1,7 +1,7 @@
 name: Release queued guides
 on:
   schedule:
-    - cron: "7 12 * * *"   # about 7:07 AM New York in winter
+    - cron: "7 12 * * 2,5"   # Tuesday and Friday, about 7:07 AM New York in winter
   workflow_dispatch:
 permissions:
   contents: write

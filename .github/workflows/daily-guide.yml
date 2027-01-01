@@ -1,7 +1,8 @@
 name: Daily guide
-# Schedule disabled 2026-12-26 by the owner: no automatic daily runs.
-# The workflow can still be dispatched manually from the Actions tab.
+# Runs twice a week (Tuesday and Friday) and can also be dispatched manually.
 on:
+  schedule:
+    - cron: '17 12 * * 2,5'
   workflow_dispatch:
     inputs:
       dry_run:
