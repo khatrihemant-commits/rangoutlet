@@ -21,15 +21,11 @@ Pearl necklace sets combine lustrous pearl strands with stone or kundan embellis
 
 ## Pearl surface quality across all strands
 
-Faux pearl coatings must hold uniform lustre depth across every strand in a set. In close photographs under directional light, pearls should show soft travelling highlights with no cracked coating, trapped bubbles or dull patches where skin thins. Coating faults concentrate at drill holes where pins enter pearls and at contact points where strands rub during movement. Inspect those zones strand by strand, because a single damaged pearl at centre front dominates set perception during wear however handsome surrounding strands remain.
-
 Pearl tone agreement across strands needs daylight comparison. Warm ivory strands beside cool white strands in one necklace read as assembly from separate lots at neckline distance. Tone drift between necklace pearls and earring pearls compounds the stranger effect across face and throat simultaneously. Lay the complete set together in daylight at arrival and scan tones as one composition before admiring individual strand beauty in isolation.
 
 Size graduation discipline completes surface checks. Uniform strand designs hold one pearl diameter throughout with machine consistency. Graduated designs increase toward centre front elements by measured steps. Random diameter wandering outside graduation plans bumps strands into lumps that roll against skin and disrupt stone embellishment placement where rhythm depends on pearl spacing. Compare neighbour diameters in close curve photographs and ask about graduation intent where sizes wander unexpectedly.
 
 ## Kundan and stone embellishment security
-
-Kundan embellished sets interrupt pearl rhythm with foil backed stones in closed metal rims. Rim integrity around each kundan follows earring logic at necklace scale: continuous closure, neat seams and no gaps where foil peeks through or glass shifts. Necklace movement multiplies stress across dozens of rims through swing against blouse fabrics and dupatta borders during wear. Rim gaps accepted at purchase widen progressively until stones tilt visibly in settings.
 
 Stone embellishment between pearls, where designs alternate materials, needs spacing discipline equal to pearl spacing. Stones should sit centred between pearl neighbours with spacer elements or knots preventing migration along threads. Stones bunching against pearl clusters indicate thread slack that redistributes embellishment away from designed positions during wear. Trace alternation rhythm around the full curve in photographs and confirm interruptions land where design intends across symmetric sections.
 
@@ -61,8 +57,6 @@ Completeness verification at delivery covers necklace, earrings, extenders, spar
 
 ## Styling pearl sets with outfits and hair
 
-Pearl necklace sets favour necklines that display strand curves without collar competition. Open neck blouses, scoop lines and saree blouse borders below the strand path let pearls compose against skin and silk calmly. High necklines bury pearl sets into fabric fights where strands bunch and kundan centres vanish under collar edges. Trial set over intended blouse in daylight with hair arranged as worn, photographing from conversation distance to judge strand legibility honestly.
-
 Hair volume interacts with set presence at the jaw junction. Swept hair exposes upper strands and earring pearls fully for ceremonial statements. Loose hair over pearl strands draws fibres across lustrous surfaces repeatedly, dulling contact shine points through friction across hours. Structured side sweeps preserve visibility with softness where loose waves threaten pearl zones persistently.
 
 Makeup warmth harmony completes pearl presentation as with earrings generally, now multiplied across necklace skin contact zones. Foundation shades meeting pearl ivory at the throat can turn strands grey under warm lip alliances or yellow under cool palettes. Home rehearsal with complete makeup and set together prevents colour dissonance that individual piece trials never reveal before photographs accumulate at events.
@@ -75,19 +69,15 @@ Store pearl sets laid flat in padded compartments preserving strand curves witho
 
 Cleaning remains dry surface work across ownership. Dry wiping restores lustre dulled by skin oils where tissue contact stays gentle and rolling. Immersion washing risks thread swelling, adhesive failure at caps and foil clouding behind kundan glass simultaneously. Where soil seems deep, seller guidance on construction precedes any wet experiment with treasured sets.
 
-## Worked example
-
-A buyer shortlists a white pearl and kundan necklace set with matching earrings for a silk saree ceremony. She confirms pearl and stone embellishment work with gold plating statements, then scans strand close ups for coating cracks at drill points and tone agreement across all pearls together. Kundan rims show continuous closure around stones with embellishment rhythm holding symmetric placement around the curve. At arrival she photographs set completeness, tests clasp engagement and earring backs, and rehearses the full ensemble with blouse, hairstyle and makeup in daylight. Worn through the ceremony, strands settle parallel at the throat, kundan centres stay seated, and earring pearls match necklace tone at the face.
-
 ## Mistakes to avoid
 
 Judging pearl sets strand by strand instead of tone agreement across the whole composition. Ignoring rim gaps around kundan stones that centres will move against. Accepting centre roll behaviour that exposes thread under the chin. Matching shallow clasps to heavy multilayer mass without proportion checks. And immersion cleaning sets whose pearls, threads and foil all punish moisture together.
 
-## Checks before you buy
-
 Scan pearl coatings, tone agreement and size discipline across every strand in daylight views. Verify kundan rim closure and embellishment rhythm around the full curve. Judge strand tension, centre roll behaviour and clasp proportion against set mass. Compare earring pearls and settings against necklace standards, then photograph completeness at delivery.
 
 Related reading: [Necklace Set Contents: What Should Be Included](/guides/necklace-set-contents), [Layering Necklaces Without Tangles](/guides/layering-necklaces-without-tangles) and [Travelling with Jewellery](/guides/travelling-with-jewellery). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

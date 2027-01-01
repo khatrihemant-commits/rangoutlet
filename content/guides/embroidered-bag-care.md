@@ -26,7 +26,7 @@ Ask the seller what the base cloth is, because the cloth decides most of the car
 
 ## Everyday carry habits that prevent damage
 
-The most common damage to an embroidered bag is abrasion, not stains. A chain strap drawn across beadwork repeatedly will lift threads and dull the finish. Wear the bag on the side away from a rough shawl, keep a smooth fabric between the strap and the work where possible, and avoid sliding the bag across a table edge or a car seat.
+Abrasion, not stains, is the damage that shows first on an embroidered bag. A chain strap drawn across beadwork repeatedly will lift threads and dull the finish. Wear the bag on the side away from a rough shawl, keep a smooth fabric between the strap and the work where possible, and avoid sliding the bag across a table edge or a car seat.
 
 Rings and bangles catch on raised beadwork, which is why the bag should sit on the outside of your hand rather than in it. If the bag has a wrist loop, use the loop rather than gripping the embroidered body directly.
 

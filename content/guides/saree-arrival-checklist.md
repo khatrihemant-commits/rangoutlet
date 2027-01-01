@@ -56,7 +56,7 @@ Note whether the pico has been done at both ends. A saree pico'd at one end and 
 
 ## Colour in daylight
 
-Take the saree to a window and look at it without a filter. Compare it with the photographs in the listing, and with the outfit you plan to wear it with. Colour differences are the most common disappointment, and they are easiest to raise in the first week.
+Take the saree to a window and look at it without a filter. Compare it with the photographs in the listing, and with the outfit you plan to wear it with. Colour differences can disappoint, and they are easiest to raise in the first week.
 
 If the shade is close but not what you expected, decide whether it works with your wardrobe rather than whether it matches the photograph exactly.
 
@@ -73,8 +73,6 @@ If the label says dry clean, take it to a cleaner before the first wearing rathe
 Note how the saree hangs after its first clean. A drape that changes noticeably tells you the piece had a finish that washing removed.
 
 Keep the care note with the saree, since it is the one piece of information you will need again and the one most easily lost.
-
-## Worked example
 
 A shopper receives a blue handloom cotton saree and checks it the same evening. In daylight she finds the fall is stitched with a thread a shade lighter than the saree and that the blouse piece is ten centimetres shorter than the listing said. She photographs both, messages the seller, and receives a partial refund that covers having the fall redone and buying a blouse piece.
 

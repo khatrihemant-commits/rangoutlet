@@ -64,8 +64,6 @@ Book the tailor before the event week, and take the shoes and the blouse to the 
 
 If the lehenga needs length added, that is rarely possible without a visible join. A hem can be shortened easily; a short skirt cannot be lengthened.
 
-## Worked example
-
 A shopper receives a blue georgette lehenga three weeks before a wedding. She tries it with her heels and finds the hem is right but the waistband slides when she walks. The blouse fits at the bust and pinches at the armhole. She photographs everything, returns nothing, and takes the set to a tailor who tacks the waistband and lets out the armhole. Both fixes take four days and the lehenga needs nothing more on the day.
 
 She also notes the tailor's estimate in her phone, so if the armhole is not right at collection she has the date and the agreed fix to refer to.

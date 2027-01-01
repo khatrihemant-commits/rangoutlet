@@ -64,8 +64,6 @@ Carry two spare pins and check the drape after dancing, after climbing stairs an
 
 If the dupatta is silk and heavy, rest it periodically by shifting the drape to the other shoulder, which gives the fabric and your shoulder a break.
 
-## Worked example
-
 A guest wears a red georgette lehenga for a reception. She plans a single shoulder drape with the rest taken across the body and tucked at the belt, pins two points at the shoulder and one at the waist, and carries two spare pins. After the first dance she checks the drape and finds one pin has pulled through the georgette, so she replaces it with a pin through a fold rather than a single layer. The dupatta holds for the rest of the evening.
 
 ## Mistakes to avoid

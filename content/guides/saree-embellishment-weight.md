@@ -68,8 +68,6 @@ Ask whether the piece needs dry cleaning only, since sequins and stones rarely t
 
 Roll heavy embellished sarees rather than folding them sharply, since a fold through dense work can bend wires and loosen settings.
 
-## Worked example
-
 A shopper chooses between two magenta sarees for a wedding. She asks both sellers for the weight, and the second gives a number for the saree and its blouse piece. The heavier of the two has dense work across the pallu, and she plans to wear it for the ceremony only, with a lighter saree for the evening. She pins the pallu with two points rather than one, and the shoulder holds all day.
 
 She also weighs her own petticoat against the saree before the event, and swaps to a firmer one when the combination rolls at the waist.

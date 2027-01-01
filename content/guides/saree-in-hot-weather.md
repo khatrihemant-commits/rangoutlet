@@ -64,15 +64,13 @@ A printed saree hides a damp patch better than a plain one in the same shade, si
 
 ## Practical kit for a hot day
 
-Carry tissues, a small fold of powder paper and a spare pin. A hand fan is more useful than most people expect, and a small bottle of water matters more than a third lipstick.
+Carry tissues, a small fold of powder paper and a spare pin. A hand fan is more useful than it sounds, and a small bottle of water matters more than a third lipstick.
 
 Plan where you will sit. A shaded seat changes the experience of an outdoor function more than any choice of fabric.
 
 A small cloth in the bag handles both a damp forehead and a spill, and it weighs almost nothing.
 
 If the venue is outdoors, a wide brimmed hat is not usually an option with a saree, so an umbrella becomes the shade you carry.
-
-## Worked example
 
 A guest attending a midday ceremony in a hot month chooses a blue handloom cotton saree with a cotton petticoat, a sleeveless cotton blouse and a loose drape with broad pleats. She carries a fan and a spare pin, and pins the pallu at one shoulder only. By the end of the afternoon nothing has needed adjusting and the saree is dry, while a cousin in a heavy georgette has retreated indoors.
 

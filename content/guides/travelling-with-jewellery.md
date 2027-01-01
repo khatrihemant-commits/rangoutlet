@@ -74,8 +74,6 @@ Put the folder inside a drawer rather than on a surface, and take it out only wh
 
 If the room has a safe, use it for the pieces you are not wearing, and keep the rest with you.
 
-## Worked example
-
 A guest travelling for a wedding packs one gold toned set in a three pocket folder, with the necklace laid straight and the clasp fastened, the earrings in a pouch with their backs on, and two spare backs in a tiny box. She keeps the folder in her handbag, photographs the pieces in the hotel, and uses the same drawer as the one place for them each day. Nothing knots and nothing is left behind.
 
 She also notes the pieces she wore on each day, which helps her remember what needs cleaning when she gets home.

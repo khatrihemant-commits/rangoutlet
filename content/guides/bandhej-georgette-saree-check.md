@@ -67,10 +67,6 @@ Where home laundering is permitted, immerse the whole saree in cool water cradle
 
 Iron georgette parts at gentle heat behind barrier cloths per supplier notes, smoothing zari motifs by palm rather than crushing metallic relief beneath the plate. Air after each wear before folding, with tissue shielding zari fields from rough neighbours during shared storage. Rotate fold lines between wears so identical creases never harden across spot rows and shade transitions alike.
 
-## Worked example
-
-Chosen for a festive evening is a blue and green double shaded bandhej Banarasi georgette saree stitched with zari boota and floral borders. The buyer requests reverse views proving spots pass through both faces with tight mustard seed halos, then traces spot rows in flat photographs for spacing regularity without selvedge drift. Zari bootas sit flat with crisp outlines and border junctions terminate motifs whole rather than clipped. She maps saturation toward the pallu shoulder in drape planning, matches her petticoat into the deep shade family, and trials pinning firmness for fluid georgette slide behaviour at home. Worn through the evening, dots remain defined across pleat compressions and zari jal catches light without snagging against smooth accessories chosen deliberately.
-
 ## Mistakes to avoid
 
 Accepting print imitation spots without reverse face verification. Tolerating blurred oversized dots surrendering mustard seed intricacy buyers paid for. Ignoring zari pucker intervals that prevent fields settling flat across torso diagonals. Leaving double shade saturation placement to dressing chance. And scrubbing resist halos during washing until dot definition dissolves into blotches.
@@ -80,6 +76,8 @@ Accepting print imitation spots without reverse face verification. Tolerating bl
 Begin with views of both faces so resist construction and halo tightness can be confirmed properly. Follow spot spacing plus zari motif flatness across flat and close daylight photographs. Locate double shade saturation zones and plan pallu placement accordingly. Decide petticoat and blouse opacity against sheer ground behaviour, then test wash approach on hidden spotted corners.
 
 Related reading: [Bandhani Georgette Saree: Check the Tied Dots](/guides/bandhani-georgette-saree-check), [Check a Saree Colour in Daylight](/guides/saree-colour-in-daylight) and [Pressing Georgette and Chiffon Safely](/guides/pressing-georgette-and-chiffon). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

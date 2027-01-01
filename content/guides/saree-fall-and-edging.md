@@ -52,7 +52,7 @@ On a saree with a woven border, ask the tailor to keep the stitch line in the pl
 
 ## Timing, cost and the first wearing
 
-Have the fall and pico done before the saree is worn for the first time, not after. A saree worn without a fall and then finished can show a line of wear at the hem that does not come out.
+Have the fall and pico done before the saree is worn for the first time, not after. Book the work a week before the event so a delay does not leave you without the finish. A saree worn without a fall and then finished can show a line of wear at the hem that does not come out.
 
 Ask what the work costs and how long it takes, and collect the offcut of fall fabric in case a repair is needed later.
 
@@ -65,8 +65,6 @@ Lay the saree flat and look along the hem. The fall should sit straight, with no
 Run a finger along the inside of the hem; a rough thread end will catch on a petticoat or on skin all evening.
 
 Check both ends against each other by folding the saree in half lengthways. A difference of half a centimetre is invisible on the body, but a visible difference at the pallu is not.
-
-## Worked example
 
 A shopper takes a new handloom cotton saree to a tailor and asks for a fall and pico. The tailor matches the thread under daylight, stitches the fall to the pleated end, and finishes both ends narrowly. At collection she checks the hem against a table edge, finds it straight, and keeps the offcut. After three washes the hem is unchanged, while an older saree finished without a pico has begun to fray at one end.
 

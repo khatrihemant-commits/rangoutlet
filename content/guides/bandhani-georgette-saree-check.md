@@ -65,8 +65,6 @@ Georgette holds its crinkled texture well, but the tied dots are dye work, so fo
 
 Store bandhani away from direct sun between events, since prolonged light fades dye unevenly and a shaded pallu folded inside the pleats can fade at a different rate from the exposed border. If you hang the saree for a short period before an outing, keep it out of a bright window while it waits.
 
-## Worked example
-
 A buyer chooses an orange and white bandhani georgette with a narrow zari border. She asks for a reverse photograph and sees the dots carried through the cloth, then checks a window light picture to confirm the orange reads warm rather than fluorescent. She pairs it with a plain white blouse, chooses a petticoat close to the white of the dots so the hem stays soft, and practises pleats that hold during a short walk. On the day, the dot field reads evenly across the pleats and the border sits straight at the shoulder.
 
 ## Mistakes to avoid

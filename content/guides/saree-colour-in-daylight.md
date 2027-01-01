@@ -40,7 +40,7 @@ Take a photograph of the saree with a flash and look at the result on a screen. 
 
 If the saree will be photographed at the event, this test matters more than the daylight one, because the photographs are what you will look at afterwards.
 
-Ask a friend to photograph you in the saree with a flash, from three paces. That is closer to how the event photographs will look than a close up of the cloth.
+Ask a friend to photograph you in the saree with a flash, from three paces. That is closer to how the event photographs will look than a close up of the cloth. Review the photo at normal brightness on a computer screen, not at full brightness on a phone in sunlight.
 
 ## Compare it with the rest of the outfit
 
@@ -69,8 +69,6 @@ If the difference is noticeable, message the seller in the first week. If it is 
 Keep the seller's photograph in the same folder as your own daylight shot. Comparing them after the event is how you learn which sellers photograph accurately.
 
 If you order a second saree from the same seller, compare the new daylight photograph with the first, which tells you whether the studio light is consistent.
-
-## Worked example
 
 A shopper buys an orange Chanderi saree for an evening reception. In daylight it is bright apricot, under her table lamp it deepens to rust, and with a flash it looks the way it will in the photographs. She chooses a gold toned blouse rather than a silver one, because the gold holds up under the warm hall light, and the photographs from the evening match what she saw at home.
 

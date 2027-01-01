@@ -33,7 +33,7 @@ Stole formats run longer and narrower than dupattas, and raw silk pieces commonl
 
 Width decides shoulder coverage and warmth. A broad raw silk stole folds into a substantial shoulder panel for winter layering over kurtis. A narrow width suits neck loops in transitional weather. Because raw silk holds structure, broad widths keep their panel shape at the shoulder instead of slumping, which is an advantage for formal layering and a consideration for anyone who dislikes stiff cloth near the face.
 
-Ends finish the silhouette in mirror and photograph. Plain hems, woven stripes and fringed ends each suit different outfits. Fringe on raw silk is usually warp threads knotted at the edge, sturdy when knots sit firm against the cloth. Check end hems and any fringe security in close photographs, and confirm stripe placement at ends if the design uses contrast bands there.
+Ends finish the silhouette in mirror and photograph. Plain hems, woven stripes and fringed ends each suit different outfits. Fringe on raw silk can be warp threads knotted at the edge, sturdy when knots sit firm against the cloth. Check end hems and any fringe security in close photographs, and confirm stripe placement at ends if the design uses contrast bands there.
 
 ## Texture, grip and behaviour over outfits
 
@@ -64,8 +64,6 @@ Occasion formality follows hand and sheen together. Raw silk sheen is quieter th
 Follow the care information supplied with the stole. Raw silk grounds with raised slubs ask for gentle handling in washing, favouring support of the whole length and avoidance of wringing that breaks slub fibres at their thickest points. Test any product on a hidden corner or end hem first and inspect after drying.
 
 Air after wearing, especially where the stole looped at the neck through warmth, and fold on alternating lines so shoulder creases rotate rather than hardening across slub ridges. Store away from rough neighbouring garments whose embroidery catches slub loops and pulls them proud. Keep stored raw silk out of strong sunlight, which fades dye unevenly between exposed folds and protected centres.
-
-## Worked example
 
 A buyer wants a handwoven raw silk stole to layer over plain kurtis through winter. She asks for flat lay and close texture photographs and sees gentle slub scatter with no dense bands, straight selvedges, and no long thin streaks along the length. Dimensions compare well with a scarf she loops at the neck, and a pink shade photographs evenly from end to end in daylight. She follows the supplied care guidance on first washing, tests a hidden corner, and loops the stole over textured cotton kurtis where its grip keeps it in place through the day. The slub texture reads as craft rather than fault beside her plain outfits.
 

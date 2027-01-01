@@ -37,7 +37,7 @@ Thread embroidery over a curved frame adds surface texture that can catch on sar
 
 ## Carry methods and hand position
 
-Oval clutches are usually hand carried or worn with a detachable chain or strap where provided. The curved body nestles against the palm differently from a box clutch: the hand wraps the arc, fingers supporting the underside curve. Try holding a similar shaped object, such as a zip pouch of comparable length, to judge whether the carry feels secure through a greeting line.
+Oval clutches are hand carried or worn with a detachable chain or strap where provided. The curved body nestles against the palm differently from a box clutch: the hand wraps the arc, fingers supporting the underside curve. Try holding a similar shaped object, such as a zip pouch of comparable length, to judge whether the carry feels secure through a greeting line.
 
 Chain attachment points on oval frames sit at the ends of the curve, where the frame narrows. Chains hung from end points swing the clutch against the hip with a pendulum motion that can abrade saree borders. Shorter chains and hand carry keep the decorated face outward and controlled. If a chain is included, confirm its length and whether it detaches, because a fixed long chain forces one carrying style on occasions that need another.
 
@@ -87,9 +87,9 @@ A zip following the arc or a framed clasp distributes pressure along the curve. 
 
 Soft items toward the ends first, rigid items along the central span next, then close and verify the top curve meets evenly.
 
-### How is an oval clutch best carried?
+### How is an oval clutch carried?
 
-Usually by hand with fingers supporting beneath the curve, or on a short chain. Long chains swing it against saree borders and embroidery.
+By hand with fingers supporting beneath the curve, or on a short chain. Long chains swing it against saree borders and embroidery.
 
 ### Where does oval clutch wear start?
 
@@ -118,8 +118,8 @@ At the tightest curve points near each end, where stitching and embroidery bases
   },
   {
    "@type": "Question",
-   "name": "How is an oval clutch best carried?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Usually by hand with fingers supporting beneath the curve, or on a short chain. Long chains swing it against saree borders and embroidery."}
+   "name": "How is an oval clutch carried?",
+   "acceptedAnswer": {"@type": "Answer", "text": "By hand with fingers supporting beneath the curve, or on a short chain. Long chains swing it against saree borders and embroidery."}
   },
   {
    "@type": "Question",

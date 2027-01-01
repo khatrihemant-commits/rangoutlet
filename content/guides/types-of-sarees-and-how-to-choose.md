@@ -74,6 +74,8 @@ Write down the event, the weather, the likely hours of wear, the blouse situatio
 
 Browse [sarees in the RangOutlet catalogue](/#catalog) and select the fabric category that interests you. For a broader outfit comparison, read the [complete guide to Indian ethnic wear](/guides/complete-guide-indian-ethnic-wear). These are proposed draft links until the pages are added to the live guide directory.
 
+Related reading: [Indian Ethnic Wear Fabrics Explained: Silk, Georgette, Chiffon, Cotton and Chanderi](/guides/indian-ethnic-wear-fabrics), [How to Read an Online Saree Listing](/guides/how-to-read-a-saree-listing) and [Saree Fall and Edging: What to Ask a Tailor](/guides/saree-fall-and-edging). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### Which saree is easiest to drape?

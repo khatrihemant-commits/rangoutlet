@@ -75,8 +75,6 @@ A buyer brings home a printed georgette saree with a contrast border and asks ho
 
 Skipping the damp white cloth colour test on contrast bordered pieces. Scrubbing localised marks across open georgette weave. Wringing wet cloth into spiral creases pressing cannot remove. Drying in sun where folds shadow fading into panels. And pressing damp georgette until plate heat glazes the surface flat.
 
-## Checks before you wash
-
 Read supplier care guidance for your specific piece first. Test plain water and intended product on a hidden corner, inspecting after drying. Prepare cool water and full sheet support, then wash without scrubbing or wringing. Dry flat in shade smoothed to shape, and press low through a barrier only when fully dry.
 
 Related reading: [Ironing a Silk Saree: Gentle Heat, No Shine](/guides/ironing-a-silk-saree), [Pressing Georgette and Chiffon Safely](/guides/pressing-georgette-and-chiffon) and [Food Spill on a Silk Saree: What to Do](/guides/food-spills-on-silk). You can also [browse the current collection](/#catalog).

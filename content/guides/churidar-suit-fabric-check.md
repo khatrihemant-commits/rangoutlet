@@ -67,8 +67,6 @@ Follow the care information supplied with the set for washing, and consider the 
 
 Once stitched, wash and iron following the supplier guidance, testing any product on a hidden seam allowance first. Store the suit folded so the ankle gathers are not crushed along a single crease line for months.
 
-## Worked example
-
 A buyer orders a cream and blue printed cotton churidar set. She measures waist to ankle and agrees a finished length with gathering allowance written on the slip. At the cutting layout check, the tailor shows the border falling at the ankle end and the grain running straight on both legs. At trial she sits, stands and walks the shop floor, distributes the gathers evenly, and confirms the ankle opening passes her foot comfortably. The finished suit shows a neat stack of folds above the shoe.
 
 ## Mistakes to avoid

@@ -36,7 +36,7 @@ Look at the sleeve from the side as well as the front. A sleeve that looks right
 
 ## Check the bottom
 
-Pull the bottom on and check the waist, the rise and the hem. A waistband that sits too high rides up as you walk; one that sits too low slides down. Sit in it and see whether the waistband digs, which is the most common reason a ready suit is left in the cupboard.
+Pull the bottom on and check the waist, the rise and the hem. A waistband that sits too high rides up as you walk; one that sits too low slides down. Sit in it and see whether the waistband digs, a problem that can leave a ready suit in the cupboard. Check the seat and the armhole while seated, since both decide comfort.
 
 Check the hem against the shoe. A salwar cut for flats will drag with heels, and a straight pant cut for heels will look short with flats.
 
@@ -67,8 +67,6 @@ If something is wrong, report it before you wash or alter. Many problems are sma
 If the suit fits but needs a small alteration, photograph the fit before the alteration so you have a record of how it arrived.
 
 If the suit needs several small changes, add up the cost before you decide. A set that needs three alterations may be cheaper to return than to keep.
-
-## Worked example
 
 A shopper receives a pink georgette suit ten days before a function. She tries it with the heels she plans to wear and finds the kameez perfect and the straight pants an inch long. She checks the seams, finds them clean, and has the hem taken up locally rather than returning the set. The alteration costs less than the postage, and the suit is ready four days early.
 

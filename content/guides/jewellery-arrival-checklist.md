@@ -64,8 +64,6 @@ Keep the box and the receipt together with the photographs. If a fault appears i
 
 Keep the silica packet that came in the box if you live somewhere humid, and replace it once a season. A piece stored damp will tarnish at the joins long before the surface shows anything.
 
-## Worked example
-
 A shopper receives a necklace set and photographs it the same evening. Under a lamp she notices that two stones on one side sit slightly high, and that the hook needs bending before it holds. She messages the seller with photographs within the return window, receives a replacement, and checks the new piece the same way before wearing it to a wedding. The replacement needs no adjustment.
 
 ## Mistakes to avoid

@@ -53,7 +53,7 @@ Interior lining colour and pockets decide daily usability. Pale linings show dye
 
 ## Pairing tie dye colour with outfits
 
-Tie dye bursts carry two or more hues in cloud patterns that rarely match outfit prints exactly. Pairing works best when one burst colour echoes a solid outfit tone and base neutrals do the rest. A pink and yellow burst over white or cream kurtas reads summery and deliberate. The same burst over a busy printed kurti competes in three directions at once.
+Tie dye bursts carry two or more hues in cloud patterns that rarely match outfit prints exactly. Pairing works well when one burst colour echoes a solid outfit tone and base neutrals do the rest. A pink and yellow burst over white or cream kurtas reads summery and deliberate. The same burst over a busy printed kurti competes in three directions at once.
 
 Scale of burst matters beside outfit pattern. Large cloud fields need plain outfit grounds to read as design. Fine ring patterns carry texture interest over light prints without shouting. Decide whether the bag is the outfit accent or a supporting colour note, then choose burst scale and contrast to match that job.
 
@@ -64,8 +64,6 @@ Occasion formality follows material more than colour. Suede tie dye reads boutiq
 Follow the care information supplied for the specific base material. Suede asks for dry handling, gentle brushing and protection from rain and perfume overspray. Cotton asks for tested first washing following guidance, with dye mixing managed by separate washing until behaviour is known. In both cases test products on hidden seam allowances first.
 
 Store tie dye bags stuffed lightly to hold body shape without stretching seams, away from direct sun that fades dye bursts unevenly between exposed and folded faces. Hang suede slings by their straps briefly to air after use, then store flat. Cotton totes fold easily but crease dye fields along identical lines if always folded the same way, so rotate fold lines between uses.
-
-## Worked example
 
 A buyer shortlists a pink and yellow tie dyed suede sling bag for summer outings. She asks whether the photograph shows the actual piece and receives a second face photograph confirming the colour burst sits centred on the front panel clear of seams. Strap drop compares well with a sling she wears at hip height, and the zip line photographs flat without puckering. She plans the bag over plain white and cream kurtis, carries it in dry weather, and brushes the suede nap after each outing. The burst placement reads as designed each wear because the checks were made before purchase.
 
@@ -95,7 +93,7 @@ Ask for strap length or drop measurement and compare with a sling bag you wear a
 
 ### What closure suits a soft tie dye body?
 
-A zip seated flat without panel puckering secures best. Magnetic closures gape on soft bodies when full, and drawstrings suit soft contents only.
+A zip seated flat without panel puckering secures well. Magnetic closures gape on soft bodies when full, and drawstrings suit soft contents only.
 
 ### How should tie dye bags be stored?
 
@@ -125,7 +123,7 @@ Stuffed lightly to hold shape, away from direct sun, with fold lines rotated for
   {
    "@type": "Question",
    "name": "What closure suits a soft tie dye body?",
-   "acceptedAnswer": {"@type": "Answer", "text": "A zip seated flat without panel puckering secures best. Magnetic closures gape on soft bodies when full, and drawstrings suit soft contents only."}
+   "acceptedAnswer": {"@type": "Answer", "text": "A zip seated flat without panel puckering secures well. Magnetic closures gape on soft bodies when full, and drawstrings suit soft contents only."}
   },
   {
    "@type": "Question",

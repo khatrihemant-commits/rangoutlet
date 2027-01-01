@@ -65,8 +65,6 @@ Follow the care information supplied with the saree. Dense yarn dyed patterning 
 
 Air after wearing and fold so pallu figures are not creased sharply along identical lines each storage cycle. Rotate fold positions between wears to spread mechanical stress across different yarn passages. Store away from rough garments and strong sunlight, humidity dulls silk lustre unevenly across figured fields and sun fades miniature accent hues at differing rates.
 
-## Worked example
-
 A buyer shortlists a maroon handwoven single ikat patola silk saree for a formal celebration. She asks for close motif photographs from both faces and sees miniature figures holding internal details with tight feathering, identical colour allocation across repetitions, and the pattern carried through to the reverse. A full length view shows figure rows landing evenly without drift toward either selvedge. She plans an open pallu fall to display the figured end panel, pairs a plain ground tone blouse, and trials the drape with firm waist anchoring for the dense border weight. Worn, the intricate rows read clearly across the pleats and the pallu figures hang upright at the shoulder.
 
 ## Mistakes to avoid
@@ -95,7 +93,7 @@ Drift accumulates across the cloth and pleats redraw it as leaning rows. True pa
 
 ### How should a patola pallu be worn?
 
-Intricate figured end panels show best hanging open or in a soft fold. Tight pleating fragments miniature figures and hides the design density.
+Intricate figured end panels show well hanging open or in a soft fold. Tight pleating fragments miniature figures and hides the design density.
 
 ### How should a patola saree be stored?
 
@@ -125,7 +123,7 @@ Aired after wearing and folded on rotating lines away from sun, humidity and rou
   {
    "@type": "Question",
    "name": "How should a patola pallu be worn?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Intricate figured end panels show best hanging open or in a soft fold. Tight pleating fragments miniature figures and hides the design density."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Intricate figured end panels show well hanging open or in a soft fold. Tight pleating fragments miniature figures and hides the design density."}
   },
   {
    "@type": "Question",

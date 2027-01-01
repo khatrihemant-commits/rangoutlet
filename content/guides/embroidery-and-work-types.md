@@ -74,11 +74,11 @@ A heavily worked lehenga can suit a formal reception but may be tiring for a day
 
 For an everyday piece, small, secure details may be easier to care for than extensive surface work. For a one time event, borrowing or renting can be sensible if storage and cleaning are concerns. Ask the owner before altering or cleaning a borrowed garment.
 
-## Questions to ask before ordering
-
 Ask what the decoration is made from, whether the garment is lined, how the reverse is finished and what cleaning is recommended. Confirm dimensions, set contents and whether the selected variant matches the photo. If comfort matters, ask about the weight and whether the embroidery is raised. When the answer is unclear, choose a garment with visible information rather than relying on a guess.
 
 Browse [embroidered sarees and suits](/#catalog). For the base textile, read [Indian ethnic wear fabrics explained](/guides/indian-ethnic-wear-fabrics), and for outfit choices, see the [complete ethnic wear guide](/guides/complete-guide-indian-ethnic-wear). These guide links remain proposed drafts.
+
+Related reading: [Chikankari Saree: Check the Hand Embroidery](/guides/chikankari-saree-check), [How to Reduce Zari Tarnish on a Saree](/guides/zari-tarnish-prevention) and [Embellished Sarees: Check the Weight First](/guides/saree-embellishment-weight). You can also [browse the current collection](/#catalog).
 
 ## Frequently asked questions
 

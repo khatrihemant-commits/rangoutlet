@@ -20,7 +20,7 @@ Earrings are a gift of two halves: the design people notice and the fastening th
 
 ## Start with the fastening
 
-A push back suits a straight post and is the most common. A screw back is more secure and slower to put on, which suits someone who dresses in a hurry less well. A hook needs a piercing that holds it, and a clip needs no piercing at all.
+A push back suits a straight post and is a familiar, simple choice. A screw back is more secure and slower to put on, which suits someone who dresses in a hurry less well. A hook needs a piercing that holds it, and a clip needs no piercing at all.
 
 If you are not sure about the recipient's ears, ask a family member rather than guessing. A beautiful pair that cannot be worn is not a gift, and it is the sort of thing nobody mentions.
 
@@ -28,7 +28,7 @@ If the recipient has more than one piercing, a pair that suits the lowest hole m
 
 ## Weight and the length of a function
 
-Heavy earrings are tiring after a few hours, and a gift that hurts is remembered for the wrong reason. A light pair can be worn often, which is what most people want from everyday jewellery.
+Heavy earrings are tiring after a few hours, and a gift that hurts is remembered for the wrong reason. A light pair can be worn often, which is what everyday jewellery should offer.
 
 If the recipient attends long functions, a mid sized pair with a secure back will be worn far more than a dramatic chandelier. If they dress up rarely, the dramatic pair may be exactly right, so the question is really about their calendar.
 
@@ -66,13 +66,11 @@ If you are unsure of taste, a small pair in a classic shape is a safer gift than
 
 Keep the box, the pouch and the tag until the pair has been worn once. A gift that can be returned in its original state is easier for the recipient to exchange for something they will wear weekly, and nobody has to have an awkward conversation about it.
 
-## Worked example
-
 A shopper buys earrings for a sister who wears gold studs daily and attends two weddings a year. She chooses a light gold toned drop with a screw back, length given in the listing, and includes the receipt in the card. Her sister wears them to a wedding and then to the office with the drops removed, because the pair came with a small stud as part of the design.
 
 ## Mistakes to avoid
 
-Buying a statement pair for someone who wears studs. Ignoring the fastening and choosing a hook for a wearer whose piercings are loose. Choosing plated metal for a person with known sensitivities. Skipping the weight, which is the most common cause of an unworn gift. And buying without an exchange option when you are guessing.
+Buying a statement pair for someone who wears studs. Ignoring the fastening and choosing a hook for a wearer whose piercings are loose. Choosing plated metal for a person with known sensitivities. Skipping the weight, which can leave a gift unworn. And buying without an exchange option when you are guessing.
 
 ## Checks before you buy
 

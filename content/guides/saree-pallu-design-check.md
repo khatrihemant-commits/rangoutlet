@@ -34,7 +34,7 @@ If you plan to pin the pallu tight against the blouse, most of the design will n
 
 A pallu that is narrower than the shoulder span will not sit flat unless it is pinned at both ends, which changes where the pins go and how the drape hangs.
 
-Measure the pallu against a dupatta you already own, since most people can picture a dupatta's width more easily than a number.
+Measure the pallu against a dupatta you already own, since a familiar width is easier to picture than a number.
 
 ## Border weight and the shoulder
 
@@ -71,8 +71,6 @@ If the event includes a second function with a different drape, check whether th
 A pallu with a heavy border sits better in a soft fold than stretched flat, and a soft fold also takes pressure off the pins.
 
 If the pallu has a wide border, fold it so the border runs along the fall rather than across it, which keeps the line clean in photographs.
-
-## Worked example
 
 A shopper chooses an orange Chanderi saree with a zari border on one edge and a central motif on the pallu. She checks that the motif reads correctly when the pallu falls over her left shoulder, plans two pins into the plain area, and wears a plain blouse so the border leads. In the photographs the motif sits upright and the border is visible along the fall, which is what she intended.
 

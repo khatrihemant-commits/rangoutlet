@@ -67,10 +67,6 @@ Air after wearing and store folded on rotating lines so identical creases do not
 
 Pressing follows cotton silk guidance with low heat through a barrier on plain sections, hand smoothing motif areas rather than flattening zari relief under a hot plate. Fine striped grounds mark under careless heat in ways heavier cottons forgive, so patience at low settings preserves the texture you selected the weave for.
 
-## Worked example
-
-A buyer shortlists a green handloom Chanderi cotton silk saree with zari bird motifs along a pink lower border and silver toned upper band, blouse piece included. She traces stripe direction in a square flat photograph and finds parallel even banding with motifs sitting flat and complete along the border row. The stated length with blouse suits her drape habit, and the blouse tone matches the ground in daylight at the shoulder crossing. She plans an open pallu fall for the motif end panel, matches her petticoat to the deep green ground, and wears smooth jewellery dressed before the saree. The striped texture shimmers through the pleat fan and the border frames the hem without sagging.
-
 ## Mistakes to avoid
 
 Confusing Chanderi stripe texture illusion with true ground waviness without a square photograph. Accepting clipped border motifs at metallic band junctions. Cutting the blouse piece before mapping border strips for sleeves. Showing a contrast petticoat through sheer pleat layers by accident. And pressing zari motifs flat under direct heat until metallic outlines dull.
@@ -80,6 +76,8 @@ Confusing Chanderi stripe texture illusion with true ground waviness without a s
 Confirm total length including blouse and blouse piece dimensions. Trace stripe direction and motif flatness in square flat and close photographs. Inspect border junctions for complete motifs and straight transitions. Compare blouse tone in daylight, then plan pallu method and petticoat tone accordingly.
 
 Related reading: [What to check before buying a Chanderi saree](/guides/chanderi-saree-what-to-check), [Handloom Cotton Saree: Check Weave and Border](/guides/handloom-cotton-saree-check) and [How to Read an Online Saree Listing](/guides/how-to-read-a-saree-listing). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -24,7 +24,7 @@ A push back slides onto a straight post and grips by friction, so it is quick bu
 
 Each has a different failure mode: push backs can slide off, screw backs can strip if cross threaded, hooks can slip out of a loose piercing, and clips can pinch. Knowing which one is likely tells you what spare to keep in your bag.
 
-The most common mid evening problem is not a broken earring but a missing back, and the fix is a spare in a small pouch rather than a search on a floor. Ask the seller whether the pair can be ordered with extra backs, since matching a back to an unusual post later is harder than it sounds, and a back that fits loosely will drop the earring as surely as having none at all.
+A missing back, not a broken earring, can end an evening early, and the fix is a spare in a small pouch rather than a search on a floor. Ask the seller whether the pair can be ordered with extra backs, since matching a back to an unusual post later is harder than it sounds, and a back that fits loosely will drop the earring as surely as having none at all.
 
 ## Match the back to the weight of the design
 
@@ -54,7 +54,7 @@ A shopper chooses between two pairs of similar blue earrings. The first has a th
 
 ## Mistakes to avoid
 
-Choosing a pair by the front only. Assuming plated means hypoallergenic. Wearing a heavy drop on a thin post all evening. Buying spares without checking the post diameter. And keeping backs loose in a bag, where they disappear within a week.
+Choosing a pair by the front only. Assuming plated metal is safe for sensitive ears. Wearing a heavy drop on a thin post all evening. Buying spares without checking the post diameter. And keeping backs loose in a bag, where they disappear within a week.
 
 ## Checks before you buy
 

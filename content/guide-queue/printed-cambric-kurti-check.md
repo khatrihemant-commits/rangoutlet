@@ -67,10 +67,6 @@ Where home washing is permitted, immerse with every panel supported in cool wate
 
 Iron while slightly damp at cotton suited heat as supplier notes direct, shielding printed zones with palm smoothing wherever motifs crowd thickly. Store aired fully after wear on hangers preserving shoulder shape or folded rotating lines preventing identical creases across print fields. Cambric kurtis kept shaded and supported hold registration clarity through frequent warm season rotation.
 
-## Worked example
-
-Summer office wear draws one buyer to an orange and pink block printed cambric kurti with three quarter sleeves and drawstring waist. She confirms bust, waist and length figures against her measurements, sizing for shoulder accuracy while planning drawstring waist refinement. Flat daylight views show block repeats landing evenly across front panels with impression strength holding from neckline to hem and edges clean on the fine cambric ground. The V neckline finishing appears faced with print motifs placed deliberately at its junction, and three quarter cuffs hang untwisted in worn photographs. She tests wash behaviour on a seam allowance first and trials the kurti over her planned bottomwear and innerwear layers. Across the working week registration stays crisp on the torso and the drawstring waist adjusts cleanly after washing.
-
 ## Mistakes to avoid
 
 Judging block registration from cropped motif photographs instead of full panel views. Sizing by label letters without bust and length figures for drawstring styles. Assuming decorative front ties provide waist adjustment without casing verification. Ignoring V neckline print slicing and finishing technique. And sun drying printed cambric folded so motif fields fade into visible panels.
@@ -80,6 +76,8 @@ Judging block registration from cropped motif photographs instead of full panel 
 Confirm bust, waist, length, sleeve and neckline figures against your measurements. Inspect repeat spacing, impression evenness and edge clarity across full panels in daylight. Verify drawstring function, V finishing and cuff hang in detail views. Test wash behaviour on a seam allowance, then trial the kurti over planned layers and bottomwear.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Pressing Printed and Embroidered Kurtis](/guides/pressing-printed-and-embroidered-kurtis) and [Preventing Kurti Colour Transfer](/guides/preventing-kurti-colour-transfer). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

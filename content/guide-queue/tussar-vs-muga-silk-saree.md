@@ -67,8 +67,6 @@ Test any cleaning product on a hidden corner of the specific silk involved and i
 
 Store both silks folded on rotating lines with full airing after wear. Perspiration salts dull metallic borders on both grounds and mark pale muga casts unevenly if folded damp. A breathable cover in a dry space preserves tussar texture definition and muga golden evenness through seasons between outings.
 
-## Worked example
-
 A buyer must choose between a textured tussar saree with brocade patches and a smooth golden muga saree with a Banarasi style border for a winter wedding sequence. Daylight photographs show tussar slub scatter against muga smooth regularity, and a home drape trial with similar cloth weights confirms she prefers structured pleats that hold through seated meals. She chooses tussar for the long day function, pairs a plain blouse to let matte texture and brocade patches lead, and reserves muga luminosity for a shorter evening appearance planned later. The choice was made on hand and lighting behaviour rather than colour photographs alone.
 
 ## Mistakes to avoid

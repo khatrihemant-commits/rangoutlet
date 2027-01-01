@@ -17,7 +17,7 @@ category_links: /#catalog for the Dupattas & Wraps collection
 ---
 # Maheshwari Dupatta: Check Weave, Checks and Borders
 
-Maheshwari dupattas translate the fine cotton silk handloom tradition into wraps traditionally woven with fine silk and cotton, usually plain with floral or geometric patterns such as stripes and checks. Listings include black and silver and red cotton silk pieces in the Dupattas collection. At dupatta scale the Maheshwari virtues and faults both magnify: fine weave transparency interacts with outfit colours beneath, check geometry crosses torsos at conversational distance, and border framing decides whether the wrap finishes ensembles or fights them. Buying checks therefore borrow saree weave discipline scaled honestly to wrap proportions and drape methods.
+Maheshwari dupattas translate the fine cotton silk handloom tradition into wraps traditionally woven with fine silk and cotton, plain or patterned with floral or geometric motifs such as stripes and checks. Listings include black and silver and red cotton silk pieces in the Dupattas collection. At dupatta scale the Maheshwari virtues and faults both magnify: fine weave transparency interacts with outfit colours beneath, check geometry crosses torsos at conversational distance, and border framing decides whether the wrap finishes ensembles or fights them. Buying checks therefore borrow saree weave discipline scaled honestly to wrap proportions and drape methods.
 
 ## Fine weave texture and transparency
 
@@ -36,8 +36,6 @@ Striped designs demand spacing scrutiny where accent stripes should land by wove
 Tiny geometric or floral motifs woven at fine counts repeat by allocation rules scaled to wrap proportions. Each motif ought to return at even spacing carrying identical internal colour placement wherever it repeats. Allocation swaps between repeats outside deliberate multicolour designs signal yarn lot interruptions during weaving. Compare motif groups in close photographs spanning several repeats together so consistency judgement rests on sampled evidence rather than single motif beauty impressions photographs exploit selectively.
 
 ## Borders and contrast framing
-
-Borders on Maheshwari wraps frame the fine ground with woven bands, some carrying metallic silver toned lines against deep grounds such as black. How straight a border runs along the whole wrap foretells how cleanly it will drape over shoulders that turn and fold repeatedly. Trace both edges in photographs confirming border widths hold steady to ends without wandering that twists inside security pins showing as spiralling lines across chests during movement programmes involving walking, sitting and greeting gestures combined.
 
 Border contrast intensity decides ensemble roles buyers should assign deliberately before ordering. High contrast silver toned borders on black grounds create graphic framing that finishes plain kurtas authoritatively. Tonal borders keep wraps whisper quiet for layered festive programmes where outfit embroidery already carries pattern authority at torso distances. Judge border prominence from full length views relative to total width rather than cropped border close ups inflating frame importance beyond wearing proportions across heights personally.
 
@@ -67,10 +65,6 @@ Wash supported as whole sheets in cool water where home laundering is advised, a
 
 Iron at cotton settings while the cloth retains slight dampness, obeying the care notes supplied, and guard metallic border lines with a barrier cloth plus hand smoothing instead of direct plate contact that flattens the breathable weave. Air the dupatta after wearing, then fold on changing lines clear of deep dyed neighbours during damp seasons, when pale grounds easily accept dye transfer through shared storage humidity.
 
-## Worked example
-
-For plain kurta rotation through workdays and festive programmes alike, a buyer selects a black and silver cotton silk Maheshwari dupatta. She confirms the cotton silk material statement, then follows check rows across flat daylight photographs checking squareness from edge to edge without any lean developing along the length. Borders run straight to secured ends with silver toned lines sitting evenly against the black ground. She trials the dupatta over candidate kurta tones in daylight, chooses border band pinning away from check intersections, and tests wash behaviour on a hidden bordered corner before first wearing. Through weeks of rotation the wrap finishes plain outfits crisply, checks cross the shoulder evenly, and fine weave breathability carries comfort through warm programme days confidently.
-
 ## Mistakes to avoid
 
 Ignoring progressive check drift that shoulder diagonals magnify during wear. Pinning through check intersections where punctures distort woven geometry permanently. Judging border prominence from cropped close ups instead of full length proportions. Pairing silver toned borders with competing gold jewellery families accidentally at necklines. And drying fine checks folded in sunshine so hidden sections bleach lighter than exposed ones.
@@ -80,6 +74,8 @@ Ignoring progressive check drift that shoulder diagonals magnify during wear. Pi
 Start by verifying the cotton silk material statement in the listing fields. Follow checks and stripes across flat square photographs verifying squareness plus even spacing throughout. Inspect border straightness, end finishing and both faces of bordered sections. Trial pairing colours and jewellery metals in daylight, then test wash behaviour on hidden corners before wearing.
 
 Related reading: [Handloom Cotton Saree: Check Weave and Border](/guides/handloom-cotton-saree-check), [Dupatta Size Before Buying](/guides/dupatta-size-before-buying) and [Pinning a Dupatta](/guides/pinning-a-dupatta). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

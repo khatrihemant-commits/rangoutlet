@@ -64,8 +64,6 @@ When the wear is visible from arm's length, retire the piece for occasional use 
 
 Keep a note of when a piece was bought. Plating life depends on how often it is worn and how it is stored, and knowing the age stops you expecting a two year old piece to look new.
 
-## Worked example
-
 A shopper wears a plated necklace set to three weddings in a month. After each, she wipes the inner face with a soft cloth, dries the clasp area, and seals the piece in its pouch with an anti tarnish strip. After the third function the plating looks like it did in the first photograph. Her sister, who leaves her set on a dressing table, sees a dull patch at the back of the neck within the same month.
 
 ## Mistakes to avoid

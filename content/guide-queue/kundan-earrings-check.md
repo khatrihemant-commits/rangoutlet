@@ -67,10 +67,6 @@ Store pairs in lined compartments or soft pouches separated from harder jeweller
 
 Cleaning stays limited to dry wiping and soft brush dusting around settings for most ownership. Soil trapped deep in ethnic frames responds to patient dry attention better than risky immersion favoured by impatient routines. Where plating dulls unevenly with age, accept alloy fashion jewellery lifespan honestly rather than chemical restoration attempts that strip remaining finish from rim edges fastest.
 
-## Worked example
-
-A buyer shortlists gold plated ethnic kundan earrings with faux kundan stones for a silk saree wedding. She confirms the alloy, plating and faux stone statement in the listing, then studies close views for foil reflection depth behind glass and continuous rim closure around each stone. Reverse photographs show folded metal securing stones from behind rather than adhesive alone. At arrival she inspects rim seams and plating edges under daylight, tests pair tone agreement beside her necklace, and rehearses wear for an hour with her hairstyle complete. Worn through the ceremony, foil stones keep bright interiors, rims hold every stone seated, and the golden frames match her necklace tone at the neckline.
-
 ## Mistakes to avoid
 
 Pricing faux kundan brilliance as gemstone value. Ignoring rim gaps where foil shows through or stones shift. Immersion cleaning that kills foil reflection with trapped moisture. Skipping arrival plating inspection at post bases and rim highs. And storing broad rim frames loose where drawer pressure bends closures open.
@@ -80,6 +76,8 @@ Pricing faux kundan brilliance as gemstone value. Ignoring rim gaps where foil s
 Confirm faux kundan, alloy and plating statements literally. Judge foil reflection depth and tone consistency in close daylight views. Scan rim closures and reverse folds stone by stone. Compare plating tone with planned necklaces, test weight comfort at home, and keep earrings dry in lined storage after every wear.
 
 Related reading: [Earrings and Hairstyle Pairing](/guides/earrings-and-hairstyle), [Drop or Stud Earrings: How to Choose](/guides/drop-or-stud-earrings) and [Keeping Sweat Off Plated Jewellery](/guides/keeping-sweat-off-plated-jewellery). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

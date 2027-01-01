@@ -66,8 +66,6 @@ Ask, too, whether they will press the new hem. A shortened kurti that has not be
 
 Ask how the new hem will be finished: a narrow turn, a facing or a machine hem. The finish decides whether the kurti looks handmade or altered.
 
-## Worked example
-
 A shopper has a printed cotton kurti that reaches mid calf and wants it at the knee. The tailor points out that the print repeat would be cut mid motif at the knee but falls cleanly two centimetres lower. She chooses the lower line, keeps the offcut, and has the lining shortened with the outer layer. The kurti looks as though it was made at that length.
 
 She also asks for the new hem to be pressed, which removes the faint line the old stitching had left across the cloth.

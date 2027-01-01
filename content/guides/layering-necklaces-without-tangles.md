@@ -66,8 +66,6 @@ If you travel with the set, use a small folder with one pocket per chain. A pouc
 
 Fasten the clasp of the longest chain first when you put the set on, so the shorter ones sit over it rather than under. The order takes a moment to learn and saves a minute of untangling every time.
 
-## Worked example
-
 A shopper wants three necklaces for a wedding. She measures them flat, finds two are the same length, and adds an extender to one so they sit four centimetres apart. She puts the heaviest piece nearest her neck, fastens the clasps at different points, and tests the arrangement with a dupatta over her shoulder. Nothing tangles through a five hour function, and she can put the same set back on in the same order the next time.
 
 ## Mistakes to avoid

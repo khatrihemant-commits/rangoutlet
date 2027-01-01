@@ -65,8 +65,6 @@ Follow the care information supplied for the specific construction. Cotton anark
 
 Store anarkali suits folded so panel seams alternate lines between wears, preventing permanent creases along the same gore boundaries. Hang briefly after occasions already aired to let skirt panels fall straight before folding. Keep stored suits away from rough neighbouring garments that catch hem borders and embroidered yokes in shared shelf friction.
 
-## Worked example
-
 A buyer shortlists a maroon cotton floral anarkali suit for a festive lunch. She confirms the suit arrives ready stitched with bottom fabric included, compares stated length against her waist to ankle measure, and checks panel seams fan evenly from the yoke in the flat photograph. At home she trials the complete outfit with her churidar bottom and flat shoes, sitting, walking and climbing steps to test flare behaviour and waist comfort. A side photograph confirms the back panel hangs level with the front. The suit moves gracefully without pooling and the floral flare reads balanced against the fitted bodice.
 
 ## Mistakes to avoid

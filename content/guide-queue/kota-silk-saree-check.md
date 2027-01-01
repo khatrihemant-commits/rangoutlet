@@ -65,8 +65,6 @@ Follow the care information supplied with the saree, treating the blend by its g
 
 Air the saree after wearing and refold on alternating lines so checks are not compressed along one crease for months. Store away from rough garments that can pluck crossing threads, with the zari border protected from long friction against neighbouring embroidery in a crowded shelf. Keep the folded saree out of strong sunlight, which fades cotton and silk components at different rates and can split a matched colourway into two tones.
 
-## Worked example
-
 A buyer chooses a beige and pink Kota silk saree with zari border work and pearl embroidery motifs. She checks the checked grid in a close photograph for square regularity, then asks how the saree photographs over a mid tone backdrop to judge transparency honestly. She selects a petticoat close to the beige ground, plans a solid lined blouse from the included piece, and practises pleats until the fan stays nested through a hallway walk. At the event the grid reads soft, the border frames the pleats straight, and the pearl motifs sit without distorting the checks around them.
 
 ## Mistakes to avoid

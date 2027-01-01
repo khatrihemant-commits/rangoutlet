@@ -68,8 +68,6 @@ Keep every message and every receipt in one folder. If you need to escalate, the
 
 If the fault is a safety issue, such as a sharp pin left in a hem or a loose hook, say so plainly. Sellers treat those reports differently from cosmetic ones.
 
-## Worked example
-
 A shopper receives a kurta with a two centimetre skip in the side seam. She photographs the whole garment, the seam close up and the seam against a ruler, keeps the tag on, and messages the seller the same day with the order number and a request for a replacement. The seller offers a partial refund or a return; she chooses the return, gets the postage covered, and receives a replacement within ten days.
 
 She also notes the date the replacement arrives, which matters if a second fault appears and the seller needs the whole history.

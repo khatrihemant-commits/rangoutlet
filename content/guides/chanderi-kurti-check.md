@@ -21,8 +21,6 @@ Chanderi kurtis translate the sheer striped saree weave into tunic formats with 
 
 ## Striped weave regularity on kurti grounds
 
-Chanderi texture presents fine woven stripes threading the whole cloth, visible in flat garment photographs as subtle parallel banding beneath printed panels. Stripes should run straight and evenly spaced across bodice and skirt sections without wavering that stitching panels would redraw as distortion lines. Wavering stripes near panel joins indicate tension problems during weaving that tailoring cannot correct, faults movement magnifies where sheer cloth shifts against body contours through walking programmes.
-
 Ground fineness needs opacity translation before purchase commitments settle. Kurti weight Chanderi transmits innerwear tones at torso strain points where panels stretch across bust movement. Pale colourways over dark underlayers read graphic where weave transmits shadow honestly. Daylight trials over intended innerwear remain essential where catalogue photographs on styled models conceal layering decisions buyers must implement personally across office and festive day programmes alike.
 
 Printed panel grounds share the same sheer counts as woven fields in sound construction. Print impressions on fine Chanderi show edges crisply in flat daylight because weave cooperates evenly without texture blurring. Fuzzy print boundaries along chest panels belong to impression technique rather than cloth resistance. Judge print quality from close panel views with uncompromising standards borrowed from printed saree inspections at smaller garment scales.
@@ -61,11 +59,7 @@ Panel swing behaviour through walking completes movement checks. Chanderi lightn
 
 ## Fit figures for sheer panelled kurtas
 
-Chanderi kurti sizing requires bust, waist, hip and length inch figures translated against body measurements with wearing ease for sheer low stretch grounds. Panelled construction restricts alteration flexibility where seams cross printed sections, mistakes in size selection resisting tailoring rescue beyond simple side seam releases. Request explicit garment measurements where size letters appear without figures in listings. Sheer panels magnify fit faults through transparency adaptations bodies make automatically through posture adjustments uncomfortable wearers adopt unconsciously.
-
 Shoulder seam positions on structured panelled bodices deserve verification against owned garments fitting successfully. Sheer grounds exaggerate shoulder misplacement where seams ride visibly toward neck or arm through movement. Notched necklines compound shoulder errors through geometric distortion patterns faces frame unflatteringly at conversational distances across programmes. Tape figures prevent photograph based fit gambling where catalogue models diverge from buyer proportions systematically.
-
-Innerwear planning integrates with fit figures where lining provisions enter alteration conversations. Chanderi kurtis may arrive lined, partially lined or unlined depending on listings rarely specifying transparently. Confirm lining extent in writing before ordering for programmes where modesty regulations govern wardrobe choices strictly. Lining additions after purchase remain possible through tailoring where fabric quantities and panel constructions cooperate, a cost and complexity buyers should anticipate knowingly rather than discover through fitting room surprises.
 
 ## Care for panelled sheer kurtas
 
@@ -75,19 +69,15 @@ Wash panels supported in cool water where home laundering is advised, avoiding s
 
 Press through barrier cloths at low heat following fibre guidance, hand smoothing printed panels and notch junctions rather than flattening sheer textures under direct plate pressure. Store on hangers preserving shoulder architecture and panel alignment for frequent rotation pieces, aired fully after wear so perspiration salts never settle into sheer grounds awaiting storage seasons in closed wardrobes.
 
-## Worked example
-
-A buyer shortlists a green Chanderi kurti with printed chest panel, contrast sleeve hems and side slits for summer festive lunches. She confirms bust, hip and length figures with ease allowances for sheer low stretch construction, then studies flat garment views for stripe regularity beneath printed panels and clean panel joins without skew at chest transitions. Notched neckline close ups show facing edges sitting flat without puckering at notch points, and three quarter contrast sleeves inset smoothly at shoulder caps. She trials opacity over planned innerwear in daylight, walks through slit movement behaviour at home, and colour tests printed panel allowances before washing. Worn through the lunch programme, sheer stripes shimmer beneath prints, panels align square across the torso, and slits release stride without fraying at reinforced tops.
-
 ## Mistakes to avoid
 
 Judging stripe regularity beneath printed panels from cropped torso photographs. Ignoring panel skew at joins that twists necklines during wear. Accepting puckered notch finishing that washing worsens across stress points. Ordering three quarter sleeves from adjectives without arm proportion figures. And skipping opacity trials on sheer grounds where innerwear decisions become visible design layers.
 
-## Checks before you buy
-
 Confirm lining extent, bust, hip, length and sleeve figures in writing. Inspect stripe regularity, print edge clarity and panel join alignment in flat daylight views. Verify notched neckline finishing and slit edge reinforcement in close views. Trial innerwear opacity and walking movement at home, then colour test printed allowances before washing.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Neckline and Innerwear](/guides/kurti-neckline-and-innerwear) and [What to check before buying a Chanderi saree](/guides/chanderi-saree-what-to-check). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

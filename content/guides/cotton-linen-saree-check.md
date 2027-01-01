@@ -29,8 +29,6 @@ Fibre source language around linen content deserves literal reading where linen 
 
 ## Slub texture density and fault thresholds
 
-Cotton linen slub variation follows linen yarn character where thick and thin segments scatter through woven grounds creating dry textured surfaces. Gentle variation merging into cloth reads crafted breathability. Dense ridging bands standing proud depart into fault territory where pleat fans catch light unevenly across legs during walking programmes movement repeats every wearing day across seasons. Judge density from flat daylight photographs comparing fields, borders and pallu zones for consistency across the whole cloth rather than cropped texture celebrations.
-
 Thin places between slub concentrations need integrity scanning where transparency faults concentrate subtly. Threadbare intervals transmitting light noticeably brighter than surrounding grounds predict wear holes developing at stress points waist ties and hip folds attack repeatedly across programmes. Backlit views sellers provide willingly demonstrate weave honesty buyers should request where slub textures otherwise conceal density failures behind pattern richness photography emphasises strategically over structural scrutiny purchases deserve before commitments settle.
 
 Texture interaction with pattern systems completes density judgement where prints and dyes ride over slub variation. Impressions crossing thick yarn concentrations should hold definition without pale breaks following yarn valleys where dye pickup faltered during printing or dyeing stages. Pattern faults mapping slub paths reveal production systems blaming cloth character for application shortcomings professional makers compensate through technique adjustments before dispatching finished pieces buyers receive home.
@@ -55,8 +53,6 @@ Static behaviour remains low across cotton linen blends compared with synthetic 
 
 Block prints over cotton linen grounds show impression edges honestly where fine weave cooperates evenly outside slub concentrations. Fuzzy boundaries belong to printing technique rather than blend texture excuses where close daylight views isolate impression quality from yarn variation variables confusing assessment through combined scrutiny. Judge print lines within uniform ground zones first for technique baseline, then behaviour across slub crossings for production compensation competence separately through evidence phases methodical buyers sequence intelligently.
 
-Tie dye and deep dye colourways on cotton linen require penetration checks where flax fibres absorb dye at rates differing cotton companions within blended yarns. Uneven saturation following yarn compositions inside cloth predicts patchy colour development after washing cycles relax differential absorption further across ownership seasons. Reverse views and damp white cloth tests on hidden corners reveal penetration honesty before full washing commitments gamble garments against dye chemistry unknowns production records never disclose voluntarily in catalogue descriptions summarising work types poetically.
-
 Colourfastness foundations across blends deserve testing discipline proportionate saturation depths where red and deep tones migrate toward pale companions through humid wearing contact and washing agitation combined. Separate initial washes for saturated cotton linen pieces until behaviour proves stable through cycles evidence converts assumptions into knowledge wardrobe records preserve per garment across seasons where identical catalogue descriptions cover materially divergent dye lots unpredictably.
 
 ## Care routines for blended grounds
@@ -67,10 +63,6 @@ Wash in cool water supported as whole sheets where home laundering is advised fo
 
 Press cotton linen through dampness at temperatures following fibre guidance where linen tolerance permits firmer heat than silk companionship arguments sometimes assume incorrectly across blends. Protect printed zones with barrier hand smoothing rather than direct plate flattening texture character bought specifically for breathable woven surfaces summer programmes demand functionally beyond aesthetic preferences catalogues emphasise. Store aired fully after wearing on rotating fold lines away from damp humidity mildewing flax contents inside closed wardrobes tropical seasons challenge storage disciplines annually.
 
-## Worked example
-
-A buyer shortlists a red and white cotton linen saree with tie dye and block print work for summer festive programmes. She confirms blend composition proportions in writing, then scans flat daylight views for slub density merging gently without proud ridging bands across fields and borders. Print impressions hold definition within uniform zones and across slub crossings without pale breaks following yarn valleys, while tie dye halos present controlled feathering on both faces in reverse views. She trials opacity over planned petticoat tones in daylight, rehearses pleat fan behaviour through sitting transitions at home, and colour tests hidden corners before washing. Worn through humid programme days, linen breathability carries comfort, creases settle naturally without distorting motifs, and blend texture reads crafted rather than faulty at conversational distances.
-
 ## Mistakes to avoid
 
 Buying cotton linen ratios from fibre names without proportion confirmation. Excusing dense ridging and threadbare thin places as slub character beyond fault thresholds. Expecting crease free behaviour from linen containing purchases through humid programmes. Skipping opacity trials on pale reserved sections under movement strain. And scrubbing slub thin places during washing until integrity failures expand across stress points.
@@ -80,6 +72,8 @@ Buying cotton linen ratios from fibre names without proportion confirmation. Exc
 Confirm blend proportions and fibre composition in writing where premiums attach to linen content. Judge slub density consistency across fields and borders in flat daylight views. Inspect print and dye behaviour across slub crossings plus reverse penetration where tied colours present. Trial opacity, skin comfort and crease behaviour at home, then test wash shrinkage on hidden corners before committing full cloth routines.
 
 Related reading: [Cotton Saree First Wash: Questions to Ask](/guides/cotton-saree-first-wash-questions), [Check a Saree Colour in Daylight](/guides/saree-colour-in-daylight) and [Block Print Saree: Check the Print Before Buying](/guides/block-print-saree-check). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

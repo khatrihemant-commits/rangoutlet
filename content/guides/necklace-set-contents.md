@@ -16,7 +16,7 @@ category_links: /#catalog for the Necklaces collection
 ---
 # Necklace Sets: Confirm What Is Included
 
-Count the pieces in the description and photograph before you order, because a set can mean a necklace with earrings, or a necklace with earrings, a maang tikka, a ring and a bracelet. The word set does not guarantee a number. Ask for a list, and check that each piece matches the others in tone, size and finish rather than assuming the manufacturer made them together.
+Count the pieces in the description and photograph before you order, because a set can mean a necklace with earrings, or a necklace with earrings, a maang tikka, a ring and a bracelet. The word set does not promise a number. Ask for a list, and check that each piece matches the others in tone, size and finish rather than assuming the manufacturer made them together. Write the seller's list on your order record so you can compare it with the parcel when it arrives.
 
 ## What a set usually contains
 
@@ -65,8 +65,6 @@ Ask whether the set comes with a box, a pouch or rolls. A bridal set stored loos
 Photograph the set on arrival, piece by piece, and keep the list of contents with the photographs. That record settles any question about what was included.
 
 Keep the pouch for each piece rather than one bag for the set, so the earrings do not scratch the necklace and the tikka keeps its shape between functions.
-
-## Worked example
 
 A shopper orders what she believes is a three piece set for a wedding. The description lists a necklace and earrings, and a photograph shows a tikka as styling. She asks before ordering, learns the tikka is sold separately, buys it in the same order, and confirms the stone shade will match by asking for a single photograph of all three. The set arrives complete and consistent.
 

@@ -37,7 +37,7 @@ Tarnish behaviour follows alloy and finish together. German silver alloys dull m
 
 ## Stone settings and embellishment security
 
-Faux stone drops in German silver earrings hang from settings whose claw and bezel integrity decides service life. In close views, prongs should grip stone edges completely with no stone sitting loose in its cup. A stone that shifts under fingertip pressure at arrival will escape during the first crowded event, usually at the least convenient moment. Ask for setting close ups where drop stones carry the design.
+Faux stone drops in German silver earrings hang from settings whose claw and bezel integrity decides service life. In close views, prongs should grip stone edges completely with no stone sitting loose in its cup. A stone that shifts under fingertip pressure at arrival can escape during the first crowded event, at the least convenient moment. Ask for setting close ups where drop stones carry the design.
 
 Bead embellishment on necklace sets follows stringing security logic. Sea green bead sets should show beads threaded with even spacing and knots or spacers preventing bunching. Beads crowding into clusters at the necklace centre front indicate stringing tension loss already present at packing. Lay the necklace in its natural curve in photographs and trace bead spacing around the full loop before judging colour vibrancy.
 
@@ -47,7 +47,7 @@ Spike and drop elements on oxidised necklaces need junction checks. Drops swingi
 
 Closure statements in listings such as push clasp and hook and loop closure deserve weight matching judgement. Push clasps on drop earrings must grip posts firmly against the pull of stone drops swinging during movement. Test clasp tension on arrival with gentle fingertip pressure. Weak clasps adjust or replace easily at home before stones are lost publicly.
 
-Hook and loop closures on statement necklaces carry the full concentrated weight of spikes and beads at the back neck point. Closure width and hook engagement depth decide whether the necklace migrates during long wear. Photograph the closure zone at delivery and compare hook size against necklace mass honestly. Undersized closures on heavy pieces are alteration candidates best handled before the event, not during it.
+Hook and loop closures on statement necklaces carry the full concentrated weight of spikes and beads at the back neck point. Closure width and hook engagement depth decide whether the necklace migrates during long wear. Photograph the closure zone at delivery and compare hook size against necklace mass honestly. Undersized closures on heavy pieces are alteration candidates to handle before the event, not during it.
 
 Earring backs complete closure planning. Push back earrings on stone drops need backs seated fully to the lobe to prevent drop rotation from loosening settings over hours. Carry spare backs to festive events as routine insurance. A lost back recovered by hand is an inconvenience. A lost earring under banquet chairs is a purchase repeated.
 

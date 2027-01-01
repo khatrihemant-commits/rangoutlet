@@ -67,10 +67,6 @@ Colour extraction from multicoloured panels should follow one dominant hue share
 
 Seasonal rotation favours embroidered fabric bags across mild weather programmes where rain exposure stays managed. Vintage grounds and embroidery threads tolerate dry festive and market wear gracefully while monsoon saturation punishes aged fibres and dyes together. Bag covers and dry transport provisions belong in rainy season planning for repurposed pieces valued beyond disposable trend cycles.
 
-## Worked example
-
-A buyer shortlists a multicoloured embroidered Afghani clutch at six by ten inches with sling strap for a festive evening. She confirms dimensions and gusset capacity against phone, cardholder and compact lists, then studies all panel faces for deliberate motif composition without guillotined figures at seams. Close views show embroidery anchored securely near joins with reinforced tabs behind strap rings distributing swing stress across panel cloth. She verifies closure strength under strap carry weight, confirms lined interior organisation, and airs the delivered clutch in daylight checking vintage cloth condition before the event. Carried through the evening hand held then slung for dancing, panels stay composed, hardware holds, and embroidery richness frames the outfit without a single compromised seam.
-
 ## Mistakes to avoid
 
 Judging repurposed panel composition from single face photographs. Ignoring gusset depth and closure behaviour under actual carry methods. Ordering oversized handbags without load list translation. Skipping strap attachment reinforcement checks where vintage cloths are weakest. And immersion washing aged embroidered panels whose dyes and grounds respond unpredictably together.
@@ -80,6 +76,8 @@ Judging repurposed panel composition from single face photographs. Ignoring guss
 Compare all panel faces for motif composition and seam transitions in daylight views. Translate stated dimensions and gusset depth against contents lists per format. Inspect strap attachments for reinforcement patches, closure strength and lining reality inside. Air and inspect vintage cloth condition on delivery before wearing.
 
 Related reading: [Clutch or Sling](/guides/clutch-or-sling), [Sling Bag Strap Length](/guides/sling-bag-strap-length) and [Bag Hardware Checklist](/guides/bag-hardware-checklist). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

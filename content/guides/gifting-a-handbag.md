@@ -64,7 +64,7 @@ A shopper wants to gift a bag to a cousin who commutes daily and attends several
 
 ## Mistakes to avoid
 
-Buying a bag you love rather than one the recipient can use. Choosing a size that fits nothing they carry. Ignoring weight, which is the most common complaint after a few weeks. Buying a bag with no exchange option when you are guessing at taste. And gifting a very formal clutch to someone whose life has no formal evenings.
+Buying a bag you love rather than one the recipient can use. Choosing a size that fits nothing they carry. Ignoring weight, which can turn a gift into a complaint after a few weeks. Buying a bag with no exchange option when you are guessing at taste. And gifting a very formal clutch to someone whose life has no formal evenings.
 
 ## Checks before you buy
 
@@ -74,7 +74,7 @@ Related reading: [Handbag size: check what will fit inside](/guides/handbag-insi
 
 ## Frequently asked questions
 
-### What size suits most people?
+### What size fits a range of wearers?
 
 A medium bag that holds a phone, wallet and keys covers most everyday needs.
 
@@ -102,7 +102,7 @@ For someone with formal evenings, yes. Otherwise it sits unused.
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "What size suits most people?",
+   "name": "What size fits a range of wearers?",
    "acceptedAnswer": {"@type": "Answer", "text": "A medium bag that holds a phone, wallet and keys covers most everyday needs."}
   },
   {

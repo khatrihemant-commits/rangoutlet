@@ -23,8 +23,6 @@ Printed cotton kurtas carry all over floral patterns on breathable grounds for e
 
 All over floral prints repeat motifs across entire kurti surfaces where drift faults multiply geometrically through panel joins and centre fronts. Each motif ought to reappear at even spacing carrying the same orientation across bust, waist and skirt zones, judging by flat garment photographs taken square. Progressive crowding toward side seams or rotation drift along rows indicates screen alignment slippage during printing that stitching redraws as leaning florals across torsos at conversational distances every wearing day repeats the announcement.
 
-Print depth needs to stay consistent between collar and hem, without washed out stretches where ink loading flagged during yardage production. Motif fills saturated evenly from top to bottom signal printer stamina through the whole garment. Washed out clusters low on the panels betray hurried finishing on the final cloth lengths. Compare depth between upper and lower zones in daylight views. Floral prints forgiving minute variation still punish systematic fade gradients buyers notice first at hem zones where sunlight exposure during wear accelerates disparities across seasons.
-
 Motif scale continuity across panel seams completes registration checks where florals cross stitch lines. Flowers sliced awkwardly at side seams or yoke joins read as assembly accidents at hip distances walking movement exposes repeatedly. Clean motif resolutions before seams or deliberate boundary placements at pattern edges signal cutting intelligence matching print quality upstream. Inspect seam crossings in worn photographs where garment assembly geometries meet body movement realities honestly.
 
 ## Mandarin collar construction durability
@@ -55,7 +53,7 @@ How kurta length relates to your trousers, leggings and skirts finishes the ever
 
 Red cotton prints present dye discipline challenges where saturated grounds meet pale motif details and bottomwear contacts through wearing friction. Colourfastness testing on hidden seam allowances with damp white cloth reveals transfer risks honestly before first laundering commits garments to potential bleeding across floral fields faces frame in photographs. Deep reds deserve testing without exceptions regardless of seller assurances dye fixing reputations built across other colourways from identical production lines.
 
-Wash separation protocols protect primers beyond the kurta itself where red dyes migrate toward pale garments sharing wash loads through casual mixing habits. Separate initial washes for saturated printed kurtis until dye behaviour proves stable through several cycles evidence based confidence replaces hopeful assumptions. Record approved washing methods per garment in wardrobe notes since dye lots vary between colourways from identical sellers across seasons unpredictably for buyers treating catalogue reputations as per piece guarantees.
+Wash separation protocols protect primers beyond the kurta itself where red dyes migrate toward pale garments sharing wash loads through casual mixing habits. Separate initial washes for saturated printed kurtis until dye behaviour proves stable through several cycles evidence based confidence replaces hopeful assumptions. Record approved washing methods per garment in wardrobe notes since dye lots vary between colourways from identical sellers across seasons unpredictably for buyers treating catalogue reputations as per piece promises.
 
 Fade trajectories under sun drying split red grounds unevenly between exposed and folded sections where storage and drying habits create panel disparities across torsos in subsequent wears. Shade drying preserves saturation unity across floral fields designed as single colour conversations at purchase. Buyers expecting permanence from red cotton prints should plan shade discipline into routines from first wearing rather than discovering fade panel negotiations after ceremonies photographs memorialise uneven evolution permanently.
 
@@ -67,10 +65,6 @@ Launder in cool water holding the kurta by its panels wherever home washing is r
 
 Iron cotton kurtis while slightly damp at cotton temperatures per the supplier notes, guarding printed areas with hand smoothing where motifs crowd thickly around plackets and collars. Hang rotation pieces to safeguard shoulder shape and collar stand, giving them a full airing after wear so sweat salts never bed into cotton awaiting tomorrow programmes across busy weekly schedules.
 
-## Worked example
-
-For weekday office rotation, a buyer selects a red printed cotton kurta with all over florals, mandarin collar and button placket till the yoke in size large. She confirms bust, waist, sleeve and length figures against her measurements with sitting ease allowances, then traces floral rows in flat garment photographs for drift toward side seams and impression strength holding from collar to hem. Mandarin collar views show edges sitting flat without gaping at the front opening, and placket lines run straight to a clean yoke junction where florals resolve deliberately before the seam. She tests red dye behaviour on a seam allowance with damp white cloth and trials three quarter sleeve openings over her watch. Across the working week the florals sit evenly over the torso, the collar keeps its stand without flopping, and placket buttons stay secure through sitting and reaching.
-
 ## Mistakes to avoid
 
 Assessing all over prints from cropped motif shots rather than full panel views that expose drift. Sizing by large labels without bust and sleeve figures for placket styles. Ignoring collar gaping and placket wavering that daily handling magnifies across seasons. Skipping red dye tests before first washing commitments. And sun drying printed cotton folded so saturation splits into panels across torsos.
@@ -80,6 +74,8 @@ Assessing all over prints from cropped motif shots rather than full panel views 
 Begin by matching bust, waist, sleeve and length numbers against your measurements, allowing sitting ease for placket styles. Inspect floral drift, impression evenness and seam motif resolutions in flat daylight views. Verify mandarin collar flatness, interfacing discipline and placket straightness in close views. Test red colourfastness on seam allowances, then trial sleeve openings and sitting ease at home.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Button Front Kurti Gaping](/guides/button-front-kurti-gaping) and [Preventing Kurti Colour Transfer](/guides/preventing-kurti-colour-transfer). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

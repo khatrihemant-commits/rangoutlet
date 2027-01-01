@@ -55,7 +55,7 @@ Also weigh the implication of the shade. Ivory and cream read formal and summer-
 
 ## Mistakes to avoid
 
-Buying a bag that matches only one outfit in the wardrobe is the most common regret; a shade you already repeat across suits earns its place faster. Choosing a pale bag for an outdoor daytime function ignores how quickly light finishes mark. Letting the bag outshine the outfit by carrying metal, stones and bright colour at once scatters the eye. Trusting a shop's warm bulb is another: metallics and pastels must be judged in the light of the actual event.
+Buying a bag that matches only one outfit in the wardrobe is an easy regret to avoid; a shade you already repeat across suits earns its place faster. Choosing a pale bag for an outdoor daytime function ignores how quickly light finishes mark. Letting the bag outshine the outfit by carrying metal, stones and bright colour at once scatters the eye. Trusting a shop's warm bulb is another: metallics and pastels must be judged in the light of the actual event.
 
 ## Checks before you buy
 

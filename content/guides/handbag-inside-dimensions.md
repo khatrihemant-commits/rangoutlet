@@ -38,7 +38,7 @@ A bag photographed beside a model on a listing page is a scale cue rather than a
 
 A bag can be big and still awkward if the mouth is narrow. A clutch with a slim frame will hold a phone flat but not a purse. A sling with a zip that runs only part of the way across will need the phone angled to get in.
 
-Measure the opening, then try the motion of putting your phone in and taking it out. That feels obvious, and it is the single most common complaint after purchase.
+Measure the opening, then try the motion of putting your phone in and taking it out. That feels obvious, yet it is easy to overlook before purchase.
 
 Zips and frames take space from the mouth. A bag whose closure runs the full width is easier to fill than one with a short zip and a stiff gusset, because the second forces everything through a smaller gap in the same motion.
 

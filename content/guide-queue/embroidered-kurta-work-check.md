@@ -17,11 +17,9 @@ category_links: /#catalog for the Designer Kurtis collection
 ---
 # Embroidered Kurta Work: Thread, Resham and Motif Security
 
-Embroidered kurtas carry decoration in stitched thread families ranging from matte cotton yarns to lustrous resham silks, each behaving differently under wearing friction, washing and light. Listings describe embroidered linen pieces, matka kurtas with floral embroidery, and jacquard kurtis with contrast resham yokes across Designer Kurtis collections. Work type names alone guarantee little, so buying judgement separates label vocabulary from stitch evidence: anchoring security across ground textures, motif placement flattery at torso distance, reverse neatness where threads meet skin, and colourfastness discipline across thread dye lots sharing garments with varied ground fibres.
+Embroidered kurtas carry decoration in stitched thread families ranging from matte cotton yarns to lustrous resham silks, each behaving differently under wearing friction, washing and light. Listings describe embroidered linen pieces, matka kurtas with floral embroidery, and jacquard kurtis with contrast resham yokes across Designer Kurtis collections. Work type names alone promise little, so buying judgement separates label vocabulary from stitch evidence: anchoring security across ground textures, motif placement flattery at torso distance, reverse neatness where threads meet skin, and colourfastness discipline across thread dye lots sharing garments with varied ground fibres.
 
 ## Thread families by hand and light
-
-Cotton thread embroidery presents matte surfaces that absorb light softly beside textured grounds, reading crafted and daytime appropriate across office programmes. Resham threads carry silk lustre that models highlights across motif ridges, elevating festive presence where evening light rewards dimensional thread surfaces. Neither family outranks the other commercially. Suitability follows programme lighting and outfit formality expectations buyers should articulate before thread photographs persuade through shine alone under studio conditions engineered flatteringly for every yarn type equally.
 
 Thread ply and twist visibility separate quality tiers within each family at close range. Evenly twisted plies produce consistent stitch ridges with uniform light response across motif fields. Fuzzy unravelled plies halo motif edges with fibre escapes predicting pilling and snagging through handling cycles. Close views along stitch ridges in daylight expose ply discipline honestly. Catalogue distance photographs routinely conceal thread quality distinctions that ownership friction reveals within weeks of regular wear.
 
@@ -67,10 +65,6 @@ Wash in cool water with panels supported where home laundering is advised for th
 
 Press from reverse sides through barrier cloths at fibre appropriate temperatures following guidance, protecting stitch ridges from direct plate flattening that crushes thread loft permanently across motif fields. Store aired on hangers preserving shoulder architecture or folded with tissue between embroidered faces where neighbouring garments might hook thread loops during shared storage friction across seasons between festive rotations.
 
-## Worked example
-
-A buyer shortlists an embroidered kurta with contrast resham yoke work for festive lunches. She confirms thread family and ground composition in writing, then studies motif perimeters in close daylight views for stitches anchored across multiple yarns with ends buried at junctions. Worn photographs show yoke motifs framing the neckline at flattering height without throat crowding, and reverse views display flat tidy backs that will glide against innerwear through long programmes. She tests thread colourfastness on a hidden allowance with damp white cloth and trials the kurta over planned innerwear layers. Worn through the lunch, motifs hold registration through movement, backs remain comfortable against skin, and resham lustre models elegantly under hall lighting without a single snagged stitch announcing itself.
-
 ## Mistakes to avoid
 
 Buying embroidery from thread family names without stitch anchoring evidence. Ignoring reverse tangles that rub skin and snag innerwear through long programmes. Judging motif placement only from flat lays instead of worn torso distances. Skipping colourfastness tests where deep threads meet pale grounds during first washing. And pressing embroidery ridges flat from the face side until stitch loft collapses permanently.
@@ -80,6 +74,8 @@ Buying embroidery from thread family names without stitch anchoring evidence. Ig
 Confirm thread family, ground composition and care guidance in writing. Inspect stitch anchoring, junction finishes and motif perimeter discipline in close daylight views. Judge placement flattery from worn photographs at showing distance, plus reverse neatness for skin comfort. Test colourfastness on hidden embroidered allowances before first washing commitments.
 
 Related reading: [Pressing Printed and Embroidered Kurtis](/guides/pressing-printed-and-embroidered-kurtis), [Kurti Neckline and Innerwear](/guides/kurti-neckline-and-innerwear) and [Preventing Kurti Colour Transfer](/guides/preventing-kurti-colour-transfer). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

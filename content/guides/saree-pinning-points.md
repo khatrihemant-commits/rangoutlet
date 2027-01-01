@@ -76,8 +76,6 @@ Lay the saree flat for a few minutes after the pins come out, so the fabric rela
 
 If a pin has left a small mark, hang the saree rather than folding it, and the mark usually relaxes overnight.
 
-## Worked example
-
 A guest drapes a cotton saree with four pins: one through the pleats, one holding the pleated group to the petticoat, and two at the pallu's shoulder seam. She checks by walking and sitting, adjusts one pin, and keeps two spares in her bag. After the function she removes all four and stores the saree folded, with no marks along the pleats.
 
 She keeps the four pins in a small case rather than in the saree's folds, which means they are never lost and never left in storage.

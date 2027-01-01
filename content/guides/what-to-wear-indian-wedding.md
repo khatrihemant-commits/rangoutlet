@@ -76,6 +76,8 @@ For a last minute invitation, first look at pieces you own, can borrow or can ha
 
 Browse [sarees, lehengas and salwar suits](/#catalog). For more detail, read the [lehenga buying guide](/guides/lehenga-buying-guide), [festive outfit guide](/guides/festive-outfit-guide) and [complete Indian ethnic wear guide](/guides/complete-guide-indian-ethnic-wear). Those related pages are drafts, not live routes yet.
 
+Related reading: [Festive Outfit Guide: Diwali, Eid, Navratri and Karwa Chauth](/guides/festive-outfit-guide), [undefined](/guides/mens-wedding-guest) and [Choosing Footwear to Wear With a Saree](/guides/footwear-for-wearing-a-saree). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What should a female guest wear to an Indian wedding?

@@ -67,10 +67,6 @@ Wash in cool water supported by panels where home laundering is advised for the 
 
 Press khadi through barrier cloths at fibre appropriate temperatures following guidance, hand smoothing gota borders rather than flattening metallic ribbons under direct plate pressure that can dent and dull surface brightness. Store aired on wide hangers preserving flare panel geometry for frequent rotation, away from damp humidity that mildews handloom grounds in closed winter wardrobes.
 
-## Worked example
-
-A buyer shortlists a black khadi anarkali suit with golden gota hem work, round neckline and full sleeves for a winter festive programme. She confirms khadi fibre composition, then studies panel photographs for gentle yarn variation without proud ridging or thin threats across bodice and flare zones. Flat hem views show gota attached without puckering, motifs landing evenly around the flare, and ribbon ends capped cleanly at corners. She reconciles bust, shoulder, length and sleeve figures against owned suits with ease for minimal stretch, checks dupatta size and fibre, and trials opacity assumptions over innerwear in daylight. Worn through the evening, flare panels swing level with metallic hems framing movement and matte khadi texture holds intentional character against hall lighting.
-
 ## Mistakes to avoid
 
 Treating every yarn irregularity as handloom character without density extremes checks. Ignoring gota puckering along flex hems that pressing cannot correct. Sizing flared handloom suits by letters without bust and shoulder figures. Accepting dupatta inclusion without size and fibre confirmation. And forcing khadi flare panels into folded storage creases that distort panel geometry season after season.
@@ -80,6 +76,8 @@ Treating every yarn irregularity as handloom character without density extremes 
 Confirm khadi fibre composition and garment inch figures in writing. Judge yarn irregularity density across panels in even daylight views. Inspect gota attachment flatness, motif spacing and corner finishing along the hem. Verify neckline edges, sleeve lengths with ease, and dupatta dimensions before ordering.
 
 Related reading: [Handloom Cotton Saree: Check Weave and Border](/guides/handloom-cotton-saree-check), [Choosing a Suit Neckline](/guides/choosing-a-suit-neckline) and [Ethnic Wear Size Measurement Guide](/guides/ethnic-wear-size-measurement-guide). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -68,8 +68,6 @@ Cutting a washed body with an unwashed lining is how a suit ends up with a linin
 
 If the lining is a different fibre from the main piece, wash it separately and measure it separately. A cotton lining under a rayon body shrinks by a different amount.
 
-## Worked example
-
 A shopper buys an unstitched cotton suit and measures it at two and a half metres by ninety centimetres. She tests a corner, washes it in cool water, dries it flat and measures again: two centimetres shorter and one narrower. She takes both numbers to the tailor, who cuts the kameez a little longer to allow for it, and the finished suit sits at the right length after its first wash.
 
 She writes the numbers on the fabric's own bag, so the tailor sees them without a conversation.

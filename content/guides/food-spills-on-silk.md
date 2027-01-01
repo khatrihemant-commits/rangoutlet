@@ -26,7 +26,7 @@ Do not use a wet napkin, a hand wipe or sparkling water. Water carries the pigme
 
 ## What kind of food it is matters
 
-Clear liquids such as water, soda or light fruit juice usually dry without a mark if blotted promptly. Tea, coffee and wine contain tannins and pigments that set quickly in silk. Oily curries, ghee and cream leave a darker patch and a ring at the edge, which needs a degreasing step most people cannot do safely at home.
+Clear liquids such as water, soda or light fruit juice usually dry without a mark if blotted promptly. Tea, coffee and wine contain tannins and pigments that set quickly in silk. Oily curries, ghee and cream leave a darker patch and a ring at the edge, which needs a degreasing step that is risky to attempt at home.
 
 Turmeric and saffron are the hardest, because the colour binds to protein fibre. Haldi stains also spread with moisture, so adding water at the table is the worst single action available to you.
 

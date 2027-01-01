@@ -21,7 +21,7 @@ The petticoat is the foundation garment under a saree: it anchors the waist wrap
 
 ## Waist fit and the drawstring system
 
-Most saree petticoats fasten with an inner drawstring through a waistband casing, sometimes supplemented by hooks or elastic in modern variants. The drawstring must cinch the waistband firmly enough that the full weight of pleats and border hangs without migration, while allowing comfortable breathing through a seated meal. Measure your natural waist where the saree knot will sit, usually at the navel or just above, and compare with the petticoat waistband relaxed and gently stretched.
+Most saree petticoats fasten with an inner drawstring through a waistband casing, sometimes supplemented by hooks or elastic in modern variants. The drawstring must cinch the waistband firmly enough that the full weight of pleats and border hangs without migration, while allowing comfortable breathing through a seated meal. Measure your natural waist where the saree knot will sit, at or just above the navel, and compare with the petticoat waistband relaxed and gently stretched.
 
 Tie the drawstring in the knot style you will actually use at events. A bow that loosens under pleat pressure is a fitting failure no matter how neat it looks standing in a mirror. Practise tying, sitting, standing and walking in the petticoat alone at home. Migration discovered in rehearsal is adjustable; migration discovered during a greeting line is a wardrobe emergency in the making.
 
@@ -33,7 +33,7 @@ Petticoat length sets the floor line for the pleats. Measure from your waist kno
 
 Switching heel heights between events changes effective length by the heel difference. A petticoat fitted perfectly for flats drags under heels raised an inch, tugging pleats downward at the back. Keep a mental record of which petticoat belongs to which footwear height, or adjust the waist knot position by the corresponding small amount and retest hem level after adjustment.
 
-Hem levelness is a fitting fault to hunt deliberately. Hang the petticoat on the body and sight the hem against a door frame or wall line. One side lower than the other usually traces to uneven waist cinching or a twisted seam inside the casing. Correct the cinch distribution before the saree covers the evidence, because pleats faithfully reproduce petticoat tilt along the whole hem line.
+Hem levelness is a fitting fault to hunt deliberately. Hang the petticoat on the body and sight the hem against a door frame or wall line. One side lower than the other can trace to uneven waist cinching or a twisted seam inside the casing. Correct the cinch distribution before the saree covers the evidence, because pleats faithfully reproduce petticoat tilt along the whole hem line.
 
 ## Fullness, flare and hip ease
 

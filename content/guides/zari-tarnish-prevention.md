@@ -38,7 +38,7 @@ A dry room is one with moving air and no damp wall. A cupboard against a bathroo
 
 ## Cotton, not plastic
 
-Store the saree in a cotton or muslin cover, or in a cotton saree bag. Plastic traps moisture and sulphur, which is exactly what tarnish needs, and long storage in plastic is the most common cause of a blackened border.
+Store the saree in a cotton or muslin cover, or in a cotton saree bag. Plastic traps moisture and sulphur, which is exactly what tarnish needs, and long storage in plastic can blacken a border.
 
 If you use a plastic box, line it with cotton and leave the lid slightly open in a dry room.
 
@@ -73,8 +73,6 @@ Press on the reverse with a cool iron, and use a cloth between the iron and the 
 If a border does darken, do not attempt a home remedy. Take it to a cleaner who can tell you whether it is real or plated zari before any treatment.
 
 Keep the saree away from a hot press in a tailor's shop, where the zari can be flattened by steam in a single pass.
-
-## Worked example
 
 A shopper stores an orange Chanderi saree in a cotton bag, refolds it twice a year, and keeps it in a dry cupboard away from an outside wall. Three years later, the zari border is still bright, while a saree kept in a plastic cover in the same cupboard has darkened along the folds. She also presses it on the reverse with a cloth over the border, which keeps the wrap intact.
 

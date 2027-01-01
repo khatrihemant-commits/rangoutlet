@@ -78,6 +78,8 @@ If the item is returnable, inspect it promptly and keep its labels and packaging
 
 Browse [Kurtis, salwar suits, sarees and lehengas](/#catalog). For fit and stitching details, read the [kurta set guide](/guides/kurta-sets-everyday-wear) and [lehenga buying guide](/guides/lehenga-buying-guide). The guides are proposed drafts pending publication support.
 
+Related reading: [Alteration Margin: Let-Out Room Before You Buy](/guides/alteration-margin-explained), [Blouse Measurements to Bring to a Tailor](/guides/blouse-measurements-for-tailor) and [Men’s Kurta Measurements Before Buying](/guides/mens-kurta-measurements). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What is the difference between body and garment measurements?

@@ -28,7 +28,7 @@ Photograph the mark on your skin before it fades. The position of the line tells
 
 ## Rough clasps and tags
 
-The most common culprit is a clasp with a sharp edge or a tag that sits against the neck. A lobster clasp with a moulded seam can leave a ridge, and a metal brand tag can have a corner that lifts.
+Start by checking the clasp for a sharp edge and the tag for how it sits against the neck. A lobster clasp with a moulded seam can leave a ridge, and a metal brand tag can have a corner that lifts.
 
 A jeweller can smooth the edge with a fine file and a polish, which takes minutes. If a tag is the problem, ask whether it can be moved a few links along, away from the point where the neck bends.
 
@@ -63,8 +63,6 @@ If the necklace is an heirloom you want to keep wearing, ask a jeweller about a 
 Decide between four options: smooth the edge, replace the clasp, change the length, or retire the piece. Smoothing and clasp replacement are cheap and usually solve it. Changing the length is a small jeweller's job and changes the look. Retiring the piece is the honest answer when the plating has gone.
 
 Write down what was changed and when. If the same necklace scratches again in six months, the note tells you whether a different part of the piece has begun to wear.
-
-## Worked example
 
 A shopper wears a new necklace to a function and finds a red line on the back of her neck. At home she traces it to the brand tag, which sits exactly where the neck bends. Her jeweller moves the tag two links along and smooths the corner, and the necklace is comfortable at the next wearing without any change in how it looks from the front.
 

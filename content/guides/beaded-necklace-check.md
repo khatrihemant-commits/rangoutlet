@@ -67,8 +67,6 @@ Store beaded necklaces laid flat in padded compartments or hung by the clasp on 
 
 Cleaning stays surface based. Dry wiping handles most festive soil between outings. Where deeper cleaning seems necessary, ask the seller about thread construction first, since immersion that suits knotted cord destroys elastic strand tension and swells organic bead materials. Restringing professional services exist for treasured beaded pieces whose threads tire before beads do.
 
-## Worked example
-
 A buyer shortlists a green beads necklace set with matching earrings for a festive lunch programme. She studies the necklace laid in natural curve and traces spacing from clasp to centre, finding even shoulder to shoulder sit without clusters or thread loops at terminals. Bead colour holds within one family across centre front units with no shade jump beads, and diameters graduate cleanly toward the middle by design. The clasp engages deeply proportional to bead mass, earrings echo necklace bead logic convincingly, and arrival photography confirms set completeness. Worn through the lunch, the curve settles steadily at the neckline and beads stay ordered through every head turn.
 
 ## Mistakes to avoid

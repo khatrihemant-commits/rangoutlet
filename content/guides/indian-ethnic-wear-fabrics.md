@@ -74,13 +74,13 @@ In humidity, too many layers can feel uncomfortable. In a cool hall, a removable
 
 Body shape does not determine which fabric you are allowed to wear. Instead, think about the physical effect you want. A crisp fabric holds shape away from the body. A fluid one follows movement. A heavy border adds a visual and physical line. Select what feels comfortable and expressive to you, and disregard advice that treats a body type as a rulebook.
 
-## Care, storage and buying questions
-
 Before ordering, ask for composition, lining, dimensions and care. Confirm whether decorative work is washable and whether a garment should be dry cleaned. Keep the seller's written answer with the product reference. When the item arrives, inspect it on a clean surface, match the selected option and follow the return conditions before altering or washing it.
 
 Store occasion wear clean and dry. Avoid hanging a heavy garment by a delicate shoulder seam for a long period. Fold it with support and refold periodically. Keep embroidery away from rough hooks and jewelry. If you discover a care label is missing, consult a textile cleaner rather than experimenting on an expensive piece.
 
 Browse [sarees and kurtis in the RangOutlet catalogue](/#catalog). For silhouette and shopping advice, see [types of sarees](/guides/types-of-sarees-and-how-to-choose) and the [complete guide to Indian ethnic wear](/guides/complete-guide-indian-ethnic-wear). Those are proposed links to draft guides.
+
+Related reading: [Georgette or Chiffon Saree: How to Choose](/guides/georgette-or-chiffon-saree), [Types of Sarees and How to Choose One](/guides/types-of-sarees-and-how-to-choose) and [How to Care for and Store Sarees, Lehengas and Silk](/guides/care-and-store-sarees-lehengas-silk). You can also [browse the current collection](/#catalog).
 
 ## Frequently asked questions
 

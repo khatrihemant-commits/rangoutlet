@@ -65,8 +65,6 @@ Follow the care information supplied with the stole. Stitched silk grounds ask f
 
 Air the stole after wear and fold on alternating lines, since dense stitch rows crease along predictable paths and repeated identical folds harden those paths over seasons. Store away from rough neighbouring garments whose embroidery or sequins catch running stitch loops and pull pattern rows out of line.
 
-## Worked example
-
 A buyer chooses a blue silk kantha stole for winter evenings over plain kurtas. She asks for stitch close ups and a reverse view, confirming even stitch lengths, clean colour changes at row ends, and a tidy reverse with no loose tails. The ground photographs opaque, and the selvedges run straight with calm cloth between rows. She wears it looped at the neck over plain cotton kurtis, where the fine rows read as texture and the stole stays in place. Stored folded on alternating lines, the pattern stays aligned season after season.
 
 ## Mistakes to avoid

@@ -76,8 +76,6 @@ A contrasting back is a normal design choice on many blouses, so a short piece i
 
 Two contrasting sleeves can be cut from a plain silk of the same weight, which reads as a detail rather than a shortage.
 
-## Worked example
-
 A shopper has a saree with a seventy centimetre blouse piece and wants three quarter sleeves. The tailor measures, shows her a layout that uses the border at the sleeve edge, and explains that the piece is two centimetres short for the design she chose. She settles on a slightly shorter sleeve and a plain back, and the blouse comes out balanced rather than compromised.
 
 She notes the final sleeve length so the second blouse from the same tailor starts from a known measurement.

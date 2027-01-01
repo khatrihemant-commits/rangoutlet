@@ -67,10 +67,6 @@ Inspect lace borders, zari security and georgette evenness under the same daylig
 
 Prewash questions precede cutting decisions. Georgette grounds and shantung bottoms respond to washing differently enough that shrinkage behaviour should be known before panel dimensions are committed. Ask whether fabrics arrive prewashed and follow supplier guidance where it exists. Test hidden corners including lace zones first, inspecting border attachment after drying before tailors cut panels to exact measures.
 
-## Worked example
-
-A buyer shortlists a cream georgette anarkali suit set with zari and lace borders, red shantung bottom and nazneen dupatta for a festive programme. She compares stated top length, bottom metres, dupatta size and lining provision against her measurements and desired flare with her tailor before ordering. Close lace views show complete motifs on intact netting with borders lying flat against the georgette ground in square flat lays. On delivery she tapes every component in daylight, confirms lining tone beneath the sheer top, and maps border placement on the unfolded cloth before cutting. Tailored with flare panels planned around the lace hem, the anarkali hangs full and even, contrast bottom frames the skirt, and the sheer dupatta finishes the silhouette without frayed edges.
-
 ## Mistakes to avoid
 
 Ordering anarkali quantities from straight suit assumptions that ignore flare consumption. Skipping lining provision checks for sheer georgette tops. Judging lace motifs from cropped close ups without flat lay attachment tension views. Cutting pattern pieces before mapping border placement on the unfolded cloth. And delaying tape verification until after tailoring makes short measures your problem alone.
@@ -80,6 +76,8 @@ Ordering anarkali quantities from straight suit assumptions that ignore flare co
 Reconcile top length, bottom quantity, dupatta size and lining metres against your measurements and flare plan. Inspect lace motif completeness, zari security and border attachment flat in daylight. Confirm bottom colour, dupatta edge finishing and prewash state in writing. Tape verify every component on delivery before cutting begins.
 
 Related reading: [Unstitched Suit: Fabric, Pieces and Stitching Decisions](/guides/unstitched-suit), [Prewashing Unstitched Suit Fabric](/guides/prewashing-unstitched-suit-fabric) and [Alteration Margin Explained](/guides/alteration-margin-explained). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -82,6 +82,8 @@ After wearing, inspect for food, makeup or surface marks and follow the care lab
 
 Browse [Dupattas and Wraps in the RangOutlet catalogue](/#catalog). For outfit ideas, see the [kurta set guide](/guides/kurta-sets-everyday-wear) and [guide to salwar suits and anarkalis](/guides/salwar-anarkali-sharara-differences). These draft guide links are not live yet.
 
+Related reading: [How to Fold and Store Dupattas](/guides/folding-and-storing-dupattas), [How to Pin a Dupatta With Less Damage](/guides/pinning-a-dupatta) and [How to check dupatta size before you buy](/guides/dupatta-size-before-buying). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### How do I keep a dupatta from slipping?

@@ -23,8 +23,6 @@ Oxidised silver jewellery darkens alloy recesses deliberately for antique depth 
 
 Controlled oxidisation pools darkness inside engraved lines, textured recesses and patterned grooves while raised design surfaces retain lighter metallic character. That contrast is the antique effect buyers seek. In close daylight photographs, darkening should follow design geometry consistently, recesses uniformly deep toned and highs uniformly brighter without random blotches crossing raised surfaces. Blotchy black patches on prominent areas indicate uneven application or early corrosion rather than intentional antiquing, faults wear will widen at friction points across necklines and ears.
 
-Edge transition zones between dark recess and bright high deserve specific scanning. Gradual tonal transitions following chiselled contours read as crafted ageing. Abrupt splatter boundaries cutting across motif lines read as chemical accidents frozen into finish. Ask for close views in even daylight free from flash, which burns highs white and exaggerates recess darkness beyond wearing truth. Finish judged under flat studio light routinely disappoints under warm hall illumination where antique character either deepens elegantly or collapses into muddy darkness.
-
 Alloy base honesty completes finish checks. Oxidised pieces in German silver and silver mixed alloy families are fashion constructions whose antique surfaces disguise base metal behaviour longer than bright finishes expose it. Listings should state base alloy plainly beside oxidised finish language. Sellers who separate base, finish and stone nature in descriptions provide transparency oxidised buying requires where antique vocabulary otherwise invites precious silver assumptions pricing cannot support honestly.
 
 ## Spike drops and junction security
@@ -67,10 +65,6 @@ Chemical dips marketed for silver brightening destroy oxidised finishes within s
 
 Home reoxidation experiments using chemical solutions tempt owners confronting worn highs, yet amateur application rarely matches original evenness across complex spike and chain geometries. Professional jewellers restore oxidised finishes credibly where sentimental value justifies service costs. Most fashion oxidised pieces serve honourably through seasons of dry discipline before bright wear paths become part of lived character buyers grow to associate with cherished festive rotation pieces.
 
-## Worked example
-
-A buyer shortlists an oxidised silver necklace with spike drops and hook closure for an Indo western festive evening. She confirms German silver base construction, then studies daylight close ups for oxidisation pooling inside recess contours while raised edges stay comparatively bright without blotches crossing prominent surfaces. Spike junctions flex freely through full arcs at arrival testing, tips run smooth under fingertips, and hanging rows align plumb with consistent lengths. She tests hook engagement repeatedly through home wear trials, wipes the necklace dry after rehearsal, and stores it in a breathable pouch separated from brighter jewellery. Worn through the evening, antique contrast deepens under hall lighting elegantly and spikes swing securely without catching dupatta weaves or skin.
-
 ## Mistakes to avoid
 
 Confusing controlled oxidisation with corrosion blotches on raised surfaces. Ignoring spike tip sharpness until skin and fabric discoveries at venues. Testing hook closures only once where rhythmic swing stress reveals creeping weakness across hours. Chemical dipping oxidised finishes into patchy bright damage. And sealing antique alloy jewellery in humid boxes where uncontrolled oxidation accelerates unseen.
@@ -80,6 +74,8 @@ Confusing controlled oxidisation with corrosion blotches on raised surfaces. Ign
 Confirm base alloy beside oxidised finish language in listing statements. Judge recess darkening evenness and transition gradients in daylight close ups. Test spike junction freedom, tip smoothness and row alignment hanging frontally. Scale hook engagement against necklace weight, then maintain dry wiping and breathable storage discipline after every wear.
 
 Related reading: [Jewellery Finish: Plated, Oxidised and Bright](/guides/jewelry-finish), [Necklace Clasp Types](/guides/necklace-clasp-types) and [Jewellery Arrival Checklist](/guides/jewellery-arrival-checklist). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

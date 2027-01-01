@@ -49,7 +49,7 @@ Motif execution separates methods through edge behaviour at pattern boundaries. 
 
 Border constructions differ through loom setup economies across methods. Handloom borders integrate structurally complex bands where warp counts and shuttle changes sustain elaborate traditions. Powerloom borders replicate motifs efficiently through programmed repetitions with finishing economy. Border weight, stiffness and reverse face quality supply clues where listings remain ambiguous. Reverse views asking sellers confidently demonstrate method transparency worth rewarding commercially.
 
-Motif scale choices favour methods differently across price tiers. Intricate miniature patterning at accessible prices usually signals powerloom programme efficiency rather than handloom heroics, exceptions celebrated in regional master traditions where lifetimes of skill justify premiums documentation should support. Buyers encountering miraculous complexity at implausible prices learn questioning production economics before festive urgency overrides scepticism temporarily.
+Motif scale choices favour methods differently across price tiers. Intricate miniature patterning at accessible prices can signal powerloom programme efficiency rather than handloom heroics, with exceptions in regional master traditions where lifetimes of skill justify premiums that documentation should support. Buyers encountering miraculous complexity at implausible prices learn questioning production economics before festive urgency overrides scepticism temporarily.
 
 ## Care, longevity and wearing programmes
 
@@ -67,10 +67,6 @@ Regional weaving names attached to listings carry method implications buyers sho
 
 Purchase records documenting method claims at buying time protect buyers where disputes emerge after delivery inspections reveal production contradictions. Save listing screenshots, seller confirmations and arrival macro photographs together. Method fraud remedies depend on evidence assembled while exchanges remain possible. Buyers treating handloom vocabulary as verified fact without records surrender leverage festive timelines routinely exploit against disappointed purchasers everywhere.
 
-## Worked example
-
-A buyer compares two cotton sarees sharing border colours and motif scales, one priced as handloom and one as regular cotton. Macro photographs show distributed yarn variation, gentle selvedge waviness and organic motif contours on the premium piece against metronomic regularity and mechanically crisp repeats on the accessible alternative. Written method confirmation plus reverse border views support handloom claims on the first piece while hand feel predictions from drape photographs suggest softer breathable fall through summer programmes. She chooses handloom investment for daily temple programmes where texture comfort matters across hours, reserving powerloom brilliance for rotating festive colour stories later. Both purchases deliver honestly because yarn evidence separated methods before price logic or photography decided emotions.
-
 ## Mistakes to avoid
 
 Paying handloom premiums from title vocabulary without macro weave evidence. Condemning all irregularity as fault where handloom character lives, or excusing all faults as character where carelessness hides. Confusing fibre prestige with loom method when asking value questions. Ignoring programme frequency when rationalising method investment across budgets. And discarding listing records that prove method claims after delivery contradictions emerge.
@@ -80,6 +76,8 @@ Paying handloom premiums from title vocabulary without macro weave evidence. Con
 Request macro weave views showing yarn spacing, slub distribution and selvedge behaviour. Compare motif edge character and reverse border construction across methods. Confirm loom method and fibre composition as separate written statements. Match method investment to wearing programme frequency, then photograph arrival evidence while remedies remain available.
 
 Related reading: [Handloom Cotton Saree: Check Weave and Border](/guides/handloom-cotton-saree-check), [How to Read an Online Saree Listing](/guides/how-to-read-a-saree-listing) and [What a silk label actually tells you](/guides/reading-silk-labels). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

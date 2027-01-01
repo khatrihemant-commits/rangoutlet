@@ -24,7 +24,7 @@ Take everything out, including receipts, tissues and small coins that work their
 
 Turn the lining out where possible and shake it, then close the bag and leave it open for an hour to air before storing.
 
-Check the pockets as well as the main compartment, since a card left in an inner pocket is the most common thing to lose and the hardest to find.
+Check the pockets as well as the main compartment, since a card left in an inner pocket is easy to lose and hard to find.
 
 ## Stuff to hold the shape
 
@@ -73,8 +73,6 @@ If a bag is used rarely, use it once in a while. Leather and coated fabrics bene
 Note the date on the dust bag when a bag goes into storage, so a seasonal check becomes a habit rather than a memory test.
 
 If a bag does smell musty, air it in shade for a day and do not put it back until the smell has gone completely.
-
-## Worked example
 
 A shopper rearranges her cupboard after losing the shape of a tote. She empties and airs each bag, stuffs the structured ones with tissue, stores them upright in their dust bags with the straps hanging free, and keeps a soft cotton tote folded separately rather than under the stack. A season later the handles are straight and the base of the tote is still flat.
 

@@ -41,7 +41,7 @@ Phool jaal constructions repeat flower heads at lattice nodes, producing an all 
 
 Scale follows motif type. Floral nodes tolerate small repeats that survive pleating because every fold still carries pattern. Larger peacock motifs demand placement planning: a motif meant for the pallu panel that lands folded into waist pleats wastes the design centrepiece. Map large motif positions from the listing photographs against your usual pleat positions on paper before ordering.
 
-Border integration completes the design reading. Jaal fields usually meet a woven border band whose motifs relate to the field lattice. Check the transition where lattice meets border. Nodes clipped awkwardly at the border line read as errors along the hem in wear. Clean termination, where the lattice resolves into the border band at whole motifs, signals careful design translation from loom plan to cloth.
+Border integration completes the design reading. Jaal fields can meet a woven border band whose motifs relate to the field lattice. Check the transition where lattice meets border. Nodes clipped awkwardly at the border line read as errors along the hem in wear. Clean termination, where the lattice resolves into the border band at whole motifs, signals careful design translation from loom plan to cloth.
 
 ## Drape behaviour on a lattice ground
 
@@ -64,8 +64,6 @@ Blouse piece inclusion varies by listing and should be confirmed with its border
 Follow the care information supplied with the saree. Lattice threads and striped Chanderi grounds prefer gentle negotiation with water, and home experiments risk distorting intervals that took loom hours to align. Test any product on a hidden corner of plain ground first, inspecting the corner after drying for stripe skew or lattice softening.
 
 Air the saree after wearing and refold on rotating lines so lattice bands are not compressed along identical creases for months. Store away from rough neighbouring garments whose embroidery hooks lattice threads and drags intervals out of square in shared shelf friction. Keep folded silk out of strong sun, which fades multicolour meena threads at different rates per hue.
-
-## Worked example
 
 A buyer shortlists a magenta silk Chanderi saree with phool meena jaal work for a festive evening. She traces lattice lines in a flat photograph and finds continuous connections with full flower nodes repeating the same colour logic, the ground stripes running straight beneath the pattern. She maps the design against her pleat habit and chooses an open pallu fall to display the network, pairs a solid blouse in a deep jaal accent tone, and matches her petticoat to the ground so lattice intervals stay calm. Draped, the network reads unbroken across the shoulder and the border frames the pleats cleanly.
 
@@ -95,7 +93,7 @@ Yes. Sheer Chanderi intervals transmit underlayer tone, so ground matched pettic
 
 ### Should a meena jaal pallu hang open or pleated?
 
-Small floral repeats tolerate pleating. Larger directional mor motifs show best with an open fall so the designs hang upright and complete.
+Small floral repeats tolerate pleating. Larger directional mor motifs show well with an open fall so the designs hang upright and complete.
 
 ### How should a meena jaal saree be stored?
 
@@ -125,7 +123,7 @@ Aired fully after wearing, folded on rotating lines away from rough garments and
   {
    "@type": "Question",
    "name": "Should a meena jaal pallu hang open or pleated?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Small floral repeats tolerate pleating. Larger directional mor motifs show best with an open fall so the designs hang upright and complete."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Small floral repeats tolerate pleating. Larger directional mor motifs show well with an open fall so the designs hang upright and complete."}
   },
   {
    "@type": "Question",

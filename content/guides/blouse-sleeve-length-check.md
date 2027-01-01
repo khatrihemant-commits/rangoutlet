@@ -67,8 +67,6 @@ Request a trial or at least a basted fitting before final seams are closed, with
 
 Write the agreed length and opening measurements on the order slip. Memory in a busy shop fades, and a written figure protects both you and the tailor if the finished sleeve differs from the plan.
 
-## Worked example
-
 A buyer wants elbow length sleeves for a family wedding in warm weather. At home she measures from shoulder point to elbow crease on both arms and finds a small difference, slightly longer on the right. She takes both figures to the tailor, agrees a cuff opening wide enough for her bangle stack, and asks for a trial fitting. At trial she raises both arms and drapes the pallu over the shoulder, confirming nothing pulls at the armhole. The finished sleeves end at the elbow crease she chose, move freely, and stay clear of her bangles all evening.
 
 ## Mistakes to avoid

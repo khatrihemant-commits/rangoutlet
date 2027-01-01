@@ -64,8 +64,6 @@ A heavy pendant needs a stronger clasp than a light chain. A delicate chain look
 
 If the necklace is a gift or an heirloom, ask whether the clasp can be replaced with the same type. A change of clasp also changes the length slightly, which matters on a choker.
 
-## Worked example
-
 A shopper inherits a heavy gold necklace with a spring ring that opens under its own weight. She takes it to a jeweller, who replaces the ring with a box clasp of the same metal. The necklace keeps its original look at the back, gains two millimetres of length, and no longer needs a second pair of hands to fasten.
 
 ## Mistakes to avoid
@@ -94,7 +92,7 @@ Usually, though the length may change slightly.
 
 ### Why did my necklace fall off?
 
-A weak spring is the most common cause.
+A weak spring is a common cause.
 
 ### Are thread ties adjustable?
 
@@ -124,7 +122,7 @@ Yes, which is why they suit heavy traditional pieces.
   {
    "@type": "Question",
    "name": "Why did my necklace fall off?",
-   "acceptedAnswer": {"@type": "Answer", "text": "A weak spring is the most common cause."}
+   "acceptedAnswer": {"@type": "Answer", "text": "A weak spring is a common cause."}
   },
   {
    "@type": "Question",

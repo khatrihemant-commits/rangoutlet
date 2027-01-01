@@ -25,8 +25,6 @@ Each sequin disc anchors through a centre hole stitched or threaded to ground cl
 
 Disc overlap density needs comparative scanning across front, back and side panels. Dense fields where discs overlap like scales protect grounds completely while sparse fields expose zari bases patchily between discs read as thinning production toward panel edges. Sparse zones concentrate at flap edges and corners where handling stress attacks first. Ask for edge and corner close ups specifically, because main face photography flatters density averages conceal perimeter weaknesses buyers hands discover through gripping routines nightly.
 
-Sequin material behaviour under light completes attachment judgement where disc plastics or metallic films respond differently to hall lighting. Uniform discs flash predictably across fields as clutch angles change during carrying. Mixed disc lots within panels create patchy brilliance maps where replacements catch light differently beside originals. Colour consistency across pink and yellow zones should follow design allocation rules sampled across enough discs to judge lot discipline honestly before festive photography captures inconsistencies permanently across event albums circulating families indefinitely.
-
 ## Zari ground coverage and workmanship
 
 Zari woven grounds beneath sequins surface where discs thin and at edges where sparkle frames terminate. Metallic thread work should present even tone distribution without dull patches where weaving tension varied or threads broke during production. Dull zones read as dirt at carrying distance however brilliant neighbouring sequin fields photograph under studio lighting engineered maximise glitter over material education buyers require for ownership expectancy setting.
@@ -67,10 +65,6 @@ Storage discipline preserves sparkle across seasons where sequin panels face cru
 
 Cleaning sequin clutches stays dry surface based throughout ownership. Soft dry brushing lifts dust from disc recesses following panel contours without snagging loose attachments through aggressive contact. Water immersion mats sequin threads and swells ground substrates inviting mildew into interiors where drying completes slowly concealed beneath impermeable sparkle fields. Where soil settles visibly across panels, seller guidance on construction precedes wet experiments risking attachment systems spectacles were purchased to celebrate through photographable evenings ahead.
 
-## Worked example
-
-A buyer shortlists a pink and yellow sequin zari clutch with hidden magnetic closure for a reception ensemble. She confirms dimensions against phone, cardholder and compact lists, then scans panel photographs for sequin density consistency from centres to edges without sparse thinning at corners. Close views show discs seated flat with centre attachments even, zari grounds toning uniformly where discs thin, and tidy interior reverses without loose thread tails. She loads the clutch with evening contents testing magnetic hold through walking trials, converts chain carry methods repeatedly checking attachment reinforcement, and sweeps fingertips across surfaces at arrival for loose discs. Carried through the reception hand held then chained for dancing, sparkle remains intact across every panel and contents stay secured behind the hidden closure through final photographs.
-
 ## Mistakes to avoid
 
 Judging sequin density from central face photographs instead of edges and corners where thinning concentrates. Skipping magnetic closure load tests under actual contents weight and swing stress. Ignoring chain attachment reinforcement where hardware saws panel grounds progressively. Testing phone fit by catalogue dimensions without case thickness arithmetic. And storing sequin panels crushed under heavier bags where discs deform permanently.
@@ -80,6 +74,8 @@ Judging sequin density from central face photographs instead of edges and corner
 Inspect sequin attachment flatness and density consistency across edges and corners in close views. Verify zari ground tone evenness and interior reverse neatness inside. Test magnetic closure strength loaded with evening contents through walking trials. Confirm chain length, attachment reinforcement and phone fit arithmetic, then sweep panels at arrival for loose discs.
 
 Related reading: [Will My Phone Fit in a Clutch?](/guides/will-my-phone-fit-in-a-clutch), [Storing Handbags](/guides/storing-handbags) and [Clutch or Sling](/guides/clutch-or-sling). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

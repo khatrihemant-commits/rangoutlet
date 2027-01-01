@@ -67,10 +67,6 @@ Dry flat in shade with the dupatta smoothed square so hole silhouettes keep geom
 
 Pressing follows sheer cloth discipline with low heat through a barrier, hand smoothing around hole edges rather than flattening binding embroidery under direct plate contact. Store folded with tissue protecting border perforations from rough neighbours whose embroidery hooks binding threads in shared storage friction. Rotate fold lines between wears so identical creases do not harden across hole bridges.
 
-## Worked example
-
-A buyer shortlists a green Chanderi cut work dupatta at one hundred eight by thirty three inches for plain kurta programmes. She confirms made to order lead time against her event date in writing, then studies macro hole views for continuous binding embroidery with even stitch density and true motif silhouettes. Flat photographs show bridges between perforations holding even weave with stripes running straight outside holes, and border repeats landing steadily end to end. She trials shading over her kurta tones in daylight, plans pinning through solid border bands only, and documents the delivered piece flat before first wear. Worn, perforations read as deliberate light pattern against the outfit and every hole edge stays secured through the programme.
-
 ## Mistakes to avoid
 
 Accepting fuzzy hole edges that fray into enlarged tears with handling. Ignoring thinned bridges between perforations where pattern structure fails. Ordering made to order pieces against fixed dates without written lead times. Pinning through hole edges and thin bridges under drape stress. And pressing binding embroidery flat under direct heat until edges distort.
@@ -80,6 +76,8 @@ Accepting fuzzy hole edges that fray into enlarged tears with handling. Ignoring
 Confirm stated dimensions, colour and made to order lead time in writing. Inspect hole edge binding density and motif silhouettes in macro views. Scan bridges between perforations for even weave strength. Judge border repeats at full length, trial pairing backgrounds in daylight, and document delivery condition flat before wearing.
 
 Related reading: [Dupatta Size Before Buying](/guides/dupatta-size-before-buying), [Pinning a Dupatta](/guides/pinning-a-dupatta) and [How to Style a Dupatta: Eight Ways](/guides/how-to-style-a-dupatta-eight-ways). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

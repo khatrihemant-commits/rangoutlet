@@ -68,8 +68,6 @@ A mixed saree is not a fault. It becomes a problem only when the seller describe
 
 Describe the mixed construction when you ask the price, since some sellers price a printed pallu as if it were woven, and the answer tells you how well they know the stock.
 
-## Worked example
-
 A shopper compares two magenta sarees at similar prices. The first has a reverse where the motif shows as paler ink with soft edges. The second shows threads crossing, with a subtle texture on the face and a firm border on the reverse. She buys the second for a wedding, and the first for everyday wear, because she now knows which one will hold its appearance after several cleanings.
 
 ## Mistakes to avoid

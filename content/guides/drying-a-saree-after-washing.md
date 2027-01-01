@@ -75,8 +75,6 @@ A buyer washes a bordered silk saree at home following supplied guidance and spr
 
 Hanging wet sarees from clips or single edges where water weight stretches grounds permanently. Drying in direct sun where folds shadow fading into visible panels. Leaving cloth folded against itself so damp pockets dry into tide rings. Folding before borders and embroidery dry completely. And sealing residual moisture into storage where mildew and dullness establish within days.
 
-## Checks during drying
-
 Support full wet weight flat or on padded rails after towel rolling reservoir water away. Spread in shade with airflow, smoothing selvedges, borders and pallu square while damp. Turn once when nearly dry with full handling support. Confirm borders and embellishment dry completely, air briefly, then fold on rotating lines for storage.
 
 Related reading: [Cotton Saree First Wash: Questions to Ask](/guides/cotton-saree-first-wash-questions), [Ironing a Silk Saree: Gentle Heat, No Shine](/guides/ironing-a-silk-saree) and [Pressing Georgette and Chiffon Safely](/guides/pressing-georgette-and-chiffon). You can also [browse the current collection](/#catalog).

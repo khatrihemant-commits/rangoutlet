@@ -21,8 +21,6 @@ Gold plated necklace sets deliver warm festive brilliance over alloy bases at fa
 
 ## Separating plating language from metal content
 
-Carat figures attached to plated fashion jewellery describe polish specification language rather than solid gold content. Descriptions stating twenty two carat gold plated over silver mixed alloy communicate construction honestly when both halves appear together: alloy base plus gold tone surface layer. Titles celebrating carat figures without base alloy disclosure deserve direct questions before prices anchored in gold expectations enter negotiations. The surface can be genuinely luxurious in appearance while the structure remains alloy fashion jewellery with care limits to match.
-
 Plating thickness vocabulary rarely appears in listings, leaving wear behaviour to be inferred from finish quality evidence. Even tone distribution across pendant highs, chain links and earring fronts signals controlled plating application. Colour breaks at edges where pale alloy brightens through worn gold tone announce thin or uneven coverage at exactly the friction points ceremonies exploit. Inspect arrival pieces under bright daylight at pendant rims, clasp junctions and earring post bases before wearing, documenting early breaks while seller correction remains simple.
 
 Tone consistency across set components completes statement checks. Plating batches drift between production runs, pendants warmed deeper than chains or earrings paler than necklace centres under daylight side by side comparison. Lay complete sets flat together in arrival photographs. Tone strangers assembled as sets read accidental at face and neck simultaneously, a fault individual component photographs politely conceal behind isolated beauty staging.
@@ -67,10 +65,6 @@ Chemical dips strip gold plating unevenly from recesses and edges first, leaving
 
 Restoration expectations should be set honestly at purchase. Plating refresh services exist for treasured sets where sentimental value justifies replating costs beyond replacement economics. Most festive plated sets serve honourably through seasons of careful rotation before tone mellowing becomes visible. Buying additional identical sets later often outperforms heroic restoration attempts on worn fashion plating.
 
-## Worked example
-
-For a silk saree ceremony, a buyer chooses a multicoloured gold plated set whose centre pendant carries an engraved Ganesha motif, with matching earrings included. She confirms alloy base plus plating construction in the listing statement, then lays component photographs side by side for tone agreement across pendant, strands and earrings. Daylight views show the centre motif reading definitely at showing size with clean engraving lines, multilayer strands separating parallel at the throat, and stones gripped completely across colour allocation rhythm. At arrival she inspects plating edges at rims and post bases, tests both earring clasps, balances pendant weight against chain proportion in hanging trials, and photographs completeness. Worn through the ceremony, gold warmth stays even from face to neckline and every stone stays firmly mounted when viewed from conversational distance.
-
 ## Mistakes to avoid
 
 Reading carat plating language as solid gold content in pricing decisions. Judging centre motifs only from macro photographs that flatter shallow engraving. Skipping strand by strand setting scans across multilayer fields. Treating earrings of a visibly different gold tone as acceptable set partners without comparing them in daylight. And dipping plated pieces in chemical baths that leave mottled tone damage polishing cannot undo.
@@ -80,6 +74,8 @@ Reading carat plating language as solid gold content in pricing decisions. Judgi
 Begin with separate confirmation of alloy base and plating description in the listing text. Judge pendant motif legibility and engraving cleanliness at showing distance in daylight. Scan multilayer strand separation and stone settings across the whole field. Compare plating tone across all components together, test closures and weight comfort, then photograph completeness at delivery.
 
 Related reading: [Necklace Set Contents: What Should Be Included](/guides/necklace-set-contents), [Jewellery Finish: Plated, Oxidised and Bright](/guides/jewelry-finish) and [Keeping Sweat Off Plated Jewellery](/guides/keeping-sweat-off-plated-jewellery). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

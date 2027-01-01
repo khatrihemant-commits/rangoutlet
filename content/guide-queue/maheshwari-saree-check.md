@@ -17,7 +17,7 @@ category_links: /#catalog for the Sarees collection
 ---
 # Maheshwari Saree: Check Weave, Border and Blouse
 
-Maheshwari sarees are woven in cotton silk and fine cotton traditions from Maheshwar, described in listings with material statements such as cotton silk and handloom pure cotton, often with golden borders and woven palla ends. The cloth is typically fine and light, usually plain or patterned with stripes, checks and small geometric or floral motifs woven in. Buying well means verifying the Maheshwari fibre and weave statements, judging fineness and pattern regularity in close photographs, and confirming blouse piece provision, which listings commonly include as an unstitched piece.
+Maheshwari sarees are woven in cotton silk and fine cotton traditions from Maheshwar, described in listings with material statements such as cotton silk and handloom pure cotton, often with golden borders and woven palla ends. The cloth is typically fine and light, plain or patterned with stripes, checks and small geometric or floral motifs woven in. Buying well means verifying the Maheshwari fibre and weave statements, judging fineness and pattern regularity in close photographs, and confirming blouse piece provision, which listings commonly include as an unstitched piece.
 
 ## Verifying the Maheshwari weave statement
 
@@ -39,7 +39,7 @@ Small woven motifs, floral or geometric, follow repeat logic. Motifs should repe
 
 Contrast borders frame Maheshwari sarees with woven bands, sometimes carrying metallic thread lines, ending in patterned palla panels. Border straightness at full length predicts drape cleanliness. Trace both selvedges in photographs and confirm border width holds steady to the pallu corner. Wandering borders twist inside pleat fans and show as uneven hem framing.
 
-Palla design decides shoulder display. Striped or checked palla ends show best hanging open in soft folds, presenting bands intact. Tight shoulder pleating chops stripes into fragments and wastes the woven end design. Where the palla includes dense motif bands, plan the open fall during buying so the end panel logic matches your drape habit.
+Palla design decides shoulder display. Striped or checked palla ends look good hanging open in soft folds, presenting bands intact. Tight shoulder pleating chops stripes into fragments and wastes the woven end design. Where the palla includes dense motif bands, plan the open fall during buying so the end panel logic matches your drape habit.
 
 Both faces deserve inspection where contrast designs claim reversible interest. Cotton silk Maheshwari weaves often show pattern on both faces with tonal shifts between sides. Ask for a reverse photograph of a border section and note how contrast reads from behind. A reverse that collapses into muddy colour mixing predicts confusion where the pallu folds back on itself in wear.
 
@@ -66,8 +66,6 @@ Fine cotton silk and pure cotton Maheshwari sarees reward questions before any w
 Spread the saree flat in shade, or over a towel covered rail, straightening the checks with your palms while the cloth stays damp. Bright sun bleaches cotton tones section by section, leaving folded areas deeper than exposed ones and splitting the check arithmetic into visible panels. Shade drying keeps the woven colours in register.
 
 Ironing scores cotton family cloth forgivingly at cotton appropriate settings through light dampness, following supplier guidance where it differs. Press border areas with care where metallic lines are present, using a barrier and low heat on dense thread sections. Store folded on rotating lines away from strong sunlight and rough garments that pluck fine yarns.
-
-## Worked example
 
 A buyer shortlists a black and orange cotton silk Maheshwari saree with woven checks. She confirms the cotton silk material statement, traces check rows in a flat photograph for squareness, and checks a reverse border view showing contrast carrying cleanly to the back face. The listing includes an unstitched blouse piece, whose tone she compares against the saree body near a window before stitching. She enquires about loom stage washing, trials the care notes on a blouse corner first, and plans an open pallu fall so the checked end panel hangs intact. Worn through a day function, the fine pleats stay composed and the checks cross the fan evenly.
 
@@ -97,7 +95,7 @@ A blouse length is commonly packed with the saree. Check dimensions, any edge bo
 
 ### How should a Maheshwari palla be draped?
 
-Banded or checked palla ends show best hanging open in soft folds. Tight pleating chops woven stripes into fragments and hides the end design.
+Banded or checked palla ends look good hanging open in soft folds. Tight pleating chops woven stripes into fragments and hides the end design.
 
 ### What should I ask before first washing?
 
@@ -127,7 +125,7 @@ Enquire about loom stage washing and obey the packed care notes, trialling a blo
   {
    "@type": "Question",
    "name": "How should a Maheshwari palla be draped?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Banded or checked palla ends show best hanging open in soft folds. Tight pleating chops woven stripes into fragments and hides the end design."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Banded or checked palla ends look good hanging open in soft folds. Tight pleating chops woven stripes into fragments and hides the end design."}
   },
   {
    "@type": "Question",

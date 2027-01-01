@@ -67,10 +67,6 @@ Bathe panels as supported sheets in cool water following care guidance for the b
 
 Press with fibre appropriate heat through barrier cloths following supplier guidance, hand smoothing embroidery rather than flattening textured motifs under direct plate pressure. Hang frequent wear pieces to keep shoulder lines true, or fold on changing lines with tissue shielding embroidery faces from neighbouring textured garments in shared storage.
 
-## Worked example
-
-For festive autumn wear, a buyer selects a black matka silk cotton kurta carrying blue floral embroidery with red accents. She confirms blend composition in writing, then studies panel photographs for slub density consistency without crowded ridging bands across the torso. Close views reveal stitches anchored between slub valleys, floral motifs legible at worn distance, and red accents placed by repeating rule. The notched neckline edges sit clean without puckering, long sleeve cuffs open comfortably, and garment figures match her measurements with ease allowances for minimal stretch. She colour tests a seam allowance before first washing and trials the kurta over planned bottomwear in daylight. Worn through the programme, textured ground and floral work read as one crafted composition and motifs hold registration through movement.
-
 ## Mistakes to avoid
 
 Accepting matka silk language without blend composition confirmation. Judging texture density from black crushed studio photographs instead of angled daylight. Ignoring floating embroidery stitches over slub ridges where snagging begins. Sizing by letters on minimal stretch textured blends. And sun drying black embroidered grounds folded so fade panels split motif fields.
@@ -80,6 +76,8 @@ Accepting matka silk language without blend composition confirmation. Judging te
 Begin with fibre blend and proportions obtained in writing. Assess slub density consistency and embroidery anchoring in close daylight views at slight angles. Verify notched neckline edges, sleeve cuffs and side finishing details. Match every garment figure against your measurements plus wearing ease, then colour test seam allowances before first washing.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Neckline and Innerwear](/guides/kurti-neckline-and-innerwear) and [Pressing Printed and Embroidered Kurtis](/guides/pressing-printed-and-embroidered-kurtis). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

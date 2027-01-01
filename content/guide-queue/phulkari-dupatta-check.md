@@ -55,7 +55,7 @@ Sparse phulkari on silk or Chanderi drapes almost like the plain ground, with mo
 
 Phulkari colourways are bold by tradition, and the dupatta often becomes the colour statement of the outfit. A mint green Chanderi phulkari over a white kurti, or a blue and white geometric piece over deep tones, uses contrast as the design. Decide which outfit element carries colour before buying, so the dupatta statement lands intentionally rather than competing with an equally bold kurti print.
 
-Ground tone continuity helps when the dupatta must layer over patterned outfits. A ground close to the kurti base tone lets motifs read as embroidery over the outfit rather than as a separate blanket. Strong ground contrast works best over plain kurtis where the dupatta edge frames cleanly against a single colour field.
+Ground tone continuity helps when the dupatta must layer over patterned outfits. A ground close to the kurti base tone lets motifs read as embroidery over the outfit rather than as a separate blanket. Strong ground contrast works well over plain kurtis where the dupatta edge frames cleanly against a single colour field.
 
 Occasion weight follows density. Full bagh reads festive and suits celebrations where the dupatta is a featured garment. Scattered motif phulkari suits daily refinement and office wear where craft detail matters more than ceremony. Buy density for the calendar you actually keep.
 
@@ -64,8 +64,6 @@ Occasion weight follows density. Full bagh reads festive and suits celebrations 
 Wash the dupatta in line with the supplier care notes that accompany it. Counted stitches in silk thread over silk or Chanderi grounds want easing through water rather than scrubbing, because friction drags rows out of their counted alignment. Trial any wash product first on a concealed stitched corner, then smooth the cloth flat while damp so every motif dries square.
 
 Give the dupatta a full airing after wear, then put it away with the fold lines rotated from the previous storage, since dense stitch fields take permanent creases along motif boundaries under long compression. Shelf neighbours matter: coarse embroidery on adjacent garments hooks stitch loops and pulls geometric rows sideways. Dark, dry storage also protects matched colourways, because strong light fades individual thread colours at different rates and can split one harmonious set into discordant tones.
-
-## Worked example
 
 For festive daytime wear, a shopper selects a mint green Chanderi silk phulkari dupatta. Close motif photographs plus a reverse view show diamonds meeting cleanly at their points, stitch directions holding steady across the whole field, and stitch backs on the reverse mirroring the face in tidy order. Borders resolve cleanly at both ends with full final units. Density is scattered rather than full bagh, so she plans a neck loop over a white kurti where the sheerer Chanderi ground falls softly and motifs punctuate the white. Rotated fold lines in storage keep the geometry square through repeated seasons.
 

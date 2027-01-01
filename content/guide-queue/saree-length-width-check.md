@@ -53,7 +53,7 @@ Border direction at the pallu also follows length planning. A one edge border mu
 
 ## Measuring a delivered saree before cutting anything
 
-On delivery, lay the saree flat and measure length and width with a tape before any fall, pico or blouse decisions. Note the figure beside the listing claim. Discrepancies discovered uncut are negotiable; discrepancies discovered after tailoring are your property now. This five minute check is the cheapest insurance in saree buying.
+On delivery, lay the saree flat and measure length and width with a tape before any fall, pico or blouse decisions. Note the figure beside the listing claim. Discrepancies discovered uncut are negotiable; discrepancies discovered after tailoring are your property now. This five minute check is low-cost insurance in saree buying.
 
 Check squareness while measuring. A saree whose ends are cut off square will pleat unevenly no matter how carefully folded, with one selvedge leading the other at the hem. Sight along both selvedges in the flat lay and at the end corners. Minor handloom character is acceptable; a visible parallelogram is a making fault worth reporting with photographs promptly.
 

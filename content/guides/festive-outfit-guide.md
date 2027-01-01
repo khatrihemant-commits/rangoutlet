@@ -73,6 +73,8 @@ Try the whole outfit with shoes and base layers. Sit, walk, climb a step and use
 
 Browse [sarees, kurtis and salwar suits](/#catalog). For wedding celebrations, see the [Indian wedding guest guide](/guides/what-to-wear-indian-wedding). For fabric care, read [Indian ethnic wear fabrics explained](/guides/indian-ethnic-wear-fabrics). Those guide links are draft proposals until they are added to the published directory.
 
+Related reading: [Check a Saree Colour in Daylight](/guides/saree-colour-in-daylight), [How to Choose a Bag Colour for Festive Wear](/guides/bag-colour-with-festive-outfit) and [Choosing Footwear to Wear With a Saree](/guides/footwear-for-wearing-a-saree). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What should I wear for Diwali at home?

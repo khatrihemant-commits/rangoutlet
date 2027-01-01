@@ -67,8 +67,6 @@ Store danglers hanging or laid with drops extended in lined compartments where a
 
 Cleaning stays dry and mechanical for plated articulated pieces. Soft brush dusting clears engraving recesses without chemical exposure that strips plating from recess lows fastest. Immersion washing attacks junction crevices and back mechanisms where moisture dwells longest after treatment. Where drop soil seems stubborn, gentle dry patience outperforms wet shortcuts across ownership years.
 
-## Worked example
-
 A buyer shortlists gold plated dangler earrings with orange engraved drops for a reception. She confirms total length against a favourite owned drop pair and judges broad drop silhouette against her shoulder width in ensemble photographs. Close views show engraving lines holding even depth with clean pattern repetition and plating tone distributed evenly across recesses. At arrival she flexes every junction for free swing, checks plumb hanging alignment, tests both push clasps, and rehearses an hour of wear with hairstyle complete. Through the reception drops swing in single plumb lines, engraved patterns read across conversation distance, and lobe comfort holds to the final dance.
 
 ## Mistakes to avoid

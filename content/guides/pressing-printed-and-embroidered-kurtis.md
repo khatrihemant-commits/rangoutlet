@@ -74,8 +74,6 @@ Keep a hanger for the kurtis you wear most, so pressing is needed less often. Fe
 
 Store folded kurtis with a sheet of tissue along the fold line, which takes the crease instead of the print.
 
-## Worked example
-
 A shopper needs a maroon printed kurti with a sequinned yoke for an evening function. She turns it inside out, presses the sleeves and back at low heat with a cotton cloth, then hangs it in a steamy bathroom to relax the yoke rather than pressing over the sequins. The kurti looks crisp at the hem and untouched at the yoke, which is exactly the point.
 
 ## Mistakes to avoid

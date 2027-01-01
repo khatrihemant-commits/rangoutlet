@@ -65,8 +65,6 @@ Brocade areas hold creases differently from plain ground, so refold the saree on
 
 Follow the care information supplied with the saree and test any cleaning approach on a hidden section of plain ground first, since brocade thread and ground silk may react differently. Store the saree away from garments with rough embroidery that could rub against the raised motifs in a crowded shelf.
 
-## Worked example
-
 A buyer considers a grey muga silk saree with a Banarasi brocade border and small motifs scattered in the field. She studies the border band in close photographs and confirms the motifs sit whole inside the band at a steady interval. The reverse view shows even pattern floats with no tangled threads. She plans an open pallu to show the border end, pairs a plain blouse in the ground tone, and anchors the waist tie firmly because the hem border adds pull. Worn, the pleats hold through the evening and the border lines fall straight.
 
 ## Mistakes to avoid

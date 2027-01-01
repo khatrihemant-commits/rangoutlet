@@ -66,8 +66,6 @@ If the mark remains after a cool wash, take both garments to a cleaner and expla
 
 Photograph the transfer before you wash, in case you need to show the seller that the dye is at fault rather than the wear.
 
-## Worked example
-
 A shopper buys a deep indigo printed kurti and plans to wear it with a cream churidar. She tests an inside seam with a damp white cloth, sees a faint blue, and wears the kurti with a dark bottom the first three times. She washes it alone in cool water each time, and by the fourth wearing the test comes up clean, so the cream bottom is safe.
 
 She keeps the test cloth in a drawer as a reminder, since a stained white rag is easier to read than a faint tint on a coloured one.

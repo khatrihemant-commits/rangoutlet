@@ -65,8 +65,6 @@ Hand printing means the saree you receive has small variations that a machine pr
 
 Follow the care guidance supplied with the saree, since printed dye on different grounds behaves differently in washing. Store the saree folded away from long sun exposure, because printed colours on fine cloth can fade unevenly where a fold shields part of the pattern. Air it after wearing and refold on familiar lines so the pleats fall back into place quickly.
 
-## Worked example
-
 A buyer falls for a pink Chanderi saree with a green block printed border. She asks for a flat lay and a close view where the border motif meets the field, and sees clean registration with no colour straying outside its line. The repeat stays square across the visible rows, and motifs near the selvedge are complete. She pairs it with a plain blouse in the border green and a petticoat two shades deeper than the ground, so the sheer areas at the hem read calm. Draped, the print stays even through the pleats.
 
 ## Mistakes to avoid

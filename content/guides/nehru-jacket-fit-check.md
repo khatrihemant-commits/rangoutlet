@@ -68,8 +68,6 @@ If you will be standing for photographs and sitting for a meal, choose a jacket 
 
 If the jacket is for photographs only, a closer fit is fine. If it is for a whole day, choose comfort at the armhole and accept a slightly looser chest.
 
-## Worked example
-
 A shopper tries a Nehru jacket over a shirt, finds it perfect, then tries it over the kurta he plans to wear and cannot close the bottom button. He goes one size up, has the waist taken in slightly at the side seams, and the jacket now closes over the kurta and still looks fitted over a shirt.
 
 ## Mistakes to avoid

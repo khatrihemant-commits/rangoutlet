@@ -36,7 +36,7 @@ Perfume in a glass bottle is a risk in a small clutch, since a leak travels thro
 
 ## Pins, pleats and small repairs
 
-Loose pleats and slipped pins are the most common mid event issue, which is why two pins matter more than any cosmetic. Check the pins you carry match the saree's tone; a bright pin on a dark drape reads as a mistake. If the fall or pico is new, keep one extra pin because the first wearing is when a fold is most likely to shift.
+Loose pleats and slipped pins cause trouble mid-event, which is why two pins matter more than any cosmetic. Check the pins you carry match the saree's tone; a bright pin on a dark drape reads as a mistake. If the fall or pico is new, keep one extra pin because the first wearing is when a fold is most likely to shift.
 
 For a saree with a thin fabric, carry pins with smooth heads. Coarse pins can pull a thread which then runs. A tiny piece of the saree's own cloth is worth keeping in the pouch if the blouse has a decorative element that might loosen, since a colour matched scrap helps a repairer later.
 

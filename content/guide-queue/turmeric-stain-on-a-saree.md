@@ -17,7 +17,7 @@ category_links: /#catalog for the Sarees collection
 ---
 # Turmeric Stain on a Saree: First Steps That Help
 
-Turmeric reaches sarees at haldi ceremonies, cooking accidents and spice handling, and its strong yellow pigment marks cloth quickly. The instinct to scrub at the mark with whatever is near usually makes the outcome worse, spreading pigment into surrounding yarns and setting fibres under friction. Calm first steps matter more than household remedies: remove loose powder without rubbing, keep the area from spreading, test anything you consider on a hidden corner, and recognise early when professional cleaning is safer for silk, embroidered or delicate grounds. This guide sets out that sequence honestly, including its limits.
+Turmeric reaches sarees at haldi ceremonies, cooking accidents and spice handling, and its strong yellow pigment marks cloth quickly. The instinct to scrub at the mark with whatever is near can make the outcome worse, spreading pigment into surrounding yarns and setting fibres under friction. Calm first steps matter more than household remedies: remove loose powder without rubbing, keep the area from spreading, test anything you consider on a hidden corner, and recognise early when professional cleaning is safer for silk, embroidered or delicate grounds. This guide sets out that sequence honestly, including its limits.
 
 ## The first minute: remove powder, do not rub
 

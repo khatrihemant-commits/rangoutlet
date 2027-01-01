@@ -28,22 +28,11 @@ For a family lunch, a cotton saree, a light kurta set or a simple salwar kameez 
 
 ## Understand the main silhouettes
 
-| Garment | What it is | Useful when | Check before buying |
-| --- | --- | --- | --- |
-| Saree | A long cloth draped over a blouse and petticoat or base layer | You enjoy dressing with a drape and want flexible styling | Length, blouse piece, border weight and care |
-| Lehenga choli | A skirt worn with a blouse and often a dupatta | You want a festive or wedding silhouette with a defined waist | Waist construction, skirt volume, lining and set contents |
-| Salwar kameez | A tunic with trousers and often a dupatta | You want a coordinated outfit with familiar movement | Whether pieces are stitched, measurements and fabric included |
-| Anarkali | A fitted upper body with a flared long tunic | You like a flowing shape for a celebration | Hem sweep, lining and ease when seated |
-| Sharara set | A tunic with wide trousers that open from the knee or thigh | You want movement and a dramatic trouser line | Trouser lining, width and length with your shoes |
-| Kurta set | A kurta paired with trousers, leggings or another bottom | Everyday wear, work or a lighter gathering | Whether the bottom is included and how the shoulder fits |
-
 Names can be used differently by sellers. Read the exact description and parcel contents instead of relying on a category label alone. A model may be wearing a finished blouse or matching trousers that are not part of the item being sold.
 
 ## Choose fabric by weather and movement
 
 Cotton usually feels breathable and has a more relaxed hand, but its body and weight vary by weave. It can crease, which is part of its character and not automatically a sign of poor quality. A crisp cotton saree may hold pleats more readily than a very soft one. For hot weather, check whether the fabric is lined and whether embroidery sits on a large area that could feel warm against the skin.
-
-Georgette and chiffon often fall in soft, fluid folds. They can work well for a long event when you want less bulk, though a light fabric may be transparent or cling in a breeze. Ask whether a lining is included and inspect close photographs for seams and embellishment. Silk and silk blend descriptions cover many weights and weaves. A dense brocade can feel substantial, while a lighter silk may move easily. Chanderi is known for a light feel and a delicate surface, but care depends on the actual fibre content and finish. Never assume that a name in the product title proves a fibre percentage. Read the composition and care label when those details matter.
 
 Use climate as a practical guide rather than a strict rule. In humidity, layers and heavy lining can become uncomfortable. In a cool hall, a light stole or shawl may be useful. For travel between warm outdoors and strong air conditioning, choose a base you can wear comfortably in both places and add a removable layer.
 
@@ -65,8 +54,6 @@ A wedding guest can look celebratory without dressing like the couple or the clo
 
 For Diwali, Eid, Navratri or Karwa Chauth, think about the activities as well as the photograph. A long evening of visits may favor a lighter kurta set over a heavily layered lehenga. For a dance event, test the hem and footwear before the day. If you will be fasting, moving between homes or carrying children, choose a waist and sleeve that will remain comfortable for hours.
 
-## Use accessories to complete, not compete
-
 Choose one visual focus. If the garment has dense embroidery around the neckline, small earrings or a simple bracelet may be enough. If the neckline is open and the fabric is plain, a necklace can add interest. A dupatta can frame the outfit, provide warmth or satisfy a venue preference, but it should not need constant pinning to stay in place. Test how it sits while walking and sitting.
 
 Footwear deserves the same attention as jewelry. A narrow heel can sink into grass, and a slippery sole can make polished floors difficult. Try the shoes with the actual hem length. Keep a small bag for essentials and make sure its strap or clasp will not snag delicate work.
@@ -83,11 +70,13 @@ Try the full outfit before the event, including the blouse, base layer, jewelry 
 
 Keep the care instructions with the garment. Air it after wearing and store it only when it is fully dry. A delicate embroidered piece may need a cleaner who understands its surface work. A cotton kurta may be easier to care for, but its dye and trim still deserve attention. Planning care is part of choosing clothes you can enjoy again.
 
-## Build a wardrobe that feels like yours
-
 Start with silhouettes you already enjoy. A cotton saree, a well fitting kurta set and a dupatta in a useful colour may earn more wears than several occasion outfits that are difficult to store. Add a festive piece when you have a real event or a clear way to wear it again. Keep notes on what fits, which fabrics feel comfortable and what you actually reach for after the celebration.
 
 A good Indian traditional dress is not defined only by price, embroidery or a label. It is the outfit that suits the setting, respects the garment's care needs and lets you be present for the people around you. Browse the RangOutlet collection at [the catalogue](/#catalog), then compare the details with the way you plan to wear each piece. For a closer look at one silhouette, read [types of sarees and how to choose one](/guides/types-of-sarees-and-how-to-choose).
+
+Related reading: [Types of Sarees and How to Choose One](/guides/types-of-sarees-and-how-to-choose), [Ethnic Wear Size and Measurement Guide](/guides/ethnic-wear-size-measurement-guide) and [Indian Ethnic Wear Fabrics Explained: Silk, Georgette, Chiffon, Cotton and Chanderi](/guides/indian-ethnic-wear-fabrics). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -67,10 +67,6 @@ Spot cleaning handles most tote soil without full immersion washing that stresse
 
 Store totes empty and aired between rotations, stuffing lightly to hold panel shape without stressing strap attachments. Keep away from damp storage that mildews cotton bases and from direct sun that fades dye clouds unevenly across folded panels. A tote stored open in dry air keeps dye saturation and canvas freshness through seasons of intermittent carry.
 
-## Worked example
-
-A buyer shortlists an orange and pink tie dyed cotton tote stated at twenty two by fourteen inches for market and college rotation. She compares dimensions with her current daily bag and lists her heaviest load, confirming capacity with room to spare. Close views show straps attached over reinforced patches with boxed stitching and even symmetry from front view. Front and back panel photographs sit in the same saturated family with dye clouds wrapping base corners continuously. She confirms a lined interior with closure, tests dye behaviour on a seam corner with damp white cloth, and trials handle drop over her shoulder coat at home. The tote carries groceries without strap protest and the dye stays joined up across every panel.
-
 ## Mistakes to avoid
 
 Buying tote dimensions from stuffed catalogue photographs instead of your load list. Ignoring strap attachment stitching until first tear. Judging dye matching from one panel face only. Loading a flexi base tote with rigid equipment it was never structured for. And washing saturated tie dye with pale garments before dye behaviour proves itself.
@@ -80,6 +76,8 @@ Buying tote dimensions from stuffed catalogue photographs instead of your load l
 Translate stated dimensions and handle drop against your daily load list. Inspect strap attachments for reinforced load spread in close views. Compare front and back panel dye families and seam behaviours. Confirm lining, closure and interior pocket reality, then colour test a seam corner before first wash.
 
 Related reading: [Will My Phone Fit in a Clutch?](/guides/will-my-phone-fit-in-a-clutch), [Storing Handbags](/guides/storing-handbags) and [Clutch or Sling](/guides/clutch-or-sling). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

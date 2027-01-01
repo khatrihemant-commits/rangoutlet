@@ -44,7 +44,7 @@ Check the pocket bag fabric as well. A bag cut from a lighter cloth than the kur
 
 A pale, thin kurti shows the pocket lining as a square patch in daylight. Hold the kurti up to a window and look at the hip: if the lining is visible, the pocket will read as a shadow all day.
 
-A printed kurti hides a pocket well, and a heavily embroidered panel usually hides it better than a plain one.
+A printed kurti hides a pocket well, and a heavily embroidered panel usually hides it better than a plain one. Hold the cloth up to the window and look from the outside as well as the inside before deciding.
 
 A pocket lining in a contrasting colour is not always a fault: some makers use a darker tone deliberately so the pocket is easy to find inside. Look at it from the outside before deciding it is a problem.
 
@@ -63,8 +63,6 @@ A tailor can add a pocket to a kurti with a side seam and enough allowance, usua
 Ask for the pocket to be set into the seam rather than on top of it, and ask for the mouth to be reinforced at both ends.
 
 Ask the tailor to match the thread to the kurti rather than to the pocket bag, since the stitching at the mouth is what shows.
-
-## Worked example
 
 A shopper wants a cotton kurti for daily wear with a phone pocket. She tries one where the pocket sits at the hip, finds her phone leans out when she sits, and chooses a second with the mouth higher and a deeper bag. She tests it with her own phone, sits, stands and walks, and the seam stays straight. The pocket lining is a tone darker than the kurti, which she accepts because the print hides it.
 

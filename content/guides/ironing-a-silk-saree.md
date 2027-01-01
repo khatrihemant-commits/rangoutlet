@@ -65,8 +65,6 @@ Fold the freshly pressed saree on fresh lines, alternating from the previous sto
 
 Store pressed silk away from strong sunlight and humidity, in a clean breathable cover. Refold before long storage gaps if the saree sits unused for a season, re airing and re pressing plain sections as needed. A silk saree pressed patiently at every outing, rather than forced once after long neglect, keeps its lustre and border brightness for years of wear.
 
-## Worked example
-
 A buyer takes a folded silk saree with a zari border from storage before a family function. She maps the sections, tests low heat through a cotton barrier on a hidden border corner, and sees creases release with no shine change. Plain body sections press smoothly in overlapping passes, the border receives brief barrier protected passes, and the embroidered pallu motifs are hand smoothed only. Rested on a padded rail for ten minutes, the saree drapes crisp at the pleats with the border lustre intact.
 
 ## Mistakes to avoid

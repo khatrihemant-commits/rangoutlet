@@ -64,8 +64,6 @@ Look for loose threads, a lifted gota edge or a mirror that has shifted. Do not 
 
 Do not iron directly over raised work, mirrors or zari. Use the care label and a pressing professional if needed. If steaming is permitted, keep the tool at the recommended distance and check that moisture will not affect the trim. A hot tool can flatten texture or loosen adhesive details.
 
-## Pack for travel carefully
-
 Use a clean, dry garment bag and place heavier pieces at the bottom only if the packing plan does not crush them. Keep footwear and liquids separate. For a saree, fold it loosely around a smooth support to reduce hard creases. For a lehenga, protect decorative layers from zippers and hooks. Unpack soon after arrival and allow the garment to air before wearing.
 
 If you check luggage, do not pack jewelry or sharp pins loose among delicate clothing. Follow airline rules for cabin items and garment bags. A valuable outfit may be safer in a carry on only if the carrier's size allowance permits it.
@@ -75,6 +73,8 @@ If you check luggage, do not pack jewelry or sharp pins loose among delicate clo
 Ask for the care method, fibre composition, lining and decorative work. Consider whether you can manage the cleaning and storage required. A beautiful garment is not a practical purchase if its care instructions are incompatible with your routine. Add professional cleaning and storage needs to the budget.
 
 Browse [sarees, lehengas and salwar suits](/#catalog). For material guidance, read [Indian ethnic wear fabrics explained](/guides/indian-ethnic-wear-fabrics), and for embellishment care, see [embroidery and work types](/guides/embroidery-and-work-types). Those guide URLs are draft links until publishing support is added.
+
+Related reading: [How to Care for a Saree Blouse After Wear](/guides/washing-a-saree-blouse), [Drying a Saree After Washing](/guides/drying-a-saree-after-washing) and [How to Reduce Zari Tarnish on a Saree](/guides/zari-tarnish-prevention). You can also [browse the current collection](/#catalog).
 
 ## Frequently asked questions
 

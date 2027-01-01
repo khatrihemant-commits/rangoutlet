@@ -67,10 +67,6 @@ Chemical dips threaten finishes before stones. Rhodium layers and gold plating b
 
 Storage separation protects facet edges and finishes together. Zircon fields scratch softer neighbouring jewellery while harder stones scratch zircon settings in shared rolls. Lined compartments or individual pouches preserve brilliance surfaces across seasons. Humidity dulls finishes inside closed storage during monsoon months, favouring breathable pouches in dry rooms for rhodium and plated families alike.
 
-## Worked example
-
-A buyer shortlists gold plated zircon dangler earrings for a reception paired with a silk saree. She confirms zircon stones over silver mixed alloy with gold plating, then studies daylight close ups for facet fire variation and cutting consistency between centre and surround stones. Reverse views show caged prong settings rather than glued surface stones, and both push clasps grip posts firmly at arrival testing. She rehearses the earrings with hair swept and saree blouse complete under warm home lighting, confirming gold warmth stays rich rather than amber heavy. Worn through the reception, zircon fields flash spectral splits with every turn and every stone remains seated at close conversation distance.
-
 ## Mistakes to avoid
 
 Buying zircon sparkle from flash lit catalogue shots that flatter any glass. Ignoring cutting quality differences between centre and pavé stones. Accepting glued stones without prong grip in close views. Judging finish tone only under daylight when venues run warm. And chemical dipping plated settings until tone patches across brilliance fields.
@@ -80,6 +76,8 @@ Buying zircon sparkle from flash lit catalogue shots that flatter any glass. Ign
 Confirm zircon stones, base alloy and finish family literally. Judge facet fire and cutting consistency in directional daylight close ups. Verify prong caging from front and back views, especially on dangler drops. Test closures and weight comfort at home, and compare finish tone with planned sets under warm light.
 
 Related reading: [Jewellery Finish: Plated, Oxidised and Bright](/guides/jewelry-finish), [Jewellery Arrival Checklist](/guides/jewellery-arrival-checklist) and [Earrings for Events](/guides/earrings-for-events). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

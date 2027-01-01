@@ -66,9 +66,7 @@ You are allowed to decline. Heirloom pieces, heavily embroidered silks and anyth
 
 If you would rather not lend the piece but want to help, offer to help the person drape it, or suggest a shop where the same look can be hired.
 
-If the request is frequent, a light answer helps: say that you keep certain pieces for family functions only, which is true for most people and ends the discussion kindly.
-
-## Worked example
+If the request is frequent, a light answer helps: say that you keep certain pieces for family functions only, which is a reasonable answer and ends the discussion kindly.
 
 A shopper lends a blue handloom cotton saree with its matched blouse to a cousin for a family function. She photographs it before handover, notes that the border must not be soaked, and asks for it back within a week. The cousin returns it on time, folded differently but clean, and the two check the border together in daylight. Nothing needs attention, and the next request is easy to say yes to.
 

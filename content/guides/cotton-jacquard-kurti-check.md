@@ -67,10 +67,6 @@ Launder in cool tones of water holding every panel supported wherever home washi
 
 Iron jacquard cotton while slightly damp at fibre suited heat per guidance, shielding yoke embroidery behind barrier cloths and smoothing by hand instead of crushing resham motifs under direct plate pressure. Hang rotation pieces on shaped hangers after full airing so sweat salts never bed into woven recesses during storage seasons.
 
-## Worked example
-
-For festive lunches, a buyer picks a blue cotton jacquard kurti patterned all over in self tones with contrast resham across the yoke. She confirms bust, waist and length figures in inches against her measurements with ease allowances for low stretch jacquard structure. Angled daylight views reveal woven relief repeating evenly across panels without drift toward side seams, and yoke motifs read boldly at worn distance over the tonal field. Close embroidery views show stitches anchored across texture valleys with ends buried cleanly. She trials resham colourfastness on a seam allowance and checks three quarter sleeve openings over watch and bangles. Worn through the programme, self pattern shimmers under angled light while yoke embroidery holds registration through movement and dining alike.
-
 ## Mistakes to avoid
 
 Judging jacquard relief from flat frontal photographs that erase texture definition. Skipping yoke embroidery anchoring checks at the facial focal point. Ordering by ambiguous inch figures without anatomical translation. Ignoring sleeve cap pattern continuity where cutting decisions show during arm movement. And scrubbing embroidered yokes across woven ridges until threads loosen at perimeters.
@@ -80,6 +76,8 @@ Judging jacquard relief from flat frontal photographs that erase texture definit
 Start by clarifying which body dimensions the stated inches actually describe, then match every garment figure against your measurements plus ease. Inspect jacquard relief and repeat regularity in angled daylight views. Verify resham anchoring, motif scale hierarchy and colourfastness tests. Judge sleeve cap continuity, cuff finishing and length against bottomwear before ordering.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Sleeve Styles](/guides/kurti-sleeve-styles) and [Pressing Printed and Embroidered Kurtis](/guides/pressing-printed-and-embroidered-kurtis). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -67,8 +67,6 @@ Pressing follows the pressing discipline for fine georgettes: low heat, a protec
 
 Store folded on alternating lines with smooth tissue between printed or tied sections, away from rough neighbouring garments that abrade the fine surface. Air after wearing before storage, since perspiration marks on smooth pale grounds dry into visible patches if folded damp.
 
-## Worked example
-
 A buyer compares two georgette sarees for a daytime function, one stating 100% Bemberg Georgette with block print and one stating georgette without fibre detail. She asks for flat lay photographs and sees the Bemberg piece print crisply on an even smooth field, while the other shows heavier crinkle texture. Choosing the Bemberg saree for its fluid fall, she matches her petticoat to the ground tone, pins pleats firmly for the smooth ground grip problem, and walks a test in the draped outfit. The pleats stay nested, the print reads sharp at the shoulder, and storage with tissue keeps the smooth surface unmarked.
 
 ## Mistakes to avoid

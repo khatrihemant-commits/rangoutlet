@@ -41,13 +41,13 @@ Supernet sarees carry woven or embroidered borders that stabilise the open field
 
 Selvedge straightness beside the border tells the drape story. An open mesh stretches easily, so a wavy selvedge will wave more once weighted by pleats. Trace both edges in full length photographs. Steady lines promise a hem that sits level at the ankle rather than scalloping between pleat points. Scalloped hems on supernet often trace back to uneven border tension set at the loom or embroidery frame.
 
-End finishes at the pallu follow border logic. Dense pallu areas, whether woven bands or embroidery concentrations, anchor the hanging end and show best with an open fall. Sparse all over work tolerates pleated shoulders. Read the pallu design in photographs and choose your shoulder method accordingly, rather than forcing the drape habit of a heavier cotton saree onto floaty supernet.
+End finishes at the pallu follow border logic. Dense pallu areas, whether woven bands or embroidery concentrations, anchor the hanging end and show well with an open fall. Sparse all over work tolerates pleated shoulders. Read the pallu design in photographs and choose your shoulder method accordingly, rather than forcing the drape habit of a heavier cotton saree onto floaty supernet.
 
 ## Snag behaviour and daily handling
 
 Open mesh catches on the world. Rough chair backs, sequined bags, jagged jewellery yards and even coarse blouse seams pluck supernet yarns and open cells further once started. Dress ornaments before the saree, choose smooth seat backs where the venue permits, and keep embroidered or sequined bags away from the hip and hem zones during wear.
 
-Snag response should be gentle. Ease a caught yarn back into its cell with clean fingertips and leave surrounding cells undistorted. Pulling lengthens the yarn path and creates a permanent loose cell that shows as a bright flaw in bright light. For actual broken threads, follow supplied care guidance and consider specialist repair, since home knotting on open mesh usually shows more than the original break.
+Snag response should be gentle. Ease a caught yarn back into its cell with clean fingertips and leave surrounding cells undistorted. Pulling lengthens the yarn path and creates a permanent loose cell that shows as a bright flaw in bright light. For actual broken threads, follow supplied care guidance and consider specialist repair, since home knotting on open mesh can show more than the original break.
 
 Pleat security on supernet needs a walking test. The light open cloth settles differently from dense cotton, and pleat fans can spread with steps if the waist knot is loose. Anchor firmly, pin pleats at the waistband beyond ordinary habit, and walk a corridor at home before committing the saree to a full function day.
 
@@ -66,8 +66,6 @@ Follow the care information supplied with the saree. Open cotton mesh with resha
 Dry supernet flat or over a padded line in shade, smoothing cells square while damp. Sun drying fades cotton and resham thread at different rates, which can split a tonal design into two visible colourways between exposed and folded sections. Shade drying keeps the floaty design unified.
 
 Store supernet folded with tissue or smooth cotton between layers so resham motifs do not press into the mesh opposite and kink. Keep away from rough neighbouring garments whose embroidery hooks open cells during shelf friction, and away from direct sun between wears.
-
-## Worked example
 
 A buyer chooses a green cotton supernet saree with resham work for a daytime function. She asks for close weave and reverse photographs and sees a steady small mesh, motifs anchored through ground yarns with tidy backs, and cells staying square up to dense motif edges. A photograph over a deeper green backdrop confirms the tone she wants over her matching petticoat. She dresses jewellery before the saree, pins pleats firmly, and walks a hallway test before leaving. The floaty hem settles evenly, motifs read clean from both faces, and storage with tissue keeps the mesh undistorted afterwards.
 

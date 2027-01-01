@@ -75,6 +75,8 @@ Confirm the exact set contents, fabric, lining, closure, care, delivery and retu
 
 Browse the [Men category in the RangOutlet catalogue](/#catalog) for current offerings. At present, the category includes stoles rather than the kurtas, sherwanis and jackets discussed here. For general outfit selection, see the [complete Indian ethnic wear guide](/guides/complete-guide-indian-ethnic-wear) and [wedding guest guide](/guides/what-to-wear-indian-wedding). Those guides are draft proposals pending publication support.
 
+Related reading: [Nehru Jacket Fit: What to Check](/guides/nehru-jacket-fit-check), [Men’s Kurta Measurements Before Buying](/guides/mens-kurta-measurements) and [Men’s Kurta Care: Wash, Press and Store](/guides/mens-kurta-care). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What should a man wear to an Indian wedding?

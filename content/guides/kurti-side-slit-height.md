@@ -48,7 +48,7 @@ In a straight cut kurti, the slit is the only allowance for movement, so a short
 
 A kurti with a slit and a very wide hem can look bulky at the side when the slit opens, because the fabric separates at the widest point.
 
-A slit that is too short for the cut is the most common reason a kurti feels restrictive while looking fine on a hanger. Judge it by walking, not by looking.
+A slit that is too short for the cut can make a kurti feel restrictive while it looks fine on a hanger. Judge it by walking, not by looking.
 
 ## Length, proportion and the bottom
 
@@ -65,8 +65,6 @@ A tailor can close a slit that is too high by stitching it partway, which is a s
 Shortening a kurti always raises the slit relative to the body, so if you plan to shorten, check the slit after the alteration rather than before.
 
 Ask the tailor to match the thread and the stitch length at the closed section, since a visible line up the side seam is the giveaway that a slit was changed.
-
-## Worked example
 
 A shopper buys a straight cotton kurti with a slit ending at mid thigh. At home she finds it opens across the knee when she climbs stairs, and that a full legging shows more than she wants for work. Her tailor closes the slit by eight centimetres, which keeps it functional for walking while staying closed when she sits. The kurti keeps its shape and the seam still has enough allowance for the change.
 

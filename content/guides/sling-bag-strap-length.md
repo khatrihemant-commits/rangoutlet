@@ -70,8 +70,6 @@ On a heavily embroidered blouse, a strap that rubs is a real problem over five h
 
 If the strap is likely to rub, a folded cotton handkerchief under it at the shoulder solves the problem for the length of an event.
 
-## Worked example
-
 A shopper measures a drop of fifty five centimetres for a cross body fit, with a bag height of twenty centimetres. She needs a strap of about one hundred and thirty centimetres and looks for one that adjusts between one hundred and ten and one hundred and forty. The bag sits at her hip, the loose end tucks into the keeper loop, and the strap does not touch the pallu.
 
 She checks the slider with a full bottle inside, and finds that it holds, which she would not have known from the empty bag in the shop.
@@ -80,7 +78,7 @@ She checks the slider with a full bottle inside, and finds that it holds, which 
 
 Buying by the bag's look rather than the strap length. Assuming a cross body length works over one shoulder. Ignoring strap width for a heavy bag. Choosing fixed holes when you need adjustment. And forgetting that the strap's attachment points decide how long it lasts.
 
-Measuring a strap lying flat rather than over the body is the most common error, since a flat measurement ignores the curve of the shoulder.
+Measuring a strap lying flat rather than over the body is an easy error, since a flat measurement ignores the curve of the shoulder.
 
 ## Checks before you buy
 

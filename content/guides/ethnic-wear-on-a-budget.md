@@ -68,6 +68,8 @@ Ask yourself three questions. Can I wear it comfortably? Do I know what will arr
 
 Browse the [RangOutlet collection](/#catalog) and compare the [complete Indian ethnic wear guide](/guides/complete-guide-indian-ethnic-wear), [lehenga buying guide](/guides/lehenga-buying-guide) and [kurta set guide](/guides/kurta-sets-everyday-wear). Those related pages are draft URLs, not yet published routes.
 
+Related reading: [The Complete Guide to Indian Ethnic Wear for Women](/guides/complete-guide-indian-ethnic-wear), [Alteration Margin: Let-Out Room Before You Buy](/guides/alteration-margin-explained) and [Saree Blouse Lining and Padding Choices](/guides/blouse-lining-and-padding). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### How can I build an ethnic wardrobe on a small budget?

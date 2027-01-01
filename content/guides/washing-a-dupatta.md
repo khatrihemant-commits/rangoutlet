@@ -72,8 +72,6 @@ Roll a heavily decorated dupatta around a cloth covered tube rather than folding
 
 A cotton dupatta stores flat in a drawer, and a chiffon one is better rolled, since the folds in chiffon press themselves in over a season.
 
-## Worked example
-
 A shopper washes a plain cotton dupatta by hand in cool water after testing a corner, presses the water out in a towel, and dries it flat in shade. It comes out the same shade as before. A second, sequinned dupatta goes to a professional cleaner instead, because the sequins would not survive even gentle hand washing.
 
 She also writes the washing method on the storage bag, which is useful when the dupatta is worn again months later.

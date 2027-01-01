@@ -66,8 +66,6 @@ If the mark is small, a repairer may be able to hide it in a fold or a pleat lin
 
 Note the iron setting on a piece of paper and keep it with the saree, so the next person to press it does not have to rediscover the safe temperature.
 
-## Worked example
-
 A shopper unrolls a chiffon saree two days before a function and finds hard fold lines down the length. She hangs it in a steamy bathroom overnight, then presses the reverse at the lowest setting with a cotton cloth over and under it. The folds relax without a shine, and she presses the border separately with a cloth and short passes.
 
 ## Mistakes to avoid

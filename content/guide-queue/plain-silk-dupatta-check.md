@@ -53,7 +53,7 @@ Fringe and tassel treatments need attachment inspection. Securely knotted termin
 
 ## Pairing plain silk with outfit programmes
 
-Plain silk dupattas earn keep through rotation versatility. One black plain silk piece finishes embroidered kurtas for evenings, plain cotton kurtis for workdays and festive lehengas without pattern negotiation. Colour extraction from outfit palettes works best from a single dominant tone already present in embroidery or border work, letting the dupatta frame rather than introduce new colour arguments at the torso.
+Plain silk dupattas earn keep through rotation versatility. One black plain silk piece finishes embroidered kurtas for evenings, plain cotton kurtis for workdays and festive lehengas without pattern negotiation. Colour extraction from outfit palettes works well from a single dominant tone already present in embroidery or border work, letting the dupatta frame rather than introduce new colour arguments at the torso.
 
 Silk on silk tone discipline applies when the outfit carries silk grounds. Matching families read intentional. Near matching shades a tone apart read accidental under daylight and event light alike. Either commit to the outfit silk tone family closely or contrast decisively across the palette. Photograph candidate pairings in daylight before stitching plans harden around assumptions.
 
@@ -66,8 +66,6 @@ Follow care guidance supplied for the declared fibre. Plain natural silk washes 
 Dry flat in shade smoothed to shape. Sun splits plain tones into folded and exposed panels with a honesty pattern makes forgiving elsewhere. Shade drying keeps one colour one colour across the whole cloth, the entire point of the purchase.
 
 Press plain sections directly only within supplier guidance temperatures, using a barrier cloth as insurance on natural silk. Store folded on rotating lines with full airing after wear, away from rough garments and strong sunlight that fade deep tones unevenly. Plain silk kept in darkness and air holds its stated colour for years of rotation.
-
-## Worked example
 
 A buyer shortlists a black plain silk dupatta for rotation across embroidered and plain kurtas. She confirms the fibre statement directly, scans a full length daylight view for tone jumps and edge straightness, and compares stated dimensions with a favourite owned dupatta. End views show clean finishing with secured terminals suited to shoulder pinning. She trials the length with a substitute cloth in her preferred cross body method, then orders with confidence. In rotation black plain silk finishes three different outfits without adjustment, holds one tone under office and evening light alike, and pins cleanly at the shoulder through a full season.
 

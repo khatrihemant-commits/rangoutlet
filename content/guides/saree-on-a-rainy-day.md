@@ -38,7 +38,7 @@ Check the pleats after lifting them, since a hem raised at the front only will l
 
 ## Shoes and the floor
 
-Choose footwear with grip, since wet marble and paved steps are the two most common slips at a rainy function. Avoid a stiletto, which has almost no contact with a wet surface, and avoid a sole that has worn smooth.
+Choose footwear with grip, since wet marble and paved steps are the two places to guard against slips at a rainy function. Avoid a stiletto, which has almost no contact with a wet surface, and avoid a sole that has worn smooth.
 
 Carry a cloth in your bag to dry the soles before you step indoors, which prevents a slide on polished flooring.
 
@@ -73,8 +73,6 @@ For silk, get the saree to a cleaner within a few days and describe exactly what
 If the saree has a printed border, blot it immediately and do not rub, since a wet print can transfer colour onto the body of the cloth.
 
 If the hem dries with a tide mark, do not attempt a spot wash on silk. Take the whole saree to a cleaner, since a partial wash leaves a worse edge than the original mark.
-
-## Worked example
 
 A guest attending a monsoon wedding chooses a cotton saree, pins her pleats a little higher, and wears a flat sandal with grip. She carries a zip clutch and a tissue, and asks to be dropped at the covered entrance. The hem stays dry, one splash on the pallu is blotted at once, and the saree washes clean the following day.
 

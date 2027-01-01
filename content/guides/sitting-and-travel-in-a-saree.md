@@ -72,8 +72,6 @@ If the saree must be worn for the journey, choose cotton, pin the pallu firmly, 
 
 A small cloth and a spare pin are enough for most journeys, and both fit into a clutch that would otherwise hold nothing useful.
 
-## Worked example
-
 A guest travelling an hour to a wedding pins the pallu, keeps two spare pins in her bag, and sits in the car by gathering the pleats and swinging her legs in together. At the venue she climbs a flight of steps holding the front, and sits on a low chair by folding the pleats across her lap. Nothing needs re-pinning until she stands up after the meal.
 
 She also avoids the low sofa at the venue and chooses a chair with a straight back, which keeps the pleats hanging rather than folding.

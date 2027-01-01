@@ -28,7 +28,7 @@ Sleeve length also decides what the arms look like in photographs. A sleeve endi
 
 ## Armhole and upper arm room
 
-The single most common sleeve complaint is tightness at the upper arm, not at the wrist. A sleeve that fits the armhole but pinches the bicep will restrict reaching all day, and it cannot be fixed without adding fabric.
+Tightness at the upper arm, not at the wrist, is the sleeve problem to check first. A sleeve that fits the armhole but pinches the bicep will restrict reaching all day, and it cannot be fixed without adding fabric.
 
 Check by raising both arms above your head, then reaching forward as if to pick something up. If the sleeve pulls across the shoulder or rides up the arm, the cut is too narrow for the way you move.
 
@@ -63,8 +63,6 @@ A sleeve with a small button and loop at the cuff can be fastened for the functi
 Lengthening is only possible with extra fabric, which most ready made kurtis do not have. Shortening is easy, and it can fix a cuff that catches or a sleeve that feels heavy.
 
 Narrowing a sleeve is also possible if the seam has allowance, though it changes the armhole balance. Ask the tailor before committing, since a narrowed sleeve at the wrong point makes reaching worse, not better.
-
-## Worked example
 
 A shopper buys two kurtis in the same print, one with a bell sleeve and one with a straight three quarter sleeve. She keeps the bell for evenings where she sits and eats, and finds on the first wearing that a plate catches the flare. She has the bell narrowed to just below the elbow at the seam and now wears both to work, one for cool days and one for warm ones.
 

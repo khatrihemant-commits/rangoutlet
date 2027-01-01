@@ -67,10 +67,6 @@ Air the stole after wear and fold it on alternating lines to avoid setting a per
 
 If the stole has fringed ends, comb them gently with fingers after washing and lay the piece flat to dry away from direct sun, so the fringe dries straight and the colours stay even. Sun drying a dyed blend can fade the silk component faster than the cotton, splitting the tone between ground and any border stripes.
 
-## Worked example
-
-A buyer wants a stole to layer over plain kurtis at work. She compares the listed length with a scarf she knits a loop with, and confirms this piece will loop twice with ends reaching her waist. The listing states silk dupion and mercerized cotton, and a close photograph shows an even selvedge with square hemmed ends. She chooses a deep red shade to accent plain outfits and checks that dark dye transfer guidance is included with the care notes. Worn over cotton kurtis through the week, the stole stays on her shoulders without slipping and folds small into her bag.
-
 ## Mistakes to avoid
 
 Buying on colour photographs with no dimension comparison to a wrap you own. Ignoring blend proportions when fibre names alone are listed. Skipping the selvedge and end hem check where quality shows first. Pairing fine woven texture under a bold print that swallows it. And storing a slubbed blend crushed against sequined garments.
@@ -80,6 +76,8 @@ Buying on colour photographs with no dimension comparison to a wrap you own. Ign
 Confirm fibre names and proportions from the listing or seller. Compare length and width with a scarf you already wear the same way. Inspect selvedge and end finishes in close photographs. Ask about first wash guidance for deep shades, then decide the outfit job the stole must do.
 
 Related reading: [How to Fold and Store Dupattas](/guides/folding-and-storing-dupattas), [How to check dupatta size before you buy](/guides/dupatta-size-before-buying) and [Choosing a Wrap You Will Actually Carry](/guides/wrap-or-stole). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

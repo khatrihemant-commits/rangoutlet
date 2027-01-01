@@ -47,7 +47,7 @@ Seasonal logic supports raw silk widely. The textured silk carries enough body f
 
 Raw silk dupattas hold folds with structured softness. Shoulder falls stay where placed longer than fluid sheer grounds, reducing adjustment frequency through long functions. The matte surface reseats after sitting without the spring back fluid cloths show, so hip crease lines press visibly during seated hours and shake out during breaks.
 
-Pinning into textured silk needs respect for yarn structure. Slub yarns puncture cleanly with fine pins and hold without tearing when pins close gently. Thick slub points accept pins best because surrounding yarn density supports the puncture. Avoid pinning exactly on the thickest slub ridge where metal can splinter yarns under stress. Plain sections beside slubs take pins invisibly and safely.
+Pinning into textured silk needs respect for yarn structure. Slub yarns puncture cleanly with fine pins and hold without tearing when pins close gently. Thick slub points accept pins well because surrounding yarn density supports the puncture. Avoid pinning exactly on the thickest slub ridge where metal can splinter yarns under stress. Plain sections beside slubs take pins invisibly and safely.
 
 Jewellery contact follows silk rules generally. Chains resting on raw silk texture abrade slub yarns at contact shine points over long wear. Dress ornaments before the dupatta and keep pendants from dragging across shoulder folds during adjustments. Smooth surfaced ornaments in the outfit palette finish the look without threatening the plain texture bought for.
 

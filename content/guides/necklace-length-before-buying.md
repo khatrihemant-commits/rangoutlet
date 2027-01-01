@@ -16,7 +16,7 @@ category_links: /#catalog for the Necklaces collection
 ---
 # Test a Necklace Length With String
 
-Cut a length of string to the number in the listing, hold the ends together behind your neck, and look in a mirror at where the loop falls. Two necklaces of the same length can sit very differently depending on the size of the pendant and the shape of the neck. Testing with string takes a minute and prevents the most common jewellery disappointment.
+Cut a length of string to the number in the listing, hold the ends together behind your neck, and look in a mirror at where the loop falls. Two necklaces of the same length can sit very differently depending on the size of the pendant and the shape of the neck. Testing with string takes a minute and prevents a common jewellery disappointment.
 
 ## Where the common lengths land
 
@@ -65,8 +65,6 @@ A heavy piece pulls itself lower, so a heavy necklace bought at a shorter length
 A very heavy necklace also sits better on a wider chain or a thread, because the same weight on a fine chain will bite into the neck over an evening.
 
 If the necklace is heavy and the length is fixed, consider a chain slightly wider at the back, which spreads the pull and keeps the piece where you measured it.
-
-## Worked example
 
 A shopper wants a necklace for a saree with a high embroidered neckline. She tests strings at 40, 45 and 50 centimetres, photographs each against the blouse, and finds the 45 sits exactly at the point where the embroidery ends. She asks the seller for the length without the pendant drop, buys that length, and knows before it arrives that it will sit where the photograph showed.
 

@@ -21,11 +21,7 @@ Tie dyed cotton sarees combine resist dyed colour clouds with hand block printin
 
 ## Tie dye cloud definition and edge quality
 
-Tie dye clouds form where resisted sections protected ground cloth from dye penetration during immersion. Edge definition between coloured and reserved zones should present as deliberate softness with controlled feathering following tied shapes, never as muddy bleeding dissolving pattern intent into general staining. In flat daylight photographs, cloud perimeters should trace recognisable tied geometries, circles, bands or organic blobs with consistent edge character across repetitions. Flooded edges swallowing small reserved details indicate loose tying surrendering resist precision buyers pay artisan premiums to secure.
-
 Cloud saturation depth needs end to end comparison across the saree length. Deep red zones should hold dye richness without pale exhaustion gradients where dye baths weakened through production runs. Pale reserved areas should remain clean white without grey contamination bleeding from neighbouring coloured sections during immersion handling. Contamination halos around reserved motifs announce rushed dye bath management worth questioning through seller photographs spanning full lengths rather than cropped colour celebrations.
-
-Reverse face penetration completes cloud checks where dye chemistry meets cloth structure. Genuine tie dyeing penetrates yarns so clouds present on both faces with halo definition mirrored front and back, tonal depth varying slightly by face absorption. Surface painting imitating tie dye sits on one face while reverses show pale ghosting. Ask for reverse photographs of cloud sections. Tie dye value arguments rest on resist penetration construction, and reverses prove or refute claims in single views buyers should request routinely.
 
 ## Block print registration over dyed grounds
 
@@ -67,10 +63,6 @@ Wash supported as whole sheets in cool water following supplier guidance, avoidi
 
 Press cotton linen grounds with fibre appropriate heat through barrier cloths following guidance, protecting printed zones with hand smoothing where motif density runs high around cloud edges convergence points. Store aired after wearing folded rotating lines away from pale garments in damp seasons where red dye transfer risks contaminate neighbouring wardrobes through shared humidity storage conditions annually.
 
-## Worked example
-
-A buyer shortlists a red and white tie dyed and block printed cotton linen saree with unstitched blouse piece for daytime festive wear. She requests reverse cloud views confirming dye penetration with tight halo definition, then traces block motif strength from saturated red zones into reserved whites finding impressions holding even depth across colour travels. Cloud placements map deliberately against block motifs without awkward slicing at overlap points sampled across field photographs. She lays the blouse piece beside both colour zones in daylight, selects the red family tone for shoulder balance, and plans an open pallu fall for large cloud compositions. Draped through the programme, resist clouds read as intentional geometries, block prints remain crisp across colour boundaries, and blouse tone anchors the shoulder crossing convincingly.
-
 ## Mistakes to avoid
 
 Accepting surface painted clouds without reverse penetration checks. Tolerating flooded resist edges swallowing reserved details into staining. Judging block impressions only inside saturated zones where dye disguises faults pale sections expose. Leaving blouse tone to chance at shoulder crossings with travelling colours. And scrubbing cloud boundaries during washing until halo definition dissolves permanently.
@@ -80,6 +72,8 @@ Accepting surface painted clouds without reverse penetration checks. Tolerating 
 Request front and reverse cloud views to verify resist penetration and halo tightness. Compare block impression strength across saturated and reserved zones in close views. Map cloud placements against pleat and pallu plans from field photographs. Decide blouse tone against both colour zones in daylight, then test wash behaviour on hidden corners including prints.
 
 Related reading: [Block Print Saree: Check the Print Before Buying](/guides/block-print-saree-check), [Check a Saree Colour in Daylight](/guides/saree-colour-in-daylight) and [Cotton Saree First Wash: Questions to Ask](/guides/cotton-saree-first-wash-questions). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

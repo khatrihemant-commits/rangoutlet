@@ -70,8 +70,6 @@ Ask the presser whether the crease line can be relaxed rather than ironed, since
 
 Keep the presser's note with the saree if they recommend a particular method, since the next crease will respond the same way and the answer is already written down.
 
-## Worked example
-
 A shopper takes a cotton saree out of storage three days before a function. It has a hard crease down the middle from a year in a cupboard. She unfolds it on a bed for a day, refolds it along a different line, then hangs it in a steamy bathroom overnight. The crease softens enough that a low press from the reverse with a cotton cloth removes the rest, and no border is touched.
 
 She folds it loosely on a shelf rather than into the original flat parcel, which keeps the centre line from returning before the event.

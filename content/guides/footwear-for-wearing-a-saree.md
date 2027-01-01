@@ -28,7 +28,7 @@ Consider the time you will spend standing. A two inch block heel worn for five h
 
 A heavy silk with a wide border needs a shoe with some substance, since a very flat sandal can look lightweight underneath. A crepe or chiffon saree suits a delicate sandal and can carry a higher heel because the drape already moves.
 
-Colour is a smaller question than most people think: a metallic, a neutral or a repeat of one shade from the saree all work. What does not work is a shoe whose tone fights the border, because the eye travels down to the hem where both are visible together.
+Colour is a smaller question than it seems: a metallic, a neutral or a repeat of one shade from the saree all work. What does not work is a shoe whose tone fights the border, because the eye travels down to the hem where both are visible together.
 
 Heel height also changes the pinning. A higher heel lifts the hem, so the pleats can be pinned a little higher at the waist without the front scraping the floor; with a flat, the same pleats will pool. If you set the drape with a heel and then change into flats at the venue, expect the front to drag and plan a second pin at the waist rather than repinning every pleat in a corridor.
 

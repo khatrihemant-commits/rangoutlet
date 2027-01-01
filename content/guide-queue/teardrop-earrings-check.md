@@ -67,8 +67,6 @@ Store pairs together in compartmented boxes or pouches so partners cannot separa
 
 Cleaning stays surface gentle. Dry wiping removes most festive soil. Soaking stone drops risks loosening cement used behind some foil backed stones, clouding colour permanently. Where deep cleaning seems necessary, ask the seller about setting construction before immersion experiments at home persuade you otherwise.
 
-## Worked example
-
 A buyer shortlists blue teardrop earrings with centre stone drops for a wedding reception. She compares hanging photographs of the pair for silhouette symmetry and plumb suspension, then scans setting close ups for complete stone grip. At arrival she tests push clasp tension on both earrings, flexes drop junctions for free swing, and wears the pair for an hour at home to judge weight comfort. Her swept hairstyle choice exposes the teardrop points fully and stone blue against her outfit reads intentional in daylight. Through the reception the drops swing cleanly, clasps hold, and both centre stones flash together at every turn.
 
 ## Mistakes to avoid
@@ -95,9 +93,9 @@ Centre stones sitting loose or tilted in their seats, plus binding junctions bet
 
 Both clasps should grip posts firmly against drop swing through head movement. Test each pair member and carry spare backs to events as insurance.
 
-### Which faces suit teardrop earrings best?
+### Which faces suit teardrop earrings?
 
-Elongation flatters round and square faces. Long faces usually prefer shorter drops or studs that avoid adding further vertical line.
+Elongation flatters round and square faces. Long faces may suit shorter drops or studs that avoid adding further vertical line.
 
 ### How should teardrop earrings be stored?
 
@@ -126,8 +124,8 @@ Paired together in compartments away from chains and harder pieces, wiped dry af
   },
   {
    "@type": "Question",
-   "name": "Which faces suit teardrop earrings best?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Elongation flatters round and square faces. Long faces usually prefer shorter drops or studs that avoid adding further vertical line."}
+   "name": "Which faces suit teardrop earrings?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Elongation flatters round and square faces. Long faces may suit shorter drops or studs that avoid adding further vertical line."}
   },
   {
    "@type": "Question",

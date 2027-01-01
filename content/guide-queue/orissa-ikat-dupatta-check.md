@@ -67,8 +67,6 @@ Wash with full sheet support in cool water following supplier guidance, avoiding
 
 Press with cotton appropriate heat through light dampness once fully dry shapes are set, following supplier guidance where it differs. Ikat patterning is woven in and survives pressing honestly, unlike surface prints that crack under plate heat. Store folded on rotating lines away from printed garments whose dyes can transfer onto pale cotton grounds during damp storage seasons.
 
-## Worked example
-
 A buyer shortlists a white Orissa ikat cotton dupatta for a plain kurta programme. She asks for front and reverse motif views and finds yarn dyed pattern carried through both faces with narrow regular feathering along outlines. A full length square view shows motif rows landing evenly without crowding, and a white ground free of streaky yarn lot bands. She plans an open end fall over one shoulder with pins through border bands, trials the pairing over her kurta in daylight, and tests wash behaviour on a hidden patterned corner before first wearing. The feathered motifs stay legible across the shoulder and the white ground frames the outfit cleanly.
 
 ## Mistakes to avoid

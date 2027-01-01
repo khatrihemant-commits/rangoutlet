@@ -17,7 +17,7 @@ category_links: /#catalog for the Lehenga collection
 ---
 # Lehenga Choli Set: Check Contents and Fit
 
-A lehenga choli set combines a flared skirt, a fitted cropped blouse called the choli, and usually a dupatta. Listings in this category use the words lehenga choli for the complete outfit, and each of the three pieces can vary independently: skirt length and flare, choli cut and closure, dupatta fabric and border. Buying well means confirming all three pieces on the listing rather than assuming the photograph shows a uniform set. This guide works through contents confirmation, skirt proportion checks and the fitting habits that decide whether a lehenga feels graceful or fights you all evening.
+A lehenga choli set combines a flared skirt, a fitted cropped blouse called the choli, and may include a dupatta. Listings in this category use the words lehenga choli for the complete outfit, and each of the three pieces can vary independently: skirt length and flare, choli cut and closure, dupatta fabric and border. Buying well means confirming all three pieces on the listing rather than assuming the photograph shows a uniform set. This guide works through contents confirmation, skirt proportion checks and the fitting habits that decide whether a lehenga feels graceful or fights you all evening.
 
 ## Confirming the three pieces piece by piece
 
@@ -64,8 +64,6 @@ Photograph the fitted set in daylight and in warm indoor light if the event ligh
 Follow the care information supplied with the set for each piece, since skirt, choli and dupatta fabrics can differ within one outfit. Embroidered sections hand smooth after airing rather than pressing directly, and sequin or metallic border work stays clear of direct iron contact.
 
 Store the set folded so skirt creases rotate between wears, with the choli protected from crushing under the skirt weight in the same parcel. Hang the skirt briefly after wearing to air it fully before folding, and keep stored sets away from rough neighbouring garments that snag hem borders and dupatta ends.
-
-## Worked example
 
 A buyer shortlists a georgette lehenga choli set for a cousin wedding. She asks for an itemised contents photograph and confirms skirt, unstitched choli piece and dupatta are all included with matching hem and dupatta borders. She measures skirt length against her wedding heels, takes the choli piece to her tailor with closure and lining decisions agreed, and trials the full set sitting and climbing steps at home. The dupatta stays draped across the torso through the trial, and daylight photographs confirm the skirt colour reads as listed. On the day, the set moves with her rather than against her.
 

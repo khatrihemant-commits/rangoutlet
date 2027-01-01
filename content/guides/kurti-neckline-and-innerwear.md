@@ -66,8 +66,6 @@ A small stitch on the inner side of the shoulder, or a hidden snap, can also hol
 
 A tone matched camisole also solves the problem of a neckline that has stretched after a few washes, which is common in cotton and hard to fix once the edge has given.
 
-## Worked example
-
 A shopper buys a pale blue chanderi kurti with a deep round neck and a sheer back. At home she finds her usual innerwear visible at both points. She chooses a plunge cut innerwear for the front and a cotton camisole in the same tone as the kurti for the back, tests the pairing against a window in daylight, and wears the kurti to a daytime function without adjusting anything once.
 
 ## Mistakes to avoid

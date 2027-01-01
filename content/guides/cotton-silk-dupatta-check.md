@@ -47,7 +47,7 @@ End finishing treatments vary from simple hems to tassels and woven bands. Each 
 
 Dupatta dimensions translate directly into method options. Confirm stated length and width in listing fields, then test the figures against dupattas you already wear successfully. Single shoulder falls forgive shorter lengths. Cross body drapes, pleated fronts and pinned shoulder panels demand generous lengths. Widths near thirty six inches support fuller arrangements. Narrower pieces read neat over tunics but restrict method choice.
 
-Height proportion matters at full length. A dupatta that ends mid thigh in your usual drape leaves hems floating where movement exposes the junction repeatedly. Compare stated length with your torso to knee distance in a mirror trial using a similar sized cloth at home. Ten minutes with a bedsheet substitute prevents the most common dupatta regret, buying a beautiful cloth your methods cannot use.
+Height proportion matters at full length. A dupatta that ends mid thigh in your usual drape leaves hems floating where movement exposes the junction repeatedly. Compare stated length with your torso to knee distance in a mirror trial using a similar sized cloth at home. Ten minutes with a bedsheet substitute prevents a common dupatta regret: buying a beautiful cloth your methods cannot use.
 
 Weight at cotton silk counts stays portable for long functions, an advantage over heavier silk dupattas during seated hours. Folds hold shape through the day with hip creases pressing visibly during sitting and shaking out during breaks. That combination of lightness and structure explains the ground popularity for workplace programmes through festive evenings.
 
@@ -66,8 +66,6 @@ Follow care guidance supplied with the dupatta. Block print dyes on cotton silk 
 Where home washing is advised, bathe the dupatta in cool water held as one supported sheet, never scrubbing across printed motifs where dye loosens at impression edges. Spread it in shade with corners squared while damp, because sunlight fades printed grounds patchily where folds shadow the surface and can split motif fields into distinct faded patches.
 
 Press with cotton appropriate settings through light dampness following supplier guidance, protecting printed areas with hand smoothing where motif density is high. Keep folded dupattas apart from deep dyed garments during damp seasons, since pale printed grounds accept dye transfer in shared storage humidity. Air fully after wearing before folding for the next programme.
-
-## Worked example
 
 For weekly work rotation wear, a buyer shortlists an indigo block printed cotton silk dupatta to pair with plain white kurtas. She confirms stated dimensions against a favourite owned dupatta, studies a flat photograph for repeat spacing and impression evenness, and finds steady rows with clean motif edges from end to end. The border line runs straight to both terminals with motifs resolving whole at the edges. She trials the dupatta over her white kurta in daylight, chooses border band pinning away from printed motifs, and confirms washing safety on a concealed printed area. Worn through the work week, the indigo print frames the plain kurta crisply and holds its shoulder line without repeat adjustment.
 

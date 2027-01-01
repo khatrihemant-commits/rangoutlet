@@ -66,8 +66,6 @@ If a mark has become a small tear, take it to a repairer rather than darning it 
 
 If a pinhole is new, wet your fingertip and smooth the fibres gently from the reverse. The hole closes more readily while the fabric still has some moisture in the air.
 
-## Worked example
-
 A guest pins a chiffon dupatta for a wedding with two pins at the shoulder seam and one at the waist, checks the drape in a mirror while walking, and removes all three at the end of the evening. She notes that one shoulder point is the only place that needed pinning, and at the next function she uses a slightly different point, a centimetre along the seam. After a season of functions, the shoulder seam shows no marks.
 
 She keeps the pin case in her bag through the season, which means a pin can be replaced the moment one bends rather than being forced back into the seam.

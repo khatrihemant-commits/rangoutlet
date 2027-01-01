@@ -72,8 +72,6 @@ Keep the blouse away from perfume sprayed directly onto the fabric, since alcoho
 
 Keep the blouse on a hanger rather than folded in a drawer, so the darts and the lining do not take a fold.
 
-## Worked example
-
 A shopper wears a lined cotton blouse to a wedding, turns it inside out when she gets home, and hangs it to air overnight. The next morning she dabs the underarm with cool water and mild detergent, dries it flat in shade, and stores it inside out. The blouse still fits its measurements after a season of occasional wear, while a padded one washed in hot water has lost its shape.
 
 She also keeps two blouses in rotation, which means each one rests for a fortnight between wears and the fabric recovers.

@@ -29,17 +29,11 @@ Ground tone consistency beneath prints completes texture checks. Tussar dye lots
 
 ## Ethnic motif print registration
 
-Repeats of the ethnic motifs ought to recur at even spacing, each row keeping the same orientation as the last. Drifting prints that bunch motifs increasingly toward a side seam show up as tilted patterns across torsos once panels join at centre fronts, where stitching magnifies small misalignments. Follow motif rows across flat garment photographs taken square to the shoulders; rows that wander progressively betray screen or block alignment slips no finishing can disguise through wearing programmes.
-
 Motif internal detail at small scales needs legibility judgement proportionate to kurta viewing distances. Ethnic motifs carry fine line work within larger shapes that blur quickly under careless printing over textured grounds. Details surviving as suggestions rather than defined lines surrender craft character ethnic prints are bought to represent. Judge smallest motif lines in close views under even light, comparing detail retention across garment zones where yarn texture varies most challengingly beneath prints.
-
-Colour allocation across multicoloured motifs follows design rules worth tracing before ordering. Yellow tussar variants with multicoloured ethnic motifs should repeat hue assignments by pattern logic across repeats. Neighbouring motifs exchanging hues with each other break the pattern language just as surely as weaving errors do in loom work. Tally allocation consistency across several repeated units in photographs. Tiny hand printing variations are forgivable. Swaps repeated systematically signal improvisation during production that buyers should price as such rather than romanticise as artisan spontaneity.
 
 ## Contrast sleeve ends and borders coordination
 
 Contrast borders at hems and sleeve ends frame tussar kurtas through colour architecture decisions visible from across rooms. Border tones should converse with ground and motif palettes through extractable relationships rather than arbitrary saturation contrasts. Blue green borders on blue grounds extend tonal families harmoniously. Orange green borders on yellow grounds create festive complements requiring bottomwear colour mediation buyers should plan deliberately before ordering colourways enthusiasm currently drives.
-
-Border attachment security along hem circumferences needs flat lay inspection where tussar texture challenges stitching tension evenly. Borders pulled into waves by uneven tension show as restless hem lines against legs while walking, and no pressing persuades them flat afterwards because the waviness lives inside the stitch formation itself. Sleeve end borders concentrate identical risks at cuffs where wrist movement flexes attachments constantly through daily programmes. Close border views taken square reveal waves before dispatch decisions settle irreversibly.
 
 Border width proportion against tussar matte character decides formality calibration honestly. Wide contrast borders read festive and architectural over textured grounds. Narrow borders keep kurtas whisper tailored for workplace programmes where silk texture alone signals refinement. Judge width from full length views relative to garment proportions rather than cropped hem close ups inflating emotional assessments beyond wearing realities across heights and bottomwear systems.
 
@@ -63,8 +57,6 @@ Side seam and hem finishing follow tussar texture logic throughout garment bodie
 
 Tussar silk kurtas stretch minimally across bust and shoulder dimensions, making inch figures decisive where size letters translate inconsistently between makers. Request bust, waist, hip, shoulder and length measurements explicitly before ordering. Matte silk texture exaggerates tight fit discomfort through surface grip against innerwear during movement where smooth synthetics glide forgivingly. Ease allowances should exceed habits formed on stretch cotton kurtas occupying parallel wardrobe programmes.
 
-Colour programme planning integrates ground, motif and border tones as one composition before bottomwear decisions multiply variables. Pink floral tussar over beige bases pairs calmly with cream bottoms while shouting beside magenta accessories. Multicoloured motif fields demand solid bottomwear anchoring through deepest palette tones rather than accent chasing across every print hue present at torso distances. Daylight ensemble photographs reveal border coordination successes and failures photographs of kurtas alone politely conceal behind styling neutrality.
-
 Occasion calibration follows tussar matte formality naturally across festive lunches, workplace celebrations and evening gatherings where texture signals crafted restraint without embroidery weight. Bold motif scales push programmes toward festive statements while miniature ethnic repeats sustain office appropriateness where silk texture alone carries refinement signals. Buy motif scales your calendar deploys frequently rather than aspirational statements waiting for rare permissions wardrobes eventually abandon.
 
 ## Care for printed tussar kurtas
@@ -75,19 +67,15 @@ Where the care notes permit home washing, immerse the kurta in cool water keepin
 
 Use moderate silk heat through a barrier cloth as supplier notes direct, easing printed zones and contrast borders smooth with your palm so matte texture keeps its loft. Between wears, leave the kurta hanging in moving air within the wardrobe; minutes of airing stop sweat residues from soaking into textured grounds before storage seasons.
 
-## Worked example
-
-Blue printed tussar with green ethnic motifs and blue green contrast borders catches a buyer's eye for festive lunches. She confirms tussar composition plus garment measurements in inches, allowing ease for minimal stretch, then studies angled views for slub texture merging gently beneath prints without ridging interruptions across motif fields. Motif rows trace steadily across flat panels without drift toward side seams, and contrast borders lie flat without puckering along hem and cuff circumferences. Notched neckline close ups show clean notch junctions with prints terminating deliberately before edges. She colour tests seam allowances including borders before washing and trials the kurta over planned bottomwear in daylight. Through the programme, matte texture and ethnic motifs compose one crafted surface and borders frame movement without waviness.
-
 ## Mistakes to avoid
 
 Assessing print legibility over tussar from straight-on shots that flatten slub behaviour out of view. Overlooking motif drift plus hue swaps among ethnic repeats. Accepting contrast borders puckered by stitch tension faults that pressing cannot correct. Sizing matte silk by letters without bust and shoulder figures. And sun drying printed tussar folded so motif fields fade into panels across torsos.
 
-## Checks before you buy
-
 Begin with written confirmation of tussar composition and every garment measurement in inches. Examine texture density under the prints plus motif registration using angled daylight. Verify border attachment flatness at hems and cuffs plus notched neckline finishing close ups. Reconcile the colour programme across ground, motifs and borders in daylight ensemble trials prior to purchase.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Neckline and Innerwear](/guides/kurti-neckline-and-innerwear) and [Pressing Printed and Embroidered Kurtis](/guides/pressing-printed-and-embroidered-kurtis). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

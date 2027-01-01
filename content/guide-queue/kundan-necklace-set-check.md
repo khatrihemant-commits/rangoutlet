@@ -21,7 +21,7 @@ Kundan work sets stones into a soft metal frame, traditionally gold foil lined s
 
 ## Confirming exactly what the set contains
 
-Start with the contents statement. A necklace set may include the necklace alone, matching earrings, or additional pieces such as a maang tikka style forehead ornament, and titles using the word set do not guarantee identical contents between listings. Ask for an itemised list or a lay flat photograph showing every piece in the set before paying.
+Start with the contents statement. A necklace set may include the necklace alone, matching earrings, or additional pieces such as a maang tikka style forehead ornament, and titles using the word set do not promise identical contents between listings. Ask for an itemised list or a lay flat photograph showing every piece in the set before paying.
 
 Earring inclusion deserves its own confirmation, including the earring style and backing type. Studs, drops and chandbali style earrings carry different weights and suit different hairstyles and necklines. If the set photograph shows earrings beside the necklace, confirm those exact earrings ship with the piece rather than serving as styling props from the seller collection.
 
@@ -45,7 +45,7 @@ Decorative bead drops along the lower edge, a feature of many kundan sets, add m
 
 ## Length, neckline fit and weight balance
 
-A kundan necklace set usually includes a choker length or princess length main strand designed to sit high on the neck or at the collarbone. The right length depends on neckline shape. A high neck blouse leaves room for a choker to sit visibly at the throat. A deep neckline asks for a longer fall so the pendant motif rests on fabric rather than skin.
+A kundan necklace set can include a choker length or princess length main strand designed to sit high on the neck or at the collarbone. The right length depends on neckline shape. A high neck blouse leaves room for a choker to sit visibly at the throat. A deep neckline asks for a longer fall so the pendant motif rests on fabric rather than skin.
 
 Test length with a string or ribbon around your own neck at the intended position, then compare with the seller stated length including every hanging element. Sellers measure differently, some including the drop, some not, so ask where the measurement starts and ends before trusting the number against your string test.
 
@@ -75,7 +75,7 @@ Related reading: [Necklace Sets: Confirm What Is Included](/guides/necklace-set-
 
 ## Frequently asked questions
 
-### What does a kundan necklace set usually include?
+### What can a kundan necklace set include?
 
 Contents vary by listing, commonly the necklace with matching earrings. Confirm an itemised list and hanging cord or chain provision before buying.
 
@@ -103,7 +103,7 @@ Store flat with stones protected from harder neighbouring pieces, after cosmetic
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "What does a kundan necklace set usually include?",
+   "name": "What can a kundan necklace set include?",
    "acceptedAnswer": {"@type": "Answer", "text": "Contents vary by listing, commonly the necklace with matching earrings. Confirm an itemised list and hanging cord or chain provision before buying."}
   },
   {

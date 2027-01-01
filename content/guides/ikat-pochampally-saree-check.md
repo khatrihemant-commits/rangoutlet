@@ -65,8 +65,6 @@ Ikat dyeing happens before weaving, and well made pieces are colourfast through 
 
 Follow supplied guidance exactly and test any product on a hidden corner first. Dry ikat sarees flat or over a padded line in shade, smoothing the length so borders hang straight while damp. Store folded on alternating lines, away from strong sun that fades warp and weft dyes at different rates and can split a matched border from its field.
 
-## Worked example
-
 A buyer compares two Pochampally sarees, one silk and one cotton, both with diamond field repeats and broad borders. She asks for reverse photographs and confirms pattern on both faces with narrow feathering at motif edges. The silk piece drapes fluidly for an evening function, while the cotton piece holds pleats for office wear, so she chooses cotton for daily use and notes the silk for later. Her cotton ikat arrives with prewash guidance, she follows it, and the diamond rows cross her pleats evenly all day.
 
 ## Mistakes to avoid

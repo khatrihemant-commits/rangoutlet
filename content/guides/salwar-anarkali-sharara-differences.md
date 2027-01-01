@@ -72,6 +72,8 @@ Choose salwar kameez when you want a coordinated tunic and trouser outfit with f
 
 Browse [salwar suits and kurtis in the collection](/#catalog). For fabric and outfit context, see the [complete guide to Indian ethnic wear](/guides/complete-guide-indian-ethnic-wear) and the [kurta set guide](/guides/kurta-sets-everyday-wear). Those related guide URLs are proposed drafts, not live pages yet.
 
+Related reading: [Choosing a Salwar Bottom Before Stitching](/guides/choosing-a-salwar-bottom), [Choosing a Neckline for a Stitched Suit](/guides/choosing-a-suit-neckline) and [Ethnic Wear Size and Measurement Guide](/guides/ethnic-wear-size-measurement-guide). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### Is an anarkali a salwar kameez?

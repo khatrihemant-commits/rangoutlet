@@ -65,8 +65,6 @@ Metallic thread dulls with friction and trapped moisture, so give a Banarasi bor
 
 Fold the saree so the border is not creased sharply at the same line every time. Rotating fold lines spreads wear across the cloth and keeps the border edge from developing a permanent bend. Follow the care information provided with the saree for washing, and test any product on a hidden corner before touching a visible length.
 
-## Worked example
-
 A shopper shortlists a blue silk saree with a wide Banarasi style border and scattered motifs in the field. She asks for a scale photograph and sees the border is broader than the folded listing suggested, so she plans an open pallu with two pin points on the plain band beside the motifs. Her blouse is plain in the body colour, and she checks a daylight photograph to confirm the metallic thread reads gold rather than yellow. Worn with the pallu hanging open, the border frames the shoulder cleanly and the hem sits level.
 
 ## Mistakes to avoid

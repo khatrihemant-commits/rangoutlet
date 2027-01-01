@@ -62,6 +62,8 @@ Before ordering, note the event or routine, fabric, set contents, fit questions 
 
 A versatile kurta can be worn with different bottoms and accessories, but only if the fit and fabric feel right. Browse [Kurtis and salwar suits in the RangOutlet catalogue](/#catalog). For detailed measurement help, see the [ethnic wear size guide](/guides/ethnic-wear-size-measurement-guide) and the [guide to salwar kameez, anarkali and sharara](/guides/salwar-anarkali-sharara-differences). These guide URLs are draft proposals until publication support is added.
 
+Related reading: [Kurti Sleeve Styles and Daily Comfort](/guides/kurti-sleeve-styles), [What to Wear Below a Kurti](/guides/bottoms-to-wear-with-a-kurti) and [Before You Shorten a Kurti](/guides/shortening-a-kurti). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What is the difference between a kurta set and a co ord set?

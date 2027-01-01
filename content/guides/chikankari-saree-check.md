@@ -65,8 +65,6 @@ Follow the care guidance provided with the saree and test any product on a hidde
 
 Storage should keep embroidery from rubbing against rough neighbouring garments. A smooth cotton cover or acid free tissue between folds protects raised stitches. Store away from long sun exposure, which fades both ground dye and thread at different rates and can split a tonal design into two visibly different colours.
 
-## Worked example
-
 A buyer chooses an orange chiffon saree with white chikankari motifs and a denser border. She asks for close photographs of a single motif from both faces and sees even stitch lengths with petal outlines held cleanly. The ground photographs sheer, so she tests a petticoat close to the saree tone and finds the white work softens rather than shouting. She plans an open pallu over the denser border end, keeps a smooth clutch for the evening, and stores the saree folded with tissue between embroidered sections. Worn, the motifs read crisp at the shoulder and the hem hangs level.
 
 ## Mistakes to avoid

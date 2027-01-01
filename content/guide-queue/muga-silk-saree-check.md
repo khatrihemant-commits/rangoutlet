@@ -23,7 +23,7 @@ Muga is a golden toned silk with a natural lustre that deepens rather than dulls
 
 Muga silk carries an inherent warm gold cast that studio lighting exaggerates and flat indoor light can flatten into dull beige. Judge the colour from a daylight photograph wherever possible, and ask for one if the listing shows only styled shots. Near a window, true muga shows depth with warm lowlights in the folds. Under a single overhead lamp the same cloth can read grey brown, which misleads buyers into rejecting good pieces or accepting dyed imitations at muga expectations.
 
-Dyed muga style silks exist in the wider market, coloured to imitate the natural cast. The honest check remains the listing fibre statement, where muga silk is named as the material. If a seller describes a piece only by colour words such as golden silk without fibre naming, ask directly what silk the ground is woven from. Vagueness about fibre in this category usually accompanies vagueness about weave quality as well.
+Dyed muga style silks exist in the wider market, coloured to imitate the natural cast. The honest check remains the listing fibre statement, where muga silk is named as the material. If a seller describes a piece only by colour words such as golden silk without fibre naming, ask directly what silk the ground is woven from. Vagueness about fibre in this category can accompany vagueness about weave quality as well.
 
 Tone matching within the saree matters where muga combines with other grounds. Tussar and muga combination sarees place a paler, matte tussar beside warm muga sections, with brocade patches bridging the two. In photographs, check that the muga sections hold one consistent warm tone across panels rather than shifting between lots. A panel that turns pinkish grey beside a golden panel is a dye lot fault, not design contrast, unless the listing presents the change as deliberate colour blocking.
 
@@ -64,8 +64,6 @@ Temple style jewellery, with its own warm gold plating, commonly accompanies mug
 Follow the care information supplied with the saree. Muga grounds and metallic borders prefer gentle handling, with direct iron contact avoided on dense zari areas and heat kept low through a barrier on plain ground sections. Test any product on a hidden corner first and inspect after drying in daylight, where tone changes show honestly.
 
 Store muga silk folded on alternating lines away from strong sunlight, humidity and rough neighbouring garments. Air after wearing before storage, since perspiration salts dull metallic borders and mark warm grounds unevenly. A breathable cover in a dry wardrobe space preserves both the golden cast and the border shine better than sealed plastic in a damp room.
-
-## Worked example
 
 A buyer shortlists a grey muga silk saree with a Banarasi brocade border. She asks for daylight photographs and sees the warm cast hold steady across panels, with border motifs centred cleanly inside a straight selvedge. The reverse of one brocade section shows even floats with no tangled threads. She plans an open pallu fall to show the border end, pairs a tonal warm blouse, and anchors the waist firmly against border weight. In warm hall light the metallic border reads gold without turning yellow, and the muga tone stays even across the pleats.
 

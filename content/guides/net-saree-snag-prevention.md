@@ -16,7 +16,7 @@ category_links: /#catalog for the Net Sarees collection
 ---
 # How to Wear a Net Saree Without Snags
 
-Net snags on anything with a rough edge, and the edge is usually something you are wearing rather than something in the room. Rings with prongs, bag zips, a watch clasp, an embroidered blouse and the saree's own border are the four most common culprits. Check those before the event, and keep one spare pin so a pulled thread can be secured rather than pulled further.
+Net snags on anything with a rough edge, and the edge is usually something you are wearing rather than something in the room. Rings with prongs, bag zips, a watch clasp, an embroidered blouse and the saree's own border are the culprits to check before the event. Check those before the event, and keep one spare pin so a pulled thread can be secured rather than pulled further.
 
 ## Check your jewellery first
 
@@ -71,8 +71,6 @@ Roll net rather than folding it sharply, and keep it away from zips, hooks and o
 If you travel with one, put it in its own cotton or plastic free bag, separate from other garments.
 
 Check the saree before you pack it away and again before the next wearing. A snag found in the cupboard is a five minute repair; the same snag found at the venue is not.
-
-## Worked example
 
 A guest plans a black net saree for a reception. She removes her ring before draping, checks her bag strap and swaps it for a smooth one, and pins only through plain mesh. During the evening a single thread lifts where the pallu crosses her shoulder. She eases it flat, secures it with a pin from the inside, and leaves the repair to a tailor the following week.
 

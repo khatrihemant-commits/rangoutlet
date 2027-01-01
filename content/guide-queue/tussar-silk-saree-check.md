@@ -67,8 +67,6 @@ Ironing scores tussar readily because the matte surface shows shine where heat p
 
 Store tussar away from strong sunlight and humidity, in breathable covers with smooth tissue between brocade sections. Rough neighbouring garments catch slub yarns and pull them proud over a season of shelf friction. A calm storage habit preserves both texture and dye depth that make tussar distinctive.
 
-## Worked example
-
 A buyer shortlists a blue tussar ikat saree with woven geometry. She asks for flat lay and close texture photographs and sees scattered soft slubs with no dense proud bands, matte lustre under even daylight, and ikat diamonds reading clearly at distance with narrow feathering on approach. Dye depth varies gently along the length without abrupt panel jumps, and selvedges run straight. She plans an open pallu fall with a mid shoulder pin, pairs a plain blouse, and presses only plain ground sections through a barrier following guidance. Worn through a day function, the pleats stay composed and the texture reads crafted beside her smoother silk sarees.
 
 ## Mistakes to avoid

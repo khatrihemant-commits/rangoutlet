@@ -67,8 +67,6 @@ Press plain sections with low heat through a barrier cloth following supplier gu
 
 Store away from humidity that dulls metallic borders and from rough garments that catch raised jacquard threads. Rotate fold lines between wears so heavy border sections do not compress along one permanent bend. A breathable cover in a dry space keeps both fibre lustre and zari brightness steady between occasions.
 
-## Worked example
-
 A buyer shortlists a yellow and magenta art silk jacquard saree with heavy zari border work. She confirms the material field states art silk plainly and asks for front and reverse motif views, finding woven relief figures carried through the cloth with steady repeat spacing. Border photographs show dense metallic motifs, so she plans firm waist anchoring, an open pallu fall, and pinning into plain ground beside the zari. Her blouse is solid in the border magenta tone, checked against the included blouse piece in daylight. Worn, the jacquard relief catches light across the pleats and the heavy border hangs level through the evening.
 
 ## Mistakes to avoid

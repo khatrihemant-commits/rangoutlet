@@ -69,10 +69,6 @@ Wash supported by panels where home laundering is advised for the specific blend
 
 Press silk tunics through barrier cloths at fibre appropriate temperatures following supplier guidance, hand smoothing printed zones rather than flattening sheen bands under direct plate contact. Store on shaped hangers preserving shoulder lines for frequent rotation pieces, aired fully after wear so perspiration salts never fold into silk grounds awaiting next programmes.
 
-## Worked example
-
-A buyer shortlists a magenta and orange silk printed tunic with bold black geometric prints and long sleeves for festive lunches. She confirms silk composition in writing, then traces geometric rows in flat garment photographs for drift and hue allocation consistency across repeats. Matte light views show print edges crisp without silk sheen halo disguising fuzzy boundaries. She reconciles sleeve length, tunic length and neckline figures against her bottomwear rotation, trials opacity over planned innerwear in daylight, and colour tests a seam allowance before washing. Worn with black trousers anchoring the palette, geometric fields read ordered across the torso and fluid silk moves cleanly through the programme.
-
 ## Mistakes to avoid
 
 Judging bold print registration from torso styled photographs instead of flat panel rows. Accepting silk language without composition confirmation beneath print surfaces. Ordering long sleeves and tunic lengths from adjectives without inch figures. Ignoring opacity trials on fluid pale grounds under movement strain. And chasing every print hue with accessory colours until ensembles dissolve into noise.
@@ -82,6 +78,8 @@ Judging bold print registration from torso styled photographs instead of flat pa
 Confirm silk composition and care guidance literally. Trace motif rows for drift, hue allocation rules and edge crispness in matte daylight views. Reconcile sleeve, length and neckline figures against your proportions and bottomwear. Trial opacity over innerwear, test wash behaviour on seam allowances, then assess ensemble colour discipline in photographs.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Sleeve Styles](/guides/kurti-sleeve-styles) and [Kurti Neckline and Innerwear](/guides/kurti-neckline-and-innerwear). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

@@ -65,8 +65,6 @@ Follow the care information supplied with the saree. Embroidered net asks for ge
 
 Store net sarees folded with tissue between embroidered sections so thread masses do not crush opposing mesh layers or kink anchor loops. Keep away from rough neighbouring garments and jewellery with sharp edges in shared storage. Air after wearing before folding, since perspiration salts resting on embroidery threads dull metallic and silk work unevenly.
 
-## Worked example
-
 A buyer shortlists a black embroidered net saree with border, pleat and pallu work that arrives with a blouse. She asks for mesh close ups and reverse views, confirming steady cells, motifs anchored through multiple ground yarns, and tidy backs that will not halo through the sheer field. Border photographs show a steady hem line without scalloping between anchors. She confirms blouse size and closure, trials the complete outfit with smooth jewellery dressed first, and plans an open pallu fall for the dense end work. Worn, the embroidery hangs secure and the mesh stays square through the evening.
 
 ## Mistakes to avoid
@@ -95,7 +93,7 @@ Net strength depends on even cells. Distorted cells concentrate stress where emb
 
 ### How should a net saree pallu be worn?
 
-Dense embroidered pallu panels show best hanging open. Tight pleating stresses motif anchors at every fold bend and hides the design.
+Dense embroidered pallu panels show well hanging open. Tight pleating stresses motif anchors at every fold bend and hides the design.
 
 ### How should embroidered net be stored?
 
@@ -125,7 +123,7 @@ Folded with tissue between embroidered sections, fully aired first, away from se
   {
    "@type": "Question",
    "name": "How should a net saree pallu be worn?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Dense embroidered pallu panels show best hanging open. Tight pleating stresses motif anchors at every fold bend and hides the design."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Dense embroidered pallu panels show well hanging open. Tight pleating stresses motif anchors at every fold bend and hides the design."}
   },
   {
    "@type": "Question",

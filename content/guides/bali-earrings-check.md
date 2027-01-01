@@ -67,10 +67,6 @@ Store balis in lined compartments preserving hoop roundness against drawer press
 
 Cleaning remains dry for pearl embellished hoops. Pearl coatings and settings adhesives both suffer immersion damage that dry wiping avoids completely. Hinge mechanisms dry out and stiffen under chemical residue where dips reach crevices. Gentle dry maintenance across ownership preserves closure action, stone seats and pearl lustre longer than periodic wet rescue attempts ever achieve.
 
-## Worked example
-
-A buyer shortlists multicoloured changing stone bali earrings with pearl embellishment for a festive programme. She compares hanging pair photographs for hoop roundness symmetry and traceable colour sequence mirroring between hoops. Close views show pearls seated without rock and stones gripped around the curve, with hinge zones placed away from dense settings. At arrival she flexes hinges, tests click closure alignment closed and open, and rehearses wear through talking and a meal to judge jaw contact and weight comfort. Worn through the event, hoops keep circular geometry, closures hold through head turns, and changing stones answer her outfit border colours intentionally at both ears.
-
 ## Mistakes to avoid
 
 Judging hoop symmetry from laid flat photographs that hide flattening. Ignoring pearl rock in cups until pearls escape during wear. Testing only one click closure where pairs hide weak partners. Skipping jaw movement trials for large diameter hoops before banquet wear. And stacking hoops under drawer weight that ovalises circular geometry permanently.
@@ -80,6 +76,8 @@ Judging hoop symmetry from laid flat photographs that hide flattening. Ignoring 
 Compare both hoops hanging for roundness, diameter proportion and plumb embellishment placement. Trace colour sequence allocation around each hoop and between pair members. Test pearl and stone setting firmness, hinge alignment and click strength on both closures. Rehearse talking and eating wear at home, then store hoops undeformed in lined compartments.
 
 Related reading: [Earrings and Hairstyle Pairing](/guides/earrings-and-hairstyle), [Earrings with Glasses](/guides/earrings-with-glasses) and [Drop or Stud Earrings: How to Choose](/guides/drop-or-stud-earrings). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

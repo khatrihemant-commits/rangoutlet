@@ -67,10 +67,6 @@ Wash in cool water with panels supported where home laundering is advised, avoid
 
 Press linen with steam friendly heat through light dampness following fibre guidance, protecting embroidery with barrier cloths and hand smoothing rather than direct plate flattening across textured motifs. Store aired on hangers preserving shoulder shape for frequent rotation pieces, or folded rotating lines for seasonal storage away from damp humidity that mildews flax grounds in closed wardrobes.
 
-## Worked example
-
-A buyer shortlists a red embroidered linen kurta for warm weather festive lunches. She confirms linen material statement and blend proportions, then studies close weave views for gentle slub character without proud ridging, and trials opacity assumptions over intended innerwear tones in daylight. Embroidery close ups show stitches anchored across multiple yarns with motif placement flattering at torso distance in worn photographs. She confirms bust, shoulder and length figures with ease allowances for linen's limited stretch, tests embroidery colourfastness on a seam allowance, and airs the kurta on a hanger after first wear. Through the lunch programme linen creases naturally without distorting motifs, and breathability carries comfort through outdoor heat confidently.
-
 ## Mistakes to avoid
 
 Accepting linen look language without fibre composition clarity. Judging opacity from backlit catalogue photographs instead of innerwear trials. Sizing by letters on a fibre with minimal stretch. Expecting crease free cotton behaviour from flax texture. And scrubbing embroidery across linen grounds until threads loosen at motif perimeters.
@@ -80,6 +76,8 @@ Accepting linen look language without fibre composition clarity. Judging opacity
 Confirm linen content and blend proportions in writing. Judge slub texture, opacity and creasing expectations in daylight close and worn views. Inspect embroidery anchoring and colourfastness test areas. Reconcile bust, shoulder, sleeve and length figures with ease allowances, then trial skin comfort at home before events.
 
 Related reading: [Kurti Fit: Bust, Waist and Length](/guides/kurta-fit), [Kurti Sleeve Styles](/guides/kurti-sleeve-styles) and [Preventing Kurti Colour Transfer](/guides/preventing-kurti-colour-transfer). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

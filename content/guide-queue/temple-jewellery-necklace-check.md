@@ -67,8 +67,6 @@ Store sets laid flat in lined boxes or pouches with earrings separated from neck
 
 Cleaning stays mechanical and gentle. Dry cloth wiping restores surface brightness for most festive soil. Chemical dips strip polish unevenly across granulation and stone seats, leaving patchy tone that reads as age damage on new sets. Stones with foil backed colour effects common in fashion settings cloud under harsh soaking, another reason gentle surface care outperforms immersion routines for temple sets.
 
-## Worked example
-
 A buyer shortlists a multicoloured temple necklace set with matching earrings for a silk saree ceremony. She confirms the gold polished alloy statement, then studies the full set flat lay for tone agreement between pendant, chain and earrings. The central motif reads clearly at showing size, stones grip completely across symmetric colour allocation, and bead drops hang evenly below the pendant units. She trials the set over her blouse and hairstyle in daylight, confirms chain balance against pendant weight, and photographs the complete set at arrival. Worn through the ceremony, the temple motifs read across the hall and every stone stays seated at close conversation distance.
 
 ## Mistakes to avoid

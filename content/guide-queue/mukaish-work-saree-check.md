@@ -65,8 +65,6 @@ Follow the care information supplied with the saree. Metallic stitches and sheer
 
 Store mukaish sarees with tissue or smooth cotton between folds so metallic loops do not press into neighbouring layers and crease permanently. Keep stored pieces dry and away from direct sun, which fades chiffon grounds faster than metal dulls, splitting the design between ground colour and sparkle. Air after wearing before folding, since perspiration salts resting on metal stitches accelerate tarnish patches.
 
-## Worked example
-
 A buyer chooses a peach chiffon saree with mukaish motifs for an evening reception. She asks for stitch close ups from both faces and sees flat secured loops with buried ends on the reverse, consistent silver tone across pallu and field in one photograph, and a gradual density change from border to field. At home she tests a deeper peach petticoat behind the sheer ground and finds the sparkle reads richer than over pale ivory. She hand smooths the pallu motifs, pins into plain ground at the shoulder, and stores the saree with tissue between folds. The sparkle stays even and secure through the evening.
 
 ## Mistakes to avoid

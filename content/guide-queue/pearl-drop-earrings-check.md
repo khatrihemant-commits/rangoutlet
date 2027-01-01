@@ -67,10 +67,6 @@ Store pearl drops in soft pouches or lined compartments separated from harder st
 
 Cleaning remains dry and minimal for faux pearl coatings. Damp cloths controlled to immediate wipe and dry follow up handle most festive soil honestly. Soaking pearl drops in water loosens adhesives at caps from inside drill points where moisture wicks and dwells. Where drops look deeply soiled, ask the seller about construction before immersion experiments risk the coating you bought the earrings for.
 
-## Worked example
-
-A buyer shortlists gold plated pearl drop earrings with stone studded frames for a reception ensemble. She asks for two angle views of the pearls and finds soft travelling lustre without coating cracks or bubbles at drill points. Pair photographs show tone and diameter agreement between both pearls with drops hanging level. At arrival she tests drop attachment swing firmness, push clasp resistance on both earrings, and plating integrity at post bases. She stores the pair in their included potli pouch after a home trial with hairstyle and makeup complete. Worn through the reception, pearls swing steadily, coatings stay smooth under hall lighting, and both drops flash matching lustre at every turn.
-
 ## Mistakes to avoid
 
 Judging faux pearl lustre from single angle beauty shots. Ignoring clicking or rotating drop attachments at arrival. Accepting warm cool tone splits between pair members. Testing only one clasp where pairs hide weak partners. And storing pearl drops loose among hard stones that scratch coatings in drawers.
@@ -80,6 +76,8 @@ Judging faux pearl lustre from single angle beauty shots. Ignoring clicking or r
 Judge pearl coating smoothness, lustre depth and cracks in close multi angle views. Compare both pearls for tone, diameter and drop length together. Test drop attachment firmness and both push clasps at arrival. Trial pearls with hairstyle, makeup and ensemble metals in daylight, then store in soft separation.
 
 Related reading: [Earrings for Events: Matching Drops to Occasion](/guides/earrings-for-events), [Gifting Earrings](/guides/gifting-earrings) and [Travelling with Jewellery](/guides/travelling-with-jewellery). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

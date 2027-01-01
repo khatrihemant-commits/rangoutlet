@@ -39,7 +39,7 @@ Pleat width in organza needs smaller, deliberate fingers. Wide sloppy pleats in 
 
 Organza dupattas often carry woven or printed borders along the long edges and decorative ends. On a sheer ground, border construction shows clearly. Woven borders integrate with the ground threads and drape as one cloth. Applied or printed borders sit on the surface and can ripple against the crisp ground at their join. Ask for a border close up showing the transition line, and look for a flat, even join without puckering.
 
-End finishes range from plain hems to woven fringe. Fringe on organza is usually the warp threads themselves, knotted at the cloth edge. Short even fringe suits organza crispness and moves with the structured drape. Long loose fringe fights the architectural character and tangles where the stiff folds rub. Check knot security at one corner in a close photograph, as with any fringed wrap.
+End finishes range from plain hems to woven fringe. Fringe on organza can be the warp threads themselves, knotted at the cloth edge. Short even fringe suits organza crispness and moves with the structured drape. Long loose fringe fights the architectural character and tangles where the stiff folds rub. Check knot security at one corner in a close photograph, as with any fringed wrap.
 
 Colour continuity at the border deserves one look. A border in a second colour, such as orange edging on a white ground, frames the sheer field and reappears at the ends. Where border colour is the only strong element, plan the outfit so the border repeats somewhere small, at a cuff or a shoe, or accept the frame as contrast against a tonal outfit.
 
@@ -64,8 +64,6 @@ Perspiration shows on sheer organza as darker patches where the cloth rests agai
 Organza holds its crisp hand through gentle care following supplier guidance. Crush storage kills the structure buyers love, leaving permanent soft folds that no steaming fully reverses. Roll or loosely fold organza dupattas with tissue between layers, storing them away from heavy garments that compress the folds flat for months.
 
 Hang briefly before an outing away from direct sun to let travel creases relax under the cloth own structure. Avoid pressing printed or woven border areas with direct heat unless care guidance permits, since crisp synthetics and heat combine unpredictably. Hand smooth folds into place and let the organza architecture do the work it was woven to do.
-
-## Worked example
 
 A buyer chooses a white and orange organza dupatta to layer over plain kurtis. She asks for a photograph over a dark kurti tone and sees the white ground goes transparent while the orange border frames strongly. Short knotted fringe at both ends matches the crisp character, and a border close up shows a flat woven join with no pucker. She trials a single shoulder drape with narrow pleats pinned into the border band, keeps the selvedge off her neck, and stores the dupatta rolled with tissue. Worn, the sheer layer tints the kurti softly and the shoulder fold stays architectural all afternoon.
 

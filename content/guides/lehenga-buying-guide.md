@@ -78,6 +78,8 @@ Check the care label before buying a heavily decorated lehenga. Some surfaces ne
 
 Browse [lehenga styles in the RangOutlet collection](/#catalog). For the broader choice of silhouettes, see the [complete Indian ethnic wear guide](/guides/complete-guide-indian-ethnic-wear) and [what to wear to an Indian wedding](/guides/what-to-wear-indian-wedding). Those proposed guide links are drafts until the guide directory is updated.
 
+Related reading: [New Lehenga: What to Check on Delivery](/guides/lehenga-delivery-check), [How to Manage a Lehenga Dupatta](/guides/managing-a-lehenga-dupatta) and [Choosing Footwear to Wear With a Saree](/guides/footwear-for-wearing-a-saree). You can also [browse the current collection](/#catalog).
+
 ## Frequently asked questions
 
 ### What should I check before buying a lehenga online?

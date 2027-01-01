@@ -67,10 +67,6 @@ Dry flat in shade with the dupatta smoothed square so float geometry settles wit
 
 Press at lowest effective heat through barrier cloths following supplier guidance, hand smoothing most creases rather than subjecting featherlight grounds to direct plate contact flattening weave openness bought for translucency effects. Store folded with tissue protecting borders from rough neighbours whose embroidery hooks sheer yarns in shared storage friction across seasons between festive programmes requiring pristine veil appearance.
 
-## Worked example
-
-A buyer receives a red and black nazneen dupatta with an embroidered georgette suit set for a festive programme. She spreads the sheer cloth flat in daylight checking weave grid consistency without stretched windows, then scans edges for rolled hems securing yarn ends completely along both lengths. Border bands run straight to ends with colour pairings extracting reds and blacks already present in the suit embroidery palette. She compares dupatta dimensions against owned sheer pieces, trials shoulder draping over the suit with pins through border bands only, and tests wash behaviour on a hidden hem corner. Worn through the evening, the veil floats intentionally over embroidered grounds, edges hold pinning points securely, and no snags map jewellery contact accidents across the sheer field.
-
 ## Mistakes to avoid
 
 Pinning through open sheer fields where punctures enlarge into tears under swing stress. Ignoring stretched weave windows that initiate snags at jewellery contact points. Accepting fuzzy unfinished edges that fray progressively through handling cycles. Judging sheer colour pairings without daylight trials over intended outfit tones. And scrubbing featherlight grounds during washing until open weaves distort permanently.
@@ -80,6 +76,8 @@ Pinning through open sheer fields where punctures enlarge into tears under swing
 Inspect weave grid consistency and yarn integrity in macro daylight views. Verify edge finishing completeness along both lengths in close views. Trace border straightness and colour extraction against intended outfit palettes. Confirm dimensions against owned sheer dupattas, trial pinning through reinforced zones only, and test wash behaviour on hidden hem corners.
 
 Related reading: [Dupatta Size Before Buying](/guides/dupatta-size-before-buying), [Pinning a Dupatta](/guides/pinning-a-dupatta) and [How to Style a Dupatta: Eight Ways](/guides/how-to-style-a-dupatta-eight-ways). You can also [browse the current collection](/#catalog).
+
+
 
 ## Frequently asked questions
 

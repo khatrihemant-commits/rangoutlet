@@ -17,7 +17,7 @@ category_links: /#catalog for the Earrings collection
 ---
 # Stone Earrings Weight: Comfort for Long Events
 
-Stone embellished earrings concentrate weight into a small area at the earlobe, and the difference between a pair you forget you are wearing and a pair you remove by the second hour usually comes down to size, setting construction and how the weight hangs from the post. Listings emphasise colour, material and work type, rarely weight, so buyers must read weight from design evidence: drop length, stone count and size, metal base, and whether stones are solid look settings or light foiled backs. This guide shows how to estimate wearing comfort from photographs and descriptions before the earrings arrive.
+Stone embellished earrings concentrate weight into a small area at the earlobe, and the difference between a pair you forget you are wearing and a pair you remove by the second hour comes down to size, setting construction and how the weight hangs from the post. Listings emphasise colour, material and work type, rarely weight, so buyers must read weight from design evidence: drop length, stone count and size, metal base, and whether stones are solid look settings or light foiled backs. This guide shows how to estimate wearing comfort from photographs and descriptions before the earrings arrive.
 
 ## Reading weight from design evidence
 
